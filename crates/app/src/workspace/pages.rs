@@ -297,6 +297,10 @@ impl Workspace {
                     selected: None,
                 });
             }
+            arke_core::NavPage::Settings => {
+                self.pages.settings = None;
+                self.show_settings(window, cx);
+            }
             arke_core::NavPage::RecycleBin => {
                 self.pages.recycle = None;
                 self.show_recycle(false, window, cx);
@@ -322,6 +326,14 @@ impl Workspace {
             .is_some_and(|p| p.owner.view == id)
         {
             self.pages.this_pc = None;
+        }
+        if self
+            .pages
+            .settings
+            .as_ref()
+            .is_some_and(|p| p.owner.view == id)
+        {
+            self.pages.settings = None;
         }
         if self
             .pages
@@ -361,6 +373,9 @@ impl Workspace {
                     .any(|p| p.owner.view == id && p.recent_only),
                 Some(arke_core::NavPage::ThisPc) => {
                     shown(self.pages.this_pc.as_ref().map(|p| &p.owner)) == Some(id)
+                }
+                Some(arke_core::NavPage::Settings) => {
+                    shown(self.pages.settings.as_ref().map(|p| &p.owner)) == Some(id)
                 }
                 Some(arke_core::NavPage::RecycleBin) => recycle == Some(id),
             };

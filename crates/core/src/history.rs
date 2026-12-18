@@ -33,6 +33,8 @@ pub enum NavPage {
     Recents,
     /// The This PC drives page.
     ThisPc,
+    /// The Settings page.
+    Settings,
     /// The Recycle Bin page.
     RecycleBin,
 }

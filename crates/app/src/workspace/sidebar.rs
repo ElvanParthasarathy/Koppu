@@ -977,6 +977,9 @@ pub(super) fn location_name(loc: &arke_core::Location) -> String {
         arke_core::Location::Page(arke_core::NavPage::ThisPc) => {
             rust_i18n::t!("sidebar.this_pc").into_owned()
         }
+        arke_core::Location::Page(arke_core::NavPage::Settings) => {
+            rust_i18n::t!("settings.title").into_owned()
+        }
         arke_core::Location::Page(arke_core::NavPage::RecycleBin) => {
             rust_i18n::t!("recycle.title").into_owned()
         }

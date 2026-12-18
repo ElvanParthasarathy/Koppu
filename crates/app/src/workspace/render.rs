@@ -539,9 +539,7 @@ impl Workspace {
             .min_h_0()
             .when(!single_settings_sidebar, |d| d.child(left))
             .child(content)
-            .when(!gone && !single_settings_sidebar, |d| {
-                d.children(self.render_sidebar_edge(cx))
-            });
+            .when(!gone, |d| d.children(self.render_sidebar_edge(cx)));
         if koppu_tabs {
             let koppu_page = koppu_page.unwrap_or(crate::explorer::KoppuPage::Folder);
             let koppu_header = self

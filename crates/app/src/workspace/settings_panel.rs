@@ -554,6 +554,17 @@ impl Workspace {
         if self.go_to_page(existing.as_ref(), window, cx) {
             return;
         }
+        // In Koppu layout, Settings opens in the active tab like any folder so Back/Forward
+        // navigates seamlessly; otherwise open in its own tab.
+        if crate::koppu_layout() {
+            self.clear_pages_here();
+            self.show_settings(window, cx);
+            let view = self.active_view().clone();
+            if view.update(cx, |e, _| e.enter_page(arke_core::NavPage::Settings, false)) {
+                self.note_navigation(view.entity_id(), cx);
+            }
+            return;
+        }
         // Open in a new tab as Files does, keeping the folder tab.
         self.open_page_tab(window, cx);
         self.show_settings(window, cx);
@@ -580,7 +591,7 @@ impl Workspace {
         let panel = cx.new(|cx| SettingsPanel::new(workspace, (fs, shell), popup, window, cx));
         let focus = panel.read(cx).focus.clone();
         window.focus(&focus, cx);
-        let owner = self.owner_here(true, cx);
+        let owner = self.owner_here(!crate::koppu_layout(), cx);
         let events = cx.subscribe_in(&panel, window, Self::on_settings_event);
         self.pages.settings = Some(SettingsPage {
             owner,
@@ -1312,32 +1323,6 @@ impl SettingsPanel {
             held: nav_held,
             ring: nav_ring,
         };
-        let back_row = div()
-            .id("settings-back")
-            .debug_selector(|| "settings-back".to_owned())
-            .a11y_button(t!("nav.back"))
-            .h(theme::h_row_side())
-            .px(theme::s_12())
-            .flex()
-            .flex_none()
-            .items_center()
-            .gap(theme::s_8())
-            .rounded(theme::r_nav())
-            .cursor_pointer()
-            .text_color(theme::text())
-            .hover(|s| s.bg(theme::wash()))
-            .child(
-                svg()
-                    .path(Icon::ArrowLeft.path())
-                    .flex_none()
-                    .size(theme::icon())
-                    .text_color(theme::text_muted()),
-            )
-            .child(t!("nav.back").into_owned())
-            .on_click(cx.listener(|this, _: &gpui::ClickEvent, window, cx| {
-                this.close(&CloseSettings, window, cx);
-            }));
-
         nav_column(div().id("settings-nav"))
             .debug_selector(|| "settings-nav".to_owned())
             .a11y(gpui::Role::TabList, t!("settings.title"))
@@ -1351,9 +1336,7 @@ impl SettingsPanel {
             .flex_none()
             .w(theme::sidebar_width())
             .pl(theme::s_12())
-            .pr(theme::s_8())
-            .child(back_row)
-            .child(nav_line())
+            .pr(theme::s_12())
             .children(self.nav_categories(look, cx))
             .into_any_element()
     }
