@@ -13,7 +13,7 @@ use super::toolbar::ToolbarStop as _;
 use super::view::buttons::{ghost_button, ghost_button_signal};
 use super::{
     AppEvent, CopyFiles, CutFiles, DeleteFiles, Explorer, ExplorerEvent, GoBack, GoForward, GoUp,
-    NewFolder, PasteFiles, Refresh, RenameFile,
+    PasteFiles, Refresh, RenameFile,
 };
 use crate::a11y::A11yExt as _;
 use crate::assets::Icon;
@@ -446,16 +446,43 @@ impl Explorer {
         } else {
             theme::text_subtle()
         });
-        let new_btn = header_cmd_item(
-            "koppu-new",
-            new_lead,
-            t!("menu.new"),
-            crate::commands::with_key(t!("menu.new_folder"), "new_folder", cx),
-            true,
-            false,
-            can_new,
-            cx.listener(|this, _: &ClickEvent, w, cx| this.new_folder(&NewFolder, w, cx)),
-        );
+        let new_btn = div()
+            .id("koppu-new")
+            .h(theme::h_ctl())
+            .px(theme::s_12())
+            .flex_none()
+            .flex()
+            .items_center()
+            .gap(theme::s_6())
+            .rounded(theme::R_FULL)
+            .text_size(theme::fs_13())
+            .text_color(if can_new {
+                theme::text()
+            } else {
+                theme::text_subtle()
+            })
+            .when(!can_new, |d| d.opacity(0.45))
+            .when(can_new, |d| {
+                d.cursor_pointer()
+                    .hover(|s| s.bg(theme::wash()))
+                    .active(|s| s.bg(theme::wash_strong()))
+                    .on_mouse_down(
+                        MouseButton::Left,
+                        cx.listener(|this, event: &MouseDownEvent, window, cx| {
+                            cx.stop_propagation();
+                            this.open_new_menu(event.position, window, cx);
+                        }),
+                    )
+            })
+            .child(new_lead)
+            .child(t!("menu.new").into_owned())
+            .child(header_chevron_down(if can_new {
+                theme::text_muted()
+            } else {
+                theme::text_subtle()
+            }))
+            .tooltip_below(t!("menu.new").to_string())
+            .into_any_element();
         let cut_btn = header_cmd_icon(
             "koppu-cut",
             Icon::Cut,

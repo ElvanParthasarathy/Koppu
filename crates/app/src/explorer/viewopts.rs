@@ -244,17 +244,28 @@ impl Explorer {
         root.into_any_element()
     }
 
-    /// The flyout's place under its button, right-aligned and kept inside the window (the sort
-    /// flyout's too).
+    /// The flyout's place under its button, left-aligned in Koppu layout (directly below `Sort`/`View`)
+    /// and right-aligned in the classic layout.
     pub(super) fn view_options_flyout(panel: AnyElement) -> impl IntoElement + use<> {
+        let koppu = crate::koppu_layout();
+        let top = if koppu {
+            theme::h_ctl() + theme::s_4()
+        } else {
+            theme::h_ctl_sm() + theme::s_6()
+        };
         div()
             .absolute()
-            .top(theme::h_ctl_sm() + theme::s_6())
-            .right_0()
+            .top(top)
+            .when(koppu, gpui::Styled::left_0)
+            .when(!koppu, gpui::Styled::right_0)
             .child(
                 deferred(
                     anchored()
-                        .anchor(gpui::Anchor::TopRight)
+                        .anchor(if koppu {
+                            gpui::Anchor::TopLeft
+                        } else {
+                            gpui::Anchor::TopRight
+                        })
                         .snap_to_window_with_margin(theme::s_8())
                         .child(panel),
                 )

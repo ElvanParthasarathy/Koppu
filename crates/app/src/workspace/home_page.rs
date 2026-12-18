@@ -1112,29 +1112,36 @@ impl Workspace {
                     .h_full()
                     .border_l_1()
                     .border_color(theme::line())
-                    .p(theme::s_20())
                     .flex()
                     .flex_col()
-                    .gap(theme::s_16())
                     .child(
                         div()
                             .w_full()
-                            .py(theme::s_24())
+                            .h(theme::scaled_px(176.))
+                            .flex_none()
                             .flex()
                             .items_center()
                             .justify_center()
-                            .rounded(theme::r_8())
                             .bg(theme::card())
                             .child(icon),
                     )
                     .child(
                         div()
-                            .text_size(theme::fs_15())
-                            .font_weight(theme::FW_STRONG)
-                            .text_color(theme::text())
-                            .child(heading),
-                    )
-                    .child(body),
+                            .flex_1()
+                            .min_h_0()
+                            .p(theme::s_20())
+                            .flex()
+                            .flex_col()
+                            .gap(theme::s_12())
+                            .child(
+                                div()
+                                    .text_size(theme::fs_15())
+                                    .font_weight(theme::FW_STRONG)
+                                    .text_color(theme::text())
+                                    .child(heading),
+                            )
+                            .child(body),
+                    ),
             )
             .into_any_element()
     }
@@ -1146,9 +1153,25 @@ impl Workspace {
             .bg(theme::card())
             .border_1()
             .border_color(theme::line())
-            .text_size(theme::fs_13())
-            .text_color(theme::text_muted())
-            .child(text)
+            .flex()
+            .items_start()
+            .gap(theme::s_8())
+            .child(
+                gpui::svg()
+                    .path(Icon::Info.path())
+                    .size(theme::icon())
+                    .flex_none()
+                    .mt(gpui::px(2.))
+                    .text_color(theme::text_muted()),
+            )
+            .child(
+                div()
+                    .flex_1()
+                    .min_w_0()
+                    .text_size(theme::fs_13())
+                    .text_color(theme::text_muted())
+                    .child(text),
+            )
             .into_any_element()
     }
 

@@ -427,6 +427,23 @@ impl Explorer {
         hide_entries(entries, &[])
     }
 
+    /// Opens the "New" dropdown menu anchored at `position` (used by the Koppu command bar's
+    /// `+ New ⌄` button).
+    pub(in crate::explorer) fn open_new_menu(
+        &mut self,
+        position: gpui::Point<Pixels>,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        self.cancel_early_menu();
+        let new_list = self.new_list(cx);
+        let entries = super::new_types::new_rows(&new_list);
+        let mut menu =
+            ContextMenu::new(position, entries, cx.focus_handle(), Vec::new(), Some(&**cx));
+        menu.new_list = Some(new_list);
+        self.show_menu(menu, window, cx);
+    }
+
     /// Shows `menu`, opened in `window`: its levels open in windows of their own owned by it
     /// (`render_context_menu`). Like a Windows menu, it closes when `window` stops being the active
     /// window (a click in another program, on the taskbar, Alt+Tab) or moves.
