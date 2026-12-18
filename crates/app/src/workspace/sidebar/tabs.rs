@@ -512,7 +512,11 @@ impl Sidebar {
         let win11_connected =
             horizontal && crate::windows11_layout() && Workspace::tabs_in_title(cx);
         let tab_h = if win11_connected {
-            theme::h_win11_tab()
+            if active {
+                theme::h_win11_tab()
+            } else {
+                theme::h_win11_tab() - theme::s_2()
+            }
         } else if split {
             row_h + theme::s_8()
         } else if tab.pinned {
@@ -541,8 +545,8 @@ impl Sidebar {
                 theme::s_6()
             })
             .map(|d| {
-                if win11_connected {
-                    theme::round_top(d, theme::r_8())
+                if win11_connected && active {
+                    d
                 } else {
                     d.rounded(theme::r_8())
                 }
@@ -550,10 +554,27 @@ impl Sidebar {
             .cursor_pointer()
             // Slides from the old position after a reorder (the offset is relative).
             .relative()
-            // The active tab shares a soft translucent highlight over the unibody frame.
+            // Active Windows 11 tab shares the untouched unibody frame (`clear()`) while outer
+            // top corner spandrels curve the Row 1 groove around it.
             .when(active, |d| {
                 if win11_connected {
-                    d.bg(theme::win11_tab_active_bg()).text_color(theme::text())
+                    let spandrel = |left: bool| {
+                        let corner = svg()
+                            .path(if left {
+                                Icon::TabCornerTl.path()
+                            } else {
+                                Icon::TabCornerTr.path()
+                            })
+                            .size(theme::r_8())
+                            .text_color(theme::win11_title_bg())
+                            .flex_none();
+                        let wrap = div().absolute().top_0().size(theme::r_8()).child(corner);
+                        if left { wrap.left_0() } else { wrap.right_0() }
+                    };
+                    d.bg(theme::win11_tab_active_bg())
+                        .text_color(theme::text())
+                        .child(spandrel(true))
+                        .child(spandrel(false))
                 } else {
                     // Drawn by the tab once its highlight has travelled here (#605).
                     let glide = &self.tabs_glide;
@@ -707,7 +728,47 @@ impl Sidebar {
         };
         let last_pinned = tab.pinned && tabs.rows.get(ix + 1).is_none_or(|t| !t.pinned);
         let shell = self.tab_drag_shell(ix, row);
-        if last_pinned && !horizontal && ix + 1 < tabs.rows.len() {
+        if win11_connected {
+            let top_gap = (theme::h_win11_title() - theme::h_win11_tab()).max(px(0.));
+            let next_active = ix + 1 == tabs.active;
+            let is_last = ix + 1 >= tabs.rows.len();
+            let wrap = div().h(theme::h_win11_title()).flex().flex_col().flex_none();
+            if active {
+                wrap.child(div().h(top_gap).w_full().bg(theme::win11_title_bg()))
+                    .child(shell)
+                    .into_any_element()
+            } else {
+                wrap.bg(theme::win11_title_bg())
+                    .border_b_1()
+                    .border_color(theme::line())
+                    .pt(top_gap)
+                    .child(
+                        div()
+                            .h(theme::h_win11_tab())
+                            .flex()
+                            .items_center()
+                            .pb(theme::s_2())
+                            .pl(theme::s_2())
+                            .pr(if !is_last && !next_active {
+                                px(0.)
+                            } else {
+                                theme::s_2()
+                            })
+                            .child(shell)
+                            .when(!is_last && !next_active, |d| {
+                                d.child(
+                                    div()
+                                        .w(px(1.))
+                                        .h(theme::s_16())
+                                        .ml(theme::s_2())
+                                        .flex_none()
+                                        .bg(theme::line()),
+                                )
+                            }),
+                    )
+                    .into_any_element()
+            }
+        } else if last_pinned && !horizontal && ix + 1 < tabs.rows.len() {
             // A hairline under the pinned group sets it apart from the other tabs.
             div()
                 .flex()

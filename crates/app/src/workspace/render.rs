@@ -733,7 +733,7 @@ impl Workspace {
                     .when(win11_connected, |d| d.h_full().items_end())
                     .when(!win11_connected, gpui::Styled::items_center)
                     .gap(if win11_connected {
-                        theme::s_2()
+                        px(0.)
                     } else {
                         theme::s_4()
                     })

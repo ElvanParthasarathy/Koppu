@@ -1472,18 +1472,25 @@ pub fn here_line() -> Rgba {
     }
 }
 
-/// Transparent over the window's Mica frame so Row 1, Row 3, and Sidebar form one unibody.
+/// Subtle contrasting top-strip groove behind Row 1 tabs and window caption controls while
+/// keeping Row 2, Row 3, and Sidebar unibody over the frame.
 pub fn win11_title_bg() -> Rgba {
+    if is_dark() {
+        alpha(hex(0x0000_0000), 0.28)
+    } else {
+        alpha(hex(0x0000_0000), 0.065)
+    }
+}
+
+/// Active Windows 11 tab shares the untouched unibody frame (`clear()`) so it flows directly into
+/// Row 2, Row 3, and the Sidebar without any seam.
+pub fn win11_tab_active_bg() -> Rgba {
     clear()
 }
 
-/// Soft translucent highlight for the active Windows 11 tab over the unibody Mica frame.
-pub fn win11_tab_active_bg() -> Rgba {
-    if is_dark() {
-        alpha(p().ink, 0.065)
-    } else {
-        alpha(hex(0x00ff_ffff), if mica() { 0.65 } else { 1.0 })
-    }
+/// Windows 11 caption Close hover background (#C42B1C).
+pub fn win11_close_hover() -> Rgba {
+    hex(0x00c4_2b1c)
 }
 
 /// Transparent over the window's Mica frame so Row 3 blends into the Sidebar with no split.

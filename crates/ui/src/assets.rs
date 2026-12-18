@@ -186,6 +186,8 @@ icons![
     Tray => "tray",
     TabNew => "tab-new",
     TabOpen => "tab-open",
+    TabCornerTl => "tab-corner-tl",
+    TabCornerTr => "tab-corner-tr",
     // Dual pane: synchronized browsing, folder compare; saved workspaces
     Link => "link",
     Compare => "compare",

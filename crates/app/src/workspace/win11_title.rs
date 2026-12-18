@@ -8,6 +8,12 @@ use super::{NewTab, Workspace, drag_area, tabstrip};
 use crate::assets::Icon;
 use crate::theme;
 
+fn groove<S: Styled>(d: S) -> S {
+    d.bg(theme::win11_title_bg())
+        .border_b_1()
+        .border_color(theme::line())
+}
+
 impl Workspace {
     /// Width of the tab strip in the Windows 11 title bar (no Workspaces button in Row 1).
     pub(super) fn title_strip_width_win11(&self) -> Option<gpui::Pixels> {
@@ -17,26 +23,30 @@ impl Workspace {
             return None;
         }
         let fold = self.title_fold_win11();
-        let tab_gap = theme::s_2();
         let mut other =
             cells.tail.get() + tabstrip::title_chrome() + theme::h_ctl() + tabstrip::drag_min();
         if fold.new_tab {
             other += theme::h_ctl();
         }
+        let inactive_pad = theme::s_2() * 2. + gpui::px(1.);
         let tabs_w = self
             .tabs
             .iter()
-            .map(|tab| {
-                if tab.pinned {
+            .enumerate()
+            .map(|(ix, tab)| {
+                let w = if tab.pinned {
                     theme::scaled_px(tabstrip::PINNED_TAB_W)
                 } else {
                     self.unpinned_tab_width()
+                };
+                if ix == self.active {
+                    w
+                } else {
+                    w + inactive_pad
                 }
             })
             .fold(gpui::Pixels::ZERO, |sum, w| sum + w);
-        let gaps_w = tab_gap * self.tabs.len().saturating_sub(1) as f32;
-        let natural = tabs_w + gaps_w;
-        Some(natural.min((row - other).max(gpui::Pixels::ZERO)))
+        Some(tabs_w.min((row - other).max(gpui::Pixels::ZERO)))
     }
 
     /// Which title-row buttons remain visible in the Windows 11 title bar.
@@ -86,7 +96,7 @@ impl Workspace {
             .active_view()
             .clone()
             .update(cx, |e, cx| e.render_title_ops(window, cx));
-        let caption_w = theme::h_ctl() * 3. + theme::s_2() * 2. + theme::s_8() * 2.;
+        let caption_w = theme::scaled_px(46.) * 3.;
         div()
             .id("title-row")
             .debug_selector(|| "title-row".to_owned())
@@ -95,7 +105,6 @@ impl Workspace {
             .flex_none()
             .items_center()
             .h(theme::h_win11_title())
-            .bg(theme::win11_title_bg())
             .child(tabstrip::measure_width(&cells.row))
             .child(
                 drag_area("title-band-top", cx)
@@ -103,54 +112,69 @@ impl Workspace {
                     .top_0()
                     .left_0()
                     .right(caption_w)
-                    .h((theme::h_win11_title() - theme::h_ctl()) / 2.),
+                    .h((theme::h_win11_title() - theme::h_win11_tab()).max(theme::s_4())),
             )
             .on_drop(cx.listener(Self::drop_tab_at_end))
-            .child(drag_area("title-start", cx).flex_none().w(theme::s_8()).h_full())
+            .child(
+                groove(drag_area("title-start", cx).flex_none().w(theme::s_8()).h_full()),
+            )
             .child(self.render_tab_strip(true, window, cx))
-            .when(list, |d| d.child(Self::all_tabs_list(fold, cx)))
+            .when(list, |d| {
+                d.child(
+                    groove(
+                        div()
+                            .h_full()
+                            .flex()
+                            .flex_none()
+                            .items_center()
+                            .pl(theme::s_2()),
+                    )
+                    .child(Self::all_tabs_list(fold, cx)),
+                )
+            })
             .when(fold.new_tab, |d| {
                 let last_active = self.active + 1 >= self.tabs.len();
-                d.when(!last_active, |d| {
-                    d.child(
-                        div()
-                            .w(gpui::px(1.))
-                            .h(theme::s_16())
-                            .mx(theme::s_2())
-                            .flex_none()
-                            .bg(theme::line()),
-                    )
-                })
-                .child(
-                    div()
-                        .flex_none()
-                        .when(last_active, |d| d.ml(theme::s_4()))
-                        .child(Self::win11_new_tab(cx)),
+                d.child(
+                    groove(div().h_full().flex().flex_none().items_center())
+                        .when(!last_active, |d| {
+                            d.child(
+                                div()
+                                    .w(gpui::px(1.))
+                                    .h(theme::s_16())
+                                    .mx(theme::s_2())
+                                    .flex_none()
+                                    .bg(theme::line()),
+                            )
+                        })
+                        .child(
+                            div()
+                                .flex_none()
+                                .when(last_active, |d| d.ml(theme::s_4()))
+                                .child(Self::win11_new_tab(cx)),
+                        ),
                 )
             })
             .child(
-                drag_area("title-drag", cx)
-                    .debug_selector(|| "title-drag".to_owned())
-                    .flex_1()
-                    .min_w(tabstrip::drag_min())
-                    .h_full(),
+                groove(
+                    drag_area("title-drag", cx)
+                        .debug_selector(|| "title-drag".to_owned())
+                        .flex_1()
+                        .min_w(tabstrip::drag_min())
+                        .h_full(),
+                ),
             )
             .child(
-                div()
-                    .relative()
-                    .flex()
-                    .flex_none()
-                    .items_center()
-                    .h_full()
-                    .child(tabstrip::measure_width(&cells.tail))
-                    .children(ops)
-                    .child(crate::explorer::caption_buttons(window))
-                    .child(
-                        drag_area("title-end", cx)
-                            .debug_selector(|| "title-end".to_owned())
-                            .w(theme::s_8())
-                            .h_full(),
-                    ),
+                groove(
+                    div()
+                        .relative()
+                        .flex()
+                        .flex_none()
+                        .items_center()
+                        .h_full(),
+                )
+                .child(tabstrip::measure_width(&cells.tail))
+                .children(ops.map(|el| div().pr(theme::s_4()).child(el)))
+                .child(crate::explorer::caption_group(window)),
             )
             .into_any_element()
     }
