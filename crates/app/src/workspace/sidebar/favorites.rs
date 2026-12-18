@@ -482,6 +482,25 @@ impl Sidebar {
             .collect()
     }
 
+    fn recycle_icon(&self) -> AnyElement {
+        if crate::koppu_layout() {
+            self.sys_icon(
+                crate::platform::sys::SystemPlaceIcon::RecycleBin,
+                theme::icon(),
+                Icon::Trash,
+                theme::text_muted(),
+            )
+        } else {
+            svg()
+                .debug_selector(|| "recycle-icon".to_owned())
+                .path(Icon::Trash.path())
+                .size(theme::icon())
+                .flex_none()
+                .text_color(theme::text_muted())
+                .into_any_element()
+        }
+    }
+
     /// The Recycle Bin, a section of its own (#1026): its row, which takes files dropped on it
     /// (recycled; Shift: deleted).
     /// `indent`: it stands under the favorites' list, so its icon lines up with theirs.
@@ -548,7 +567,13 @@ impl Sidebar {
             })
             // Standing alone, its icon is where Home's and the headings' are (the row's 8 px);
             // under the favorites' list it makes room for the tree's chevron instead (#1028).
-            .pl(if indent { theme::s_4() } else { theme::s_8() })
+            .pl(if indent {
+                theme::s_4()
+            } else if crate::koppu_layout() {
+                theme::s_12()
+            } else {
+                theme::s_8()
+            })
             .pr(theme::s_8())
             .rounded(theme::r_nav())
             .cursor_pointer()
@@ -558,14 +583,7 @@ impl Sidebar {
             .when(!open, |d| d.hover(|s| s.bg(theme::wash())))
             // Same width as a tree chevron, so the icon lines up with the folders above.
             .when(indent, |d| d.child(div().size(theme::s_20()).flex_none()))
-            .child(
-                svg()
-                    .debug_selector(|| "recycle-icon".to_owned())
-                    .path(Icon::Trash.path())
-                    .size(theme::icon())
-                    .flex_none()
-                    .text_color(theme::text_muted()),
-            )
+            .child(self.recycle_icon())
             .child(
                 div()
                     .flex_1()

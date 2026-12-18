@@ -246,6 +246,7 @@ pub fn run_with(brand: BrandConfig) -> std::process::ExitCode {
         migrate_legacy_profile(brand.app_name);
     }
     crate::theme::set_field_pill(brand.koppu_layout);
+    crate::theme::set_flat_paper(brand.koppu_layout);
     let _ = BRAND.set(brand);
     run()
 }

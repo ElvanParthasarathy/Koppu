@@ -559,8 +559,9 @@ scaled!(r_12, 12.);
 pub const R_FULL: Pixels = px(999.);
 
 static FIELD_PILL: AtomicBool = AtomicBool::new(false);
+static FLAT_PAPER: AtomicBool = AtomicBool::new(false);
 
-/// Enables pill-shaped address and search fields (used by Koppu's Windows 11 layout).
+/// Enables pill-shaped address and search fields (used by Koppu's layout).
 pub fn set_field_pill(on: bool) {
     FIELD_PILL.store(on, Ordering::Relaxed);
 }
@@ -568,6 +569,11 @@ pub fn set_field_pill(on: bool) {
 /// Whether address and search fields use the pill radius.
 pub fn field_pill() -> bool {
     FIELD_PILL.load(Ordering::Relaxed)
+}
+
+/// Disables the drop shadow and outline around the main content sheet so it sits flat beside the sidebar.
+pub fn set_flat_paper(on: bool) {
+    FLAT_PAPER.store(on, Ordering::Relaxed);
 }
 
 /// Corner radius for address and search boxes (`R_FULL` when pill mode is active, `r_8` otherwise).
@@ -1993,6 +1999,9 @@ pub fn elev_1() -> Vec<BoxShadow> {
 /// of the sheet (#1147): under the translucent paper only part of the shadow shows, so it
 /// was darker just outside the sheet's edge than under it.
 pub fn elev_2() -> Vec<BoxShadow> {
+    if FLAT_PAPER.load(Ordering::Relaxed) {
+        return Vec::new();
+    }
     let drop = drop_shadow(
         alpha(p().veil, if is_dark() { 0.18 } else { 0.06 }),
         4.,

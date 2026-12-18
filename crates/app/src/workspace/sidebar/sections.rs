@@ -131,7 +131,7 @@ impl Sidebar {
                     .min_w_0()
                     .flex()
                     .items_center()
-                    .child(section_label(id, section_icon(section), title))
+                    .child(self.section_label_with_icon(id, section, section_icon(section), title))
                     .child(chevron_box),
             )
             .when(!buttons.is_empty(), |d| {
@@ -172,6 +172,63 @@ impl Sidebar {
             move || heading_row(section, collapsed),
             self.workspace.clone(),
         )
+    }
+
+    fn section_label_with_icon(
+        &self,
+        id: &'static str,
+        section: SidebarSection,
+        icon: Icon,
+        text: impl Into<SharedString>,
+    ) -> impl IntoElement {
+        let icon_el = if crate::koppu_layout() {
+            match section {
+                SidebarSection::ThisPc => self.sys_icon(
+                    crate::platform::sys::SystemPlaceIcon::ThisPc,
+                    theme::icon(),
+                    icon,
+                    theme::text_muted(),
+                ),
+                SidebarSection::Network => self.sys_icon(
+                    crate::platform::sys::SystemPlaceIcon::Network,
+                    theme::icon(),
+                    icon,
+                    theme::text_muted(),
+                ),
+                _ => svg()
+                    .debug_selector(move || format!("{id}-icon"))
+                    .path(icon.path())
+                    .flex_none()
+                    .size(theme::icon())
+                    .text_color(theme::text_muted())
+                    .into_any_element(),
+            }
+        } else {
+            svg()
+                .debug_selector(move || format!("{id}-icon"))
+                .path(icon.path())
+                .flex_none()
+                .size(theme::icon())
+                .text_color(theme::text_muted())
+                .into_any_element()
+        };
+        let text: SharedString = text.into();
+        div()
+            .flex_none()
+            .h(theme::h_row_side())
+            .flex()
+            .items_center()
+            .gap(theme::s_8())
+            .px(if crate::koppu_layout() {
+                theme::s_12()
+            } else {
+                theme::s_8()
+            })
+            .text_size(theme::fs_14())
+            .font_weight(theme::FW_STRONG)
+            .text_color(theme::text())
+            .child(icon_el)
+            .child(text)
     }
 
     /// Collapses a section or expands it again (remembered). This PC expanded again catches up

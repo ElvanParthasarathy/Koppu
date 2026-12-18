@@ -137,13 +137,23 @@ impl Workspace {
             ));
         }
 
+        let details_pane = (crate::koppu_layout()
+            && SettingsStore::global(cx).read(cx).settings.preview_pane)
+            .then(|| {
+                let heading = format!("{} ({})", t!("sidebar.this_pc"), items.len());
+                self.render_koppu_details_panel(
+                    crate::platform::sys::SystemPlaceIcon::ThisPc,
+                    Icon::Drive,
+                    heading,
+                    cx,
+                )
+            });
         Some(
             div()
                 .id("this-pc-page")
                 .debug_selector(|| "this-pc-page".to_owned())
                 .track_focus(&focus)
                 .flex()
-                .flex_col()
                 .flex_1()
                 .min_w_0()
                 .min_h_0()
@@ -153,7 +163,8 @@ impl Workspace {
                 .bg(theme::paper())
                 .shadow(theme::elev_2())
                 .overflow_hidden()
-                .child(body)
+                .child(div().flex_1().min_w_0().min_h_0().flex().flex_col().child(body))
+                .children(details_pane)
                 .into_any_element(),
         )
     }

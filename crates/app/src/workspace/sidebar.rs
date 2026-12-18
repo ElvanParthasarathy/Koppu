@@ -554,13 +554,23 @@ pub(crate) struct Sidebar {
     pub(super) sections_flip_on: std::cell::Cell<bool>,
     /// Separate media-cache owner for This PC device shell icons so they don't overwrite favorites.
     pub(super) device_icon_owner: gpui::Entity<()>,
+    /// Native Windows system place icons (Home, This PC, Network, Recycle Bin, Settings) for sidebar/tabs.
+    pub(super) sys_icons: std::collections::HashMap<
+        crate::platform::sys::SystemPlaceIcon,
+        std::sync::Arc<gpui::RenderImage>,
+    >,
+    /// Larger (64 px) native Windows system place icons for Details side panels.
+    pub(super) sys_icons_lg: std::collections::HashMap<
+        crate::platform::sys::SystemPlaceIcon,
+        std::sync::Arc<gpui::RenderImage>,
+    >,
 }
 
 impl Sidebar {
     pub(super) fn new(workspace: gpui::WeakEntity<Workspace>, cx: &mut Context<Self>) -> Self {
         let focus = cx.focus_handle();
         let device_icon_owner = cx.new(|_| ());
-        Self {
+        let this = Self {
             workspace,
             props: SidebarProps::default(),
             view_watch: None,
@@ -615,6 +625,101 @@ impl Sidebar {
             sections_flip: std::rc::Rc::default(),
             sections_flip_on: std::cell::Cell::new(false),
             device_icon_owner,
+            sys_icons: std::collections::HashMap::new(),
+            sys_icons_lg: std::collections::HashMap::new(),
+        };
+        if crate::koppu_layout() {
+            Self::load_system_place_icons(cx);
+        }
+        this
+    }
+
+    fn load_system_place_icons(cx: &mut Context<Self>) {
+        use crate::platform::sys::{SystemPlaceIcon, system_place_icon};
+        let loaded = cx.background_executor().spawn(async move {
+            let mut small = std::collections::HashMap::new();
+            let mut large = std::collections::HashMap::new();
+            for place in [
+                SystemPlaceIcon::Home,
+                SystemPlaceIcon::ThisPc,
+                SystemPlaceIcon::Network,
+                SystemPlaceIcon::RecycleBin,
+                SystemPlaceIcon::Settings,
+            ] {
+                if let Some(img) = system_place_icon(place, 32).and_then(crate::media::to_render_image) {
+                    small.insert(place, img);
+                }
+            }
+            for place in [SystemPlaceIcon::Home, SystemPlaceIcon::ThisPc] {
+                if let Some(img) = system_place_icon(place, 96).and_then(crate::media::to_render_image) {
+                    large.insert(place, img);
+                }
+            }
+            (small, large)
+        });
+        cx.spawn(async move |this, cx| {
+            let (small, large) = loaded.await;
+            let _ = this.update(cx, |s, cx| {
+                s.sys_icons = small;
+                s.sys_icons_lg = large;
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
+    pub(super) fn sys_icon(
+        &self,
+        place: crate::platform::sys::SystemPlaceIcon,
+        size: Pixels,
+        fallback: Icon,
+        color: gpui::Rgba,
+    ) -> AnyElement {
+        match self.sys_icons.get(&place) {
+            Some(image) => gpui::img(std::sync::Arc::clone(image))
+                .size(size)
+                .flex_none()
+                .object_fit(gpui::ObjectFit::Contain)
+                .into_any_element(),
+            None => crate::assets::tinted(fallback, size, color),
+        }
+    }
+
+    pub(super) fn sys_icon_lg(
+        &self,
+        place: crate::platform::sys::SystemPlaceIcon,
+        size: Pixels,
+        fallback: Icon,
+        color: gpui::Rgba,
+    ) -> AnyElement {
+        match self.sys_icons_lg.get(&place).or_else(|| self.sys_icons.get(&place)) {
+            Some(image) => gpui::img(std::sync::Arc::clone(image))
+                .size(size)
+                .flex_none()
+                .object_fit(gpui::ObjectFit::Contain)
+                .into_any_element(),
+            None => crate::assets::tinted(fallback, size, color),
+        }
+    }
+
+    pub(super) fn sys_icon_for_page(
+        &self,
+        icon: Icon,
+        size: Pixels,
+        color: gpui::Rgba,
+    ) -> AnyElement {
+        use crate::platform::sys::SystemPlaceIcon;
+        let mapped = match icon {
+            Icon::KfHome => Some(SystemPlaceIcon::Home),
+            Icon::Trash => Some(SystemPlaceIcon::RecycleBin),
+            Icon::Settings => Some(SystemPlaceIcon::Settings),
+            Icon::Drive => Some(SystemPlaceIcon::ThisPc),
+            Icon::Globe => Some(SystemPlaceIcon::Network),
+            _ => None,
+        };
+        match mapped.filter(|_| crate::koppu_layout()) {
+            Some(place) => self.sys_icon(place, size, icon, color),
+            None => crate::assets::tinted(icon, size, color),
         }
     }
 

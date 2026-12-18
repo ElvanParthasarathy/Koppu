@@ -90,7 +90,11 @@ impl super::sidebar::Sidebar {
                     .mr(theme::s_8())
                     .mb(theme::s_4())
             })
-            .pl(theme::s_8())
+            .pl(if crate::koppu_layout() {
+                theme::s_12()
+            } else {
+                theme::s_8()
+            })
             .flex()
             .items_center()
             .gap(theme::s_8())
@@ -101,7 +105,16 @@ impl super::sidebar::Sidebar {
                 d.text_color(theme::text_muted())
                     .hover(|s| s.bg(theme::wash()).text_color(theme::text()))
             })
-            .child(crate::assets::tinted(Icon::KfHome, theme::icon(), theme::text()))
+            .child(if crate::koppu_layout() {
+                self.sys_icon(
+                    crate::platform::sys::SystemPlaceIcon::Home,
+                    theme::icon(),
+                    Icon::KfHome,
+                    theme::text(),
+                )
+            } else {
+                crate::assets::tinted(Icon::KfHome, theme::icon(), theme::text())
+            })
             .child(t!("home.title").into_owned())
             .on_click(self.on_window(move |this, e: &ClickEvent, window, cx| {
                 // Home while it is shown stays: closing it would close the tab that was
@@ -744,7 +757,7 @@ impl Workspace {
         }
         let page = self.home_here()?;
         let view = self.active_view().clone();
-        let paper = Self::home_paper(page, &view, window, cx);
+        let paper = self.home_paper(page, &view, window, cx);
         let top_bar = self.home_title_row(window, cx);
         Some(
             div()
@@ -772,7 +785,7 @@ impl Workspace {
         let tab = self.active;
         let view = self.tabs[tab].panes.get(pane)?.view.clone();
         let home = self.home_of(view.entity_id())?;
-        let paper = Self::home_paper(home, &view, window, cx);
+        let paper = self.home_paper(home, &view, window, cx);
         let activate = cx.listener(move |this, _: &gpui::MouseDownEvent, window, cx| {
             if this.active == tab && this.tabs.get(tab).is_some_and(|t| t.active_pane != pane) {
                 this.activate_pane(tab, pane, window, cx);
@@ -875,6 +888,7 @@ impl Workspace {
 
     /// Home's paper over the pane `view`: the pane's path row, the page, and the pane's notices.
     fn home_paper(
+        &self,
         page: &HomeView,
         view: &Entity<crate::explorer::Explorer>,
         window: &mut Window,
@@ -902,6 +916,9 @@ impl Workspace {
         // The pane's notices, which Home covers: one about a drive ejected from its card, a
         // favorite taken off, or anything else done from here shows on Home too.
         let toasts = view.update(cx, |e, cx| e.render_toast_stack(cx));
+        let details_pane = (crate::koppu_layout()
+            && SettingsStore::global(cx).read(cx).settings.preview_pane)
+            .then(|| self.render_home_details(&page.view, cx));
         div()
             .relative()
             .flex()
@@ -915,8 +932,87 @@ impl Workspace {
             .shadow(theme::elev_2())
             .overflow_hidden()
             .children(path_row)
-            .child(div().flex().flex_1().min_h_0().child(page.view.clone()))
+            .child(
+                div()
+                    .flex()
+                    .flex_1()
+                    .min_h_0()
+                    .child(div().flex_1().min_w_0().min_h_0().child(page.view.clone()))
+                    .children(details_pane),
+            )
             .children(toasts)
+    }
+
+    pub(super) fn render_koppu_details_panel(
+        &self,
+        place: crate::platform::sys::SystemPlaceIcon,
+        fallback: Icon,
+        heading: String,
+        cx: &Context<Self>,
+    ) -> AnyElement {
+        let icon = self.sidebar.read(cx).sys_icon_lg(
+            place,
+            theme::scaled_px(72.),
+            fallback,
+            theme::text_muted(),
+        );
+        div()
+            .w(theme::scaled_px(280.))
+            .flex_none()
+            .h_full()
+            .border_l_1()
+            .border_color(theme::line())
+            .p(theme::s_20())
+            .flex()
+            .flex_col()
+            .gap(theme::s_16())
+            .child(
+                div()
+                    .w_full()
+                    .py(theme::s_24())
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .rounded(theme::r_8())
+                    .bg(theme::card())
+                    .child(icon),
+            )
+            .child(
+                div()
+                    .text_size(theme::fs_15())
+                    .font_weight(theme::FW_STRONG)
+                    .text_color(theme::text())
+                    .child(heading),
+            )
+            .child(
+                div()
+                    .p(theme::s_12())
+                    .rounded(theme::r_8())
+                    .bg(theme::card())
+                    .border_1()
+                    .border_color(theme::line())
+                    .text_size(theme::fs_13())
+                    .text_color(theme::text_muted())
+                    .child(t!("preview.nothing_selected").into_owned()),
+            )
+            .into_any_element()
+    }
+
+    fn render_home_details(
+        &self,
+        view: &Entity<crate::home::HomePage>,
+        cx: &mut Context<Self>,
+    ) -> AnyElement {
+        let recent_count = view.read(cx).recent_paths().len();
+        let places = Arc::clone(&self.active_view().read(cx).places);
+        let fav_count = sidebar_favorites(&places, cx).len();
+        let heading = format!("{} ({})", t!("home.title"), fav_count + recent_count);
+        self.render_koppu_details_panel(
+            crate::platform::sys::SystemPlaceIcon::Home,
+            Icon::KfHome,
+            heading,
+            cx,
+        )
     }
 }
 

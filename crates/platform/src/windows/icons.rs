@@ -161,6 +161,37 @@ pub fn resource_icon(path: &Path, index: i32, px: u32) -> Option<Thumbnail> {
     icon_pixels(*color, *mask)
 }
 
+/// Standard Windows shell place icon loaded live from `shell32.dll` / `imageres.dll`.
+#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
+pub enum SystemPlaceIcon {
+    /// Home folder icon.
+    Home,
+    /// This PC icon.
+    ThisPc,
+    /// Network icon.
+    Network,
+    /// Empty Recycle Bin icon.
+    RecycleBin,
+    /// System settings gear icon.
+    Settings,
+}
+
+/// Loads a native Windows system place icon (`px` pixels wide) from the OS DLLs. Background thread.
+pub fn system_place_icon(place: SystemPlaceIcon, px: u32) -> Option<Thumbnail> {
+    let windir = std::env::var_os("SystemRoot")
+        .or_else(|| std::env::var_os("WINDIR"))
+        .unwrap_or_else(|| r"C:\Windows".into());
+    let sys32 = Path::new(&windir).join("System32");
+    let (dll, id) = match place {
+        SystemPlaceIcon::Home => ("shell32.dll", -51380),
+        SystemPlaceIcon::ThisPc => ("imageres.dll", -109),
+        SystemPlaceIcon::Network => ("imageres.dll", -25),
+        SystemPlaceIcon::RecycleBin => ("imageres.dll", -55),
+        SystemPlaceIcon::Settings => ("imageres.dll", -27),
+    };
+    resource_icon(&sys32.join(dll), id, px)
+}
+
 /// Largest picture file a packaged app's icon is read from: its logos are a few kilobytes.
 const APP_LOGO_MAX: u64 = 1024 * 1024;
 

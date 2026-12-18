@@ -263,6 +263,22 @@ pub(crate) fn serve_window_requests(
 pub(crate) fn label_app_window(_window: WindowRef) {}
 
 /// Takes Arke's taskbar identity for this process: none here.
+#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
+pub(crate) enum SystemPlaceIcon {
+    Home,
+    ThisPc,
+    Network,
+    RecycleBin,
+    Settings,
+}
+
+pub(crate) fn system_place_icon(
+    _place: SystemPlaceIcon,
+    _px: u32,
+) -> Option<arke_core::thumbs::Thumbnail> {
+    None
+}
+
 pub(crate) fn set_brand_identity(_id: &str, _name: &str) {}
 
 pub(crate) fn take_taskbar_identity() {}
