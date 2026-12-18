@@ -102,6 +102,7 @@ impl Workspace {
             | SidebarAction::ShelfRemove(_)
             | SidebarAction::ShelfReveal(_) => self.run_shelf_action(&action, window, cx),
             SidebarAction::OpenRecycleInNewTab => self.open_recycle(true, window, cx),
+            SidebarAction::OpenThisPc => self.open_this_pc(false, window, cx),
             SidebarAction::EmptyRecycleBin => {
                 self.ask_recycle_whole(crate::recycle_bin::Job::Purge, window, cx);
             }

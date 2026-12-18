@@ -119,6 +119,8 @@ pub(super) enum SidebarAction {
     SwitchToTab(usize),
     /// A new tab, from the "All tabs" list when the title row had no room for "+".
     NewTab,
+    /// Open the Windows 11-style This PC drives page in the active tab.
+    OpenThisPc,
     /// The Workspaces panel, from the "All tabs" list when the title row had no room for its
     /// button.
     OpenWorkspaces,
@@ -290,6 +292,8 @@ pub(super) struct SidebarProps {
     pub(super) whats_new_open: bool,
     /// The welcome page is showing in the active tab: Back closes it, changing nothing.
     pub(super) welcome_open: bool,
+    /// The Windows 11-style This PC drives page is showing in the active tab.
+    pub(super) this_pc_open: bool,
     /// The window's active pane, whose places the sidebar lists and whose icons it draws.
     pub(super) view: Option<Entity<Explorer>>,
     /// Back's and Forward's tooltips, naming the folders they go to (`Workspace::nav_tip`).
@@ -309,6 +313,7 @@ impl SidebarProps {
             || self.recycle_open
             || self.whats_new_open
             || self.welcome_open
+            || self.this_pc_open
     }
 }
 
@@ -547,11 +552,14 @@ pub(crate) struct Sidebar {
     pub(super) sections_flip: std::rc::Rc<crate::motion::Flip<(crate::layout::Item, usize)>>,
     /// Whether [`Self::sections_flip`] notes where the rows are (the editor is open).
     pub(super) sections_flip_on: std::cell::Cell<bool>,
+    /// Separate media-cache owner for This PC device shell icons so they don't overwrite favorites.
+    pub(super) device_icon_owner: gpui::Entity<()>,
 }
 
 impl Sidebar {
     pub(super) fn new(workspace: gpui::WeakEntity<Workspace>, cx: &mut Context<Self>) -> Self {
         let focus = cx.focus_handle();
+        let device_icon_owner = cx.new(|_| ());
         Self {
             workspace,
             props: SidebarProps::default(),
@@ -606,6 +614,7 @@ impl Sidebar {
             tabs_glide: crate::motion::Glide::default(),
             sections_flip: std::rc::Rc::default(),
             sections_flip_on: std::cell::Cell::new(false),
+            device_icon_owner,
         }
     }
 
@@ -1101,6 +1110,7 @@ impl Workspace {
             settings_open: self.settings_open(),
             whats_new_open: self.whats_new_open(),
             welcome_open: self.welcome_open(),
+            this_pc_open: self.this_pc_open(),
             view: Some(self.active_view().clone()),
             nav_tips: (self.nav_tip(true, cx), self.nav_tip(false, cx)),
             workspace_name: self.shown_workspace_name(cx),

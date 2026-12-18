@@ -63,6 +63,7 @@ mod tabghost;
 mod tabmove;
 mod tabs;
 mod tabstrip;
+mod this_pc_page;
 mod title_bar;
 mod tooltips;
 mod win11_title;

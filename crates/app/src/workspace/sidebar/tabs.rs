@@ -515,7 +515,7 @@ impl Sidebar {
             if active {
                 theme::h_win11_tab()
             } else {
-                theme::h_win11_tab() - theme::s_2()
+                theme::h_win11_tab() - theme::s_4()
             }
         } else if split {
             row_h + theme::s_8()
@@ -554,27 +554,11 @@ impl Sidebar {
             .cursor_pointer()
             // Slides from the old position after a reorder (the offset is relative).
             .relative()
-            // Active Windows 11 tab shares the untouched unibody frame (`clear()`) while outer
-            // top corner spandrels curve the Row 1 groove around it.
+            // Active Windows 11 tab shares the untouched unibody frame (`clear()`); the single
+            // path above it (`active_groove`) draws the top bar and concave corners seam-free.
             .when(active, |d| {
                 if win11_connected {
-                    let spandrel = |left: bool| {
-                        let corner = svg()
-                            .path(if left {
-                                Icon::TabCornerTl.path()
-                            } else {
-                                Icon::TabCornerTr.path()
-                            })
-                            .size(theme::r_8())
-                            .text_color(theme::win11_title_bg())
-                            .flex_none();
-                        let wrap = div().absolute().top_0().size(theme::r_8()).child(corner);
-                        if left { wrap.left_0() } else { wrap.right_0() }
-                    };
-                    d.bg(theme::win11_tab_active_bg())
-                        .text_color(theme::text())
-                        .child(spandrel(true))
-                        .child(spandrel(false))
+                    d.bg(theme::win11_tab_active_bg()).text_color(theme::text())
                 } else {
                     // Drawn by the tab once its highlight has travelled here (#605).
                     let glide = &self.tabs_glide;
@@ -646,9 +630,11 @@ impl Sidebar {
                 tab.description(),
                 gpui::StatefulInteractiveElement::aria_description,
             )
-            .when_some(tab.hover_text(), |d, tip| {
-                d.tooltip(crate::workspace::tooltip(tip))
-            });
+            .when_some(
+                tab.hover_text()
+                    .filter(|tip| !(win11_connected && !tab.pinned && tip == &drag_title)),
+                |d, tip| d.tooltip(crate::workspace::tooltip(tip)),
+            );
         let row = row.on_drag(
             DraggedTab {
                 ix,
@@ -732,9 +718,53 @@ impl Sidebar {
             let top_gap = (theme::h_win11_title() - theme::h_win11_tab()).max(px(0.));
             let next_active = ix + 1 == tabs.active;
             let is_last = ix + 1 >= tabs.rows.len();
-            let wrap = div().h(theme::h_win11_title()).flex().flex_col().flex_none();
+            let wrap = div()
+                .relative()
+                .h(theme::h_win11_title())
+                .flex()
+                .flex_col()
+                .flex_none();
             if active {
-                wrap.child(div().h(top_gap).w_full().bg(theme::win11_title_bg()))
+                let color = theme::win11_title_bg();
+                let radius = theme::r_8();
+                let active_groove = gpui::canvas(
+                    |_, _, _| (),
+                    move |bounds, (), window, _| {
+                        let x0 = bounds.left();
+                        let x1 = bounds.right();
+                        let y0 = bounds.top();
+                        let w = bounds.size.width;
+                        let r = radius.min(w * 0.5).min(bounds.size.height - top_gap);
+                        let yt = y0 + top_gap;
+                        let k = 0.552_284_8_f32;
+                        let mut p = gpui::PathBuilder::fill();
+                        p.move_to(gpui::point(x0, y0));
+                        p.line_to(gpui::point(x1, y0));
+                        p.line_to(gpui::point(x1, yt + r));
+                        p.cubic_bezier_to(
+                            gpui::point(x1 - r, yt),
+                            gpui::point(x1, yt + r * (1. - k)),
+                            gpui::point(x1 - r * (1. - k), yt),
+                        );
+                        p.line_to(gpui::point(x0 + r, yt));
+                        p.cubic_bezier_to(
+                            gpui::point(x0, yt + r),
+                            gpui::point(x0 + r * (1. - k), yt),
+                            gpui::point(x0, yt + r * (1. - k)),
+                        );
+                        p.close();
+                        if let Ok(path) = p.build() {
+                            window.paint_path(path, color);
+                        }
+                    },
+                )
+                .absolute()
+                .top_0()
+                .left_0()
+                .right_0()
+                .h(top_gap + radius);
+                wrap.pt(top_gap)
+                    .child(active_groove)
                     .child(shell)
                     .into_any_element()
             } else {
@@ -747,7 +777,6 @@ impl Sidebar {
                             .h(theme::h_win11_tab())
                             .flex()
                             .items_center()
-                            .pb(theme::s_2())
                             .pl(theme::s_2())
                             .pr(if !is_last && !next_active {
                                 px(0.)

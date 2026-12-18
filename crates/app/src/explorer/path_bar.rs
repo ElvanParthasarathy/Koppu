@@ -1882,7 +1882,17 @@ fn home_crumb() -> AnyElement {
         .debug_selector(|| "crumb-home".to_owned())
         .flex()
         .items_center()
+        .gap(theme::s_4())
         .min_w_0()
+        .when(crate::windows11_layout(), |d| {
+            d.child(
+                svg()
+                    .path(Icon::KfHome.path())
+                    .size(theme::icon())
+                    .flex_none()
+                    .text_color(theme::text_muted()),
+            )
+        })
         .child(
             div()
                 .px(theme::s_6())

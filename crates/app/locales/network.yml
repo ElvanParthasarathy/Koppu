@@ -71,7 +71,7 @@ net.map_title:
   it: Connetti disco di rete
   pl: Mapuj dysk sieciowy
   uk: Під’єднати мережевий диск
-  ta: Map network drive
+  ta: பிணைய இயக்ககத்தை இணை
 net.map_intro:
   en: "Add a shared folder, with its own drive letter or without one"
   zh-TW: "新增共用資料夾，可指派磁碟機代號，也可以不指派"
@@ -105,7 +105,7 @@ net.no_letter:
   pl: Brak
   vi: Không
   uk: Немає
-  ta: None
+  ta: ஏதுமில்லை
 # A shared folder kept as a network location, named like File Explorer names it (#1291).
 net.location_name:
   en: "%{share} on %{server}"
@@ -820,7 +820,7 @@ net.not_remembered:
   it: Connesso, ma Windows non ha salvato le credenziali (errore %{code})
   pl: Połączono, ale system Windows nie zapisał poświadczeń (błąd %{code})
   uk: Підключено, але Windows не зберегла облікові дані (помилка %{code})
-  ta: இணைக்கப்பட்டது, ஆனால் விண்டோஸ் நற்சான்றிதழ்களைச் சேமிக்கவில்லை (பிழை %{code})
+  ta: "இணைக்கப்பட்டது, ஆனால் விண்டோஸ் நற்சான்றிதழ்களைச் சேமிக்கவில்லை (பிழை %{code})"
 net.key_pick_title:
   en: Choose your private key file
   zh-TW: 選擇私密金鑰檔
@@ -939,7 +939,7 @@ net.key_changed_body:
   it: "%{host} non ha più la chiave vista in precedenza da Arke. Qualcuno potrebbe intercettare la connessione. Continua solo se sai che il server è stato reinstallato o che la sua chiave è stata sostituita."
   pl: Serwer %{host} nie ma już klucza, który Arke widział wcześniej. Ktoś może przechwytywać połączenie. Kontynuuj tylko wtedy, gdy wiesz, że serwer został zainstalowany ponownie lub jego klucz został wymieniony.
   uk: Сервер %{host} більше не має ключа, який Arke бачив раніше. Підключення могли перехопити. Продовжуйте, лише якщо знаєте, що сервер перевстановлено або його ключ замінено.
-  ta: "%{host} முன்பு சாவி Arke இல்லை. இணைப்பை யாரோ குறுக்கிடலாம். சேவையகம் மீண்டும் நிறுவப்பட்டது அல்லது அதன் விசை மாற்றப்பட்டது என்பது உங்களுக்குத் தெரிந்தால் மட்டுமே தொடரவும்."
+  ta: "%{host} முன்பு சாவி கொப்பு இல்லை. இணைப்பை யாரோ குறுக்கிடலாம். சேவையகம் மீண்டும் நிறுவப்பட்டது அல்லது அதன் விசை மாற்றப்பட்டது என்பது உங்களுக்குத் தெரிந்தால் மட்டுமே தொடரவும்."
 net.key_replace:
   en: Replace key and connect
   zh-TW: 取代金鑰並連線
@@ -990,7 +990,7 @@ net.insecure_body:
   it: La password verrebbe inviata come testo normale. Chiunque sulla rete potrebbe leggerla. Consenti solo per un server su una rete attendibile.
   pl: Hasło zostałoby wysłane jako zwykły tekst. Każdy w tej sieci mógłby je odczytać. Zezwalaj na to tylko dla serwera w zaufanej sieci.
   uk: Пароль буде надіслано відкритим текстом. Його може прочитати будь-хто в мережі. Дозволяйте це лише для сервера в мережі, якій ви довіряєте.
-  ta: கடவுச்சொல் சாதாரண உரையாக அனுப்பப்படும். நெட்வொர்க்கில் உள்ள எவரும் அதைப் படிக்கலாம். நீங்கள் நம்பும் நெட்வொர்க்கில் உள்ள சேவையகத்திற்கு மட்டுமே இதை அனுமதிக்கவும்.
+  ta: கடவுச்சொல் சாதாரண உரையாக அனுப்பப்படும். பிணையத்தில் உள்ள எவரும் அதைப் படிக்கலாம். நீங்கள் நம்பும் பிணையத்தில் உள்ள சேவையகத்திற்கு மட்டுமே இதை அனுமதிக்கவும்.
 net.insecure_ftp_body:
   en: "The password and the files would be sent as plain text. Anyone on the network could read them. Allow this only for a server on a network you trust."
   zh-TW: 密碼和檔案會以明文傳送，同一個網路上的人都有可能看到。只在你信任的網路上的伺服器才允許。
@@ -1007,7 +1007,7 @@ net.insecure_ftp_body:
   it: La password e i file verrebbero inviati come testo normale. Chiunque sulla rete potrebbe leggerli. Consenti solo per un server su una rete attendibile.
   pl: Hasło i pliki zostałyby wysłane jako zwykły tekst. Każdy w tej sieci mógłby je odczytać. Zezwalaj na to tylko dla serwera w zaufanej sieci.
   uk: Пароль і файли буде надіслано відкритим текстом. Їх може прочитати будь-хто в мережі. Дозволяйте це лише для сервера в мережі, якій ви довіряєте.
-  ta: கடவுச்சொல் மற்றும் கோப்புகள் எளிய உரையாக அனுப்பப்படும். நெட்வொர்க்கில் உள்ள எவரும் அவற்றைப் படிக்கலாம். நீங்கள் நம்பும் நெட்வொர்க்கில் உள்ள சேவையகத்திற்கு மட்டுமே இதை அனுமதிக்கவும்.
+  ta: கடவுச்சொல் மற்றும் கோப்புகள் எளிய உரையாக அனுப்பப்படும். பிணையத்தில் உள்ள எவரும் அவற்றைப் படிக்கலாம். நீங்கள் நம்பும் பிணையத்தில் உள்ள சேவையகத்திற்கு மட்டுமே இதை அனுமதிக்கவும்.
 redirect.title:
   en: "Get it from another server?"
   zh-TW: "要從另一台伺服器取得嗎？"
@@ -1041,7 +1041,7 @@ redirect.body:
   it: Il server inoltra “%{name}” a %{host}. Arke vi accede senza il tuo nome utente e la tua password e non lo chiederà più per questa posizione.
   pl: "Serwer przekierowuje „%{name}” do: %{host}. Arke przejdzie tam bez Twojej nazwy użytkownika i hasła i nie zapyta ponownie o tę lokalizację."
   uk: Сервер перенаправляє «%{name}» на %{host}. Arke перейде туди без вашого імені користувача й пароля й не питатиме про це розташування знову.
-  ta: சேவையகம் “%{name}” ஐ %{host}க்கு அனுப்புகிறது. Arke உங்கள் பயனர் பெயர் மற்றும் கடவுச்சொல் இல்லாமல் அங்கு செல்கிறது, மேலும் இந்த இருப்பிடத்தை மீண்டும் கேட்காது.
+  ta: "சேவையகம் “%{name}” ஐ %{host}க்கு அனுப்புகிறது. கொப்பு உங்கள் பயனர் பெயர் மற்றும் கடவுச்சொல் இல்லாமல் அங்கு செல்கிறது, மேலும் இந்த இருப்பிடத்தை மீண்டும் கேட்காது."
 redirect.sign_in_body:
   en: "This location sends Arke on to %{host}. Arke goes there without your user name and password, and won't ask again for this location."
   zh-TW: "這個位置把 Arke 轉到 %{host}。前往時不會帶上你的帳號密碼，這個位置之後不會再問。"
@@ -1058,7 +1058,7 @@ redirect.sign_in_body:
   it: Questa posizione indirizza Arke a %{host}. Arke vi accede senza il tuo nome utente e la tua password e non lo chiederà più per questa posizione.
   pl: "Ta lokalizacja przekierowuje Arke do: %{host}. Arke przejdzie tam bez Twojej nazwy użytkownika i hasła i nie zapyta ponownie o tę lokalizację."
   uk: Це розташування перенаправляє Arke на %{host}. Arke перейде туди без вашого імені користувача й пароля й не питатиме про це розташування знову.
-  ta: இந்த இருப்பிடம் Arke ஐ %{host}க்கு அனுப்புகிறது. Arke உங்கள் பயனர் பெயர் மற்றும் கடவுச்சொல் இல்லாமல் அங்கு செல்கிறது, மேலும் இந்த இருப்பிடத்தை மீண்டும் கேட்காது.
+  ta: "இந்த இருப்பிடம் கொப்பு ஐ %{host}க்கு அனுப்புகிறது. கொப்பு உங்கள் பயனர் பெயர் மற்றும் கடவுச்சொல் இல்லாமல் அங்கு செல்கிறது, மேலும் இந்த இருப்பிடத்தை மீண்டும் கேட்காது."
 redirect.go:
   en: "Go there"
   zh-TW: "前往"

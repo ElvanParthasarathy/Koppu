@@ -21,7 +21,7 @@ settings.title:
   it: Impostazioni
   pl: Ustawienia
   uk: Налаштування
-  ta: அமய்ப்புங்க
+  ta: அமைப்புகள்
 settings.find_setting:
   en: Find a setting
   zh-TW: 尋找設定
@@ -55,7 +55,7 @@ settings.menu:
   it: Impostazioni
   pl: Ustawienia
   uk: Налаштування
-  ta: அமய்ப்புங்க
+  ta: அமைப்புகள்
 settings.appearance:
   en: Appearance
   zh-TW: 外觀
@@ -191,7 +191,7 @@ settings.group_details:
   it: Visualizzazione Dettagli
   pl: Widok szczegółów
   uk: Докладне подання
-  ta: Details view
+  ta: விவரப் பார்வை
 settings.accent:
   en: Accent color
   zh-TW: 強調色
@@ -259,7 +259,7 @@ settings.custom:
   it: Personalizzato
   pl: Niestandardowy
   uk: Користувацький
-  ta: Custom
+  ta: தனிப்பயன்
 settings.tint:
   en: "Background tint"
   zh-TW: "背景色調"
@@ -310,7 +310,7 @@ tint.none:
   it: Predefinito
   pl: Domyślny
   uk: За замовчуванням
-  ta: Default
+  ta: இயல்புநிலை
 tint.accent:
   en: Match accent
   zh-TW: "跟隨強調色"
@@ -548,7 +548,7 @@ material.solid:
   it: Pieno
   pl: Jednolity
   uk: Цільний
-  ta: Solid
+  ta: திண்மம்
 accent.arke:
   en: Arke orange
   zh-TW: Arke 橘
@@ -565,7 +565,7 @@ accent.arke:
   it: Arancione Arke
   pl: Pomarańczowy Arke
   uk: Помаранчевий Arke
-  ta: Arke ஆரஞ்சு
+  ta: கொப்பு ஆரஞ்சு
 accent.blue:
   en: Blue
   zh-TW: "藍色"
@@ -582,7 +582,7 @@ accent.blue:
   it: Blu
   pl: Niebieski
   uk: Синій
-  ta: Ni:lam
+  ta: நீலம்
 accent.indigo:
   en: Indigo
   zh-TW: "靛藍色"
@@ -684,7 +684,7 @@ accent.green:
   it: Verde
   pl: Zielony
   uk: Зелений
-  ta: Paccy
+  ta: பச்சை
 accent.teal:
   en: Teal
   zh-TW: "青色"
@@ -735,7 +735,7 @@ settings.font:
   it: Carattere
   pl: Czcionka
   uk: Шрифт
-  ta: Font
+  ta: எழுத்துரு
 settings.font_sample:
   en: "Arke File Explorer Aa 123"
   zh-TW: "Arke 檔案總管 Aa 123"
@@ -752,7 +752,7 @@ settings.font_sample:
   it: Arke Esplora file Aa 123
   pl: Arke Eksplorator plików Aa 123
   uk: Arke Файловий провідник Aa 123
-  ta: Arke File Explorer Aa 123
+  ta: கொப்பு கோப்பு உலாவி அஆ 123
 settings.font_default:
   en: Default
   zh-TW: 預設
@@ -769,7 +769,7 @@ settings.font_default:
   it: Predefinito
   pl: Domyślny
   uk: За замовчуванням
-  ta: Default
+  ta: இயல்புநிலை
 settings.background:
   en: Background image
   zh-TW: 背景圖片
@@ -786,7 +786,7 @@ settings.background:
   it: Immagine di sfondo
   pl: Obraz tła
   uk: Фонове зображення
-  ta: Background image
+  ta: பின்னணிப் படம்
 settings.background_desc:
   en: "Shown behind the file list"
   zh-TW: "顯示在檔案清單後面"
@@ -820,7 +820,7 @@ settings.background_none:
   pl: Brak
   vi: Không
   uk: Немає
-  ta: None
+  ta: ஏதுமில்லை
 settings.background_path:
   en: "Paste an image path and press Enter"
   zh-TW: "貼上圖片路徑後按 Enter"
@@ -854,7 +854,7 @@ settings.background_clear:
   it: Cancella
   pl: Wyczyść
   uk: Очистити
-  ta: Clear
+  ta: துடை
 settings.background_opacity:
   en: "Opacity"
   zh-TW: "不透明度"
@@ -871,7 +871,7 @@ settings.background_opacity:
   it: Opacità
   pl: Przezroczystość
   uk: Прозорість
-  ta: Opacity
+  ta: ஒளிபுகாமை
 settings.browse:
   en: "Browse…"
   zh-TW: "瀏覽…"
@@ -973,7 +973,7 @@ settings.background_hint:
   it: Puoi anche fare clic con il pulsante destro su un’immagine › Imposta come sfondo di Arke
   pl: Możesz też kliknąć obraz prawym przyciskiem › Ustaw jako tło Arke
   uk: Також можна клацнути зображення правою кнопкою › Зробити фоном Arke
-  ta: நீங்கள் படத்தை வலது கிளிக் செய்யவும் › Arke பின்புலமாக அமைக்கவும்
+  ta: நீங்கள் படத்தை வலது சொடுக்கவும் › கொப்பு பின்புலமாக அமைக்கவும்
 settings.checkboxes:
   en: Item check boxes
   zh-TW: 顯示核取方塊
@@ -1041,7 +1041,7 @@ checks.select_all:
   it: Seleziona tutti
   pl: Zaznacz wszystko
   uk: Вибрати все
-  ta: Select all
+  ta: அனைத்தையும் தேர்ந்தெடு
 settings.group_rows:
   en: "Group items"
   zh-TW: "分組顯示"
@@ -1109,7 +1109,7 @@ settings.context_menu:
   it: Menu di scelta rapida
   pl: Menu kontekstowe
   uk: Контекстне меню
-  ta: சூழல் மெனு
+  ta: சூழல் பட்டியல்
 menupref.pinned_title:
   en: Pinned Windows commands
   zh-TW: 釘到主選單的 Windows 命令
@@ -1143,7 +1143,7 @@ menupref.pinned_desc:
   it: In Altre opzioni, fai clic sul segno di fissaggio accanto a un comando o a un sottomenu per mostrarlo nel menu principale
   pl: W obszarze Więcej opcji kliknij pinezkę obok polecenia lub podmenu, aby pokazać je w menu głównym
   uk: У пункті «Додаткові параметри» клацніть значок закріплення біля команди чи підменю, щоб показати її в головному меню
-  ta: மேலும் விருப்பங்களில், பிரதான மெனுவில் அதைக் காட்ட கட்டளை அல்லது துணைமெனுவிற்கு அடுத்துள்ள பின்னைக் கிளிக் செய்யவும்
+  ta: மேலும் விருப்பங்களில், பிரதான பட்டியலில் அதைக் காட்ட கட்டளை அல்லது துணைப்பட்டியலுக்கு அடுத்துள்ள பொருத்தியைச் சொடுக்கவும்
 menupref.pinned_empty:
   en: Nothing pinned yet
   zh-TW: 還沒有釘選的命令
@@ -1194,7 +1194,7 @@ menupref.preview:
   it: Facendo clic con il pulsante destro su una cartella
   pl: Po kliknięciu folderu prawym przyciskiem
   uk: Клацання правою кнопкою на папці
-  ta: ஒரு கோப்புறையை வலது கிளிக் செய்யவும்
+  ta: ஒரு கோப்புறையை வலது சொடுக்கவும்
 menupref.reset:
   en: Reset
   zh-TW: 重設
@@ -1228,7 +1228,7 @@ menuorder.title:
   it: Personalizza ordine del menu
   pl: Dostosuj kolejność menu
   uk: Налаштувати порядок меню
-  ta: மெனு வரிசையைத் தனிப்பயனாக்கு
+  ta: பட்டியல் வரிசையைத் தனிப்பயனாக்கு
 menuorder.edit:
   en: "Edit…"
   zh-TW: "編輯…"
@@ -1262,7 +1262,7 @@ menuorder.hint:
   it: Trascina gli elementi per riordinarli; trascinane uno in “Elementi nascosti” per escluderlo dal menu.
   pl: Przeciągaj elementy, aby zmienić kolejność; przeciągnij element do obszaru „Ukryte elementy”, aby pominąć go w menu.
   uk: Перетягніть елементи, щоб змінити порядок; перетягніть елемент до «Приховані елементи», щоб не показувати його в меню.
-  ta: "உருப்படிகளை மறுவரிசைப்படுத்த இழுக்கவும்; மெனுவில் இருந்து வெளியேற \"மறைக்கப்பட்ட உருப்படிகளுக்கு\" ஒன்றை இழுக்கவும்."
+  ta: "உருப்படிகளை மறுவரிசைப்படுத்த இழுக்கவும்; பட்டியலில் இருந்து வெளியேற \"மறைக்கப்பட்ட உருப்படிகளுக்கு\" ஒன்றை இழுக்கவும்."
 menuorder.hidden:
   en: "Hidden items"
   zh-TW: "不顯示的項目"
@@ -1313,7 +1313,7 @@ menuorder.shown:
   it: Mostrato di nuovo nel menu
   pl: Znów pokazano w menu
   uk: Знову показано в меню
-  ta: மீண்டும் மெனுவில் காட்டப்பட்டது
+  ta: மீண்டும் பட்டியலில் காட்டப்பட்டது
 menuorder.add_line:
   en: "Add separator"
   zh-TW: "新增分隔線"
@@ -1347,7 +1347,7 @@ menuorder.line:
   it: Separatore
   pl: Separator
   uk: Роздільник
-  ta: Separator
+  ta: பிரிப்பான்
 menuorder.kind_file:
   en: "When right-clicking a file"
   zh-TW: "在檔案上按右鍵時"
@@ -1364,7 +1364,7 @@ menuorder.kind_file:
   it: Facendo clic con il pulsante destro su un file
   pl: Po kliknięciu pliku prawym przyciskiem
   uk: Клацання правою кнопкою на файлі
-  ta: ஒரு கோப்பை வலது கிளிக் செய்யும் போது
+  ta: ஒரு கோப்பை வலது சொடுக்கு செய்யும் போது
 menuorder.kind_folder:
   en: "When right-clicking a folder"
   zh-TW: "在資料夾上按右鍵時"
@@ -1381,7 +1381,7 @@ menuorder.kind_folder:
   it: Facendo clic con il pulsante destro su una cartella
   pl: Po kliknięciu folderu prawym przyciskiem
   uk: Клацання правою кнопкою на папці
-  ta: ஒரு கோப்புறையை வலது கிளிக் செய்யும் போது
+  ta: ஒரு கோப்புறையை வலது சொடுக்கு செய்யும் போது
 menuorder.kind_background:
   en: "When right-clicking empty space"
   zh-TW: "在空白處按右鍵時"
@@ -1398,7 +1398,7 @@ menuorder.kind_background:
   it: Facendo clic con il pulsante destro su uno spazio vuoto
   pl: Po kliknięciu pustego miejsca prawym przyciskiem
   uk: Клацання правою кнопкою на порожньому місці
-  ta: வெற்று இடத்தை வலது கிளிக் செய்யும் போது
+  ta: வெற்று இடத்தை வலது சொடுக்கு செய்யும் போது
 menuorder.kind_several:
   en: "When several items are selected"
   zh-TW: "選了多個項目時"
@@ -1432,7 +1432,7 @@ menuorder.kind_archive:
   it: Facendo clic con il pulsante destro in un archivio
   pl: Po kliknięciu prawym przyciskiem wewnątrz archiwum
   uk: Клацання правою кнопкою в архіві
-  ta: காப்பகத்தின் உள்ளே வலது கிளிக் செய்யும் போது
+  ta: காப்பகத்தின் உள்ளே வலது சொடுக்கு செய்யும் போது
 menuorder.kind_remote:
   en: "When right-clicking on a server or phone"
   zh-TW: "在伺服器或手機上按右鍵時"
@@ -1449,7 +1449,7 @@ menuorder.kind_remote:
   it: Facendo clic con il pulsante destro su un server o un telefono
   pl: Po kliknięciu prawym przyciskiem na serwerze lub telefonie
   uk: Клацання правою кнопкою на сервері або телефоні
-  ta: சேவையகம் அல்லது தொலைபேசியில் வலது கிளிக் செய்யும் போது
+  ta: சேவையகம் அல்லது தொலைபேசியில் வலது சொடுக்கு செய்யும் போது
 menuorder.kind_search:
   en: "When right-clicking a search result"
   zh-TW: "在搜尋結果上按右鍵時"
@@ -1466,7 +1466,7 @@ menuorder.kind_search:
   it: Facendo clic con il pulsante destro su un risultato di ricerca
   pl: Po kliknięciu wyniku wyszukiwania prawym przyciskiem
   uk: Клацання правою кнопкою на результаті пошуку
-  ta: தேடல் முடிவை வலது கிளிக் செய்யும் போது
+  ta: தேடல் முடிவை வலது சொடுக்கு செய்யும் போது
 menuorder.kind_side:
   en: "When right-clicking in the sidebar or on Home"
   zh-TW: "在側邊欄或首頁按右鍵時"
@@ -1483,7 +1483,7 @@ menuorder.kind_side:
   it: Facendo clic con il pulsante destro nella barra laterale o in Home
   pl: Po kliknięciu prawym przyciskiem na pasku bocznym lub na stronie głównej
   uk: Клацання правою кнопкою в бічній панелі або на Головній
-  ta: பக்கப்பட்டியில் அல்லது முகப்பில் வலது கிளிக் செய்யும் போது
+  ta: பக்கப்பட்டியில் அல்லது முகப்பில் வலது சொடுக்கு செய்யும் போது
 menupref.folders:
   en: On folders
   zh-TW: 在資料夾上
@@ -1585,7 +1585,7 @@ menupref.more_note:
   it: Il menu originale di Windows
   pl: Oryginalne menu systemu Windows
   uk: Оригінальне меню Windows
-  ta: அசல் விண்டோஸ் மெனு
+  ta: அசல் விண்டோஸ் பட்டியல்
 report.title:
   en: Report a problem or suggest an idea
   zh-TW: 回報問題與建議
@@ -1806,7 +1806,7 @@ report.file_stem:
   it: Segnalazione problema Arke
   pl: Zgłoszenie problemu Arke
   uk: Звіт про проблему Arke
-  ta: Arke சிக்கல் அறிக்கை
+  ta: கொப்பு சிக்கல் அறிக்கை
 report.environment:
   en: Environment
   zh-TW: 環境
@@ -1840,7 +1840,7 @@ report.settings:
   it: Impostazioni
   pl: Ustawienia
   uk: Налаштування
-  ta: அமய்ப்புங்க
+  ta: அமைப்புகள்
 report.shell:
   en: "Open folders in Arke and Win+E"
   zh-TW: "用 Arke 開啟資料夾與 Win+E"
@@ -1857,7 +1857,7 @@ report.shell:
   it: Apertura delle cartelle in Arke e Win+E
   pl: Otwieranie folderów w Arke i Win+E
   uk: Відкривати папки в Arke і Win+E
-  ta: Arke மற்றும் Win+E கோப்புறைகளைத் திறக்கவும்
+  ta: கொப்பு மற்றும் Win+E கோப்புறைகளைத் திறக்கவும்
 report.security:
   en: Security software
   zh-TW: 安全性軟體
@@ -2129,7 +2129,7 @@ backup.import_desc:
   it: Cerca un file .json o incolla il percorso e premi Invio. Puoi anche fare clic con il pulsante destro sul file › Importa come impostazioni di Arke
   pl: Wskaż plik .json lub wklej jego ścieżkę i naciśnij Enter. Możesz też kliknąć plik prawym przyciskiem › Importuj jako ustawienia Arke
   uk: Виберіть файл .json або вставте шлях і натисніть Enter. Також можна клацнути файл правою кнопкою › Імпортувати як налаштування Arke
-  ta: ".json கோப்பை உலாவவும் அல்லது அதன் பாதையை ஒட்டவும் மற்றும் Enter ஐ அழுத்தவும். Arke அமைப்புகளாக இறக்குமதி செய்யும் கோப்பை வலது கிளிக் செய்யவும்"
+  ta: ".json கோப்பை உலாவவும் அல்லது அதன் பாதையை ஒட்டவும் மற்றும் Enter ஐ அழுத்தவும். கொப்பு அமைப்புகளாக இறக்குமதி செய்யும் கோப்பை வலது சொடுக்கவும்"
 backup.pick_title:
   en: Choose an Arke settings file
   zh-TW: 選擇 Arke 設定檔
@@ -2146,7 +2146,7 @@ backup.pick_title:
   it: Scegli un file di impostazioni di Arke
   pl: Wybierz plik ustawień Arke
   uk: Виберіть файл налаштувань Arke
-  ta: Arke அமைப்புகள் கோப்பைத் தேர்ந்தெடுக்கவும்
+  ta: கொப்பு அமைப்புகள் கோப்பைத் தேர்ந்தெடுக்கவும்
 backup.filter:
   en: Arke settings (JSON)
   zh-TW: Arke 設定（JSON）
@@ -2163,7 +2163,7 @@ backup.filter:
   it: Impostazioni di Arke (JSON)
   pl: Ustawienia Arke (JSON)
   uk: Налаштування Arke (JSON)
-  ta: Arke அமைப்புகள் (JSON)
+  ta: கொப்பு அமைப்புகள் (JSON)
 backup.import_placeholder:
   en: Path to the .json file
   zh-TW: .json 檔的路徑
@@ -2197,7 +2197,7 @@ backup.file_stem:
   it: Impostazioni di Arke
   pl: Ustawienia Arke
   uk: Налаштування Arke
-  ta: Arke அமைப்புகள்
+  ta: கொப்பு அமைப்புகள்
 backup.file_stem_dated:
   en: Arke settings %{date}
   zh-TW: Arke 設定 %{date}
@@ -2214,7 +2214,7 @@ backup.file_stem_dated:
   it: Impostazioni di Arke %{date}
   pl: Ustawienia Arke %{date}
   uk: Налаштування Arke %{date}
-  ta: Arke அமைப்புகள் %{date}
+  ta: "கொப்பு அமைப்புகள் %{date}"
 backup.exported:
   en: "Exported: %{path}"
   zh-TW: 已匯出：%{path}
@@ -2248,7 +2248,7 @@ backup.reveal:
   it: Mostra in Arke
   pl: Pokaż w Arke
   uk: Показати в Arke
-  ta: Arke இல் காட்டு
+  ta: கொப்பு இல் காட்டு
 backup.imported:
   en: Imported settings from “%{name}”
   zh-TW: 已從「%{name}」匯入設定
@@ -2282,7 +2282,7 @@ backup.undo:
   it: Annulla
   pl: Cofnij
   uk: Скасувати
-  ta: Undo
+  ta: செயல்தவிர்
 backup.undone:
   en: "Restored the settings from before the import"
   zh-TW: "已還原成匯入前的設定"
@@ -2401,7 +2401,7 @@ backup.not_arke:
   it: questo non è un backup delle impostazioni di Arke
   pl: to nie jest kopia zapasowa ustawień Arke
   uk: це не резервна копія налаштувань Arke
-  ta: இது Arke அமைப்புகள் காப்புப்பிரதி அல்ல
+  ta: இது கொப்பு அமைப்புகள் காப்புப்பிரதி அல்ல
 backup.broken:
   en: "the backup is damaged (%{error})"
   zh-TW: 備份的內容有問題（%{error}）
@@ -2418,7 +2418,7 @@ backup.broken:
   it: il backup è danneggiato (%{error})
   pl: kopia zapasowa jest uszkodzona (%{error})
   uk: резервну копію пошкоджено (%{error})
-  ta: காப்புப்பிரதி சேதமடைந்துள்ளது (%{error})
+  ta: "காப்புப்பிரதி சேதமடைந்துள்ளது (%{error})"
 settings.ui_scale:
   en: Interface scale
   zh-TW: 介面縮放
@@ -2469,7 +2469,7 @@ settings.layout:
   it: Layout
   pl: Układ
   uk: Макет
-  ta: Layout
+  ta: அமைப்பு முறை
 settings.layout_reset:
   en: "Reset layout"
   zh-TW: "重設版面"
@@ -2520,7 +2520,7 @@ settings.layout_show:
   it: Mostra
   pl: Pokaż
   uk: Показати
-  ta: Show
+  ta: காட்டு
 settings.tabs:
   en: "Tab position"
   zh-TW: "分頁位置"
@@ -2571,7 +2571,7 @@ settings.tabs_top:
   it: In alto
   pl: Góra
   uk: Верх
-  ta: Top
+  ta: மேலே
 settings.one_tab_per_folder:
   en: One tab per folder
   zh-TW: 每個資料夾只開一個分頁
@@ -2605,7 +2605,7 @@ settings.double_click_closes_tab:
   it: Doppio clic su una scheda per chiuderla
   pl: Dwukrotne kliknięcie karty zamyka ją
   uk: Закривати вкладку подвійним клацанням
-  ta: ஒரு தாவலை மூட அதை இருமுறை கிளிக் செய்யவும்
+  ta: ஒரு தாவலை மூட அதை இருமுறை சொடுக்கவும்
 settings.new_tab:
   en: "When you open a new tab"
   zh-TW: "開啟新分頁時"
@@ -2741,7 +2741,7 @@ settings.portable:
   it: "Modalità portatile: tutto resta nella cartella data accanto ad arke.exe, quindi le opzioni che scriverebbero in Windows (menu Start, avvio automatico, gestione delle cartelle, servizio di ricerca) sono disattivate."
   pl: "Tryb przenośny: wszystko pozostaje w folderze data obok arke.exe, więc opcje zapisujące dane w systemie Windows (menu Start, uruchamianie, obsługa folderów, usługa wyszukiwania) są wyłączone."
   uk: "Портативний режим: усе зберігається в папці data поруч з arke.exe, тому параметри, що пишуть у Windows (меню «Пуск», автозапуск, обробка папок, служба пошуку), вимкнено."
-  ta: "போர்ட்டபிள் பயன்முறை: அனைத்தும் arke.exe க்கு அடுத்துள்ள தரவு கோப்புறையில் இருக்கும், எனவே Windows இல் எழுதும் விருப்பங்கள் (தொடக்க மெனு, தொடக்க, கோப்புறை கையாளுதல், தேடல் சேவை) முடக்கப்பட்டுள்ளன."
+  ta: "போர்ட்டபிள் பயன்முறை: அனைத்தும் arke.exe க்கு அடுத்துள்ள தரவு கோப்புறையில் இருக்கும், எனவே Windows இல் எழுதும் விருப்பங்கள் (தொடக்க பட்டியல், தொடக்க, கோப்புறை கையாளுதல், தேடல் சேவை) முடக்கப்பட்டுள்ளன."
 settings.sidebar_peek:
   en: Open the collapsed sidebar when the pointer rests at the window's left edge
   zh-TW: 滑鼠停在視窗左緣時展開收起的側邊欄
@@ -2894,7 +2894,7 @@ settings.single_click:
   it: Apri gli elementi con un solo click
   pl: Otwórz elementy jednym kliknięciem
   uk: Відкривати елементи одним клацанням
-  ta: Open items with a single click
+  ta: ஒற்றைச் சொடுக்கில் திற
 settings.single_click_desc:
   en: "Ctrl+click or Shift+click to select"
   zh-TW: "按住 Ctrl 或 Shift 再按一下即可選取"
@@ -2911,7 +2911,7 @@ settings.single_click_desc:
   it: Ctrl+clic o Maiusc+clic per selezionare
   pl: Ctrl+kliknięcie lub Shift+kliknięcie, aby zaznaczyć
   uk: Ctrl+клацання або Shift+клацання — для вибору
-  ta: Ctrl+click அல்லது Shift+click தேர்ந்தெடுக்க
+  ta: தேர்ந்தெடுக்க Ctrl+சொடுக்கு அல்லது Shift+சொடுக்கு
 settings.point_to_select:
   en: Select an item when the pointer rests on it
   zh-TW: 滑鼠停在項目上時選取
@@ -3064,7 +3064,7 @@ settings.keep_running_alone:
   it: "Non vale quando Arke è eseguito come amministratore o con un altro account: in quel caso termina con la sua ultima finestra"
   pl: "Nie dotyczy, gdy Arke działa jako administrator lub inne konto: wtedy kończy działanie wraz z ostatnim oknem"
   uk: "Не діє, коли Arke працює від імені адміністратора чи іншого облікового запису: тоді він закривається разом з останнім вікном"
-  ta: "Arke நிர்வாகியாகவோ அல்லது வேறொரு கணக்காகவோ இயங்கும் போது அல்ல: அது அதன் கடைசி சாளரத்துடன் வெளியேறும்"
+  ta: "கொப்பு நிர்வாகியாகவோ அல்லது வேறொரு கணக்காகவோ இயங்கும் போது அல்ல: அது அதன் கடைசி சாளரத்துடன் வெளியேறும்"
 settings.start_words:
   en: "startup, session, restore, reopen, previous tabs, last tabs"
   zh-TW: "啟動, 開啟時, 工作階段, 還原, 恢復, 上次的分頁"
@@ -3200,7 +3200,7 @@ settings.show_thumbnails:
   it: Mostra anteprime
   pl: Pokaż miniatury
   uk: Відображати ескізи
-  ta: Show thumbnails
+  ta: சிறுபடங்களைக் காட்டு
 settings.show_thumbnails_desc:
   en: "For pictures in Large icons view"
   zh-TW: "大圖示檢視中的圖片"
@@ -3217,7 +3217,7 @@ settings.show_thumbnails_desc:
   it: Per le immagini nella visualizzazione Icone grandi
   pl: Dla obrazów w widoku dużych ikon
   uk: Для зображень у поданні «Великі значки»
-  ta: பெரிய ஐகான்கள் பார்வையில் உள்ள படங்களுக்கு
+  ta: பெரிய சின்னங்கள் பார்வையில் உள்ள படங்களுக்கு
 settings.clear_thumbnail_cache:
   en: "Clear cache (%{size})"
   zh-TW: "清除快取（%{size}）"
@@ -3234,7 +3234,7 @@ settings.clear_thumbnail_cache:
   it: Svuota cache (%{size})
   pl: Wyczyść pamięć podręczną (%{size})
   uk: Очистити кеш (%{size})
-  ta: தேக்ககத்தை அழி (%{size})
+  ta: "தேக்ககத்தை அழி (%{size})"
 settings.network_thumbnails:
   en: "Thumbnails on network locations"
   zh-TW: "網路位置也顯示縮圖"
@@ -3251,7 +3251,7 @@ settings.network_thumbnails:
   it: Miniature nelle posizioni di rete
   pl: Miniatury w lokalizacjach sieciowych
   uk: Ескізи в мережевих розташуваннях
-  ta: நெட்வொர்க் இருப்பிடங்களில் சிறுபடங்கள்
+  ta: பிணையம் இருப்பிடங்களில் சிறுபடங்கள்
 settings.network_thumbnails_desc:
   en: "Slower, since they're read from the server"
   zh-TW: "需從伺服器讀取，速度較慢"
@@ -3285,7 +3285,7 @@ settings.network_thumbnails_words:
   it: rete, nas, condivisione, smb, unc, unità di rete, unità mappata, server, foto, immagini, anteprime, nessuna miniatura
   pl: sieć, nas, udział, smb, unc, zmapowany dysk, dysk sieciowy, serwer, zdjęcia, obrazy, podglądy, bez miniatur
   uk: мережа, nas, спільна папка, smb, unc, мережевий диск, сервер, фото, зображення, перегляд, немає ескізів
-  ta: நெட்வொர்க், நாஸ், ஷேர், எஸ்எம்பி, யுஎன்சி, மேப் செய்யப்பட்ட டிரைவ், நெட்வொர்க் டிரைவ், சர்வர், புகைப்படங்கள், படங்கள், முன்னோட்டங்கள், சிறுபடங்கள் இல்லை
+  ta: பிணையம், நாஸ், ஷேர், எஸ்எம்பி, யுஎன்சி, மேப் செய்யப்பட்ட டிரைவ், பிணையம் டிரைவ், சர்வர், புகைப்படங்கள், படங்கள், முன்னோட்டங்கள், சிறுபடங்கள் இல்லை
 settings.default_view:
   en: "Default view"
   zh-TW: "預設檢視"
@@ -3319,7 +3319,7 @@ settings.view_details:
   it: Dettagli
   pl: Szczegóły
   uk: Подробиці
-  ta: Details
+  ta: விவரங்கள்
 settings.view_icons:
   en: "Large icons"
   zh-TW: "大圖示"
@@ -3353,7 +3353,7 @@ settings.view_columns:
   it: Colonne
   pl: Kolumny
   uk: Стовпці
-  ta: Columns
+  ta: நெடுவரிசைகள்
 settings.view_photos:
   en: "Photos"
   zh-TW: "相片"
@@ -3387,7 +3387,7 @@ settings.sort_by:
   it: Ordina per
   pl: Sortuj według
   uk: Сортування
-  ta: Sort by
+  ta: வரிசை அடிப்படை
 settings.sort_by_desc:
   en: "For tabs you haven't sorted yourself"
   zh-TW: "套用到未手動排序的分頁"
@@ -3727,7 +3727,7 @@ settings.descending:
   it: Decrescente
   pl: Malejąco
   uk: За спаданням
-  ta: Descending
+  ta: இறங்கு வரிசை
 settings.folders:
   en: "Folders"
   zh-TW: "資料夾"
@@ -3744,7 +3744,7 @@ settings.folders:
   it: Cartelle
   pl: Foldery
   uk: Папки
-  ta: Folders
+  ta: கோப்புறைகள்
 settings.folders_first:
   en: "Before files"
   zh-TW: "排在檔案前面"
@@ -3880,7 +3880,7 @@ settings.dates:
   it: Formato data
   pl: Format daty
   uk: Формат дати
-  ta: Date format
+  ta: நாள் வடிவம்
 settings.dates_short:
   en: "Short (%{example})"
   zh-TW: "簡短（%{example}）"
@@ -3897,7 +3897,7 @@ settings.dates_short:
   it: Breve (%{example})
   pl: Krótki (%{example})
   uk: Короткий (%{example})
-  ta: குறுகிய (%{example})
+  ta: "குறுகிய (%{example})"
 settings.dates_full:
   en: "Full (%{example})"
   zh-TW: "完整（%{example}）"
@@ -3914,7 +3914,7 @@ settings.dates_full:
   it: Completa (%{example})
   pl: Pełny (%{example})
   uk: Повний (%{example})
-  ta: முழு (%{example})
+  ta: "முழு (%{example})"
 settings.size_units:
   en: "File size units"
   zh-TW: "檔案大小單位"
@@ -4067,7 +4067,7 @@ settings.start_menu_linux:
   it: Mostra Arke nel menu delle applicazioni
   pl: Pokaż Arke w menu aplikacji
   uk: Показувати Arke в меню застосунків
-  ta: பயன்பாட்டு மெனுவில் Arke ஐக் காட்டு
+  ta: பயன்பாட்டு பட்டியலில் கொப்பு ஐக் காட்டு
 # Arke's entry in the Linux application menu (its desktop file): what kind of program it is, what
 # it does, and the action that opens a new window.
 settings.menu_entry_kind:
@@ -4137,7 +4137,7 @@ settings.tray:
   it: Mostra l’icona nell’area di notifica
   pl: Pokaż ikonę w obszarze powiadomień
   uk: Показувати значок в області сповіщень
-  ta: அறிவிப்பு பகுதியில் ஐகானைக் காட்டு
+  ta: அறிவிப்பு பகுதியில் சின்னத்தைக் காட்டு
 settings.tray_missing:
   en: "This desktop shows no notification area icons right now. GNOME needs its AppIndicator extension; the icon appears as soon as there is one."
   zh-TW: "這個桌面目前沒有顯示通知區域圖示。GNOME 需要 AppIndicator 擴充功能；一旦有了，圖示就會出現。"
@@ -4154,7 +4154,7 @@ settings.tray_missing:
   it: Questo desktop al momento non mostra icone nell’area di notifica. GNOME richiede l’estensione AppIndicator; l’icona compare non appena c’è.
   pl: Ten pulpit nie pokazuje teraz ikon w obszarze powiadomień. GNOME wymaga rozszerzenia AppIndicator; ikona pojawi się, gdy tylko będzie dostępne.
   uk: Цей робочий стіл зараз не показує значки в області сповіщень. GNOME потребує розширення AppIndicator; щойно воно з’явиться, з’явиться й значок.
-  ta: இந்த டெஸ்க்டாப்பில் எந்த அறிவிப்பு பகுதி ஐகான்களும் இல்லை. GNOME க்கு அதன் AppIndicator நீட்டிப்பு தேவை; ஐகான் ஒன்று இருந்தவுடன் தோன்றும்.
+  ta: இந்த திரைப்பலகம்பில் எந்த அறிவிப்பு பகுதி சின்னம்களும் இல்லை. GNOME க்கு அதன் AppIndicator நீட்டிப்பு தேவை; சின்னம் ஒன்று இருந்தவுடன் தோன்றும்.
 settings.keep_running:
   en: "Keep running after closing windows"
   zh-TW: "關閉視窗後繼續在背景執行"
@@ -4188,7 +4188,7 @@ settings.keep_running_takeover:
   it: Disattivandolo si smette anche di aprire le cartelle in Arke
   pl: Wyłączenie tej opcji zatrzymuje także otwieranie folderów w Arke
   uk: Вимкнення також припиняє відкривання папок в Arke
-  ta: இதை முடக்குவது Arke கோப்புறைகளைத் திறப்பதை நிறுத்துகிறது
+  ta: இதை முடக்குவது கொப்பு கோப்புறைகளைத் திறப்பதை நிறுத்துகிறது
 settings.keep_running_desc:
   en: "Opens faster next time"
   zh-TW: "下次開啟更快"
@@ -4222,7 +4222,7 @@ settings.takeover:
   it: Apri le cartelle in Arke
   pl: Otwieraj foldery w Arke
   uk: Відкривати папки в Arke
-  ta: கோப்புறைகளை Arke இல் திற
+  ta: கோப்புறைகளை கொப்பு இல் திற
 settings.takeover_desc:
   en: "Folders other apps open, \"Show in folder\" included, open in Arke; turn it off to undo it"
   zh-TW: "其他程式開的資料夾（含「在資料夾中顯示」）也用 Arke；關閉即還原"
@@ -4239,7 +4239,7 @@ settings.takeover_desc:
   it: Le cartelle aperte da altre app, “Mostra nella cartella” incluso, si aprono in Arke; disattivalo per annullare
   pl: Foldery otwierane przez inne aplikacje, także „Pokaż w folderze”, otwierają się w Arke; wyłącz, aby to cofnąć
   uk: Папки, які відкривають інші застосунки (зокрема «Показати в папці»), відкриваються в Arke; вимкніть, щоб скасувати
-  ta: "கோப்புறைகள் மற்ற பயன்பாடுகள் திறக்க, \"கோப்புறையில் காட்டு\" சேர்க்கப்பட்டுள்ளது, Arke திறக்க; செயல்தவிர்க்க அதை அணைக்கவும்"
+  ta: "கோப்புறைகள் மற்ற பயன்பாடுகள் திறக்க, \"கோப்புறையில் காட்டு\" சேர்க்கப்பட்டுள்ளது, கொப்பு திறக்க; செயல்தவிர்க்க அதை அணைக்கவும்"
 settings.takeover_admin:
   en: "Programs run as administrator, like Task Manager, still open File Explorer"
   zh-TW: "工作管理員等以系統管理員執行的程式還會用檔案總管開"
@@ -4290,7 +4290,7 @@ settings.takeover_icon:
   it: Su questo PC l’icona di Esplora file nella barra delle applicazioni apre ancora Esplora file; rimuovila e fissa Arke al suo posto
   pl: Na tym komputerze ikona Eksploratora plików na pasku zadań nadal otwiera Eksplorator plików; odepnij ją i przypnij Arke
   uk: На цьому ПК значок Провідника на панелі завдань і далі відкриває Провідник; відкріпіть його й закріпіть Arke
-  ta: இந்த கணினியில் பணிப்பட்டியின் கோப்பு எக்ஸ்ப்ளோரர் ஐகான் இன்னும் கோப்பு எக்ஸ்ப்ளோரரைத் திறக்கும்; அதை அவிழ்த்துவிட்டு, அதற்குப் பதிலாக Arke பின் செய்யவும்
+  ta: இந்த கணினியில் பணிப்பட்டியின் கோப்பு எக்ஸ்ப்ளோரர் சின்னம் இன்னும் கோப்பு எக்ஸ்ப்ளோரரைத் திறக்கும்; அதை அவிழ்த்துவிட்டு, அதற்குப் பதிலாக கொப்பு பின் செய்யவும்
 settings.single_window:
   en: "Single window"
   zh-TW: "單一視窗"
@@ -4341,7 +4341,7 @@ settings.win_e:
   it: Win+E e l’icona di Esplora file aprono anche Arke
   pl: Win+E i ikona Eksploratora plików również otwierają Arke
   uk: Win+E і значок Провідника теж відкривають Arke
-  ta: Win+E மற்றும் File Explorer ஐகான் Arke ஐயும் திறக்கும்
+  ta: Win+E மற்றும் File Explorer சின்னம் கொப்பு ஐயும் திறக்கும்
 settings.win_e_desc:
   en: "Off: File Explorer you start yourself stays File Explorer"
   zh-TW: "關閉時，自己開的檔案總管仍是檔案總管"
@@ -4664,7 +4664,7 @@ settings.double_click_up:
   it: Doppio clic su uno spazio vuoto per salire di livello
   pl: Kliknij dwukrotnie puste miejsce, aby przejść w górę
   uk: Подвійне клацання на порожньому місці — на рівень вище
-  ta: மேலே செல்ல காலி இடத்தை இருமுறை கிளிக் செய்யவும்
+  ta: மேலே செல்ல காலி இடத்தை இருமுறை சொடுக்கவும்
 settings.folder_sizes:
   en: "Calculate folder sizes"
   zh-TW: "計算資料夾大小"
@@ -4681,7 +4681,7 @@ settings.folder_sizes:
   it: Calcola le dimensioni delle cartelle
   pl: Oblicz rozmiar folderu
   uk: Обчислити розмір папки
-  ta: Calculate folder sizes
+  ta: கோப்புறை அளவுகளைக் கணக்கிடு
 settings.folder_sizes_desc:
   en: "Local drives only"
   zh-TW: "只計算本機磁碟"
@@ -4698,7 +4698,7 @@ settings.folder_sizes_desc:
   it: Solo unità locali
   pl: Tylko dyski lokalne
   uk: Лише локальні диски
-  ta: உள்ளூர் இயக்கிகள் மட்டுமே
+  ta: உள்ளூர் இயக்ககங்கள் மட்டும்
 settings.about:
   en: "About and updates"
   zh-TW: "關於與更新"
@@ -4767,7 +4767,7 @@ settings.version_line:
   it: Versione %{version}
   pl: Wersja %{version}
   uk: Версія %{version}
-  ta: பதிப்பு %{version}
+  ta: "பதிப்பு %{version}"
 settings.about_legal:
   en: "Arke is free software under the AGPL-3.0 and comes with no warranty."
   zh-TW: "Arke 是採用 AGPL-3.0 授權的自由軟體，不提供任何擔保。"
@@ -4784,7 +4784,7 @@ settings.about_legal:
   it: Arke è software libero con licenza AGPL-3.0 e non offre alcuna garanzia.
   pl: Arke to wolne oprogramowanie na licencji AGPL-3.0 i jest dostarczane bez gwarancji.
   uk: Arke — вільне програмне забезпечення за ліцензією AGPL-3.0, без жодних гарантій.
-  ta: Arke என்பது AGPL-3.0 இன் கீழ் இலவச மென்பொருள் மற்றும் எந்த உத்தரவாதமும் இல்லாமல் வருகிறது.
+  ta: கொப்பு என்பது AGPL-3.0 இன் கீழ் இலவச மென்பொருள் மற்றும் எந்த உத்தரவாதமும் இல்லாமல் வருகிறது.
 settings.source_code:
   en: "Source code"
   zh-TW: "原始碼"
@@ -4835,7 +4835,7 @@ settings.star_on_github:
   it: Metti una stella ad Arke su GitHub
   pl: Oznacz Arke gwiazdką na GitHubie
   uk: Поставити зірку Arke на GitHub
-  ta: GitHub இல் Arke நட்சத்திரம்
+  ta: GitHub இல் கொப்பு நட்சத்திரம்
 settings.settings_file:
   en: Settings file
   zh-TW: 設定檔
@@ -4869,7 +4869,7 @@ settings.version:
   it: Arke %{version}
   pl: Arke %{version}
   uk: Arke %{version}
-  ta: Arke %{version}
+  ta: "கொப்பு %{version}"
 settings.open_folder:
   en: Show settings file
   zh-TW: 開啟設定檔位置
@@ -4920,7 +4920,7 @@ settings.service_desc:
   it: Vengono recuperate anche le modifiche fatte quando Arke è chiuso; richiede l’approvazione di un amministratore
   pl: Uwzględnia także zmiany wprowadzone, gdy Arke jest zamknięty; wymaga zgody administratora
   uk: Зміни, внесені, коли Arke закрито, теж наздоганяються; потрібне підтвердження адміністратора
-  ta: Arke மூடப்பட்டிருக்கும் போது செய்யப்பட்ட மாற்றங்கள் கூட பிடிக்கப்படுகின்றன; நிர்வாகி ஒப்புதல் தேவை
+  ta: கொப்பு மூடப்பட்டிருக்கும் போது செய்யப்பட்ட மாற்றங்கள் கூட பிடிக்கப்படுகின்றன; நிர்வாகி ஒப்புதல் தேவை
 settings.service_outdated:
   en: "Installed with another version of Arke, so it misses this version's improvements. Update it to match; needs administrator approval."
   zh-TW: "是用另一個版本的 Arke 安裝的，沒有這個版本的改進。請更新成相同版本；需要系統管理員同意。"
@@ -4937,7 +4937,7 @@ settings.service_outdated:
   it: Installato con un’altra versione di Arke, quindi mancano i miglioramenti di questa versione. Aggiornalo per farlo corrispondere; richiede l’approvazione di un amministratore.
   pl: Zainstalowano ją z inną wersją Arke, więc brakuje jej ulepszeń tej wersji. Zaktualizuj ją, aby się zgadzała; wymaga zgody administratora.
   uk: Установлено з іншою версією Arke, тому не має покращень цієї версії. Оновіть її до тієї самої версії; потрібне підтвердження адміністратора.
-  ta: Arke இன் மற்றொரு பதிப்பில் நிறுவப்பட்டதால், இந்தப் பதிப்பின் மேம்பாடுகளை இது தவறவிடுகிறது. பொருந்துமாறு புதுப்பிக்கவும்; நிர்வாகி ஒப்புதல் தேவை.
+  ta: கொப்பு இன் மற்றொரு பதிப்பில் நிறுவப்பட்டதால், இந்தப் பதிப்பின் மேம்பாடுகளை இது தவறவிடுகிறது. பொருந்துமாறு புதுப்பிக்கவும்; நிர்வாகி ஒப்புதல் தேவை.
 settings.service_from_config:
   en: "On NixOS, your system's configuration turns this on: import the NixOS module of Arke's flake (github:Koimsurai/arke-packages) and set programs.arke.searchService.enable = true."
   zh-TW: "在 NixOS 上，這要在系統設定裡開啟：匯入 Arke 的 flake（github:Koimsurai/arke-packages）的 NixOS 模組，並設定 programs.arke.searchService.enable = true。"
@@ -4954,7 +4954,7 @@ settings.service_from_config:
   it: "Su NixOS lo attiva la configurazione del sistema: importa il modulo NixOS del flake di Arke (github:Koimsurai/arke-packages) e imposta programs.arke.searchService.enable = true."
   pl: "W systemie NixOS włącza to konfiguracja systemu: zaimportuj moduł NixOS z flake Arke (github:Koimsurai/arke-packages) i ustaw programs.arke.searchService.enable = true."
   uk: "У NixOS це вмикається в конфігурації системи: імпортуйте модуль NixOS з flake Arke (github:Koimsurai/arke-packages) і задайте programs.arke.searchService.enable = true."
-  ta: "NixOS இல், உங்கள் கணினியின் உள்ளமைவு இதை இயக்குகிறது: Arke இன் ஃப்ளேக்கின் (github:Koimsurai/arke-packages) NixOS தொகுதியை இறக்குமதி செய்து program.arke.searchService.enable = true என அமைக்கவும்."
+  ta: "NixOS இல், உங்கள் கணினியின் உள்ளமைவு இதை இயக்குகிறது: கொப்பு இன் ஃப்ளேக்கின் (github:Koimsurai/arke-packages) NixOS தொகுதியை இறக்குமதி செய்து program.arke.searchService.enable = true என அமைக்கவும்."
 settings.service_by_config:
   en: Set in your system's configuration
   zh-TW: 由系統設定決定
@@ -5022,7 +5022,7 @@ settings.service_remove:
   it: Rimuovi
   pl: Usuń
   uk: Вилучити
-  ta: Remove
+  ta: நீக்கு
 settings.skip_build_dirs:
   en: "Skip build folders"
   zh-TW: "略過建置資料夾"
@@ -5073,7 +5073,7 @@ settings.search_network:
   it: Posizioni di rete
   pl: Lokalizacje sieci
   uk: Мережеві розташування
-  ta: நெட்ஃவஃர்க் இடங்கள்
+  ta: பிணையம் இடங்கள்
 settings.search_network_desc:
   en: "Only updated after you open a location, so idle NAS drives aren't woken up"
   zh-TW: "開啟過的位置才會在背景更新，不會喚醒閒置的 NAS"
@@ -5345,7 +5345,7 @@ settings.search_network_auto:
   it: Aggiungi automaticamente unità di rete e condivisioni aperte di recente
   pl: Dodawaj automatycznie dyski sieciowe i ostatnio otwarte udziały
   uk: Автоматично додавати мережеві диски та нещодавно відкриті спільні папки
-  ta: நெட்வொர்க் டிரைவ்களையும் சமீபத்தில் திறக்கப்பட்ட பகிர்வுகளையும் தானாகச் சேர்க்கவும்
+  ta: பிணையம் டிரைவ்களையும் சமீபத்தில் திறக்கப்பட்ட பகிர்வுகளையும் தானாகச் சேர்க்கவும்
 settings.search_network_skip:
   en: "Exclude"
   zh-TW: "排除"
@@ -5379,7 +5379,7 @@ settings.search_scope:
   it: Dischi
   pl: Dyski
   uk: Диски
-  ta: Drives
+  ta: இயக்ககங்கள்
 settings.search_exclude:
   en: "Exclude a folder"
   zh-TW: "排除資料夾"
@@ -5481,7 +5481,7 @@ settings.search_network_empty:
   it: Ancora nessuna posizione di rete
   pl: Brak lokalizacji sieciowych
   uk: Мережевих розташувань ще немає
-  ta: இதுவரை நெட்வொர்க் இருப்பிடங்கள் இல்லை
+  ta: இதுவரை பிணையம் இருப்பிடங்கள் இல்லை
 menupref.cloud_note:
   en: Only in OneDrive and other cloud folders
   zh-TW: 只在 OneDrive 等雲端資料夾裡
@@ -5516,7 +5516,7 @@ density.compact:
   it: Compatta
   pl: Kompaktowy
   uk: Компактний
-  ta: Compact
+  ta: நெருக்கமானது
 density.standard:
   en: Standard
   zh-TW: 標準
@@ -5669,7 +5669,7 @@ settings.expand_more_options:
   it: Mostra Altre opzioni nel menu stesso
   pl: Pokaż element Więcej opcji w samym menu
   uk: Показувати «Додаткові параметри» просто в меню
-  ta: மெனுவிலேயே கூடுதல் விருப்பங்களைக் காட்டு
+  ta: பட்டியல்விலேயே கூடுதல் விருப்பங்களைக் காட்டு
 settings.expand_more_options_desc:
   en: Items from Windows and other programs go under a line in the main menu, filled in as they are read
   zh-TW: Windows 與其他程式加的項目放在主選單分隔線下，讀好再補上
@@ -5686,7 +5686,7 @@ settings.expand_more_options_desc:
   it: Gli elementi di Windows e di altri programmi vanno sotto una linea nel menu principale, aggiunti man mano che vengono letti
   pl: Elementy z systemu Windows i innych programów trafiają pod linię w menu głównym i są uzupełniane w miarę odczytu
   uk: Елементи від Windows та інших програм розміщуються під лінією в головному меню й додаються в міру читання
-  ta: விண்டோஸ் மற்றும் பிற நிரல்களின் உருப்படிகள் பிரதான மெனுவில் ஒரு வரியின் கீழ் சென்று, அவை படிக்கும்போது நிரப்பப்படும்
+  ta: விண்டோஸ் மற்றும் பிற நிரல்களின் உருப்படிகள் பிரதான பட்டியலில் ஒரு வரியின் கீழ் சென்று, அவை படிக்கும்போது நிரப்பப்படும்
 settings.copy_path_style:
   en: Copy path as
   zh-TW: 複製路徑的格式
@@ -5771,7 +5771,7 @@ settings.copy_path_slash:
   it: Con / (C:/a/b)
   pl: Z / (C:/a/b)
   uk: З / (C:/a/b)
-  ta: உடன் / (C:/a/b)
+  ta: "உடன் / (C:/a/b)"
 # ─── Start menu (Settings > Startup, first-run card)
 settings.start_menu:
   en: "Show Arke in the Start menu"
@@ -5789,7 +5789,7 @@ settings.start_menu:
   it: Mostra Arke nel menu Start
   pl: Pokaż Arke w menu Start
   uk: Показувати Arke в меню «Пуск»
-  ta: தொடக்க மெனுவில் Arke ஐக் காட்டு
+  ta: தொடக்க பட்டியலில் கொப்பு ஐக் காட்டு
 # ─── Uninstall (Settings > About, arke --uninstall)
 uninstall.title:
   en: "Remove Arke from this PC"
@@ -5807,7 +5807,7 @@ uninstall.title:
   it: Rimuovi Arke da questo PC
   pl: Usuń Arke z tego komputera
   uk: Вилучити Arke з цього ПК
-  ta: இந்த கணினியிலிருந்து Arke ஐ அகற்றவும்
+  ta: இந்த கணினியிலிருந்து கொப்பு ஐ அகற்றவும்
 uninstall.desc:
   en: "Removes the program, its shortcuts and everything it saved"
   zh-TW: "移除程式、捷徑和它存下的所有資料"
@@ -5858,7 +5858,7 @@ uninstall.confirm_title:
   it: Rimuovere Arke da questo PC?
   pl: Usunąć Arke z tego komputera?
   uk: Вилучити Arke з цього ПК?
-  ta: இந்த கணினியிலிருந்து Arke ஐ அகற்றவா?
+  ta: இந்த கணினியிலிருந்து கொப்பு ஐ அகற்றவா?
 uninstall.intro:
   en: "This removes:"
   zh-TW: "會移除："
@@ -5943,7 +5943,7 @@ uninstall.closes_note:
   it: Arke si chiude ora, termina in background e poi mostra cosa è stato rimosso.
   pl: Arke zamknie się teraz, dokończy w tle, a potem pokaże, co usunięto.
   uk: Arke закриється зараз, завершить роботу у фоновому режимі й покаже, що було вилучено.
-  ta: Arke இப்போது மூடுகிறது, பின்புலத்தில் முடித்து, அகற்றப்பட்டதைக் காட்டுகிறது.
+  ta: கொப்பு இப்போது மூடுகிறது, பின்புலத்தில் முடித்து, அகற்றப்பட்டதைக் காட்டுகிறது.
 uninstall.ok:
   en: "Remove Arke"
   zh-TW: "移除 Arke"
@@ -5960,7 +5960,7 @@ uninstall.ok:
   it: Rimuovi Arke
   pl: Usuń Arke
   uk: Вилучити Arke
-  ta: அகற்று Arke
+  ta: அகற்று கொப்பு
 uninstall.start_failed:
   en: "Couldn't start the removal: %{error}"
   zh-TW: "無法開始移除：%{error}"
@@ -5994,7 +5994,7 @@ uninstall.step_quit:
   it: Chiudi Arke
   pl: Zamknięcie Arke
   uk: Закрити Arke
-  ta: மூடு Arke
+  ta: மூடு கொப்பு
 uninstall.step_service:
   en: "The search service"
   zh-TW: "搜尋服務"
@@ -6028,7 +6028,7 @@ uninstall.step_takeover:
   it: "“Apri le cartelle in Arke” (le cartelle si aprono di nuovo in Esplora file)"
   pl: "„Otwieraj foldery w Arke” (foldery znów otwierają się w Eksploratorze plików)"
   uk: "«Відкривати папки в Arke» (папки знову відкриватиме Провідник)"
-  ta: "\"Arke இல் கோப்புறைகளைத் திற\" (கோப்புறைகள் மீண்டும் கோப்பு எக்ஸ்ப்ளோரரில் திறக்கப்படுகின்றன)"
+  ta: "\"கொப்பு இல் கோப்புறைகளைத் திற\" (கோப்புறைகள் மீண்டும் கோப்பு எக்ஸ்ப்ளோரரில் திறக்கப்படுகின்றன)"
 uninstall.step_start_menu:
   en: "The Start menu shortcut"
   zh-TW: "開始功能表的捷徑"
@@ -6045,7 +6045,7 @@ uninstall.step_start_menu:
   it: Il collegamento nel menu Start
   pl: Skrót w menu Start
   uk: Ярлик у меню «Пуск»
-  ta: தொடக்க மெனு குறுக்குவழி
+  ta: தொடக்க பட்டியல் குறுக்குவழி
 uninstall.step_startup:
   en: "The shortcut that starts Arke when you sign in"
   zh-TW: "登入時啟動 Arke 的捷徑"
@@ -6062,7 +6062,7 @@ uninstall.step_startup:
   it: Il collegamento che avvia Arke all’accesso
   pl: Skrót uruchamiający Arke po zalogowaniu
   uk: Ярлик, що запускає Arke під час входу
-  ta: நீங்கள் உள்நுழையும்போது Arke தொடங்கும் குறுக்குவழி
+  ta: நீங்கள் உள்நுழையும்போது கொப்பு தொடங்கும் குறுக்குவழி
 uninstall.step_passwords:
   en: "Saved SFTP, WebDAV and FTP passwords"
   zh-TW: "記住的 SFTP、WebDAV 與 FTP 密碼"
@@ -6113,7 +6113,7 @@ uninstall.step_data:
   it: Indice di ricerca, log e aggiornamenti scaricati (%{path})
   pl: Indeks wyszukiwania, dziennik i pobrane aktualizacje (%{path})
   uk: Індекс пошуку, журнал і завантажені оновлення (%{path})
-  ta: தேடல் அட்டவணை, பதிவு மற்றும் பதிவிறக்கப்பட்ட புதுப்பிப்புகள் (%{path})
+  ta: "தேடல் அட்டவணை, பதிவு மற்றும் பதிவிறக்கப்பட்ட புதுப்பிப்புகள் (%{path})"
 uninstall.step_settings:
   en: "Settings, favorites, workspaces and trusted hosts (%{path})"
   zh-TW: "設定、最愛、工作區與信任的主機（%{path}）"
@@ -6130,7 +6130,7 @@ uninstall.step_settings:
   it: Impostazioni, preferiti, aree di lavoro e host attendibili (%{path})
   pl: Ustawienia, ulubione, obszary robocze i zaufane hosty (%{path})
   uk: Налаштування, вибране, робочі області та довірені вузли (%{path})
-  ta: அமைப்புகள், பிடித்தவை, பணியிடங்கள் மற்றும் நம்பகமான ஹோஸ்ட்கள் (%{path})
+  ta: "அமைப்புகள், பிடித்தவை, பணியிடங்கள் மற்றும் நம்பகமான ஹோஸ்ட்கள் (%{path})"
 uninstall.step_keep_settings:
   en: "Your settings stay in %{path}"
   zh-TW: "你的設定會留在 %{path}"
@@ -6147,7 +6147,7 @@ uninstall.step_keep_settings:
   it: Le tue impostazioni restano in %{path}
   pl: Twoje ustawienia pozostają w %{path}
   uk: Ваші налаштування залишаться в %{path}
-  ta: உங்கள் அமைப்புகள் %{path} இல் இருக்கும்
+  ta: "உங்கள் அமைப்புகள் %{path} இல் இருக்கும்"
 uninstall.step_keep_for_retry:
   en: "Keep %{path}: it holds what folders are handed back with"
   zh-TW: "保留 %{path}：還原資料夾關聯需要裡面的備份"
@@ -6198,7 +6198,7 @@ uninstall.step_exe:
   it: Il programma (%{path})
   pl: Program (%{path})
   uk: Програма (%{path})
-  ta: நிரல் (%{path})
+  ta: "நிரல் (%{path})"
 uninstall.step_keep_exe:
   en: "The program stays, since %{manager} installed it: remove it with %{command}"
   zh-TW: "程式本身由 %{manager} 管理，會留著：請用 %{command} 移除"
@@ -6232,7 +6232,7 @@ uninstall.step_leave_to_setup:
   it: I file del programma, il collegamento nel menu Start e la voce in Impostazioni › App vengono rimossi dal programma di disinstallazione di Arke
   pl: Pliki programu, skrót w menu Start i wpis w obszarze Ustawienia › Aplikacje usuwa dezinstalator Arke
   uk: Файли програми, ярлик у меню «Пуск» і запис у розділі Налаштування › Застосунки вилучить програма видалення Arke
-  ta: நிரல் கோப்புகள், தொடக்க மெனு குறுக்குவழி மற்றும் அமைப்புகளில் உள்ளீடு › பயன்பாடுகள் Arke இன் நிறுவல் நீக்கியுடன் செல்கின்றன
+  ta: நிரல் கோப்புகள், தொடக்க பட்டியல் குறுக்குவழி மற்றும் அமைப்புகளில் உள்ளீடு › பயன்பாடுகள் கொப்பு இன் நிறுவல் நீக்கியுடன் செல்கின்றன
 uninstall.step_keep_shared:
   en: "Another Arke stays at %{path}, so the search service, settings, saved passwords and index are kept for it"
   zh-TW: "另一份 Arke 還在（%{path}），所以搜尋服務、設定、儲存的密碼和索引都留給它"
@@ -6249,7 +6249,7 @@ uninstall.step_keep_shared:
   it: Un’altra copia di Arke resta in %{path}, quindi servizio di ricerca, impostazioni, password salvate e indice vengono mantenuti per essa
   pl: Inny Arke pozostaje w %{path}, więc usługa wyszukiwania, ustawienia, zapisane hasła i indeks są zachowane dla niego
   uk: Інша копія Arke залишається в %{path}, тому для неї збережено службу пошуку, налаштування, збережені паролі та індекс
-  ta: மற்றொரு Arke %{path} இல் தங்கியிருப்பதால், தேடல் சேவை, அமைப்புகள், சேமித்த கடவுச்சொற்கள் மற்றும் அட்டவணை ஆகியவை அதற்கென வைக்கப்படுகின்றன.
+  ta: "மற்றொரு கொப்பு %{path} இல் தங்கியிருப்பதால், தேடல் சேவை, அமைப்புகள், சேமித்த கடவுச்சொற்கள் மற்றும் அட்டவணை ஆகியவை அதற்கென வைக்கப்படுகின்றன."
 uninstall.other_running:
   en: "the Arke running now is another copy (%{path}), left open"
   zh-TW: "正在執行的是另一份 Arke（%{path}），保持開著"
@@ -6266,7 +6266,7 @@ uninstall.other_running:
   it: l’Arke in esecuzione ora è un’altra copia (%{path}), lasciata aperta
   pl: obecnie uruchomiony Arke to inna kopia (%{path}), pozostawiona otwartą
   uk: Arke, що працює зараз, — інша копія (%{path}), її залишено відкритою
-  ta: இப்போது இயங்கும் Arke மற்றொரு நகல் (%{path}), திறந்த நிலையில் உள்ளது
+  ta: "இப்போது இயங்கும் கொப்பு மற்றொரு நகல் (%{path}), திறந்த நிலையில் உள்ளது"
 uninstall.none:
   en: "nothing to remove"
   zh-TW: "沒有需要移除的"
@@ -6334,7 +6334,7 @@ uninstall.exe_later:
   it: eliminato non appena Arke si chiude
   pl: zostanie usunięty zaraz po zamknięciu Arke
   uk: буде видалено одразу після закриття Arke
-  ta: Arke மூடப்பட்டவுடன் நீக்கப்பட்டது
+  ta: கொப்பு மூடப்பட்டவுடன் நீக்கப்பட்டது
 uninstall.still_running:
   en: "Arke is still running; close it and try again"
   zh-TW: "Arke 還在執行，請關閉後再試一次"
@@ -6351,7 +6351,7 @@ uninstall.still_running:
   it: "Arke è ancora in esecuzione: chiudilo e riprova"
   pl: Arke nadal działa; zamknij go i spróbuj ponownie
   uk: Arke ще працює; закрийте його й повторіть спробу
-  ta: Arke இன்னும் இயங்குகிறது; அதை மூடிவிட்டு மீண்டும் முயற்சிக்கவும்
+  ta: கொப்பு இன்னும் இயங்குகிறது; அதை மூடிவிட்டு மீண்டும் முயற்சிக்கவும்
 uninstall.exit_code:
   en: "not removed (exit code %{code})"
   zh-TW: "沒有移除（結束代碼 %{code}）"
@@ -6368,7 +6368,7 @@ uninstall.exit_code:
   it: non rimosso (codice di uscita %{code})
   pl: nie usunięto (kod zakończenia %{code})
   uk: не вилучено (код завершення %{code})
-  ta: அகற்றப்படவில்லை (வெளியேறு குறியீடு %{code})
+  ta: "அகற்றப்படவில்லை (வெளியேறு குறியீடு %{code})"
 uninstall.settings_unreadable:
   en: "the settings file could not be read, so the setting is left as it was"
   zh-TW: "讀不到設定檔，這個設定維持原狀"
@@ -6402,7 +6402,7 @@ uninstall.refused:
   it: non eliminato, %{path} non è una cartella di Arke
   pl: nie usunięto, %{path} nie jest własnym folderem Arke
   uk: не видалено, %{path} не є власною папкою Arke
-  ta: நீக்கப்படவில்லை, %{path} என்பது Arke இன் சொந்த கோப்புறை அல்ல
+  ta: "நீக்கப்படவில்லை, %{path} என்பது கொப்பு இன் சொந்த கோப்புறை அல்ல"
 uninstall.summary_ok:
   en: "Arke was removed from this PC."
   zh-TW: "已從這台電腦移除 Arke。"
@@ -6419,7 +6419,7 @@ uninstall.summary_ok:
   it: Arke è stato rimosso da questo PC.
   pl: Arke został usunięty z tego komputera.
   uk: Arke вилучено з цього ПК.
-  ta: இந்த கணினியிலிருந்து Arke அகற்றப்பட்டது.
+  ta: இந்த கணினியிலிருந்து கொப்பு அகற்றப்பட்டது.
 uninstall.summary_failed:
   en: "Arke was removed, but some steps didn't go through:"
   zh-TW: "Arke 已移除，但有些步驟沒有完成："
@@ -6436,7 +6436,7 @@ uninstall.summary_failed:
   it: "Arke è stato rimosso, ma alcuni passaggi non sono riusciti:"
   pl: "Arke został usunięty, ale niektóre kroki się nie powiodły:"
   uk: "Arke вилучено, але деякі кроки не виконано:"
-  ta: "Arke அகற்றப்பட்டது, ஆனால் சில படிகள் செல்லவில்லை:"
+  ta: "கொப்பு அகற்றப்பட்டது, ஆனால் சில படிகள் செல்லவில்லை:"
 # ─── Report a problem: privacy
 report.mask_names:
   en: "Hide file and folder names"
@@ -6522,7 +6522,7 @@ report.email:
   it: I problemi si possono inviare anche a %{address}
   pl: Problemy można też wysyłać na adres %{address}
   uk: Про проблеми також можна надсилати на %{address}
-  ta: சிக்கல்களை %{address} என்ற முகவரிக்கும் அனுப்பலாம்
+  ta: "சிக்கல்களை %{address} என்ற முகவரிக்கும் அனுப்பலாம்"
 report.email_copied:
   en: "Address copied"
   zh-TW: "已複製地址"
@@ -6556,7 +6556,7 @@ settings.shortcuts:
   it: Scorciatoie da tastiera
   pl: Skróty klawiszowe
   uk: Комбінації клавіш
-  ta: Keyboard shortcuts
+  ta: விசைப்பலகைக் குறுக்குவழிகள்
 shortcuts.search:
   en: Search commands or keys
   zh-TW: 搜尋命令或按鍵
@@ -6709,7 +6709,7 @@ shortcuts.global_failed:
   it: "%{key} non può essere usato in ogni programma"
   pl: Nie można użyć %{key} we wszystkich programach
   uk: "%{key} не можна використовувати в кожній програмі"
-  ta: ஒவ்வொரு நிரலிலும் %{key} பயன்படுத்த முடியாது
+  ta: "ஒவ்வொரு நிரலிலும் %{key} பயன்படுத்த முடியாது"
 shortcuts.swap:
   en: Swap
   zh-TW: 互換
@@ -6965,7 +6965,7 @@ settings.group_clicking:
   it: Clic e navigazione
   pl: Klikanie i nawigacja
   uk: Клацання й навігація
-  ta: கிளிக் செய்து வழிசெலுத்துகிறது
+  ta: சொடுக்கி வழிசெலுத்துகிறது
 settings.group_view_sort:
   en: "View and sort"
   zh-TW: "檢視與排序"
@@ -7102,7 +7102,7 @@ settings.group_desktop_linux:
   it: Desktop
   pl: Pulpit
   uk: Робочий стіл
-  ta: டெஸ்க்டாப்
+  ta: திரைப்பலகம்
 settings.group_programs:
   en: "Other programs"
   zh-TW: "其他程式"
@@ -7153,7 +7153,7 @@ settings.value_none:
   pl: Brak
   vi: Không
   uk: Немає
-  ta: None
+  ta: ஏதுமில்லை
 settings.reset_row:
   en: "Reset %{name} to default"
   zh-TW: "將「%{name}」重設為預設值"
@@ -7170,7 +7170,7 @@ settings.reset_row:
   it: Ripristina “%{name}” al valore predefinito
   pl: "Przywróć domyślną wartość: „%{name}”"
   uk: Скинути «%{name}» до значення за замовчуванням
-  ta: இயல்புநிலைக்கு %{name} மீட்டமைக்கவும்
+  ta: "இயல்புநிலைக்கு %{name} மீட்டமைக்கவும்"
 settings.reset_to:
   en: "Reset to default: %{value}"
   zh-TW: "重設為預設值：%{value}"
@@ -7323,7 +7323,7 @@ settings.reset_all_message:
   it: Aspetto, esplorazione, schede e le altre impostazioni tornano ai valori predefiniti. Preferiti, menu di scelta rapida, scorciatoie da tastiera, cartelle escluse dalla ricerca e modo in cui Arke lavora con Windows (apertura delle cartelle, Win+E, menu Start, avvio all’accesso, esecuzione in background) restano invariati.
   pl: Wygląd, przeglądanie, karty i pozostałe ustawienia wrócą do wartości domyślnych. Ulubione, menu kontekstowe, skróty klawiaturowe, foldery wykluczone z wyszukiwania i sposób współpracy Arke z systemem Windows (otwieranie folderów, Win+E, menu Start, uruchamianie po zalogowaniu, działanie w tle) pozostaną bez zmian.
   uk: Зовнішній вигляд, перегляд, вкладки та інші налаштування повернуться до значень за замовчуванням. Ваше вибране, контекстне меню, комбінації клавіш, папки, виключені з пошуку, і взаємодія Arke з Windows (відкриття папок, Win+E, меню «Пуск», запуск під час входу, фонова робота) не зміняться.
-  ta: தோற்றம், உலாவல், தாவல்கள் மற்றும் பிற அமைப்புகள் அவற்றின் இயல்புநிலைக்கு செல்கின்றன. உங்களுக்குப் பிடித்தவை, சூழல் மெனு, விசைப்பலகை குறுக்குவழிகள், தேடலில் விடுபட்ட கோப்புறைகள் மற்றும் Windows உடன் Arke எவ்வாறு இயங்குகிறது (கோப்புறைகளைத் திறத்தல், Win+E, தொடக்க மெனு, உள்நுழையும்போது தொடங்கி, பின்னணியில் இயங்கும்) அப்படியே இருக்கும்.
+  ta: தோற்றம், உலாவல், தாவல்கள் மற்றும் பிற அமைப்புகள் அவற்றின் இயல்புநிலைக்கு செல்கின்றன. உங்களுக்குப் பிடித்தவை, சூழல் பட்டியல், விசைப்பலகை குறுக்குவழிகள், தேடலில் விடுபட்ட கோப்புறைகள் மற்றும் Windows உடன் கொப்பு எவ்வாறு இயங்குகிறது (கோப்புறைகளைத் திறத்தல், Win+E, தொடக்க பட்டியல், உள்நுழையும்போது தொடங்கி, பின்னணியில் இயங்கும்) அப்படியே இருக்கும்.
 settings.reset_page_one:
   en: "Reset this page (1 changed)"
   zh-TW: "重設這頁（%{count} 項已變更）"
@@ -7357,7 +7357,7 @@ settings.reset_page_other:
   it: Ripristina questa pagina (%{count} modificate)
   pl: "Resetuj tę stronę (zmienione: %{count})"
   uk: "Скинути цю сторінку (змінено: %{count})"
-  ta: இந்தப் பக்கத்தை மீட்டமைக்கவும் (%{count} மாற்றப்பட்டது)
+  ta: "இந்தப் பக்கத்தை மீட்டமைக்கவும் (%{count} மாற்றப்பட்டது)"
 settings.reset_page_title_one:
   en: "Reset 1 setting on %{page}?"
   zh-TW: "要把「%{page}」的 %{count} 項設定重設為預設值嗎？"
@@ -7459,7 +7459,7 @@ settings.reset_more_other:
   it: " e altre %{count}"
   pl: " i jeszcze: %{count}"
   uk: " і ще %{count}"
-  ta: மற்றும் %{count} மேலும்
+  ta: "மற்றும் %{count} மேலும்"
 settings.reset_confirm:
   en: "Reset"
   zh-TW: "重設"
@@ -7544,4 +7544,4 @@ settings.reset_undo:
   it: Annulla
   pl: Cofnij
   uk: Скасувати
-  ta: Undo
+  ta: செயல்தவிர்

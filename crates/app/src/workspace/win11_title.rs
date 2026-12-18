@@ -97,6 +97,7 @@ impl Workspace {
             .clone()
             .update(cx, |e, cx| e.render_title_ops(window, cx));
         let caption_w = theme::scaled_px(46.) * 3.;
+        let top_gap = (theme::h_win11_title() - theme::h_win11_tab()).max(gpui::px(0.));
         div()
             .id("title-row")
             .debug_selector(|| "title-row".to_owned())
@@ -112,7 +113,7 @@ impl Workspace {
                     .top_0()
                     .left_0()
                     .right(caption_w)
-                    .h((theme::h_win11_title() - theme::h_win11_tab()).max(theme::s_4())),
+                    .h(top_gap.max(theme::s_4())),
             )
             .on_drop(cx.listener(Self::drop_tab_at_end))
             .child(
@@ -124,6 +125,7 @@ impl Workspace {
                     groove(
                         div()
                             .h_full()
+                            .pt(top_gap)
                             .flex()
                             .flex_none()
                             .items_center()
@@ -135,7 +137,7 @@ impl Workspace {
             .when(fold.new_tab, |d| {
                 let last_active = self.active + 1 >= self.tabs.len();
                 d.child(
-                    groove(div().h_full().flex().flex_none().items_center())
+                    groove(div().h_full().pt(top_gap).flex().flex_none().items_center())
                         .when(!last_active, |d| {
                             d.child(
                                 div()

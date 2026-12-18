@@ -714,21 +714,23 @@ impl MediaKey {
     /// view) it is still asked at the icon's size ([`Self::with_icon_px`]), not the thumbnail's: it
     /// is drawn in the same box as the plain folders beside it (#1249).
     fn folder_icon(path: PathBuf, entry: &Entry) -> Option<Self> {
-        (crate::localized::may_have_name(entry.attributes) && !entry.is_cloud_placeholder())
-            .then_some(Self {
-                path,
-                modified: entry.modified,
-                size: 0,
-                kind: MediaKind::FolderIcon,
-                px: 0,
-            })
+        let eligible = crate::windows11_layout()
+            || crate::localized::may_have_name(entry.attributes);
+        (eligible && !entry.is_cloud_placeholder()).then_some(Self {
+            path,
+            modified: entry.modified,
+            size: 0,
+            kind: MediaKind::FolderIcon,
+            px: 0,
+        })
     }
 
     /// Whether the icons view shows the pictures a folder holds on its icon (#324): a plain
     /// folder, not one with a custom icon of its own ([`Self::folder_icon`]), a link (it may lead
     /// anywhere, a network share included) or an online-only cloud folder (listing it downloads).
     pub(crate) fn shows_pictures(entry: &Entry) -> bool {
-        entry.kind == arke_core::EntryKind::Dir
+        !crate::windows11_layout()
+            && entry.kind == arke_core::EntryKind::Dir
             && !entry.is_cloud_placeholder()
             && !crate::localized::may_have_name(entry.attributes)
     }
@@ -1034,6 +1036,9 @@ fn folder_look(
     dir: &Path,
     px: u32,
 ) -> Option<FolderLook> {
+    if crate::windows11_layout() {
+        return shell.file_icon(dir, icon_request_px(px)).map(FolderLook::Icon);
+    }
     if !fs
         .stat(dir)
         .is_ok_and(|e| crate::localized::may_have_name(e.attributes))

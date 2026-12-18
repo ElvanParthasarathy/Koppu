@@ -142,7 +142,7 @@ ctx.view_details:
   it: Dettagli
   pl: Szczegóły
   uk: Подробиці
-  ta: Details
+  ta: விவரங்கள்
 ctx.view_icons:
   en: Large icons
   zh-TW: 大圖示
@@ -227,7 +227,7 @@ ctx.view_icons_custom:
   it: Icone, %{px} px
   pl: Ikony, %{px} px
   uk: Значки, %{px} px
-  ta: சின்னங்கள், %{px} px
+  ta: "சின்னங்கள், %{px} px"
 ctx.split_on:
   en: "Split into two panes"
   zh-TW: "分割成兩個窗格"
@@ -278,7 +278,7 @@ menu.set_background:
   it: Imposta come sfondo di Arke
   pl: Ustaw jako tło Arke
   uk: Зробити фоном Arke
-  ta: Arke பின்புலமாக அமைக்கவும்
+  ta: கொப்பு பின்புலமாக அமைக்கவும்
 menu.import_settings:
   en: Import as Arke settings
   zh-TW: 匯入 Arke 設定
@@ -295,7 +295,7 @@ menu.import_settings:
   it: Importa come impostazioni di Arke
   pl: Importuj jako ustawienia Arke
   uk: Імпортувати як налаштування Arke
-  ta: Arke அமைப்புகளாக இறக்குமதி செய்யவும்
+  ta: கொப்பு அமைப்புகளாக இறக்குமதி செய்யவும்
 openwith.title:
   en: Open with
   zh-TW: 「以…開啟」的程式
@@ -312,7 +312,7 @@ openwith.title:
   it: Apri con
   pl: Otwórz za pomocą
   uk: Відкрити за допомогою
-  ta: Open with
+  ta: இதன் வழியே திற
 openwith.placeholder:
   en: Path to a program (.exe) to add
   zh-TW: "要加入的程式路徑（.exe）"
@@ -397,7 +397,7 @@ openwith.remove:
   it: Rimuovi
   pl: Usuń
   uk: Вилучити
-  ta: Remove
+  ta: நீக்கு
 menu.open_terminal:
   en: "Open in Terminal"
   zh-TW: "在終端機開啟"
@@ -448,7 +448,7 @@ menu.fit_columns:
   it: Adatta tutte le colonne
   pl: Dopasuj rozmiar wszystkich kolumn
   uk: Стовпці по розміру вмісту
-  ta: Size all columns to fit
+  ta: அனைத்து நெடுவரிசைகளையும் பொருத்து
 menu.reset_column_order:
   en: Reset column order
   zh-TW: 重設欄位順序
@@ -483,7 +483,7 @@ menu.group_by:
   it: Raggruppa per
   pl: Grupuj według
   uk: Групувати за
-  ta: Group by
+  ta: குழுவாக்கு
 menu.group_none:
   en: None
   zh-TW: 不分組
@@ -500,7 +500,7 @@ menu.group_none:
   pl: Brak
   vi: Không
   uk: Без групування
-  ta: None
+  ta: ஏதுமில்லை
 menu.group_same_as_sort:
   en: Same as sort
   zh-TW: 跟排序相同
@@ -586,7 +586,7 @@ menu.new:
   it: Nuovo
   pl: Nowy
   uk: Створити
-  ta: புது
+  ta: புதியது
 menu.new_folder:
   en: New folder
   zh-TW: 新增資料夾
@@ -739,7 +739,7 @@ menu.view_details:
   it: Dettagli
   pl: Szczegóły
   uk: Подробиці
-  ta: Details
+  ta: விவரங்கள்
 menu.view_icons:
   en: Large icons
   zh-TW: 大圖示
@@ -1011,7 +1011,7 @@ menu.ctrl_click:
   it: Ctrl+clic
   pl: Ctrl+kliknięcie
   uk: Ctrl+клацання
-  ta: Ctrl+click
+  ta: Ctrl+சொடுக்கு
 menu.extract_to:
   en: "Extract to “%{name}\\”"
   zh-TW: 解壓縮到「%{name}\」
@@ -1096,7 +1096,7 @@ menu.copy:
   it: Copia
   pl: Kopiuj
   uk: Копіювати
-  ta: Copy
+  ta: படியெடு
 menu.rename:
   en: Rename
   zh-TW: 重新命名
@@ -1113,7 +1113,7 @@ menu.rename:
   it: Rinomina
   pl: Zmień nazwę
   uk: Перейменувати
-  ta: Rename
+  ta: பெயர் மாற்று
 menu.delete:
   en: Delete
   zh-TW: 刪除
@@ -1147,7 +1147,7 @@ menu.select_all:
   it: Seleziona tutti
   pl: Zaznacz wszystko
   uk: Вибрати все
-  ta: Select all
+  ta: அனைத்தையும் தேர்ந்தெடு
 menu.move_to_new_folder:
   en: Move to new folder
   zh-TW: 移到新資料夾
@@ -1268,7 +1268,7 @@ menu.open_with_menu:
   it: Apri con
   pl: Otwórz za pomocą
   uk: Відкрити за допомогою
-  ta: Open with
+  ta: இதன் வழியே திற
 menu.choose_another_app:
   en: Choose another app
   zh-TW: 選擇其他應用程式
@@ -1285,7 +1285,7 @@ menu.choose_another_app:
   it: "Scegli un'altra applicazione"
   pl: Wybierz inną aplikację
   uk: Виберіть інший застосунок
-  ta: Choose another app
+  ta: வேறு செயலியைத் தேர்ந்தெடு
 menu.open_file_location:
   en: Open file location
   zh-TW: 開啟檔案位置
@@ -1404,7 +1404,7 @@ menu.pin_hint:
   it: Fai clic sul segno di fissaggio di un comando per tenerlo nel menu
   pl: Kliknij pinezkę polecenia, aby zachować je w menu
   uk: Натисніть значок закріплення біля команди, щоб залишити її в меню
-  ta: மெனுவில் வைத்திருக்க கட்டளையின் பின்னைக் கிளிக் செய்யவும்
+  ta: பட்டியலில் வைத்திருக்க கட்டளையின் பொருத்தியைச் சொடுக்கவும்
 menu.pin_tip:
   en: Pin a command to keep it at the top, ready without waiting
   zh-TW: 按圖釘，這個指令會排到最上面，而且不用等讀取
@@ -1472,7 +1472,7 @@ menu.pin_command:
   it: Fissa al menu principale
   pl: Przypnij do menu głównego
   uk: Закріпити в головному меню
-  ta: முதன்மை மெனுவில் பின் செய்யவும்
+  ta: முதன்மை பட்டியலில் பின் செய்யவும்
 menu.unpin_command:
   en: Unpin from the main menu
   zh-TW: 從主選單取消釘選
@@ -1489,7 +1489,7 @@ menu.unpin_command:
   it: Rimuovi dal menu principale
   pl: Odepnij od menu głównego
   uk: Відкріпити від головного меню
-  ta: முதன்மை மெனுவிலிருந்து அன்பின் செய்யவும்
+  ta: முதன்மை பட்டியலிலிருந்து பொருத்தலை நீக்கவும்
 menu.host_start_failed:
   en: "Couldn't load the Windows menu: %{error}"
   zh-TW: "無法載入 Windows 選單：%{error}"
@@ -1506,7 +1506,7 @@ menu.host_start_failed:
   it: "Impossibile caricare il menu di Windows: %{error}"
   pl: "Nie można wczytać menu systemu Windows: %{error}"
   uk: "Не вдалося завантажити меню Windows: %{error}"
-  ta: "விண்டோஸ் மெனுவை ஏற்ற முடியவில்லை: %{error}"
+  ta: "விண்டோஸ் பட்டியலை ஏற்ற முடியவில்லை: %{error}"
 jumplist.recent:
   en: Recent
   zh-TW: 最近
@@ -1523,7 +1523,7 @@ jumplist.recent:
   it: Recenti
   pl: Ostatnio używane
   uk: Недавні
-  ta: Recent
+  ta: அண்மையவை
 tray.open:
   en: New window
   zh-TW: 開新視窗
@@ -1557,7 +1557,7 @@ tray.takeover:
   it: Apri le cartelle in Arke
   pl: Otwieraj foldery w Arke
   uk: Відкривати папки в Arke
-  ta: கோப்புறைகளை Arke இல் திற
+  ta: கோப்புறைகளை கொப்பு இல் திற
 tray.quit:
   en: Quit Arke
   zh-TW: 結束 Arke
@@ -1574,7 +1574,7 @@ tray.quit:
   it: Esci da Arke
   pl: Zakończ Arke
   uk: Вийти з Arke
-  ta: வெளியேறு Arke
+  ta: வெளியேறு கொப்பு
 tray.update:
   en: "Update to Arke %{version}"
   zh-TW: "更新到 Arke %{version}"
@@ -1591,7 +1591,7 @@ tray.update:
   it: Aggiorna ad Arke %{version}
   pl: Zaktualizuj do Arke %{version}
   uk: Оновити до Arke %{version}
-  ta: Arke %{version} க்கு புதுப்பிக்கவும்
+  ta: "கொப்பு %{version} க்கு புதுப்பிக்கவும்"
 menu.host_blocked:
   en: "The Windows menu was blocked (usually by antivirus)"
   zh-TW: "Windows 選單遭到封鎖（通常是防毒軟體）"
@@ -1608,7 +1608,7 @@ menu.host_blocked:
   it: Il menu di Windows è stato bloccato (di solito da un antivirus)
   pl: Menu systemu Windows zostało zablokowane (zwykle przez program antywirusowy)
   uk: Меню Windows заблоковано (зазвичай антивірусом)
-  ta: விண்டோஸ் மெனு தடுக்கப்பட்டது (பொதுவாக வைரஸ் தடுப்பு மூலம்)
+  ta: விண்டோஸ் பட்டியல் தடுக்கப்பட்டது (பொதுவாக வைரஸ் தடுப்பு மூலம்)
 menu.host_gone:
   en: "The Windows menu closed; try again"
   zh-TW: "Windows 選單已關閉，請再試一次"
@@ -1625,7 +1625,7 @@ menu.host_gone:
   it: "Il menu di Windows si è chiuso: riprova"
   pl: Menu systemu Windows zostało zamknięte; spróbuj ponownie
   uk: Меню Windows закрилося; спробуйте ще раз
-  ta: விண்டோஸ் மெனு மூடப்பட்டது; மீண்டும் முயற்சிக்கவும்
+  ta: விண்டோஸ் பட்டியல் மூடப்பட்டது; மீண்டும் முயற்சிக்கவும்
 menu.host_timeout:
   en: "The Windows menu took too long"
   zh-TW: "Windows 選單回應逾時"
@@ -1642,7 +1642,7 @@ menu.host_timeout:
   it: Il menu di Windows ha impiegato troppo tempo
   pl: Menu systemu Windows odpowiadało zbyt długo
   uk: Меню Windows відповідає надто довго
-  ta: விண்டோஸ் மெனு அதிக நேரம் எடுத்தது
+  ta: விண்டோஸ் பட்டியல் அதிக நேரம் எடுத்தது
 menu.load_failed:
   en: "Couldn't read: %{error}"
   zh-TW: 讀取失敗：%{error}
@@ -1676,7 +1676,7 @@ menu.thread_start_failed:
   it: Impossibile caricare il menu di Windows
   pl: Nie można wczytać menu systemu Windows
   uk: Не вдалося завантажити меню Windows
-  ta: விண்டோஸ் மெனுவை ஏற்ற முடியவில்லை
+  ta: விண்டோஸ் பட்டியலை ஏற்ற முடியவில்லை
 menu.thread_gone:
   en: "The Windows menu closed"
   zh-TW: "Windows 選單已關閉"
@@ -1693,7 +1693,7 @@ menu.thread_gone:
   it: Il menu di Windows si è chiuso
   pl: Menu systemu Windows zostało zamknięte
   uk: Меню Windows закрилося
-  ta: விண்டோஸ் மெனு மூடப்பட்டது
+  ta: விண்டோஸ் பட்டியல் மூடப்பட்டது
 menu.thread_no_reply:
   en: "The Windows menu isn't responding"
   zh-TW: "Windows 選單沒有回應"
@@ -1710,7 +1710,7 @@ menu.thread_no_reply:
   it: Il menu di Windows non risponde
   pl: Menu systemu Windows nie odpowiada
   uk: Меню Windows не відповідає
-  ta: விண்டோஸ் மெனு பதிலளிக்கவில்லை
+  ta: விண்டோஸ் பட்டியல் பதிலளிக்கவில்லை
 menu.expired:
   en: This menu has expired; open it again
   zh-TW: 這個選單已經失效，請重新開啟
@@ -1727,7 +1727,7 @@ menu.expired:
   it: "Questo menu è scaduto: aprilo di nuovo"
   pl: To menu wygasło; otwórz je ponownie
   uk: Це меню втратило чинність; відкрийте його знову
-  ta: இந்த மெனு காலாவதியானது; மீண்டும் திறக்க
+  ta: இந்த பட்டியல் காலாவதியானது; மீண்டும் திறக்க
 menu.loading:
   en: Loading…
   zh-TW: 載入中…
@@ -1863,7 +1863,7 @@ menu.undo:
   it: Annulla
   pl: Cofnij
   uk: Скасувати
-  ta: Undo
+  ta: செயல்தவிர்
 menu.undo_op:
   en: "Undo %{op}"
   zh-TW: "復原「%{op}」"
@@ -1880,7 +1880,7 @@ menu.undo_op:
   it: Annulla %{op}
   pl: Cofnij „%{op}”
   uk: Скасувати «%{op}»
-  ta: செயல்தவிர் %{op}
+  ta: "செயல்தவிர் %{op}"
 menu.open_new_window:
   en: Open in new window
   zh-TW: 在新視窗開啟
@@ -2307,7 +2307,7 @@ ctx.preview:
   it: Riquadro di anteprima (%{shortcut} per l’anteprima rapida)
   pl: "Okienko podglądu (%{shortcut}: szybki podgląd)"
   uk: Область перегляду (%{shortcut} — швидкий перегляд)
-  ta: முன்னோட்டப் பலகம் (விரைவுப் பார்வை %{shortcut})
+  ta: "முன்னோட்டப் பலகம் (விரைவுப் பார்வை %{shortcut})"
 # ─── Photo wall (#289)
 ctx.view_photos:
   en: "Photos"
@@ -2361,7 +2361,7 @@ ctx.view_columns:
   it: Colonne
   pl: Kolumny
   uk: Стовпці
-  ta: Columns
+  ta: நெடுவரிசைகள்
 menu.redo_op:
   en: "Redo %{op}"
   zh-TW: "重做「%{op}」"
@@ -2378,7 +2378,7 @@ menu.redo_op:
   it: Ripeti %{op}
   pl: Ponów „%{op}”
   uk: Повторити «%{op}»
-  ta: மீண்டும் செய் %{op}
+  ta: "மீண்டும் செய் %{op}"
 # ─── Shelf
 menu.add_to_shelf:
   en: Add to shelf
@@ -2396,7 +2396,7 @@ menu.add_to_shelf:
   it: Aggiungi allo scaffale
   pl: Dodaj do półki
   uk: Додати на полицю
-  ta: Add to shelf
+  ta: அடுக்கில் சேர்
 # ─── Access keys of Arke's own context menus: the letter only, in every language. The key is the
 # first such letter in the matching menu.* label (the key names are in the access_tests of
 # explorer/menu/access.rs); Chinese and Japanese write it after the text, as "(C)". "-" is no key.

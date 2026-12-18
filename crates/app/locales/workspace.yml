@@ -22,7 +22,7 @@ sidebar.this_pc:
   it: Questo PC
   pl: Ten komputer
   uk: Цей ПК
-  ta: இந்த PC
+  ta: இந்தக் கணினி
 sidebar.collapse:
   en: Collapse sidebar
   zh-TW: 收合側邊欄
@@ -141,7 +141,7 @@ sidebar.tile_tooltip:
   it: "%{path} (il clic con il pulsante centrale apre una nuova scheda)"
   pl: "%{path} (kliknięcie środkowym przyciskiem otwiera nową kartę)"
   uk: "%{path} (клацання середньою кнопкою відкриває нову вкладку)"
-  ta: "%{path} (நடு கிளிக் புதிய தாவலைத் திறக்கும்)"
+  ta: "%{path} (நடுச் சொடுக்கு புதிய தாவலைத் திறக்கும்)"
 sidebar.search_network:
   en: "Include in PC search"
   zh-TW: "加入整台電腦搜尋"
@@ -158,7 +158,7 @@ sidebar.search_network:
   it: Includi nella ricerca nel PC
   pl: Uwzględnij w wyszukiwaniu na komputerze
   uk: Включити до пошуку на цьому ПК
-  ta: PC தேடலில் சேர்
+  ta: கணினித் தேடலில் சேர்
 sidebar.unsearch_network:
   en: "Exclude from PC search"
   zh-TW: "從整台電腦搜尋排除"
@@ -175,7 +175,7 @@ sidebar.unsearch_network:
   it: Escludi dalla ricerca nel PC
   pl: Wyklucz z wyszukiwania na komputerze
   uk: Виключити з пошуку на цьому ПК
-  ta: PC தேடலில் இருந்து நீக்கு
+  ta: கணினித் தேடலில் இருந்து நீக்கு
 sidebar.add_location:
   en: Add network location…
   zh-TW: 新增網路位置…
@@ -278,7 +278,7 @@ palette.recent:
   it: Recenti
   pl: Ostatnio używane
   uk: Недавні
-  ta: Recent
+  ta: அண்மையவை
 palette.place:
   en: Place
   zh-TW: 常用位置
@@ -451,7 +451,7 @@ sidebar.pinned_hint:
   it: Fai clic con il pulsante destro su una cartella › Aggiungi ai preferiti
   pl: Kliknij folder prawym przyciskiem › Dodaj do ulubionych
   uk: Клацніть папку правою кнопкою › Додати до вибраного
-  ta: ஒரு கோப்புறையில் வலது கிளிக் செய்யவும் › பிடித்தவைகளில் சேர்
+  ta: ஒரு கோப்புறையில் வலது சொடுக்கவும் › பிடித்தவைகளில் சேர்
 sidebar.open_in_new_tab:
   en: Open in new tab
   zh-TW: 在新分頁開啟
@@ -587,7 +587,7 @@ sidebar.duplicate_tab:
   it: Duplica scheda
   pl: Duplikuj kartę
   uk: Дублювати вкладку
-  ta: Duplicate tab
+  ta: தாவலைப் படியெடு
 sidebar.close_other_tabs:
   en: Close other tabs
   zh-TW: 關閉其他分頁
@@ -706,7 +706,7 @@ sidebar.eject:
   it: Espelli
   pl: Wysuń
   uk: Витягнути
-  ta: Eject
+  ta: வெளியேற்று
 home.title:
   en: Home
   zh-TW: 首頁
@@ -757,7 +757,7 @@ home.recent:
   it: File recenti
   pl: Ostatnie pliki
   uk: Нещодавні файли
-  ta: Recent files
+  ta: அண்மைய கோப்புகள்
 home.drives:
   en: Drives
   zh-TW: 磁碟
@@ -774,7 +774,7 @@ home.drives:
   it: Dischi
   pl: Dyski
   uk: Диски
-  ta: Drives
+  ta: இயக்ககங்கள்
 home.network:
   en: Network locations
   zh-TW: 網路位置
@@ -791,7 +791,7 @@ home.network:
   it: Posizioni di rete
   pl: Lokalizacje sieci
   uk: Мережеві розташування
-  ta: நெட்ஃவஃர்க் இடங்கள்
+  ta: பிணைய இடங்கள்
 home.just_now:
   en: Just now
   zh-TW: 剛剛
@@ -893,7 +893,7 @@ home.yesterday:
   it: Ieri
   pl: Wczoraj
   uk: Учора
-  ta: Yesterday
+  ta: நேற்று
 home.days_ago_one:
   en: "%{count} day ago"
   zh-TW: "%{count} 天前"
@@ -1012,7 +1012,7 @@ home.space:
   it: "%{free} liberi su %{total}"
   pl: "Wolne: %{free} z %{total}"
   uk: Вільно %{free} із %{total}
-  ta: மொத்தம் %{total} இல் %{free} காலி
+  ta: "%{total} இல் %{free} காலி"
 sidebar.close_tab:
   en: Close tab
   zh-TW: 關閉分頁
@@ -1029,7 +1029,7 @@ sidebar.close_tab:
   it: Chiudi scheda
   pl: Zamknij kartę
   uk: Закрити вкладку
-  ta: Close tab
+  ta: தாவலை மூடு
 sidebar.scroll_tabs_left:
   en: Scroll tabs left
   zh-TW: 向左捲動分頁
@@ -1200,7 +1200,7 @@ sidebar.map_drive:
   it: Connetti unità di rete…
   pl: Mapuj dysk sieciowy…
   uk: Підключити мережевий диск…
-  ta: மேப் நெட்வொர்க் டிரைவ்...
+  ta: மேப் பிணையம் டிரைவ்...
 sidebar.disconnect_drive:
   en: Disconnect network drive
   zh-TW: "中斷網路磁碟機連線"
@@ -1217,7 +1217,7 @@ sidebar.disconnect_drive:
   it: Disconnetti unità di rete
   pl: Odłącz dysk sieciowy
   uk: Відключити мережевий диск
-  ta: நெட்வொர்க் டிரைவைத் துண்டிக்கவும்
+  ta: பிணையம் டிரைவைத் துண்டிக்கவும்
 sidebar.require_secure:
   en: "Require a secure connection"
   zh-TW: "改回只用加密連線"
@@ -1319,7 +1319,7 @@ sidebar.tab_pinned:
   it: Fissato
   pl: Przypięte
   uk: Закріплені
-  ta: Pinned
+  ta: பொருத்தப்பட்டது
 sidebar.add_favorite:
   en: Add to favorites
   zh-TW: 加入最愛
@@ -1576,7 +1576,7 @@ workspaces.rename:
   it: Rinomina
   pl: Zmień nazwę
   uk: Перейменувати
-  ta: Rename
+  ta: பெயர் மாற்று
 workspaces.delete:
   en: Delete
   zh-TW: 刪除
@@ -1610,7 +1610,7 @@ workspaces.deleted:
   it: Area di lavoro “%{name}” eliminata
   pl: Usunięto obszar roboczy „%{name}”
   uk: Видалено робочу область «%{name}»
-  ta: நீக்கப்பட்ட பணியிடம் “%{name}”
+  ta: "நீக்கப்பட்ட பணியிடம் “%{name}”"
 workspaces.name_empty:
   en: Type a name
   zh-TW: 請輸入名稱
@@ -1695,7 +1695,7 @@ workspaces.tabs_split_one:
   it: 1 scheda, %{panes} riquadri
   pl: "1 karta, okienka: %{panes}"
   uk: "1 вкладка, панелі: %{panes}"
-  ta: 1 தாவல், %{panes} பேன்கள்
+  ta: "1 தாவல், %{panes} பேன்கள்"
 workspaces.tabs_split_other:
   en: "%{count} tabs, %{panes} panes"
   zh-TW: "%{count} 個分頁，%{panes} 個窗格"
@@ -1834,7 +1834,7 @@ a11y.address:
   it: Indirizzo
   pl: Adres
   uk: Адреса
-  ta: Address
+  ta: முகவரி
 a11y.toolbar:
   en: Command bar
   zh-TW: 命令列
@@ -1868,7 +1868,7 @@ a11y.context_menu:
   it: Menu di scelta rapida
   pl: Menu kontekstowe
   uk: Контекстне меню
-  ta: சூழல் மெனு
+  ta: சூழல் பட்டியல்
 a11y.results:
   en: Results
   zh-TW: 結果
@@ -1987,7 +1987,7 @@ a11y.clear_filter:
   it: Cancella
   pl: Wyczyść
   uk: Очистити
-  ta: Clear
+  ta: துடை
 a11y.select_item:
   en: Select
   zh-TW: 選取
@@ -2004,7 +2004,7 @@ a11y.select_item:
   it: Seleziona
   pl: Wybierz
   uk: Виділити
-  ta: "Select'u"
+  ta: தேர்ந்தெடு
 # ─── Command palette (Ctrl+Shift+P) and Settings > Keyboard shortcuts
 palette.hint_run:
   en: Run
@@ -2022,7 +2022,7 @@ palette.hint_run:
   it: Esegui
   pl: Uruchom
   uk: Запустити
-  ta: Run
+  ta: இயக்கு
 cmd.command_palette:
   en: Show all commands
   zh-TW: 顯示所有命令
@@ -2090,7 +2090,7 @@ cmd.duplicate_tab:
   it: Duplica scheda
   pl: Duplikuj kartę
   uk: Дублювати вкладку
-  ta: Duplicate tab
+  ta: தாவலைப் படியெடு
 cmd.open_terminal:
   en: Open in Terminal
   zh-TW: 在終端機開啟
@@ -2141,7 +2141,7 @@ cmd.close_tab:
   it: Chiudi scheda
   pl: Zamknij kartę
   uk: Закрити вкладку
-  ta: Close tab
+  ta: தாவலை மூடு
 cmd.reopen_closed_tab:
   en: Reopen closed tab
   zh-TW: 重新開啟已關閉的分頁
@@ -2175,7 +2175,7 @@ cmd.next_tab:
   it: Scheda successiva
   pl: Następna zakładka
   uk: Наступна вкладка
-  ta: Next tab
+  ta: அடுத்த தாவல்
 cmd.prev_tab:
   en: Previous tab
   zh-TW: 上一個分頁
@@ -2192,7 +2192,7 @@ cmd.prev_tab:
   it: Scheda precedente
   pl: Poprzednia karta
   uk: Попередня вкладка
-  ta: Previous tab
+  ta: முந்தைய தாவல்
 cmd.toggle_sync_browsing:
   en: Synchronized browsing
   zh-TW: 同步瀏覽
@@ -2311,7 +2311,7 @@ cmd.open_settings:
   it: Impostazioni
   pl: Ustawienia
   uk: Налаштування
-  ta: அமய்ப்புங்க
+  ta: அமைப்புகள்
 cmd.open_setup_guide:
   en: Welcome page
   zh-TW: 歡迎頁
@@ -2498,7 +2498,7 @@ cmd.global_search:
   it: Porta Arke in primo piano e cerca in Questo PC
   pl: Przywołaj Arke i szukaj na tym komputerze
   uk: Показати Arke й шукати на цьому ПК
-  ta: Arke முன்னோக்கி கொண்டு வந்து இந்த கணினியில் தேடவும்
+  ta: கொப்பு முன்னோக்கி கொண்டு வந்து இந்த கணினியில் தேடவும்
 cmd.refresh:
   en: Refresh
   zh-TW: 重新整理
@@ -2651,7 +2651,7 @@ cmd.add_to_shelf:
   it: Aggiungi allo scaffale
   pl: Dodaj do półki
   uk: Додати на полицю
-  ta: Add to shelf
+  ta: அடுக்கில் சேர்
 cmd.copy:
   en: Copy
   zh-TW: 複製
@@ -2668,7 +2668,7 @@ cmd.copy:
   it: Copia
   pl: Kopiuj
   uk: Копіювати
-  ta: Copy
+  ta: படியெடு
 cmd.cut:
   en: Cut
   zh-TW: 剪下
@@ -2753,7 +2753,7 @@ cmd.rename:
   it: Rinomina
   pl: Zmień nazwę
   uk: Перейменувати
-  ta: Rename
+  ta: பெயர் மாற்று
 cmd.new_folder:
   en: New folder
   zh-TW: 新增資料夾
@@ -2787,7 +2787,7 @@ cmd.undo:
   it: Annulla
   pl: Cofnij
   uk: Скасувати
-  ta: Undo
+  ta: செயல்தவிர்
 cmd.redo:
   en: Redo
   zh-TW: 重做
@@ -2804,7 +2804,7 @@ cmd.redo:
   it: Ripeti
   pl: Przywróć
   uk: Повторити
-  ta: Redo
+  ta: மீளச்செய்
 cmd.view_details:
   en: Details view
   zh-TW: 詳細資料檢視
@@ -2821,7 +2821,7 @@ cmd.view_details:
   it: Visualizzazione Dettagli
   pl: Widok szczegółów
   uk: Докладне подання
-  ta: Details view
+  ta: விவரப் பார்வை
 cmd.view_icons_extra_large:
   en: Extra large icons view
   zh-TW: 超大圖示檢視
@@ -2838,7 +2838,7 @@ cmd.view_icons_extra_large:
   it: Visualizzazione Icone molto grandi
   pl: Widok bardzo dużych ikon
   uk: Подання «Дуже великі значки»
-  ta: கூடுதல் பெரிய ஐகான்கள் பார்வை
+  ta: கூடுதல் பெரிய சின்னங்கள் பார்வை
 cmd.view_icons:
   en: Large icons view
   zh-TW: 大圖示檢視
@@ -2855,7 +2855,7 @@ cmd.view_icons:
   it: Visualizzazione Icone grandi
   pl: Widok dużych ikon
   uk: Подання «Великі значки»
-  ta: பெரிய ஐகான்கள் பார்வை
+  ta: பெரிய சின்னங்கள் பார்வை
 cmd.view_icons_medium:
   en: Medium icons view
   zh-TW: 中圖示檢視
@@ -2872,7 +2872,7 @@ cmd.view_icons_medium:
   it: Visualizzazione Icone medie
   pl: Widok średnich ikon
   uk: Подання «Середні значки»
-  ta: நடுத்தர ஐகான்களின் பார்வை
+  ta: நடுத்தர சின்னங்களின் பார்வை
 cmd.view_icons_small:
   en: Small icons view
   zh-TW: 小圖示檢視
@@ -2889,7 +2889,7 @@ cmd.view_icons_small:
   it: Visualizzazione Icone piccole
   pl: Widok małych ikon
   uk: Подання «Дрібні значки»
-  ta: சிறிய ஐகான்கள் பார்வை
+  ta: சிறிய சின்னங்கள் பார்வை
 cmd.view_list:
   en: "List view"
   zh-TW: "清單檢視"
@@ -2991,7 +2991,7 @@ cmd.select_all:
   it: Seleziona tutti
   pl: Zaznacz wszystko
   uk: Вибрати все
-  ta: Select all
+  ta: அனைத்தையும் தேர்ந்தெடு
 cmd.fit_columns:
   en: Size all columns to fit
   zh-TW: 調整所有欄位寬度以符合內容
@@ -3008,7 +3008,7 @@ cmd.fit_columns:
   it: Adatta tutte le colonne
   pl: Dopasuj rozmiar wszystkich kolumn
   uk: Стовпці по розміру вмісту
-  ta: Size all columns to fit
+  ta: அனைத்து நெடுவரிசைகளையும் பொருத்து
 cmd.invert_selection:
   en: Invert selection
   zh-TW: 反向選取
@@ -3025,7 +3025,7 @@ cmd.invert_selection:
   it: Inverti selezione
   pl: Odwróć zaznaczenie
   uk: Інвертувати виділення
-  ta: Invert selection
+  ta: தேர்வைத் தலைகீழாக்கு
 cmd.open_in_split:
   en: Open folder in split pane
   zh-TW: 在分割窗格開啟資料夾
@@ -3537,7 +3537,7 @@ layout.hidden_tag:
   it: "Nascosto: fai clic per mostrare"
   pl: Ukryte, kliknij, aby pokazać
   uk: Приховано, клацніть, щоб показати
-  ta: மறைக்கப்பட்டுள்ளது, காட்ட கிளிக் செய்யவும்
+  ta: மறைக்கப்பட்டுள்ளது, காட்ட சொடுக்கவும்
 layout.path_box:
   en: "Path"
   zh-TW: "地址欄"
@@ -3945,7 +3945,7 @@ layout.hide_item:
   it: Nascondi “%{name}”
   pl: Ukryj „%{name}”
   uk: Сховати «%{name}»
-  ta: மறை “%{name}”
+  ta: "மறை “%{name}”"
 layout.show_hidden:
   en: "Show hidden items"
   zh-TW: "顯示隱藏的項目"

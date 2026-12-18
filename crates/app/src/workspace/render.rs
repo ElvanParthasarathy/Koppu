@@ -417,6 +417,16 @@ impl Workspace {
                 self.over_covered_pane(page, cx),
             );
         }
+        if let Some(page) = self.render_this_pc_page(window, cx) {
+            return (
+                Some(crate::explorer::Win11Page::Page {
+                    label: rust_i18n::t!("sidebar.this_pc").into_owned(),
+                    icon: crate::assets::Icon::Drive,
+                    search: None,
+                }),
+                self.over_covered_pane(page, cx),
+            );
+        }
         if let Some(page) = self.render_welcome_page(window, cx) {
             return (
                 Some(crate::explorer::Win11Page::Page {

@@ -89,7 +89,7 @@ drive.floppy:
   it: Disco Floppy
   pl: Stacja dyskietek
   uk: Дисковод гнучких дисків
-  ta: Floppy Disk Drive
+  ta: நெகிழ் வட்டு இயக்ககம்
 drive.cdrom:
   en: CD Drive
   zh-TW: 光碟機
@@ -293,7 +293,7 @@ confirm.ext_ok:
   it: Rinomina
   pl: Zmień nazwę
   uk: Перейменувати
-  ta: Rename
+  ta: பெயர் மாற்று
 error.terminal_failed:
   en: "Couldn't open a terminal: %{error}"
   zh-TW: "無法開啟終端機：%{error}"
@@ -328,7 +328,7 @@ toast.extracting:
   it: Estrazione di “%{name}”
   pl: Wypakowywanie „%{name}”
   uk: Видобування «%{name}»
-  ta: பிரித்தெடுக்கிறது “%{name}”
+  ta: "பிரித்தெடுக்கிறது “%{name}”"
 toast.cancel:
   en: Cancel
   zh-TW: 取消
@@ -464,7 +464,7 @@ toast.undo:
   it: Annulla
   pl: Cofnij
   uk: Скасувати
-  ta: Undo
+  ta: செயல்தவிர்
 error.link_no_target:
   en: "Couldn't read where this link points: %{error}"
   zh-TW: "無法讀取這個連結指向的位置：%{error}"
@@ -584,7 +584,7 @@ archive_password.ok:
   it: Estrai
   pl: Wypakuj
   uk: Видобути
-  ta: Extract
+  ta: பிரித்தெடு
 archive_password.wrong:
   en: The password is incorrect. Try again.
   zh-TW: 密碼不正確，請再試一次。
@@ -601,7 +601,7 @@ archive_password.wrong:
   it: La password non è corretta. Riprova.
   pl: Nieprawidłowe hasło. Spróbuj ponownie.
   uk: Неправильний пароль. Спробуйте ще раз.
-  ta: The password is incorrect. Try again.
+  ta: கடவுச்சொல் தவறு. மீண்டும் முயல்க.
 archive.opened_copy:
   en: This is a copy. Changes to it aren't saved in the archive.
   zh-TW: 開啟的是副本，對它的變更不會存回壓縮檔。
@@ -687,7 +687,7 @@ fail.app_pid:
   it: "%{app} (PID %{pid})"
   pl: "%{app} (PID %{pid})"
   uk: "%{app} (PID %{pid})"
-  ta: "%{app} (PID %{pid})"
+  ta: "%{app} (செயல் %{pid})"
 fail.more_apps:
   en: " and %{count} more"
   zh-TW: " 等 %{count} 個程式"
@@ -704,7 +704,7 @@ fail.more_apps:
   it: " e altri %{count}"
   pl: " i inne: %{count}"
   uk: " і ще %{count}"
-  ta: மற்றும் %{count} மேலும்
+  ta: "மற்றும் %{count} மேலும்"
 fail.in_use:
   en: "“%{name}” is open in another program"
   zh-TW: "「%{name}」正由其他程式使用中"
@@ -721,7 +721,7 @@ fail.in_use:
   it: "“%{name}” è aperto in un altro programma"
   pl: Element „%{name}” jest otwarty w innym programie
   uk: "«%{name}» відкрито в іншій програмі"
-  ta: மற்றொரு நிரலில் “%{name}” திறக்கப்பட்டுள்ளது
+  ta: "மற்றொரு நிரலில் “%{name}” திறக்கப்பட்டுள்ளது"
 fail.access_denied:
   en: "No permission for “%{name}” (access denied)"
   zh-TW: "沒有「%{name}」的權限（存取被拒）"
@@ -823,7 +823,7 @@ fail.too_big_for_bin:
   it: "“%{name}” è troppo grande per il Cestino"
   pl: Element „%{name}” jest za duży dla Kosza
   uk: "«%{name}» завеликий для кошика"
-  ta: மறுசுழற்சி தொட்டிக்கு “%{name}” மிகவும் பெரியது
+  ta: "மறுசுழற்சி தொட்டிக்கு “%{name}” மிகவும் பெரியது"
 fail.bad_name:
   en: "The Recycle Bin can't take the name “%{name}”"
   zh-TW: "資源回收筒無法處理「%{name}」這個名稱"
@@ -840,7 +840,7 @@ fail.bad_name:
   it: Il Cestino non accetta il nome “%{name}”
   pl: Kosz nie przyjmie nazwy „%{name}”
   uk: Кошик не приймає ім’я «%{name}»
-  ta: மறுசுழற்சி தொட்டி “%{name}” என்ற பெயரை எடுக்க முடியாது
+  ta: "மறுசுழற்சி தொட்டி “%{name}” என்ற பெயரை எடுக்க முடியாது"
 fail.bad_name_inside:
   en: "“%{name}” contains names the Recycle Bin can't take (ending in a period or space, or like “con”)"
   zh-TW: "「%{name}」內有資源回收筒無法處理的名稱（結尾是句點或空格，或像「con」）"
@@ -908,7 +908,7 @@ fail.offline:
   it: Impossibile raggiungere la posizione di rete di “%{name}”
   pl: Nie można połączyć się z lokalizacją sieciową elementu „%{name}”
   uk: Немає доступу до мережевого розташування «%{name}»
-  ta: "“%{name}” இன் நெட்வொர்க் இருப்பிடத்தை அடைய முடியவில்லை"
+  ta: "“%{name}” இன் பிணையம் இருப்பிடத்தை அடைய முடியவில்லை"
 fail.name_taken:
   en: "An item named “%{name}” appeared there meanwhile and was left as it is"
   zh-TW: "期間那裡出現了名為「%{name}」的項目，已保持原樣"
@@ -1078,7 +1078,7 @@ fail.more_items:
   it: " e altri %{count}"
   pl: " i inne: %{count}"
   uk: " і ще %{count}"
-  ta: மற்றும் %{count} மேலும்
+  ta: "மற்றும் %{count} மேலும்"
 fail.why_in_use:
   en: in use by another program
   zh-TW: 正由其他程式使用中
@@ -1282,7 +1282,7 @@ fail.why_offline:
   it: posizione di rete non raggiungibile
   pl: lokalizacja sieciowa jest nieosiągalna
   uk: мережеве розташування недоступне
-  ta: நெட்வொர்க் இருப்பிடத்தை அடைய முடியவில்லை
+  ta: பிணையம் இருப்பிடத்தை அடைய முடியவில்லை
 fail.why_gone:
   en: not found
   zh-TW: 找不到
@@ -1367,7 +1367,7 @@ fail.hint_permanent:
   it: Per eliminarlo permanentemente, usa “%{action}”.
   pl: Aby usunąć na stałe, użyj opcji „%{action}”.
   uk: Щоб видалити безповоротно, скористайтеся «%{action}».
-  ta: அதை நிரந்தரமாக நீக்க, “%{action}” ஐப் பயன்படுத்தவும்.
+  ta: "அதை நிரந்தரமாக நீக்க, “%{action}” ஐப் பயன்படுத்தவும்."
 confirm.gap:
   en: " "
   zh-TW: ""
@@ -1401,7 +1401,7 @@ confirm.no_bin_one:
   it: "“%{name}” si trova su un’unità senza Cestino, quindi verrà eliminato permanentemente. L’operazione non può essere annullata."
   pl: Element „%{name}” znajduje się na dysku bez Kosza, więc zostanie usunięty na stałe. Tej operacji nie można cofnąć.
   uk: "«%{name}» на диску без кошика, тому його буде видалено безповоротно. Скасувати це неможливо."
-  ta: மறுசுழற்சி தொட்டி இல்லாத இயக்ககத்தில் “%{name}” உள்ளது, எனவே அது நிரந்தரமாக நீக்கப்படும். இதை செயல்தவிர்க்க முடியாது.
+  ta: "மறுசுழற்சி தொட்டி இல்லாத இயக்ககத்தில் “%{name}” உள்ளது, எனவே அது நிரந்தரமாக நீக்கப்படும். இதை செயல்தவிர்க்க முடியாது."
 confirm.no_bin_many:
   en: "%{count} items are on a drive without a Recycle Bin, so they will be permanently deleted. This can't be undone."
   zh-TW: "有 %{count} 個項目所在的磁碟沒有資源回收筒，會永久刪除，無法復原。"
@@ -1435,7 +1435,7 @@ confirm.too_big_one:
   it: "“%{name}” è troppo grande per il Cestino, quindi può essere solo eliminato permanentemente. L’operazione non può essere annullata."
   pl: Element „%{name}” jest za duży dla Kosza, więc można go tylko usunąć na stałe. Tej operacji nie można cofnąć.
   uk: "«%{name}» завеликий для кошика, тому його можна лише видалити безповоротно. Скасувати це неможливо."
-  ta: மறுசுழற்சி தொட்டிக்கு “%{name}” மிகவும் பெரியது, எனவே அதை நிரந்தரமாக மட்டுமே நீக்க முடியும். இதை செயல்தவிர்க்க முடியாது.
+  ta: "மறுசுழற்சி தொட்டிக்கு “%{name}” மிகவும் பெரியது, எனவே அதை நிரந்தரமாக மட்டுமே நீக்க முடியும். இதை செயல்தவிர்க்க முடியாது."
 confirm.too_big_many:
   en: "%{count} items are too big for the Recycle Bin, so they can only be deleted permanently. This can't be undone."
   zh-TW: "有 %{count} 個項目太大，無法放進資源回收筒，只能永久刪除，無法復原。"
@@ -1673,7 +1673,7 @@ confirm.no_bin_others_other:
   it: Gli altri %{count} elementi vengono spostati nel Cestino.
   pl: "Pozostałe elementy trafią do Kosza (liczba: %{count})."
   uk: "Інші елементи буде переміщено до кошика: %{count}."
-  ta: மற்ற %{count} பொருட்கள் மறுசுழற்சி தொட்டிக்கு செல்கின்றன.
+  ta: "மற்ற %{count} பொருட்கள் மறுசுழற்சி தொட்டிக்கு செல்கின்றன."
 ops.lossy_skipped_one:
   en: "Skipped “%{name}”: the destination can't keep its properties"
   zh-TW: "已略過「%{name}」：目的地無法保留它的屬性"
@@ -1775,7 +1775,7 @@ ops.crashed:
   it: "Si è verificato un problema in Arke: non è stato fatto altro"
   pl: Wystąpił błąd wewnątrz Arke; nic więcej nie zrobiono
   uk: Усередині Arke щось пішло не так; подальших дій не виконано
-  ta: உள்ளே ஏதோ தவறாகிவிட்டது Arke; மேலும் எதுவும் செய்யப்படவில்லை
+  ta: உள்ளே ஏதோ தவறாகிவிட்டது கொப்பு; மேலும் எதுவும் செய்யப்படவில்லை
 error.command_failed:
   en: "Couldn't run “%{name}”: %{error}"
   zh-TW: 無法執行「%{name}」：%{error}
@@ -1843,7 +1843,7 @@ notice.paths_copied_other:
   it: "%{count} percorsi copiati"
   pl: "Skopiowane ścieżki: %{count}"
   uk: "Скопійовано шляхів: %{count}"
-  ta: நகலெடுக்கப்பட்ட %{count} பாதைகள்
+  ta: "நகலெடுக்கப்பட்ட %{count} பாதைகள்"
 notice.recycled_one:
   en: "Moved to Recycle Bin"
   zh-TW: "已移到資源回收筒"
@@ -1963,7 +1963,7 @@ error.opens_with_arke:
   it: Windows apre questo tipo di file con Arke. Scegli un’altra app in Apri con
   pl: System Windows otwiera ten typ plików za pomocą Arke. Wybierz inną aplikację w obszarze Otwórz za pomocą
   uk: Windows відкриває цей тип файлів в Arke. Виберіть інший застосунок у пункті «Відкрити за допомогою»
-  ta: விண்டோஸ் இந்த வகையான கோப்பை Arke உடன் திறக்கிறது. உடன் திற என்பதன் கீழ் மற்றொரு பயன்பாட்டைத் தேர்ந்தெடுக்கவும்
+  ta: விண்டோஸ் இந்த வகையான கோப்பை கொப்பு உடன் திறக்கிறது. உடன் திற என்பதன் கீழ் மற்றொரு பயன்பாட்டைத் தேர்ந்தெடுக்கவும்
 error.no_app:
   en: "No app is set to open this type of file"
   zh-TW: "沒有設定開啟這類檔案的應用程式"
@@ -2031,7 +2031,7 @@ error.system_menu_failed:
   it: "Impossibile mostrare il menu di sistema: %{error}"
   pl: "Nie można pokazać menu systemowego: %{error}"
   uk: "Не вдалося показати системне меню: %{error}"
-  ta: "கணினி மெனுவைக் காட்ட முடியவில்லை: %{error}"
+  ta: "கணினி பட்டியலைக் காட்ட முடியவில்லை: %{error}"
 error.path:
   en: "%{path}: %{error}"
   zh-TW: "%{path}：%{error}"
@@ -2082,7 +2082,7 @@ extract.windows10_format:
   it: Windows 10 non supporta i file %{format}
   pl: System Windows 10 nie obsługuje plików w formacie %{format}
   uk: Windows 10 не підтримує файли формату %{format}
-  ta: Windows 10 %{format} கோப்புகளை ஆதரிக்காது
+  ta: "Windows 10 %{format} கோப்புகளை ஆதரிக்காது"
 extract.cancelled_one:
   en: "Extraction cancelled (1 file extracted)"
   zh-TW: "已取消解壓縮（已解出 %{count} 個檔案）"
@@ -2116,7 +2116,7 @@ extract.cancelled_other:
   it: Estrazione annullata (%{count} file estratti)
   pl: "Anulowano wypakowywanie (wypakowane pliki: %{count})"
   uk: "Видобування скасовано (видобуто файлів: %{count})"
-  ta: பிரித்தெடுத்தல் ரத்து செய்யப்பட்டது (%{count} கோப்புகள் பிரித்தெடுக்கப்பட்டன)
+  ta: "பிரித்தெடுத்தல் ரத்து செய்யப்பட்டது (%{count} கோப்புகள் பிரித்தெடுக்கப்பட்டன)"
 extract.done_one:
   en: "Extracted 1 file"
   zh-TW: "已解壓縮 %{count} 個檔案"
@@ -2150,7 +2150,7 @@ extract.done_other:
   it: Estratti %{count} file
   pl: "Wypakowane pliki: %{count}"
   uk: "Видобуто файлів: %{count}"
-  ta: பிரித்தெடுக்கப்பட்ட %{count} கோப்புகள்
+  ta: "பிரித்தெடுக்கப்பட்ட %{count} கோப்புகள்"
 extract.skipped_existing_one:
   en: ", skipped 1 existing file"
   zh-TW: "，略過 %{count} 個已存在的檔案"
@@ -2270,7 +2270,7 @@ clip.remote_too_large:
   it: Non è possibile scaricare più di 512 MB negli Appunti. Trascina invece gli elementi in una cartella di Arke
   pl: Do schowka nie można pobrać więcej niż 512 MB. Zamiast tego przeciągnij elementy do folderu w Arke
   uk: Понад 512 МБ не можна завантажити в буфер обміну. Натомість перетягніть елементи до папки в Arke
-  ta: கிளிப்போர்டுக்கு 512 எம்பிக்கு மேல் பதிவிறக்க முடியாது. அதற்குப் பதிலாக Arke கோப்புறையில் உருப்படிகளை இழுக்கவும்
+  ta: கிளிப்போர்டுக்கு 512 எம்பிக்கு மேல் பதிவிறக்க முடியாது. அதற்குப் பதிலாக கொப்பு கோப்புறையில் உருப்படிகளை இழுக்கவும்
 clip.busy:
   en: The clipboard is being used by another program
   zh-TW: 剪貼簿正被其他程式使用
@@ -2406,7 +2406,7 @@ ops.new_file_of_type:
   it: Nuovo %{kind}
   pl: "Nowy: %{kind}"
   uk: Новий елемент (%{kind})
-  ta: புதிய %{kind}
+  ta: "புதிய %{kind}"
 ops.failed:
   en: "%{op} failed: %{error}"
   zh-TW: "%{op}失敗：%{error}"
@@ -2527,7 +2527,7 @@ undo.extract_changed:
   it: "%{name} è cambiato dopo l’estrazione, quindi è stato lasciato com’è"
   pl: Element „%{name}” zmienił się po wypakowaniu, więc pozostawiono go bez zmian
   uk: "%{name} змінився після видобування, тому його не чіпали"
-  ta: பிரித்தெடுக்கப்பட்டதிலிருந்து %{name} மாறிவிட்டது, எனவே அது தனியாக விடப்பட்டது
+  ta: "பிரித்தெடுக்கப்பட்டதிலிருந்து %{name} மாறிவிட்டது, எனவே அது தனியாக விடப்பட்டது"
 op.undo:
   en: Undo
   zh-TW: 復原
@@ -2544,7 +2544,7 @@ op.undo:
   it: Annulla
   pl: Cofnij
   uk: Скасувати
-  ta: Undo
+  ta: செயல்தவிர்
 toast.compressing:
   en: "Compressing %{name}"
   zh-TW: "正在壓縮 %{name}"
@@ -2561,7 +2561,7 @@ toast.compressing:
   it: Compressione di %{name}
   pl: "Kompresowanie: %{name}"
   uk: Стиснення %{name}
-  ta: சுருக்குகிறது %{name}
+  ta: "சுருக்குகிறது %{name}"
 compress.done_one:
   en: "Compressed 1 file into “%{name}”"
   zh-TW: "已把 %{count} 個檔案壓縮成「%{name}」"
@@ -2578,7 +2578,7 @@ compress.done_one:
   it: 1 file compresso in “%{name}”
   pl: Skompresowano 1 plik do „%{name}”
   uk: Стиснуто 1 файл до «%{name}»
-  ta: 1 கோப்பு “%{name}” ஆக சுருக்கப்பட்டது
+  ta: "1 கோப்பு “%{name}” ஆக சுருக்கப்பட்டது"
 compress.done_other:
   en: "Compressed %{count} files into “%{name}”"
   zh-TW: "已把 %{count} 個檔案壓縮成「%{name}」"
@@ -2663,7 +2663,7 @@ op.extract:
   it: Estrai
   pl: Wypakuj
   uk: Видобути
-  ta: Extract
+  ta: பிரித்தெடு
 op.compress:
   en: "Compress"
   zh-TW: "壓縮"
@@ -2680,7 +2680,7 @@ op.compress:
   it: Comprimi
   pl: Skompresuj
   uk: Стиснути
-  ta: Compress
+  ta: சுருக்கு
 op.copy:
   en: Copy
   zh-TW: 複製
@@ -2697,7 +2697,7 @@ op.copy:
   it: Copia
   pl: Kopiuj
   uk: Копіювати
-  ta: Copy
+  ta: படியெடு
 op.move:
   en: Move
   zh-TW: 移動
@@ -2714,7 +2714,7 @@ op.move:
   it: Sposta
   pl: Przenieś
   uk: Перемістити
-  ta: Move
+  ta: நகர்த்து
 op.recycle:
   en: "Move to Recycle Bin"
   zh-TW: "移到資源回收筒"
@@ -2765,7 +2765,7 @@ op.rename:
   it: Rinomina
   pl: Zmień nazwę
   uk: Перейменувати
-  ta: Rename
+  ta: பெயர் மாற்று
 op.new_folder:
   en: New folder
   zh-TW: 新增資料夾
@@ -2952,7 +2952,7 @@ toast.retry:
   it: Riprova
   pl: Spróbuj ponownie
   uk: Повторити
-  ta: Retry
+  ta: மீண்டும் முயல்க
 toast.failures_show:
   en: "Show all %{count}"
   zh-TW: "顯示全部 %{count} 項"
@@ -2969,7 +2969,7 @@ toast.failures_show:
   it: Mostra tutti (%{count})
   pl: "Pokaż wszystkie: %{count}"
   uk: "Показати все: %{count}"
-  ta: அனைத்தையும் காட்டு %{count}
+  ta: "அனைத்தையும் காட்டு %{count}"
 toast.failures_hide:
   en: Hide list
   zh-TW: 收合清單
@@ -3089,7 +3089,7 @@ error.drive_unreadable:
   it: Windows non riesce a leggere questa unità. Potrebbe essere danneggiata o collegata male. (%{error})
   pl: System Windows nie może odczytać tego dysku. Może być uszkodzony lub źle podłączony. (%{error})
   uk: Windows не може прочитати цей диск. Він може бути пошкоджений або погано підключений. (%{error})
-  ta: விண்டோஸால் இந்த டிரைவைப் படிக்க முடியாது. இது சேதமடைந்திருக்கலாம் அல்லது சரியாக இணைக்கப்படாமல் இருக்கலாம். (%{error})
+  ta: "விண்டோஸால் இந்த டிரைவைப் படிக்க முடியாது. இது சேதமடைந்திருக்கலாம் அல்லது சரியாக இணைக்கப்படாமல் இருக்கலாம். (%{error})"
 # A folder Windows keeps for itself, whose permissions refuse the user (System Volume
 # Information, WindowsApps, the Windows folder...): no access is offered (#1085).
 error.folder_protected:
@@ -3245,7 +3245,7 @@ recycle.summary_one:
   it: 1 elemento, %{size}
   pl: 1 element, %{size}
   uk: 1 елемент, %{size}
-  ta: 1 உருப்படி, %{size}
+  ta: "1 உருப்படி, %{size}"
 recycle.summary_other:
   en: "%{count} items, %{size}"
   zh-TW: "%{count} 個項目，共 %{size}"
@@ -3296,7 +3296,7 @@ recycle.listing_other:
   it: Caricamento… finora %{count} elementi
   pl: "Wczytywanie… dotychczas elementów: %{count}"
   uk: "Завантаження… поки що елементів: %{count}"
-  ta: ஏற்றுகிறது… %{count} இதுவரை உருப்படிகள்
+  ta: "ஏற்றுகிறது… %{count} இதுவரை உருப்படிகள்"
 recycle.selected:
   en: "%{count} selected, %{size}"
   zh-TW: "已選取 %{count} 個，共 %{size}"
@@ -3432,7 +3432,7 @@ recycle.col_deleted:
   it: Data di eliminazione
   pl: Data usunięcia
   uk: Дата видалення
-  ta: Date deleted
+  ta: நீக்கப்பட்ட நாள்
 recycle.restoring:
   en: "Restoring…"
   zh-TW: "正在還原…"
@@ -3534,7 +3534,7 @@ recycle.purged_other:
   it: "%{count} elementi eliminati permanentemente"
   pl: "Elementy usunięte na stałe: %{count}"
   uk: "Безповоротно видалено елементів: %{count}"
-  ta: நிரந்தரமாக நீக்கப்பட்ட %{count} உருப்படிகள்
+  ta: "நிரந்தரமாக நீக்கப்பட்ட %{count} உருப்படிகள்"
 recycle.purged_partial_one:
   en: "Permanently deleted 1 item; %{failed} couldn't be deleted"
   zh-TW: "已永久刪除 %{count} 個項目；%{failed} 個無法刪除"
@@ -3551,7 +3551,7 @@ recycle.purged_partial_one:
   it: 1 elemento eliminato permanentemente; non è stato possibile eliminarne %{failed}
   pl: "Usunięto na stałe 1 element; nie można usunąć: %{failed}"
   uk: "Безповоротно видалено 1 елемент; не вдалося видалити: %{failed}"
-  ta: 1 உருப்படி நிரந்தரமாக நீக்கப்பட்டது; %{failed} ஐ நீக்க முடியவில்லை
+  ta: "1 உருப்படி நிரந்தரமாக நீக்கப்பட்டது; %{failed} ஐ நீக்க முடியவில்லை"
 recycle.purged_partial_other:
   en: "Permanently deleted %{count} items; %{failed} couldn't be deleted"
   zh-TW: "已永久刪除 %{count} 個項目；%{failed} 個無法刪除"
@@ -3568,7 +3568,7 @@ recycle.purged_partial_other:
   it: "%{count} elementi eliminati permanentemente; non è stato possibile eliminarne %{failed}"
   pl: "Elementy usunięte na stałe: %{count}; nie można usunąć: %{failed}"
   uk: "Безповоротно видалено елементів: %{count}; не вдалося видалити: %{failed}"
-  ta: நிரந்தரமாக நீக்கப்பட்ட %{count} உருப்படிகள்; %{failed} ஐ நீக்க முடியவில்லை
+  ta: "நிரந்தரமாக நீக்கப்பட்ட %{count} உருப்படிகள்; %{failed} ஐ நீக்க முடியவில்லை"
 recycle.confirm_purge_title:
   en: "Delete permanently?"
   zh-TW: "永久刪除？"
@@ -3670,7 +3670,7 @@ recycle.confirm_empty_other:
   it: Tutti i %{count} elementi verranno eliminati permanentemente. L’operazione non può essere annullata.
   pl: "Wszystkie elementy zostaną usunięte na stałe (liczba: %{count}). Tej operacji nie można cofnąć."
   uk: "Усі елементи буде видалено безповоротно: %{count}. Скасувати це неможливо."
-  ta: அனைத்து %{count} உருப்படிகளும் நிரந்தரமாக நீக்கப்படும். இதை செயல்தவிர்க்க முடியாது.
+  ta: "அனைத்து %{count} உருப்படிகளும் நிரந்தரமாக நீக்கப்படும். இதை செயல்தவிர்க்க முடியாது."
 recycle.confirm_restore_all_title:
   en: "Restore everything?"
   zh-TW: "全部還原？"
@@ -3738,7 +3738,7 @@ title.admin:
   it: "In esecuzione come amministratore: le cartelle aperte da altri programmi si aprono ciascuna in una finestra propria. Avvia Arke normalmente per evitarlo."
   pl: "Uruchomiono jako administrator: foldery otwierane przez inne programy otwierają się każdy w osobnym oknie. Uruchom Arke normalnie, aby tego uniknąć."
   uk: "Запущено від імені адміністратора: папки, які відкривають інші програми, відкриваються кожна у власному вікні. Щоб цього уникнути, запускайте Arke звичайним способом."
-  ta: "நிர்வாகியாக இயங்குகிறது: மற்ற நிரல்களால் திறக்கப்பட்ட கோப்புறைகள் ஒவ்வொன்றும் அதன் சொந்த சாளரத்தைப் பெறுகின்றன. இதைத் தவிர்க்க பொதுவாக Arke தொடங்கவும்."
+  ta: "நிர்வாகியாக இயங்குகிறது: மற்ற நிரல்களால் திறக்கப்பட்ட கோப்புறைகள் ஒவ்வொன்றும் அதன் சொந்த சாளரத்தைப் பெறுகின்றன. இதைத் தவிர்க்க பொதுவாக கொப்பு தொடங்கவும்."
 ops.center_title:
   en: "File operations"
   zh-TW: "檔案操作"
@@ -3772,7 +3772,7 @@ ops.center_running:
   it: "Operazioni sui file (in corso: %{count})"
   pl: "Operacje na plikach (w toku: %{count})"
   uk: "Файлові операції (виконується: %{count})"
-  ta: கோப்பு செயல்பாடுகள் (%{count} இயங்கும்)
+  ta: "கோப்பு செயல்பாடுகள் (%{count} இயங்கும்)"
 ops.center_clear:
   en: "Clear finished"
   zh-TW: "清除已完成"
@@ -3840,7 +3840,7 @@ ops.recycle_one:
   it: Sposta “%{name}” nel Cestino
   pl: Przenieś „%{name}” do Kosza
   uk: Перемістити «%{name}» до кошика
-  ta: மறுசுழற்சி தொட்டிக்கு “%{name}” ஐ நகர்த்தவும்
+  ta: "மறுசுழற்சி தொட்டிக்கு “%{name}” ஐ நகர்த்தவும்"
 ops.recycle_many:
   en: "Move “%{name}” and others to Recycle Bin (%{count} items)"
   zh-TW: "將「%{name}」等 %{count} 項移到資源回收筒"
@@ -4061,7 +4061,7 @@ ops.eta:
   it: circa %{time} rimanenti
   pl: pozostało ok. %{time}
   uk: залишилося приблизно %{time}
-  ta: சுமார் %{time} மீதமுள்ளது
+  ta: "சுமார் %{time} மீதமுள்ளது"
 ops.separator:
   en: " · "
   zh-TW: " · "
@@ -4095,7 +4095,7 @@ ops.state_done_one:
   it: Completato · 1 elemento · %{time}
   pl: Ukończono · 1 element · %{time}
   uk: Готово · 1 елемент · %{time}
-  ta: முடிந்தது · 1 உருப்படி · %{time}
+  ta: "முடிந்தது · 1 உருப்படி · %{time}"
 ops.state_done_other:
   en: "Done · %{count} items · %{time}"
   zh-TW: "已完成 · %{count} 項 · %{time}"
@@ -4112,7 +4112,7 @@ ops.state_done_other:
   it: Completato · %{count} elementi · %{time}
   pl: "Ukończono · elementy: %{count} · %{time}"
   uk: "Готово · елементів: %{count} · %{time}"
-  ta: முடிந்தது · %{count} உருப்படிகள் · %{time}
+  ta: "முடிந்தது · %{count} உருப்படிகள் · %{time}"
 ops.state_cancelled_one:
   en: "Cancelled · 1 item done"
   zh-TW: "已取消 · 已完成 %{count} 項"
@@ -4146,7 +4146,7 @@ ops.state_cancelled_other:
   it: Annullato · %{count} elementi completati
   pl: "Anulowano · gotowe elementy: %{count}"
   uk: "Скасовано · опрацьовано елементів: %{count}"
-  ta: ரத்துசெய்யப்பட்டது · %{count} உருப்படிகள் முடிந்தது
+  ta: "ரத்துசெய்யப்பட்டது · %{count} உருப்படிகள் முடிந்தது"
 ops.state_failed:
   en: "Failed: %{error}"
   zh-TW: "失敗：%{error}"
@@ -4249,7 +4249,7 @@ toast.redo:
   it: Ripeti
   pl: Przywróć
   uk: Повторити
-  ta: Redo
+  ta: மீளச்செய்
 redo.nothing:
   en: "Nothing to redo"
   zh-TW: "沒有可以重做的操作"
@@ -4300,7 +4300,7 @@ ops.state_queued_at:
   it: In coda (%{place} di %{total})
   pl: W kolejce (%{place} z %{total})
   uk: У черзі (%{place} із %{total})
-  ta: வரிசையில் (%{place} / %{total})
+  ta: "வரிசையில் (%{place} / %{total})"
 ops.state_queued_paused_at:
   en: "Queued (%{place} of %{total}), queue paused"
   zh-TW: "排隊中（第 %{place} / %{total}），佇列已暫停"
@@ -4317,7 +4317,7 @@ ops.state_queued_paused_at:
   it: In coda (%{place} di %{total}), coda in pausa
   pl: W kolejce (%{place} z %{total}), kolejka wstrzymana
   uk: У черзі (%{place} із %{total}), чергу призупинено
-  ta: வரிசையில் (%{place} இல் %{total}), வரிசை இடைநிறுத்தப்பட்டது
+  ta: "வரிசையில் (%{place} இல் %{total}), வரிசை இடைநிறுத்தப்பட்டது"
 ops.state_queued_paused:
   en: "Queued, queue paused"
   zh-TW: "排隊中，佇列已暫停"
@@ -4419,7 +4419,7 @@ ops.state_verifying_percent:
   it: Verifica, %{percent}% completato
   pl: Weryfikowanie, ukończono %{percent}%
   uk: Перевірка, виконано %{percent}%
-  ta: சரிபார்க்கிறது, %{percent}% முடிந்தது
+  ta: "சரிபார்க்கிறது, %{percent}% முடிந்தது"
 ops.queue_pause:
   en: "Pause queue"
   zh-TW: "暫停佇列"
@@ -4487,7 +4487,7 @@ ops.pause:
   it: Pausa
   pl: Wstrzymaj
   uk: Pause
-  ta: Pause
+  ta: நிறுத்து
 ops.resume:
   en: "Resume"
   zh-TW: "繼續"
@@ -4572,7 +4572,7 @@ verify.more:
   it: " e altri %{count}"
   pl: ", i inne: %{count}"
   uk: " і ще %{count}"
-  ta: மற்றும் %{count} மேலும்
+  ta: "மற்றும் %{count} மேலும்"
 verify.reason_missing:
   en: "%{name} (missing)"
   zh-TW: "%{name}（不見了）"
@@ -4709,7 +4709,7 @@ cloud.syncing:
   it: In sincronizzazione
   pl: Synchronizowanie
   uk: Синхронізація…
-  ta: Syncing
+  ta: ஒத்திசைக்கிறது
 cloud.not_synced:
   en: "Not synced yet, or the sync client reported a problem"
   zh-TW: "尚未同步，或同步用戶端回報了問題"
@@ -4743,7 +4743,7 @@ shelf.title:
   it: Scaffale
   pl: Półka
   uk: Полиця
-  ta: Shelf
+  ta: அடுக்கு
 shelf.tip:
   en: "Collect files from different folders here, then copy or move them together. Drop files here"
   zh-TW: "把不同資料夾的檔案先收集到這裡，再一起複製或移動。把檔案拖到這裡"
@@ -4777,7 +4777,7 @@ shelf.tip_key:
   it: Oppure premi %{shortcut}.
   pl: Lub naciśnij %{shortcut}.
   uk: Або натисніть %{shortcut}.
-  ta: அல்லது %{shortcut} அழுத்தவும்.
+  ta: "அல்லது %{shortcut} அழுத்தவும்."
 shelf.empty:
   en: "Drop files here"
   zh-TW: "把檔案拖到這裡"
@@ -4845,7 +4845,7 @@ shelf.copy_to:
   it: Copia gli elementi in %{name}
   pl: "Kopiuj elementy do: %{name}"
   uk: "Копіювати елементи до: %{name}"
-  ta: உருப்படிகளை %{name}க்கு நகலெடுக்கவும்
+  ta: "உருப்படிகளை %{name}க்கு நகலெடுக்கவும்"
 shelf.move_to:
   en: "Move the items to %{name}; they leave the shelf"
   zh-TW: "把項目移動到 %{name}，並從暫存架移除"
@@ -4862,7 +4862,7 @@ shelf.move_to:
   it: Sposta gli elementi in %{name}; lasciano lo scaffale
   pl: "Przenieś elementy do: %{name}; znikną z półki"
   uk: "Перемістити елементи до: %{name}; вони зникнуть з полиці"
-  ta: உருப்படிகளை %{name}க்கு நகர்த்தவும்; அவர்கள் அலமாரியை விட்டு வெளியேறுகிறார்கள்
+  ta: "உருப்படிகளை %{name}க்கு நகர்த்தவும்; அவர்கள் அலமாரியை விட்டு வெளியேறுகிறார்கள்"
 shelf.no_folder:
   en: "Open a folder first"
   zh-TW: "請先開啟一個資料夾"
@@ -4913,7 +4913,7 @@ shelf.clear_short:
   it: Cancella
   pl: Wyczyść
   uk: Очистити
-  ta: Clear
+  ta: துடை
 shelf.remove:
   en: Remove from shelf
   zh-TW: 從暫存架移除
@@ -4930,7 +4930,7 @@ shelf.remove:
   it: Rimuovi dallo scaffale
   pl: Usuń z półki
   uk: Вилучити з полиці
-  ta: Remove from shelf
+  ta: அடுக்கிலிருந்து நீக்கு
 shelf.show_in_folder:
   en: Show in folder
   zh-TW: 在資料夾中顯示
@@ -4964,7 +4964,7 @@ shelf.missing:
   it: Non più in %{path}
   pl: "Już nie ma w: %{path}"
   uk: Його більше немає в %{path}
-  ta: இனி %{path} இல் இல்லை
+  ta: "இனி %{path} இல் இல்லை"
 shelf.missing_short:
   en: Missing
   zh-TW: 找不到
@@ -5015,7 +5015,7 @@ shelf.added_other:
   it: "%{count} elementi aggiunti allo scaffale"
   pl: "Elementy dodane do półki: %{count}"
   uk: "На полицю додано елементів: %{count}"
-  ta: அலமாரியில் %{count} உருப்படிகள் சேர்க்கப்பட்டன
+  ta: "அலமாரியில் %{count} உருப்படிகள் சேர்க்கப்பட்டன"
 shelf.already_one:
   en: "Already on the shelf"
   zh-TW: "已在暫存架上"
@@ -5049,7 +5049,7 @@ shelf.already_other:
   it: Tutti i %{count} sono già nello scaffale
   pl: "Wszystkie są już na półce (liczba: %{count})"
   uk: "Уже на полиці: %{count}"
-  ta: அனைத்தும் %{count} ஏற்கனவே அலமாரியில் உள்ளன
+  ta: "அனைத்தும் %{count} ஏற்கனவே அலமாரியில் உள்ளன"
 shelf.nothing_to_do:
   en: "The shelf's items are already in this folder"
   zh-TW: "暫存架上的項目已在這個資料夾中"
@@ -5270,7 +5270,7 @@ conflict.go:
   it: Continua
   pl: Kontynuuj
   uk: Продовжити
-  ta: Continue
+  ta: தொடர்க
 conflict.said_all:
   en: "Set to %{choice}: %{count}. Press %{go} to start"
   zh-TW: "%{count} 項已設為「%{choice}」，按「%{go}」開始"
@@ -5525,7 +5525,7 @@ elevate.waiting_one:
   it: 1 elemento in attesa · %{done} completati
   pl: "1 element oczekuje · gotowe: %{done}"
   uk: "1 елемент очікує · виконано: %{done}"
-  ta: 1 உருப்படி காத்திருக்கிறது · %{done} முடிந்தது
+  ta: "1 உருப்படி காத்திருக்கிறது · %{done} முடிந்தது"
 elevate.waiting_other:
   en: "%{count} items waiting · %{done} done"
   zh-TW: "%{count} 個項目等待中 · 已完成 %{done} 個"
@@ -5627,7 +5627,7 @@ elevate.continue:
   it: Continua
   pl: Kontynuuj
   uk: Продовжити
-  ta: Continue
+  ta: தொடர்க
 elevate.no_prompt:
   en: "This system can't ask for administrator permission (pkexec or a polkit authentication agent is missing)"
   zh-TW: "這個系統無法要求系統管理員權限（缺少 pkexec 或 polkit 驗證代理程式）"
@@ -5678,7 +5678,7 @@ elevate.abandoned:
   it: L’operazione eseguita come amministratore non si è fermata dopo l’annullamento; Arke ha smesso di attenderla e potrebbe comunque terminare
   pl: Operacja uruchomiona jako administrator nie zatrzymała się po anulowaniu; Arke przestał na nią czekać, a ona może jeszcze się zakończyć
   uk: Операція, що виконувалася від імені адміністратора, не зупинилася після скасування; Arke більше не чекає на неї, і вона ще може завершитися
-  ta: ரத்துசெய்யப்பட்டபோது நிர்வாகியாக இயங்கும் செயல்பாடு நிற்கவில்லை; Arke காத்திருப்பதை நிறுத்தியது, அது இன்னும் முடிவடையும்
+  ta: ரத்துசெய்யப்பட்டபோது நிர்வாகியாக இயங்கும் செயல்பாடு நிற்கவில்லை; கொப்பு காத்திருப்பதை நிறுத்தியது, அது இன்னும் முடிவடையும்
 elevate.polkit_description:
   en: "Change files as administrator in Arke"
   zh-TW: "在 Arke 中以系統管理員身分變更檔案"
@@ -5695,7 +5695,7 @@ elevate.polkit_description:
   it: Modifica file come amministratore in Arke
   pl: Zmieniaj pliki jako administrator w Arke
   uk: Змінювати файли від імені адміністратора в Arke
-  ta: கோப்புகளை Arke இல் நிர்வாகியாக மாற்றவும்
+  ta: கோப்புகளை கொப்பு இல் நிர்வாகியாக மாற்றவும்
 elevate.polkit_message:
   en: "Arke needs administrator permission to change files that only an administrator may change"
   zh-TW: "Arke 需要系統管理員權限，才能變更只有系統管理員可以變更的檔案"
@@ -5712,4 +5712,4 @@ elevate.polkit_message:
   it: Arke richiede l’autorizzazione di un amministratore per modificare file che solo un amministratore può modificare
   pl: Arke potrzebuje uprawnień administratora, aby zmieniać pliki, które może zmieniać tylko administrator
   uk: Arke потрібен дозвіл адміністратора, щоб змінювати файли, які може змінювати лише адміністратор
-  ta: ஒரு நிர்வாகி மட்டுமே மாற்றக்கூடிய கோப்புகளை மாற்ற Arkeக்கு நிர்வாகி அனுமதி தேவை
+  ta: ஒரு நிர்வாகி மட்டுமே மாற்றக்கூடிய கோப்புகளை மாற்ற கொப்புக்கு நிர்வாகி அனுமதி தேவை

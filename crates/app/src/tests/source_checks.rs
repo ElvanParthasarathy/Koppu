@@ -354,6 +354,7 @@ const STAYS_LOCAL: &[&str] = &[
     "home.rs card_actions",
     "home.rs quick_card",
     "home.rs place_card",
+    "workspace/this_pc_page.rs this_pc_card",
     // Radio choices in a row, the chosen one filled with the accent (drive letters,
     // protocol): no component has that look.
     "net_dialog.rs chip",

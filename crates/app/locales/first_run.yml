@@ -55,7 +55,7 @@ update.desc:
   it: "Versione corrente: Arke %{version}"
   pl: "Bieżąca wersja: Arke %{version}"
   uk: "Поточна версія: Arke %{version}"
-  ta: "தற்போதைய பதிப்பு: Arke %{version}"
+  ta: "தற்போதைய பதிப்பு: கொப்பு %{version}"
 update.channel:
   en: Channel
   zh-TW: "更新通道"
@@ -123,7 +123,7 @@ update.auto_desc:
   it: Controlla circa una volta all’ora e scarica in background; installa al prossimo riavvio di Arke
   pl: Sprawdza mniej więcej co godzinę i pobiera w tle; instaluje przy następnym uruchomieniu Arke
   uk: Перевіряє приблизно щогодини й завантажує у фоновому режимі; установлює під час наступного перезапуску Arke
-  ta: ஒரு மணி நேரத்திற்கு ஒரு முறை சரிபார்த்து பின்னணியில் பதிவிறக்கம்; அடுத்த முறை Arke மறுதொடக்கம் செய்யும் போது நிறுவுகிறது
+  ta: ஒரு மணி நேரத்திற்கு ஒரு முறை சரிபார்த்து பின்னணியில் பதிவிறக்கம்; அடுத்த முறை கொப்பு மறுதொடக்கம் செய்யும் போது நிறுவுகிறது
 update.check:
   en: Check now
   zh-TW: "立即檢查"
@@ -208,7 +208,7 @@ update.available:
   it: Arke %{version} è disponibile
   pl: Dostępna jest wersja Arke %{version}
   uk: "Доступна нова версія: Arke %{version}"
-  ta: Arke %{version} கிடைக்கிறது
+  ta: "கொப்பு %{version} கிடைக்கிறது"
 update.notes:
   en: What's new
   zh-TW: "查看更新內容"
@@ -293,7 +293,7 @@ update.ready:
   it: "%{version} scaricata: riavvia Arke per aggiornare"
   pl: Pobrano %{version}; uruchom ponownie Arke, aby zaktualizować
   uk: "%{version} завантажено; перезапустіть Arke, щоб оновити"
-  ta: "%{version} பதிவிறக்கப்பட்டது; புதுப்பிக்க Arke ஐ மீண்டும் தொடங்கவும்"
+  ta: "%{version} பதிவிறக்கப்பட்டது; புதுப்பிக்க கொப்பு ஐ மீண்டும் தொடங்கவும்"
 update.ready_short:
   en: Restart to update
   zh-TW: "重新啟動以更新"
@@ -412,7 +412,7 @@ update.ahead_of_stable:
   it: Questa versione di prova è più recente di quella stabile; Arke passa al canale stabile quando viene rilasciata la %{version}
   pl: Ta wersja testowa jest nowsza niż wydanie stabilne; Arke przełączy się na kanał stabilny, gdy zostanie wydana wersja %{version}
   uk: Ця тестова версія новіша за стабільну; коли вийде %{version}, Arke перейде на стабільний канал
-  ta: இந்த சோதனை பதிப்பு நிலையான வெளியீட்டை விட புதியது; Arke %{version} வெளியிடப்படும் போது நிலையான சேனலுக்கு மாறுகிறது
+  ta: "இந்த சோதனை பதிப்பு நிலையான வெளியீட்டை விட புதியது; கொப்பு %{version} வெளியிடப்படும் போது நிலையான சேனலுக்கு மாறுகிறது"
 update.failed:
   en: "Couldn't update: %{error}"
   zh-TW: 無法更新：%{error}
@@ -446,7 +446,7 @@ update.rolled_back:
   it: la nuova versione non è riuscita ad avviarsi (forse un antivirus l’ha bloccata), quindi Arke resta su questa versione. Consenti arke.exe nell’antivirus e aggiorna di nuovo. (%{error})
   pl: nowa wersja nie mogła się uruchomić (mógł ją zablokować program antywirusowy), więc Arke pozostaje przy tej wersji. Zezwól na arke.exe w programie antywirusowym i zaktualizuj ponownie. (%{error})
   uk: нова версія не запустилася (можливо, її заблокувала антивірусна програма), тож Arke залишається на цій версії. Дозвольте arke.exe в антивірусі й оновіть ще раз. (%{error})
-  ta: புதிய பதிப்பைத் தொடங்க முடியவில்லை (ஆன்டிவைரஸ் மென்பொருள் அதைத் தடுத்திருக்கலாம்), எனவே Arke இந்தப் பதிப்பில் இருக்கும். உங்கள் ஆண்டிவைரஸில் arke.exe ஐ அனுமதித்து மீண்டும் புதுப்பிக்கவும். (%{error})
+  ta: "புதிய பதிப்பைத் தொடங்க முடியவில்லை (ஆன்டிவைரஸ் மென்பொருள் அதைத் தடுத்திருக்கலாம்), எனவே கொப்பு இந்தப் பதிப்பில் இருக்கும். உங்கள் ஆண்டிவைரஸில் arke.exe ஐ அனுமதித்து மீண்டும் புதுப்பிக்கவும். (%{error})"
 update.setup_canceled:
   en: "the installer stopped before installing (for example, the Windows approval prompt was declined), so Arke stays on this version. Update again to retry."
   zh-TW: 安裝程式在安裝前就結束了（例如在 Windows 的權限確認視窗按了「否」），Arke 維持在目前版本。再更新一次即可重試。
@@ -463,7 +463,7 @@ update.setup_canceled:
   it: il programma di installazione si è fermato prima di installare (ad esempio la richiesta di approvazione di Windows è stata rifiutata), quindi Arke resta su questa versione. Aggiorna di nuovo per riprovare.
   pl: instalator zakończył działanie przed instalacją (na przykład odrzucono monit systemu Windows o zgodę), więc Arke pozostaje przy tej wersji. Zaktualizuj ponownie, aby spróbować jeszcze raz.
   uk: інсталятор зупинився до встановлення (наприклад, ви відхилили запит Windows на підтвердження), тож Arke залишається на цій версії. Оновіть ще раз, щоб повторити спробу.
-  ta: நிறுவும் முன் நிறுவி நிறுத்தப்பட்டது (உதாரணமாக, விண்டோஸ் ஒப்புதல் ப்ராம்ட் நிராகரிக்கப்பட்டது), எனவே Arke இந்தப் பதிப்பில் இருக்கும். மீண்டும் முயற்சிக்க மீண்டும் புதுப்பிக்கவும்.
+  ta: நிறுவும் முன் நிறுவி நிறுத்தப்பட்டது (உதாரணமாக, விண்டோஸ் ஒப்புதல் ப்ராம்ட் நிராகரிக்கப்பட்டது), எனவே கொப்பு இந்தப் பதிப்பில் இருக்கும். மீண்டும் முயற்சிக்க மீண்டும் புதுப்பிக்கவும்.
 update.canceled_short:
   en: Not updated
   zh-TW: 未更新
@@ -497,7 +497,7 @@ update.canceled:
   it: "%{version} non è stata installata: il programma di installazione si è fermato prima di installare (ad esempio la richiesta di approvazione di Windows è stata rifiutata). Arke resta su questa versione."
   pl: "Nie zainstalowano %{version}: instalator zakończył działanie przed instalacją (na przykład odrzucono monit systemu Windows o zgodę). Arke pozostaje przy tej wersji."
   uk: "Версію %{version} не встановлено: інсталятор зупинився до встановлення (наприклад, ви відхилили запит Windows на підтвердження). Arke залишається на цій версії."
-  ta: "%{version} நிறுவப்படவில்லை: நிறுவும் முன் நிறுவி நிறுத்தப்பட்டது (உதாரணமாக, Windows ஒப்புதல் ப்ராம்ட் நிராகரிக்கப்பட்டது). Arke இந்தப் பதிப்பில் இருக்கும்."
+  ta: "%{version} நிறுவப்படவில்லை: நிறுவும் முன் நிறுவி நிறுத்தப்பட்டது (உதாரணமாக, Windows ஒப்புதல் ப்ராம்ட் நிராகரிக்கப்பட்டது). கொப்பு இந்தப் பதிப்பில் இருக்கும்."
 update.retry:
   en: Try again
   zh-TW: 再試一次
@@ -548,7 +548,7 @@ update.managed:
   it: Gli aggiornamenti arrivano tramite %{manager}. Esegui `%{command}` per aggiornare.
   pl: Aktualizacje są dostarczane przez %{manager}. Uruchom `%{command}`, aby zaktualizować.
   uk: Оновлення надходять через %{manager}. Щоб оновити, виконайте `%{command}`.
-  ta: புதுப்பிப்புகள் %{manager} மூலம் வருகின்றன. புதுப்பிக்க `%{command}` ஐ இயக்கவும்.
+  ta: "புதுப்பிப்புகள் %{manager} மூலம் வருகின்றன. புதுப்பிக்க `%{command}` ஐ இயக்கவும்."
 update.repository:
   en: "%{manager} sees new versions of Arke once Arke's package repository is added."
   zh-TW: "加入 Arke 的套件庫後，%{manager} 才會收到 Arke 的新版本。"
@@ -565,7 +565,7 @@ update.repository:
   it: "%{manager} vede le nuove versioni di Arke solo dopo aver aggiunto il repository dei pacchetti di Arke."
   pl: "%{manager} zobaczy nowe wersje Arke po dodaniu repozytorium pakietów Arke."
   uk: "%{manager} побачить нові версії Arke, щойно буде додано репозиторій пакетів Arke."
-  ta: Arke இன் தொகுப்பு களஞ்சியம் சேர்க்கப்பட்டவுடன் %{manager} Arke இன் புதிய பதிப்புகளைப் பார்க்கிறது.
+  ta: "கொப்பு இன் தொகுப்பு களஞ்சியம் சேர்க்கப்பட்டவுடன் %{manager} கொப்பு இன் புதிய பதிப்புகளைப் பார்க்கிறது."
 update.repository_how:
   en: "How to add it"
   zh-TW: "如何加入"
@@ -633,7 +633,7 @@ update.bad_signature:
   it: il file scaricato non è firmato da Arke, quindi non è stato installato
   pl: pobrany plik nie jest podpisany przez Arke, więc nie został zainstalowany
   uk: завантажений файл не підписано Arke, тому його не встановлено
-  ta: பதிவிறக்கம் Arke ஆல் கையொப்பமிடப்படவில்லை, எனவே அது நிறுவப்படவில்லை
+  ta: பதிவிறக்கம் கொப்பு ஆல் கையொப்பமிடப்படவில்லை, எனவே அது நிறுவப்படவில்லை
 update.route:
   en: Download route
   zh-TW: "下載線路"
@@ -684,7 +684,7 @@ update.route_placeholder:
   it: https://mirror/ oppure host:porta
   pl: https://mirror/ lub host:port
   uk: https://дзеркало/ або хост:порт
-  ta: https://mirror/ அல்லது host:port
+  ta: "https://mirror/ அல்லது host:port"
 update.route_not_https:
   en: "Use an https:// address, or a proxy as host:port"
   zh-TW: "請用 https:// 開頭的網址，或「主機:埠」格式的代理"
@@ -701,7 +701,7 @@ update.route_not_https:
   it: Usa un indirizzo https:// oppure un proxy come host:porta
   pl: Użyj adresu https:// lub serwera proxy w formie host:port
   uk: Використайте адресу https:// або проксі у форматі хост:порт
-  ta: https:// முகவரி அல்லது ப்ராக்ஸியை host:port ஆகப் பயன்படுத்தவும்
+  ta: "https:// முகவரி அல்லது ப்ராக்ஸியை host:port ஆகப் பயன்படுத்தவும்"
 update.route_socks:
   en: SOCKS isn't supported. Use the proxy's HTTP or mixed port
   zh-TW: "不支援 SOCKS，請改用代理程式的 HTTP 或混合埠"
@@ -735,7 +735,7 @@ update.route_bad:
   it: Non è un indirizzo https:// né un host:porta
   pl: To nie jest adres https:// ani host:port
   uk: Це не адреса https:// і не хост:порт
-  ta: https:// முகவரி அல்லது ஹோஸ்ட்:போர்ட் அல்ல
+  ta: "https:// முகவரி அல்லது ஹோஸ்ட்:போர்ட் அல்ல"
 update.route_used:
   en: "Last update request went through %{host}"
   zh-TW: "上次更新連線經由 %{host}"
@@ -752,7 +752,7 @@ update.route_used:
   it: L’ultima richiesta di aggiornamento è passata da %{host}
   pl: Ostatnie żądanie aktualizacji przeszło przez %{host}
   uk: Останній запит оновлення пройшов через %{host}
-  ta: கடைசியாக புதுப்பிக்கப்பட்ட கோரிக்கை %{host} வழியாகச் சென்றது
+  ta: "கடைசியாக புதுப்பிக்கப்பட்ட கோரிக்கை %{host} வழியாகச் சென்றது"
 update.route_fell_back:
   en: "%{host} didn't work (%{error}), so GitHub was used directly"
   zh-TW: "%{host} 連不上（%{error}），已改直接連 GitHub"
@@ -786,7 +786,7 @@ update.cannot_replace:
   it: impossibile sostituire arke.exe (%{error}); scaricalo invece dalla pagina della release
   pl: nie można zastąpić arke.exe (%{error}); pobierz go zamiast tego ze strony wydania
   uk: не вдалося замінити arke.exe (%{error}); натомість завантажте його зі сторінки випуску
-  ta: arke.exe ஐ மாற்ற முடியவில்லை (%{error}); அதற்கு பதிலாக வெளியீட்டுப் பக்கத்திலிருந்து பதிவிறக்கவும்
+  ta: "arke.exe ஐ மாற்ற முடியவில்லை (%{error}); அதற்கு பதிலாக வெளியீட்டுப் பக்கத்திலிருந்து பதிவிறக்கவும்"
 update.badge:
   en: Update
   zh-TW: 有更新
@@ -820,7 +820,7 @@ update.notice_body:
   it: Nulla cambia finché non scegli di aggiornare; la nuova versione si avvia al riavvio di Arke
   pl: Nic się nie zmieni, dopóki nie wybierzesz aktualizacji; nowa wersja uruchomi się po ponownym uruchomieniu Arke
   uk: Нічого не зміниться, доки ви не вирішите оновитися; нова версія запуститься після перезапуску Arke
-  ta: நீங்கள் புதுப்பிக்கத் தேர்ந்தெடுக்கும் வரை எதுவும் மாறாது; Arke மறுதொடக்கம் செய்யும் போது புதிய பதிப்பு தொடங்குகிறது
+  ta: நீங்கள் புதுப்பிக்கத் தேர்ந்தெடுக்கும் வரை எதுவும் மாறாது; கொப்பு மறுதொடக்கம் செய்யும் போது புதிய பதிப்பு தொடங்குகிறது
 whats_new.title:
   en: "What's new"
   zh-TW: "新功能"
@@ -905,7 +905,7 @@ whats_new.updated:
   it: Arke è ora alla versione %{version}
   pl: Arke ma teraz wersję %{version}
   uk: Тепер Arke версії %{version}
-  ta: Arke இப்போது %{version}
+  ta: "கொப்பு இப்போது %{version}"
 whats_new.since:
   en: "What changed since %{version}"
   zh-TW: "自 %{version} 以來的改動"
@@ -956,7 +956,7 @@ whats_new.not_installed_tag:
   it: Disponibile
   pl: Dostępne
   uk: Доступно
-  ta: Available
+  ta: கிடைக்கிறது
 whats_new.testing:
   en: "In testing"
   zh-TW: "測試中"
@@ -1041,7 +1041,7 @@ whats_new.star:
   it: Se Arke ti è utile, una ⭐ su GitHub aiuta altre persone a trovarlo.
   pl: Jeśli Arke jest przydatny, ⭐ na GitHubie pomoże innym go znaleźć.
   uk: Якщо Arke вам корисний, ⭐ на GitHub допоможе іншим його знайти.
-  ta: Arke உங்களுக்கு பயனுள்ளதாக இருந்தால், GitHub இல் உள்ள ⭐ மற்றவர்களுக்கு அதைக் கண்டறிய உதவுகிறது.
+  ta: கொப்பு உங்களுக்கு பயனுள்ளதாக இருந்தால், GitHub இல் உள்ள ⭐ மற்றவர்களுக்கு அதைக் கண்டறிய உதவுகிறது.
 whats_new.others:
   en: "Other new features and fixes"
   zh-TW: "其他新功能與修正"
@@ -1092,7 +1092,7 @@ whats_new.notice_title:
   it: Aggiornato alla versione %{version}
   pl: Zaktualizowano do %{version}
   uk: Оновлено до %{version}
-  ta: புதுப்பிக்கப்பட்டது %{version}
+  ta: "புதுப்பிக்கப்பட்டது %{version}"
 whats_new.notice_open:
   en: "See what changed"
   zh-TW: "看改了什麼"
@@ -1144,7 +1144,7 @@ onboarding.welcome:
   it: Ti diamo il benvenuto in Arke
   pl: Witamy w Arke
   uk: Вітаємо в Arke
-  ta: Arkeக்கு வரவேற்கிறோம்
+  ta: கொப்புக்கு வரவேற்கிறோம்
 onboarding.source_title:
   en: "Where are you coming from?"
   zh-TW: "你之前用哪個檔案管理工具？"
@@ -1178,7 +1178,7 @@ onboarding.source_desc:
   it: Arke può funzionare come sei abituato. Tutto si può cambiare in seguito nelle Impostazioni.
   pl: Arke może działać tak, jak jesteś przyzwyczajony. Wszystko można później zmienić w Ustawieniach.
   uk: Arke може працювати так, як вам звично. Усе можна змінити пізніше в налаштуваннях.
-  ta: நீங்கள் பழகிய விதத்தில் Arke செயல்பட முடியும். எல்லாவற்றையும் பின்னர் அமைப்புகளில் மாற்றலாம்.
+  ta: நீங்கள் பழகிய விதத்தில் கொப்பு செயல்பட முடியும். எல்லாவற்றையும் பின்னர் அமைப்புகளில் மாற்றலாம்.
 onboarding.from_explorer:
   en: "Windows File Explorer"
   zh-TW: "Windows 檔案總管"
@@ -1229,7 +1229,7 @@ onboarding.no_changes:
   it: Arke funziona già in questo modo.
   pl: Arke już tak działa.
   uk: Arke вже працює так.
-  ta: Arke ஏற்கனவே இந்த வழியில் செயல்படுகிறது.
+  ta: கொப்பு ஏற்கனவே இந்த வழியில் செயல்படுகிறது.
 onboarding.column:
   en: "%{name} column"
   zh-TW: "「%{name}」欄"
@@ -1331,7 +1331,7 @@ onboarding.connect_title:
   it: Aprire le cartelle in Arke?
   pl: Otwierać foldery w Arke?
   uk: Відкривати папки в Arke?
-  ta: கோப்புறைகளை Arke இல் திறக்கவா?
+  ta: கோப்புறைகளை கொப்பு இல் திறக்கவா?
 onboarding.connect_desc:
   en: "Choose how much of File Explorer's work Arke takes on."
   zh-TW: "選擇要讓 Arke 接手多少檔案總管的工作。"
@@ -1348,7 +1348,7 @@ onboarding.connect_desc:
   it: Scegli quanto del lavoro di Esplora file deve svolgere Arke.
   pl: Wybierz, jak dużo pracy Eksploratora plików ma przejąć Arke.
   uk: Виберіть, яку частину роботи Провідника Arke візьме на себе.
-  ta: கோப்பு எக்ஸ்ப்ளோரரின் பணி Arke எவ்வளவு எடுக்கும் என்பதைத் தேர்வு செய்யவும்.
+  ta: கோப்பு எக்ஸ்ப்ளோரரின் பணி கொப்பு எவ்வளவு எடுக்கும் என்பதைத் தேர்வு செய்யவும்.
 onboarding.takeover_off:
   en: "Keep File Explorer"
   zh-TW: "繼續用檔案總管"
@@ -1401,7 +1401,7 @@ onboarding.takeover_off_desc:
   it: Arke si apre solo quando lo avvii tu
   pl: Arke otwiera się tylko po jego uruchomieniu
   uk: Arke відкривається, лише коли ви його запустите
-  ta: நீங்கள் தொடங்கும் போது மட்டுமே Arke திறக்கும்
+  ta: நீங்கள் தொடங்கும் போது மட்டுமே கொப்பு திறக்கும்
 onboarding.takeover_folders_desc:
   en: "Folders from other apps open in Arke"
   zh-TW: "其他程式開的資料夾改用 Arke 開啟"
@@ -1418,7 +1418,7 @@ onboarding.takeover_folders_desc:
   it: Le cartelle aperte da altre app si aprono in Arke
   pl: Foldery z innych aplikacji otwierają się w Arke
   uk: Папки з інших застосунків відкриваються в Arke
-  ta: பிற பயன்பாடுகளின் கோப்புறைகள் Arke இல் திறக்கப்படுகின்றன
+  ta: பிற பயன்பாடுகளின் கோப்புறைகள் கொப்பு இல் திறக்கப்படுகின்றன
 onboarding.takeover_all:
   en: "Also Win+E"
   zh-TW: "連 Win+E 也是"
@@ -1452,7 +1452,7 @@ onboarding.takeover_all_desc:
   it: Win+E e l’icona di Esplora file aprono anche Arke
   pl: Win+E i ikona Eksploratora plików również otwierają Arke
   uk: Win+E і значок Провідника теж відкривають Arke
-  ta: Win+E மற்றும் File Explorer ஐகான் Arke ஐயும் திறக்கும்
+  ta: Win+E மற்றும் File Explorer சின்னம் கொப்பு ஐயும் திறக்கும்
 onboarding.registry_note:
   en: "Arke registers itself for your account only, under HKEY_CURRENT_USER\\Software\\Classes. Turning it off puts back exactly what was there."
   zh-TW: "Arke 只為你的帳戶登錄，位置在 HKEY_CURRENT_USER\\Software\\Classes。關閉時會原樣還原。"
@@ -1469,7 +1469,7 @@ onboarding.registry_note:
   it: "Arke si registra solo per il tuo account, in HKEY_CURRENT_USER\\Software\\Classes. Se lo disattivi, viene ripristinato esattamente ciò che c’era."
   pl: "Arke rejestruje się tylko dla Twojego konta, w HKEY_CURRENT_USER\\Software\\Classes. Wyłączenie przywraca dokładnie to, co tam było."
   uk: "Arke реєструється лише для вашого облікового запису, у HKEY_CURRENT_USER\\Software\\Classes. Вимкнення повертає все, як було."
-  ta: "Arke HKEY_CURRENT_USER\\Software\\Classes என்பதன் கீழ் உங்கள் கணக்கிற்கு மட்டுமே பதிவு செய்கிறது. அதை அணைப்பது, இருந்ததைத் திரும்பப் பெறுகிறது."
+  ta: "கொப்பு HKEY_CURRENT_USER\\Software\\Classes என்பதன் கீழ் உங்கள் கணக்கிற்கு மட்டுமே பதிவு செய்கிறது. அதை அணைப்பது, இருந்ததைத் திரும்பப் பெறுகிறது."
 onboarding.registry_none:
   en: "Nothing changes in Windows."
   zh-TW: "不會變更 Windows 的任何設定。"
@@ -1503,7 +1503,7 @@ onboarding.background_needed:
   it: Necessario per aprire le cartelle in Arke
   pl: Wymagane do otwierania folderów w Arke
   uk: Потрібно для відкриття папок в Arke
-  ta: Arke கோப்புறைகளைத் திறக்க வேண்டும்
+  ta: கொப்பு கோப்புறைகளைத் திறக்க வேண்டும்
 onboarding.pins_title:
   en: "Bring your Quick access folders"
   zh-TW: "帶入快速存取的資料夾"
@@ -1692,7 +1692,7 @@ onboarding.whats_new_body:
   it: Indica ad Arke quale gestore file usavi prima, scegli l’aspetto e dove vanno le schede, e decidi se Arke deve aprire le tue cartelle.
   pl: Powiedz Arke, z jakiego menedżera plików korzystano wcześniej, wybierz wygląd i miejsce kart oraz zdecyduj, czy Arke ma otwierać foldery.
   uk: Скажіть Arke, яким файловим менеджером ви користувалися, виберіть вигляд і розташування вкладок та вирішіть, чи відкриватиме Arke ваші папки.
-  ta: நீங்கள் முன்பு எந்த கோப்பு மேலாளர் பயன்படுத்தியுள்ளீர்கள் என்று Arke கூறவும், ஒரு தோற்றத்தையும் தாவல்கள் எங்கு செல்கின்றன என்பதைத் தேர்ந்தெடுத்து, Arke உங்கள் கோப்புறைகளைத் திறக்கிறதா என்பதைத் தேர்வுசெய்யவும்.
+  ta: நீங்கள் முன்பு எந்த கோப்பு மேலாளர் பயன்படுத்தியுள்ளீர்கள் என்று கொப்பு கூறவும், ஒரு தோற்றத்தையும் தாவல்கள் எங்கு செல்கின்றன என்பதைத் தேர்ந்தெடுத்து, கொப்பு உங்கள் கோப்புறைகளைத் திறக்கிறதா என்பதைத் தேர்வுசெய்யவும்.
 onboarding.whats_new_open:
   en: "Open the welcome page"
   zh-TW: "開啟歡迎頁"
@@ -1743,7 +1743,7 @@ onboarding.settings_desc:
   it: Da dove arrivi, l’aspetto e come Arke apre le cartelle
   pl: Skąd przychodzisz, wygląd i sposób otwierania folderów przez Arke
   uk: Звідки ви прийшли, вигляд і спосіб відкриття папок в Arke
-  ta: நீங்கள் எங்கிருந்து வருகிறீர்கள், தோற்றம் மற்றும் Arke கோப்புறைகளை எவ்வாறு திறக்கிறது
+  ta: நீங்கள் எங்கிருந்து வருகிறீர்கள், தோற்றம் மற்றும் கொப்பு கோப்புறைகளை எவ்வாறு திறக்கிறது
 onboarding.settings_open:
   en: "Reopen"
   zh-TW: "重新開啟"
@@ -1880,7 +1880,7 @@ welcome.sum_pins:
   it: Accesso rapido
   pl: Szybki dostęp
   uk: Швидкий доступ
-  ta: Quick access
+  ta: விரைவு அணுகல்
 welcome.source_arke:
   en: "Arke as it is"
   zh-TW: "維持 Arke 的設定"
@@ -1897,7 +1897,7 @@ welcome.source_arke:
   it: Arke così com’è
   pl: Arke bez zmian
   uk: Arke як є
-  ta: Arke அப்படியே
+  ta: கொப்பு அப்படியே
 welcome.source_keep:
   en: "Arke's settings stay as they are."
   zh-TW: "Arke 的設定維持不變。"
@@ -1914,7 +1914,7 @@ welcome.source_keep:
   it: Le impostazioni di Arke restano invariate.
   pl: Ustawienia Arke pozostają bez zmian.
   uk: Налаштування Arke лишаються без змін.
-  ta: Arke இன் அமைப்புகள் அப்படியே இருக்கும்.
+  ta: கொப்பு இன் அமைப்புகள் அப்படியே இருக்கும்.
 welcome.source_sub_one:
   en: "1 setting is set the way it works there"
   zh-TW: "%{count} 項設定改成那邊的習慣"
@@ -1999,7 +1999,7 @@ welcome.pins_value_other:
   it: Aggiungi %{count} cartelle fissate ai preferiti
   pl: "Przenieś przypięte foldery do ulubionych: %{count}"
   uk: "Перенести закріплені папки до вибраного: %{count}"
-  ta: பின் செய்யப்பட்ட %{count} கோப்புறைகளை உங்களுக்குப் பிடித்தவைகளுக்குக் கொண்டு வாருங்கள்
+  ta: "பின் செய்யப்பட்ட %{count} கோப்புறைகளை உங்களுக்குப் பிடித்தவைகளுக்குக் கொண்டு வாருங்கள்"
 welcome.pins_sub:
   en: "%{names}. File Explorer stays as it is."
   zh-TW: "%{names}；檔案總管不會被更動。"
@@ -2169,7 +2169,7 @@ welcome.will_pins_other:
   it: Aggiungi %{count} cartelle ai preferiti
   pl: "Doda foldery do ulubionych: %{count}"
   uk: "Додати папки до вибраного: %{count}"
-  ta: உங்களுக்கு பிடித்தவைகளில் %{count} கோப்புறைகளைச் சேர்க்கவும்
+  ta: "உங்களுக்கு பிடித்தவைகளில் %{count} கோப்புறைகளைச் சேர்க்கவும்"
 welcome.tip:
   en: "You can open the welcome page again in Settings › About and updates."
   zh-TW: "之後可以在 設定 › 關於與更新 重新開啟歡迎頁。"

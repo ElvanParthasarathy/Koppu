@@ -45,6 +45,10 @@ impl Sidebar {
     /// (remembered), like File Explorer's groups. The chevron at its right shows on hover, and
     /// always while collapsed so the section doesn't seem to be gone. `buttons` sit before the
     /// chevron and keep their clicks to themselves. Callers add the drops the heading takes.
+    #[expect(
+        clippy::too_many_lines,
+        reason = "section heading builds label, chevron, action buttons, and click/menu handlers together"
+    )]
     pub(super) fn section_header(
         &self,
         section: SidebarSection,
@@ -77,6 +81,30 @@ impl Sidebar {
                 .into_any_element(),
             None => glyph.with_transformation(turn(1.)).into_any_element(),
         };
+        let win11_this_pc =
+            crate::windows11_layout() && section == SidebarSection::ThisPc;
+        let this_pc_active = win11_this_pc && self.props.this_pc_open;
+        let chevron_box = div()
+            .id((id, 1_usize))
+            .h(theme::h_row_side())
+            .when(win11_this_pc, |d| d.w(theme::s_20()).justify_center())
+            .when(!win11_this_pc, |d| d.ml(-theme::s_4()))
+            .flex()
+            .flex_none()
+            .items_center()
+            .when(!collapsed && !win11_this_pc, |d| {
+                d.invisible().group_hover(id, gpui::Styled::visible)
+            })
+            .when(win11_this_pc, |d| {
+                d.rounded(theme::r_4())
+                    .hover(|s| s.bg(theme::wash_strong()))
+                    .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+                    .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
+                        cx.stop_propagation();
+                        this.toggle_section(section, cx);
+                    }))
+            })
+            .child(glyph);
         let header = div()
             .id(id)
             .debug_selector(move || id.to_owned())
@@ -92,6 +120,8 @@ impl Sidebar {
             .flex_none()
             .items_center()
             .rounded(theme::r_8())
+            .when(this_pc_active, |d| d.bg(theme::selection()))
+            .when(!this_pc_active, |d| d.hover(|s| s.bg(theme::wash())))
             .cursor_pointer()
             // The chevron follows the title, so the heading's buttons keep the right edge and
             // line up across sections whether or not the chevron shows.
@@ -102,18 +132,7 @@ impl Sidebar {
                     .flex()
                     .items_center()
                     .child(section_label(id, section_icon(section), title))
-                    .child(
-                        div()
-                            .h(theme::h_row_side())
-                            .ml(-theme::s_4())
-                            .flex()
-                            .flex_none()
-                            .items_center()
-                            .when(!collapsed, |d| {
-                                d.invisible().group_hover(id, gpui::Styled::visible)
-                            })
-                            .child(glyph),
-                    ),
+                    .child(chevron_box),
             )
             .when(!buttons.is_empty(), |d| {
                 d.child(
@@ -126,7 +145,11 @@ impl Sidebar {
                 )
             })
             .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
-                this.toggle_section(section, cx);
+                if win11_this_pc {
+                    cx.emit(SidebarEvent::Action(SidebarAction::OpenThisPc));
+                } else {
+                    this.toggle_section(section, cx);
+                }
             }))
             // Hide it, move it among the sections, or bring back a hidden one (#323, #387,
             // #465), as a right click elsewhere on the sidebar does.

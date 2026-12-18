@@ -463,8 +463,10 @@ impl Sidebar {
             paths
                 .iter()
                 .map(|path| {
-                    // Drive roots have no desktop.ini of their own to show.
-                    (path.parent().is_some() && m.media_allowed(path))
+                    // Drive roots have no desktop.ini of their own, except under Windows 11
+                    // layout where all folders and drives use native Windows shell icons.
+                    ((crate::windows11_layout() || path.parent().is_some())
+                        && m.media_allowed(path))
                         .then(|| crate::media::MediaKey::favorite_icon(path.to_path_buf(), px))
                 })
                 .collect()

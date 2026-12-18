@@ -243,7 +243,7 @@ confirm.no_bin_others_other_trash:
   it: Gli altri %{count} elementi vengono spostati nel Cestino.
   pl: "Pozostałe elementy trafią do Kosza (liczba: %{count})."
   uk: "Інші елементи буде переміщено до смітника: %{count}."
-  ta: மற்ற %{count} உருப்படிகள் குப்பைக்குச் செல்லும்.
+  ta: "மற்ற %{count} உருப்படிகள் குப்பைக்குச் செல்லும்."
 confirm.bin_some_title_trash:
   en: "Some items don't fit in the Trash"
   zh-TW: "有些項目放不進垃圾桶"
@@ -430,7 +430,7 @@ ops.recycle_one_trash:
   it: Sposta “%{name}” nel Cestino
   pl: Przenieś „%{name}” do Kosza
   uk: Перемістити «%{name}» до смітника
-  ta: குப்பைக்கு “%{name}” ஐ நகர்த்தவும்
+  ta: "குப்பைக்கு “%{name}” ஐ நகர்த்தவும்"
 ops.recycle_many_trash:
   en: "Move “%{name}” and others to Trash (%{count} items)"
   zh-TW: "將「%{name}」等 %{count} 項移到垃圾桶"

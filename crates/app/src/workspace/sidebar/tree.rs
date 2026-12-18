@@ -896,12 +896,18 @@ impl Sidebar {
         self.here_row.set(None);
         let marked = current.map(marked_in_tree);
         let current = marked.as_deref();
-        for place in places.iter().filter(|p| in_this_pc(p.kind, mapped)) {
-            // Taken off the sidebar on its own (#670).
-            if place_hidden(&place.path, cx) {
-                continue;
-            }
-            self.render_device(place, current, items, cx);
+        let visible: Vec<&Place> = places
+            .iter()
+            .filter(|p| in_this_pc(p.kind, mapped) && !place_hidden(&p.path, cx))
+            .collect();
+        let icons: Vec<Option<Arc<gpui::RenderImage>>> = if crate::windows11_layout() {
+            let paths = visible.iter().map(|p| p.path.as_path());
+            self.folder_icons(self.device_icon_owner.entity_id(), paths, theme::icon(), cx)
+        } else {
+            vec![None; visible.len()]
+        };
+        for (place, custom) in visible.into_iter().zip(icons) {
+            self.render_device(place, custom, current, items, cx);
         }
         // The tree just opened to the current folder: scroll its row into view if needed.
         if self.reveal.replace(false)
@@ -949,7 +955,7 @@ impl Sidebar {
             if place_hidden(&place.path, cx) {
                 continue;
             }
-            self.render_device(place, current, out, cx);
+            self.render_device(place, None, current, out, cx);
         }
         // Named first, with the names borrowed rather than copied on every frame: drawing the rows
         // needs `cx` to itself.
@@ -1019,6 +1025,7 @@ impl Sidebar {
     fn render_device(
         &self,
         place: &Place,
+        custom: Option<Arc<gpui::RenderImage>>,
         current: Option<&Path>,
         out: &mut Vec<AnyElement>,
         cx: &mut Context<Self>,
@@ -1045,11 +1052,12 @@ impl Sidebar {
             &SettingsStore::global(cx).read(cx).settings.place_names,
             place,
         );
+        let tree_icon = custom.map_or(TreeIcon::Place(icon), TreeIcon::Custom);
         self.render_tree(
             &place.path,
             label,
             space,
-            TreeIcon::Place(icon),
+            tree_icon,
             0,
             None,
             current,

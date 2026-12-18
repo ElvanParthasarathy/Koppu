@@ -160,7 +160,8 @@ pub(super) const fn menu_glyph(action: &SidebarAction) -> Option<Icon> {
         | A::CloseTabsAfter(_)
         | A::CloseDuplicateTabs
         | A::OpenWorkspace { .. }
-        | A::MoreWorkspaces => return None,
+        | A::MoreWorkspaces
+        | A::OpenThisPc => return None,
     })
 }
 
@@ -243,6 +244,7 @@ fn access_name(label: &str, action: &SidebarAction) -> Option<&'static str> {
         | A::TabsToSide
         | A::HideHomePart(_)
         | A::HomeSettings
+        | A::OpenThisPc
         | A::Layout(_) => return None,
     })
 }
@@ -325,7 +327,7 @@ const fn menu_group(action: &SidebarAction) -> u8 {
         A::FavoritesAsList(_) => 15,
         // The "All tabs" list: the tabs, then what the title row had no room for.
         A::SwitchToTab(_) => 16,
-        A::NewTab | A::OpenWorkspaces => 17,
+        A::NewTab | A::OpenWorkspaces | A::OpenThisPc => 17,
         // A tab's menu with the tabs in the title bar: what the strip's own row has buttons for.
         A::OpenCommandPalette | A::TabsToSide => 18,
         // Saving the tabs as a workspace, and the saved ones to open.

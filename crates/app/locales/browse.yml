@@ -39,7 +39,7 @@ place.desktop:
   it: Desktop
   pl: Pulpit
   uk: Робочий стіл
-  ta: டெஸ்க்டாப்
+  ta: திரைப்பலகம்
 place.downloads:
   en: Downloads
   zh-TW: 下載
@@ -56,7 +56,7 @@ place.downloads:
   it: Download
   pl: Pobrane
   uk: Завантаження
-  ta: டவ்ன்லோடுங்க
+  ta: பதிவிறக்கங்கள்
 place.documents:
   en: Documents
   zh-TW: 文件
@@ -73,7 +73,7 @@ place.documents:
   it: Documenti
   pl: Dokumenty
   uk: Документи
-  ta: ஆவணங்க
+  ta: ஆவணங்கள்
 place.pictures:
   en: Pictures
   zh-TW: 圖片
@@ -90,7 +90,7 @@ place.pictures:
   it: Immagini
   pl: Obrazy
   uk: Зображення
-  ta: Pictures
+  ta: படங்கள்
 place.music:
   en: Music
   zh-TW: 音樂
@@ -107,7 +107,7 @@ place.music:
   it: Musica
   pl: Muzyka
   uk: Музика
-  ta: இசய்
+  ta: இசை
 place.videos:
   en: Videos
   zh-TW: 影片
@@ -124,7 +124,7 @@ place.videos:
   it: Video
   pl: Wideo
   uk: Відео
-  ta: காணொளிங்க
+  ta: காணொளிகள்
 # ─── Top bar
 nav.back:
   en: Back
@@ -142,7 +142,7 @@ nav.back:
   it: Indietro
   pl: Wstecz
   uk: Назад
-  ta: பின்
+  ta: பின்செல்
 nav.forward:
   en: Forward
   zh-TW: 前進
@@ -346,7 +346,7 @@ filter.computer_placeholder:
   it: Cerca in Questo PC
   pl: Szukaj na tym komputerze
   uk: Пошук на цьому ПК
-  ta: இந்த PC இல் தேடு
+  ta: இந்தக் கணினியில் தேடு
 search.results_in:
   en: "Search results in %{place}"
   zh-TW: "「%{place}」的搜尋結果"
@@ -414,7 +414,7 @@ scope.computer:
   it: Questo PC
   pl: Ten komputer
   uk: Цей ПК
-  ta: இந்த PC
+  ta: இந்தக் கணினி
 scope.here_hint:
   en: Filters as you type
   zh-TW: 邊打邊篩選
@@ -703,7 +703,7 @@ scope.top_hits:
   it: Le prime %{count} corrispondenze
   pl: "Najlepsze dopasowania: %{count}"
   uk: "Найкращі збіги: %{count}"
-  ta: சிறந்த %{count} பொருத்தங்கள்
+  ta: "சிறந்த %{count} பொருத்தங்கள்"
 scope.widen_computer:
   en: Search this PC
   zh-TW: 搜尋整台電腦
@@ -822,7 +822,7 @@ filter.date:
   it: Data modifica
   pl: Data modyfikacji
   uk: Дата змінення
-  ta: Date modified
+  ta: மாற்றப்பட்ட நாள்
 filter.contents:
   en: Contents
   zh-TW: 內容
@@ -924,7 +924,7 @@ filter.type_folder:
   it: Cartelle
   pl: Foldery
   uk: Папки
-  ta: Folders
+  ta: கோப்புறைகள்
 filter.type_document:
   en: Documents
   zh-TW: 文件
@@ -1094,7 +1094,7 @@ filter.date_today:
   it: Oggi
   pl: Dzisiaj
   uk: Сьогодні
-  ta: Today
+  ta: இன்று
 filter.date_week:
   en: This week
   zh-TW: 本週
@@ -1298,7 +1298,7 @@ filter.remove_named:
   it: Rimuovi filtro %{name}
   pl: Usuń filtr %{name}
   uk: Вилучити фільтр %{name}
-  ta: வடிகட்டியை அகற்று %{name}
+  ta: "வடிகட்டியை அகற்று %{name}"
 filter.conditions_one:
   en: "1 filter"
   zh-TW: "%{count} 個篩選"
@@ -1366,7 +1366,7 @@ view.sort:
   it: Ordina
   pl: Sortuj
   uk: Сортувати
-  ta: Sort
+  ta: வரிசைப்படுத்து
 view.layout:
   en: Layout
   zh-TW: 版面配置
@@ -1383,7 +1383,7 @@ view.layout:
   it: Layout
   pl: Układ
   uk: Макет
-  ta: Layout
+  ta: அமைப்பு முறை
 view.icons:
   en: Icons
   zh-TW: 圖示
@@ -1680,7 +1680,7 @@ view.tree_desc:
   it: Fai clic sulla freccia accanto a una cartella per vederne qui il contenuto
   pl: Kliknij strzałkę obok folderu, aby zobaczyć jego zawartość tutaj
   uk: Клацніть стрілку біля папки, щоб побачити її вміст тут
-  ta: கோப்புறையின் உள்ளடக்கங்களை இங்கே காண, அதன் அருகில் உள்ள அம்புக்குறியைக் கிளிக் செய்யவும்
+  ta: கோப்புறையின் உள்ளடக்கங்களை இங்கே காண, அதன் அருகில் உள்ள அம்புக்குறியைக் சொடுக்கவும்
 sel.count:
   en: "%{count} selected"
   zh-TW: 已選取 %{count} 個
@@ -1782,7 +1782,7 @@ sel.modified:
   it: Modificato il %{date}
   pl: "Zmodyfikowano: %{date}"
   uk: Змінено %{date}
-  ta: மாற்றப்பட்டது %{date}
+  ta: "மாற்றப்பட்டது %{date}"
 sel.created:
   en: "Created %{date}"
   zh-TW: 建立於 %{date}
@@ -1799,7 +1799,7 @@ sel.created:
   it: Creato il %{date}
   pl: "Utworzono: %{date}"
   uk: Створено %{date}
-  ta: உருவாக்கப்பட்டது %{date}
+  ta: "உருவாக்கப்பட்டது %{date}"
 sel.copy_to:
   en: Copy to %{name}
   zh-TW: 複製到 %{name}
@@ -1884,7 +1884,7 @@ sel.copy:
   it: Copia
   pl: Kopiuj
   uk: Копіювати
-  ta: Copy
+  ta: படியெடு
 sel.rename:
   en: Rename
   zh-TW: 重新命名
@@ -1901,7 +1901,7 @@ sel.rename:
   it: Rinomina
   pl: Zmień nazwę
   uk: Перейменувати
-  ta: Rename
+  ta: பெயர் மாற்று
 sel.more:
   en: More actions
   zh-TW: 更多動作
@@ -2003,7 +2003,7 @@ info.scanned:
   it: "%{count} elementi analizzati"
   pl: "Przeskanowane elementy: %{count}"
   uk: "Проскановано елементів: %{count}"
-  ta: ஸ்கேன் செய்யப்பட்ட %{count} உருப்படிகள்
+  ta: "ஸ்கேன் செய்யப்பட்ட %{count} உருப்படிகள்"
 info.content_read_one:
   en: "Read 1 file"
   zh-TW: "已讀 %{count} 個檔案"
@@ -2054,7 +2054,7 @@ info.content_reading:
   it: Ricerca nel contenuto… %{read} di %{total} file
   pl: Wyszukiwanie zawartości… %{read} z %{total} plików
   uk: "Пошук у вмісті… опрацьовано файлів: %{read} із %{total}"
-  ta: உள்ளடக்கங்களைத் தேடுகிறது… %{total} கோப்புகளில் %{read}
+  ta: "உள்ளடக்கங்களைத் தேடுகிறது… %{total} கோப்புகளில் %{read}"
 info.searching:
   en: Searching… %{scanned}
   zh-TW: 搜尋中… %{scanned}
@@ -2071,7 +2071,7 @@ info.searching:
   it: Ricerca in corso… %{scanned}
   pl: Wyszukiwanie… %{scanned}
   uk: Пошук… %{scanned}
-  ta: தேடுகிறது… %{scanned}
+  ta: "தேடுகிறது… %{scanned}"
 info.truncated:
   en: "Too many results; narrow the search"
   zh-TW: "結果太多，請縮小範圍"
@@ -2190,7 +2190,7 @@ time.today:
   it: Oggi %{time}
   pl: Dzisiaj %{time}
   uk: Сьогодні, %{time}
-  ta: இன்று %{time}
+  ta: "இன்று %{time}"
 time.yesterday:
   en: "Yesterday %{time}"
   zh-TW: 昨天 %{time}
@@ -2207,7 +2207,7 @@ time.yesterday:
   it: Ieri %{time}
   pl: Wczoraj %{time}
   uk: Учора, %{time}
-  ta: நேற்று %{time}
+  ta: "நேற்று %{time}"
 time.this_year:
   en: "%{month}/%{day}"
   zh-TW: "%{month} 月 %{day} 日"
@@ -2258,7 +2258,7 @@ path.edit_tip:
   it: Fai clic per digitare un percorso
   pl: Kliknij, aby wpisać ścieżkę
   uk: Клацніть, щоб ввести шлях
-  ta: பாதையைத் தட்டச்சு செய்ய கிளிக் செய்யவும்
+  ta: பாதையைத் தட்டச்சு செய்ய சொடுக்கவும்
 path.no_folders:
   en: No folders
   zh-TW: 沒有資料夾
@@ -2343,7 +2343,7 @@ group.today:
   it: Oggi
   pl: Dzisiaj
   uk: Сьогодні
-  ta: Today
+  ta: இன்று
 group.yesterday:
   en: Yesterday
   zh-TW: 昨天
@@ -2360,7 +2360,7 @@ group.yesterday:
   it: Ieri
   pl: Wczoraj
   uk: Учора
-  ta: Yesterday
+  ta: நேற்று
 group.this_week:
   en: Earlier this week
   zh-TW: 本週稍早
@@ -2377,7 +2377,7 @@ group.this_week:
   it: Questa settimana
   pl: Wcześniej w tym tygodniu
   uk: Раніше цього тижня
-  ta: Earlier this week
+  ta: இந்த வாரம் முன்பு
 group.last_week:
   en: Last week
   zh-TW: 上週
@@ -2394,7 +2394,7 @@ group.last_week:
   it: La settimana scorsa
   pl: Ostatni tydzień
   uk: Минулого тижня
-  ta: Last week
+  ta: கடந்த வாரம்
 group.this_month:
   en: Earlier this month
   zh-TW: 本月稍早
@@ -2411,7 +2411,7 @@ group.this_month:
   it: Questo mese
   pl: Wcześniej w tym miesiącu
   uk: Раніше цього місяця
-  ta: Earlier this month
+  ta: இந்த மாதம் முன்பு
 group.last_month:
   en: Last month
   zh-TW: 上個月
@@ -2445,7 +2445,7 @@ group.this_year:
   it: "Quest'anno"
   pl: Wcześniej w tym roku
   uk: Раніше цього року
-  ta: Earlier this year
+  ta: இந்த ஆண்டு முன்பு
 group.year:
   en: "%{year}"
   zh-TW: "%{year} 年"
@@ -2496,7 +2496,7 @@ group.unknown:
   it: Sconosciuto
   pl: Nieznany
   uk: Невідомо
-  ta: Unknown
+  ta: தெரியாதது
 group.other:
   en: Other
   zh-TW: 其他
@@ -2513,7 +2513,7 @@ group.other:
   it: Other
   pl: Other
   uk: Other
-  ta: Other
+  ta: மற்றவை
 group.no_extension:
   en: No extension
   zh-TW: 沒有副檔名
@@ -2734,7 +2734,7 @@ info.size_files:
   it: "%{size} nei file"
   pl: "%{size} w plikach"
   uk: "У файлах: %{size}"
-  ta: கோப்புகளில் %{size}
+  ta: "கோப்புகளில் %{size}"
 info.size_total:
   en: "%{size} with subfolders"
   zh-TW: "含子資料夾共 %{size}"
@@ -2751,7 +2751,7 @@ info.size_total:
   it: "%{size} con le sottocartelle"
   pl: "%{size} z podfolderami"
   uk: "З вкладеними папками: %{size}"
-  ta: துணைக் கோப்புறைகளுடன் %{size}
+  ta: "துணைக் கோப்புறைகளுடன் %{size}"
 info.size_show:
   en: Show the folder's size
   zh-TW: 顯示資料夾大小
@@ -2854,7 +2854,7 @@ col.created:
   it: Data creazione
   pl: Data utworzenia
   uk: Дата створення
-  ta: Date created
+  ta: உருவாக்கிய நாள்
 col.modified:
   en: Date modified
   zh-TW: 修改日期
@@ -2871,7 +2871,7 @@ col.modified:
   it: Data modifica
   pl: Data modyfikacji
   uk: Дата змінення
-  ta: Date modified
+  ta: மாற்றப்பட்ட நாள்
 col.type:
   en: Type
   zh-TW: 類型
@@ -2939,7 +2939,7 @@ col.attributes:
   it: Attributi
   pl: Atrybuty
   uk: "Атрибути:"
-  ta: Attributes
+  ta: பண்புகள்
 # The same column on Linux, where it shows the Unix permissions (rwxr-xr-x).
 col.permissions:
   en: Permissions
@@ -2957,7 +2957,7 @@ col.permissions:
   it: Permessi
   pl: Uprawnienia
   uk: Дозволи
-  ta: Permissions
+  ta: அனுமதிகள்
 col.link_target:
   en: Link target
   zh-TW: 連結目標
@@ -2991,7 +2991,7 @@ col.dimensions:
   it: Dimensioni
   pl: Wymiary
   uk: Розміри
-  ta: Dimensions
+  ta: அளவுகள்
 col.packed:
   en: Compressed size
   zh-TW: 壓縮後大小
@@ -3042,7 +3042,7 @@ ctx.extract:
   it: Estrai
   pl: Wypakuj
   uk: Видобути
-  ta: Extract
+  ta: பிரித்தெடு
 props.method:
   en: Compression method
   zh-TW: 壓縮方法
@@ -3314,7 +3314,7 @@ list.blank_disc_hint:
   it: Arke non può ancora masterizzare dischi.
   pl: Arke nie potrafi jeszcze nagrywać płyt.
   uk: Arke поки що не вміє записувати диски.
-  ta: Arke இன்னும் வட்டுகளை எரிக்க முடியவில்லை.
+  ta: கொப்பு இன்னும் வட்டுகளை எரிக்க முடியவில்லை.
 list.burn_in_explorer:
   en: Burn with File Explorer
   zh-TW: 用檔案總管燒錄
@@ -3399,7 +3399,7 @@ list.empty_hint:
   it: Trascina qui i file oppure premi %{shortcut} per creare una nuova cartella
   pl: Przeciągnij tu pliki lub naciśnij %{shortcut}, aby utworzyć nowy folder
   uk: Перетягніть сюди файли або натисніть %{shortcut}, щоб створити папку
-  ta: கோப்புகளை இங்கே இழுக்கவும் அல்லது புதிய கோப்புறைக்கு %{shortcut} அழுத்தவும்
+  ta: "கோப்புகளை இங்கே இழுக்கவும் அல்லது புதிய கோப்புறைக்கு %{shortcut} அழுத்தவும்"
 list.empty_drop:
   en: Drag files here
   zh-TW: 把檔案拖進來
@@ -3503,7 +3503,7 @@ list.access_continue:
   it: Continua
   pl: Kontynuuj
   uk: Продовжити
-  ta: Continue
+  ta: தொடர்க
 list.access_body:
   en: "You don't have access to this folder yet. Continue to get access to it permanently; Windows asks for administrator approval first."
   zh-TW: 你目前沒有這個資料夾的存取權限。按「繼續」可以永久取得存取權，Windows 會先要求系統管理員確認。
@@ -3554,7 +3554,7 @@ preview.encoding:
   it: Codifica
   pl: Kodowanie
   uk: Кодування
-  ta: Encoding
+  ta: குறிமுறை
 preview.encoding_legacy:
   en: System default (ANSI)
   zh-TW: 系統預設（Big5 等）
@@ -3860,7 +3860,7 @@ preview.modified_range:
   it: Modificato
   pl: Zmodyfikowano
   uk: Змінено
-  ta: Modified
+  ta: மாற்றப்பட்டது
 preview.by_type:
   en: By type
   zh-TW: 類型
@@ -3945,7 +3945,7 @@ search.index_network_total_one:
   it: "Rete: 1 elemento"
   pl: "Sieć: 1 element"
   uk: "Мережа: 1 елемент"
-  ta: "நெட்வொர்க்: 1 உருப்படி"
+  ta: "பிணையம்: 1 உருப்படி"
 search.index_network_total_other:
   en: "Network: %{count} items"
   zh-TW: "網路位置 %{count} 項"
@@ -3962,7 +3962,7 @@ search.index_network_total_other:
   it: "Rete: %{count} elementi"
   pl: "Sieć: elementy: %{count}"
   uk: "Мережа, елементи: %{count}"
-  ta: "நெட்வொர்க்: %{count} உருப்படிகள்"
+  ta: "பிணையம்: %{count} உருப்படிகள்"
 search.index_network_items_one:
   en: "1 item indexed"
   zh-TW: "已建立索引 %{count} 項"
@@ -4455,7 +4455,7 @@ props.hidden:
   it: Nascosto
   pl: Ukryte
   uk: Прихований
-  ta: Hidden
+  ta: மறைக்கப்பட்டது
 props.attr_failed:
   en: "Could not change the attribute: %{error}"
   zh-TW: "無法變更屬性：%{error}"
@@ -4557,7 +4557,7 @@ props.shortcut_target:
   it: Destinazione
   pl: Cel
   uk: Ціль
-  ta: Target
+  ta: இலக்கு
 props.used:
   en: Used
   zh-TW: 已使用
@@ -4625,7 +4625,7 @@ props.file_system:
   it: File system
   pl: System plików
   uk: Файлова система
-  ta: File system
+  ta: கோப்பு முறைமை
 props.windows_properties:
   en: Windows properties…
   zh-TW: Windows 內容…
@@ -4897,7 +4897,7 @@ props.hash_copy:
   it: Copia
   pl: Kopiuj
   uk: Копіювати
-  ta: Copy
+  ta: படியெடு
 props.cancel:
   en: Cancel
   zh-TW: 取消
@@ -5050,7 +5050,7 @@ props.cat_other:
   it: Other
   pl: Other
   uk: Other
-  ta: Other
+  ta: மற்றவை
 props.close:
   en: Close
   zh-TW: 關閉
@@ -5102,7 +5102,7 @@ preview.dimensions:
   it: Dimensioni
   pl: Wymiary
   uk: Розміри
-  ta: Dimensions
+  ta: அளவுகள்
 preview.duration:
   en: Length
   zh-TW: 長度
@@ -5238,7 +5238,7 @@ preview.md_link_tip:
   it: "%{url}\nCtrl+clic per aprire"
   pl: "%{url}\nCtrl+kliknięcie, aby otworzyć"
   uk: "%{url}\nCtrl+клацання — відкрити"
-  ta: "%{url}\nCtrl+click திறக்க"
+  ta: "%{url}\\nCtrl+click திறக்க"
 preview.md_image:
   en: "[image]"
   zh-TW: "[圖片]"
@@ -5341,7 +5341,7 @@ search.index_building:
   it: Indicizzazione… trovati %{count}
   pl: "Indeksowanie… znaleziono: %{count}"
   uk: "Індексування… знайдено: %{count}"
-  ta: அட்டவணையிடுகிறது… %{count} கண்டறியப்பட்டது
+  ta: "அட்டவணையிடுகிறது… %{count} கண்டறியப்பட்டது"
 search.index_updating:
   en: "This PC: %{count} items · updating"
   zh-TW: 整台電腦 %{count} 項 · 更新中
@@ -5358,7 +5358,7 @@ search.index_updating:
   it: "Questo PC: %{count} elementi · aggiornamento"
   pl: "Ten komputer: elementy: %{count} · aktualizowanie"
   uk: "Цей ПК, елементи: %{count} · оновлення"
-  ta: "இந்த PC: %{count} உருப்படிகள் · புதுப்பிக்கிறது"
+  ta: "இந்தக் கணினி: %{count} உருப்படிகள் · புதுப்பிக்கிறது"
 search.index_ready:
   en: "This PC: %{count} items"
   zh-TW: 整台電腦 %{count} 項
@@ -5375,7 +5375,7 @@ search.index_ready:
   it: "Questo PC: %{count} elementi"
   pl: "Ten komputer: elementy: %{count}"
   uk: "Цей ПК, елементи: %{count}"
-  ta: "இந்த PC: %{count} உருப்படிகள்"
+  ta: "இந்தக் கணினி: %{count} உருப்படிகள்"
 search.syntax:
   en: "ext:pdf  size:>10mb  dm:today"
   zh-TW: "ext:pdf  size:>10mb  dm:今天"
@@ -5392,7 +5392,7 @@ search.syntax:
   it: ext:pdf  size:>10mb  dm:oggi
   pl: ext:pdf  size:>10mb  dm:dzisiaj
   uk: ext:pdf  size:>10mb  dm:сьогодні
-  ta: ext:pdf அளவு:>10mb dm:இன்று
+  ta: "ext:pdf அளவு:>10mb dm:இன்று"
 search.index_rebuild:
   en: "Rebuild the index now"
   zh-TW: "重新建立索引"
@@ -5443,7 +5443,7 @@ search.index_live:
   it: "Questo PC: %{count} elementi · in tempo reale"
   pl: "Ten komputer: elementy: %{count} · na żywo"
   uk: "Цей ПК, елементи: %{count} · наживо"
-  ta: "இந்த PC: %{count} உருப்படிகள் · நேரலை"
+  ta: "இந்தக் கணினி: %{count} உருப்படிகள் · நேரலை"
 search.service_install:
   en: "Live updates: install a background service so changes made while Arke is closed are picked up too (needs administrator approval)"
   zh-TW: "即時更新：安裝背景服務，Arke 關閉期間的變更也能補上（需要系統管理員同意）"
@@ -5460,7 +5460,7 @@ search.service_install:
   it: "Aggiornamenti in tempo reale: installa un servizio in background per rilevare anche le modifiche fatte quando Arke è chiuso (richiede l’approvazione di un amministratore)"
   pl: "Aktualizacje na żywo: zainstaluj usługę w tle, aby uwzględniać także zmiany wprowadzone, gdy Arke jest zamknięty (wymaga zgody administratora)"
   uk: "Оновлення наживо: установіть фонову службу, щоб зміни, внесені, коли Arke закрито, теж враховувалися (потрібне підтвердження адміністратора)"
-  ta: "நேரலை புதுப்பிப்புகள்: பின்னணி சேவையை நிறுவவும், அதனால் Arke மூடப்பட்டிருக்கும் போது செய்யப்பட்ட மாற்றங்களும் எடுக்கப்படும் (நிர்வாகி ஒப்புதல் தேவை)"
+  ta: "நேரலை புதுப்பிப்புகள்: பின்னணி சேவையை நிறுவவும், அதனால் கொப்பு மூடப்பட்டிருக்கும் போது செய்யப்பட்ட மாற்றங்களும் எடுக்கப்படும் (நிர்வாகி ஒப்புதல் தேவை)"
 search.service_live:
   en: "Updating live. Click to remove the background service."
   zh-TW: "即時更新中。按一下移除背景服務。"
@@ -5477,7 +5477,7 @@ search.service_live:
   it: Aggiornamento in tempo reale. Fai clic per rimuovere il servizio in background.
   pl: Aktualizowanie na żywo. Kliknij, aby usunąć usługę w tle.
   uk: Оновлення наживо. Клацніть, щоб вилучити фонову службу.
-  ta: நேரலையில் புதுப்பிக்கிறது. பின்னணி சேவையை அகற்ற கிளிக் செய்யவும்.
+  ta: நேரலையில் புதுப்பிக்கிறது. பின்னணி சேவையை அகற்ற சொடுக்கவும்.
 search.service_building:
   en: Building the index; live updates start when it's done. Click to remove the background service.
   zh-TW: 正在建立索引，建好後開始即時更新。按一下移除背景服務。
@@ -5494,7 +5494,7 @@ search.service_building:
   it: "Creazione dell’indice: gli aggiornamenti in tempo reale iniziano al termine. Fai clic per rimuovere il servizio in background."
   pl: Trwa tworzenie indeksu; aktualizacje na żywo rozpoczną się po jego ukończeniu. Kliknij, aby usunąć usługę w tle.
   uk: Триває створення індексу; оновлення наживо почнуться після його завершення. Клацніть, щоб вилучити фонову службу.
-  ta: குறியீட்டை உருவாக்குதல்; அது முடிந்ததும் நேரடி புதுப்பிப்புகள் தொடங்கும். பின்னணி சேவையை அகற்ற கிளிக் செய்யவும்.
+  ta: குறியீட்டை உருவாக்குதல்; அது முடிந்ததும் நேரடி புதுப்பிப்புகள் தொடங்கும். பின்னணி சேவையை அகற்ற சொடுக்கவும்.
 search.service_offline:
   en: "The background service isn't connected; using normal updates for now. Click to remove it."
   zh-TW: "背景服務沒有連上，暫時用一般方式更新。按一下移除。"
@@ -5511,7 +5511,7 @@ search.service_offline:
   it: "Il servizio in background non è connesso: per ora si usano gli aggiornamenti normali. Fai clic per rimuoverlo."
   pl: Usługa w tle nie jest połączona; na razie używane są zwykłe aktualizacje. Kliknij, aby ją usunąć.
   uk: Фонова служба не підключена; поки що використовується звичайне оновлення. Клацніть, щоб вилучити її.
-  ta: பின்னணி சேவை இணைக்கப்படவில்லை; தற்போது சாதாரண புதுப்பிப்புகளைப் பயன்படுத்துகிறது. அதை அகற்ற கிளிக் செய்யவும்.
+  ta: பின்னணி சேவை இணைக்கப்படவில்லை; தற்போது சாதாரண புதுப்பிப்புகளைப் பயன்படுத்துகிறது. அதை அகற்ற சொடுக்கவும்.
 search.service_busy:
   en: Waiting for administrator approval…
   zh-TW: 等待系統管理員同意…
@@ -5681,7 +5681,7 @@ compare.select:
   it: Seleziona
   pl: Wybierz
   uk: Виділити
-  ta: "Select'u"
+  ta: தேர்ந்தெடு
 compare.select_tip:
   en: Select the differences in both panes
   zh-TW: 在兩個窗格選取不同的項目
@@ -5989,7 +5989,7 @@ preview.office_image:
   it: Immagine
   pl: Obraz
   uk: Зображення
-  ta: Image
+  ta: படம்
 preview.sheet_partial:
   en: "Showing the first %{rows} rows and %{cols} columns"
   zh-TW: "只顯示前 %{rows} 列、%{cols} 欄"
@@ -6006,7 +6006,7 @@ preview.sheet_partial:
   it: Mostrate le prime %{rows} righe e %{cols} colonne
   pl: "Pokazano pierwsze wiersze: %{rows} i kolumny: %{cols}"
   uk: Показано лише перші рядки (%{rows}) і стовпці (%{cols})
-  ta: முதல் %{rows} வரிசைகள் மற்றும் %{cols} நெடுவரிசைகளைக் காட்டுகிறது
+  ta: "முதல் %{rows} வரிசைகள் மற்றும் %{cols} நெடுவரிசைகளைக் காட்டுகிறது"
 preview.sheet_more_rows:
   en: "Showing the first %{rows} rows"
   zh-TW: "只顯示前 %{rows} 列"
@@ -6023,7 +6023,7 @@ preview.sheet_more_rows:
   it: Mostrate le prime %{rows} righe
   pl: "Pokazano pierwsze wiersze: %{rows}"
   uk: "Показано лише перші рядки: %{rows}"
-  ta: முதல் %{rows} வரிசைகளைக் காட்டுகிறது
+  ta: "முதல் %{rows} வரிசைகளைக் காட்டுகிறது"
 preview.sheet_more_cols:
   en: "Showing the first %{cols} columns"
   zh-TW: "只顯示前 %{cols} 欄"
@@ -6040,7 +6040,7 @@ preview.sheet_more_cols:
   it: Mostrate le prime %{cols} colonne
   pl: "Pokazano pierwsze kolumny: %{cols}"
   uk: "Показано лише перші стовпці: %{cols}"
-  ta: முதல் %{cols} நெடுவரிசைகளைக் காட்டுகிறது
+  ta: "முதல் %{cols} நெடுவரிசைகளைக் காட்டுகிறது"
 preview.sheet_empty:
   en: This sheet is empty
   zh-TW: 這個工作表是空的
@@ -6108,7 +6108,7 @@ preview.slide_of:
   it: Diapositiva %{page} di %{pages}
   pl: Slajd %{page} z %{pages}
   uk: Слайд %{page} із %{pages}
-  ta: ஸ்லைடு %{page} இன் %{pages}
+  ta: "ஸ்லைடு %{page} இன் %{pages}"
 preview.prev_slide:
   en: Previous slide
   zh-TW: 上一張投影片
@@ -6159,7 +6159,7 @@ preview.slide_n:
   it: Diapositiva %{n}
   pl: Slajd %{n}
   uk: Слайд %{n}
-  ta: ஸ்லைடு %{n}
+  ta: "ஸ்லைடு %{n}"
 preview.slide_no_text:
   en: No text on this slide
   zh-TW: 這張投影片沒有文字
@@ -6261,7 +6261,7 @@ preview.ql_key_fullscreen:
   it: Schermo intero
   pl: Pełny ekran
   uk: На весь екран
-  ta: Full screen
+  ta: முழுத் திரை
 preview.video_fullscreen:
   en: Full screen
   zh-TW: 全螢幕
@@ -6278,7 +6278,7 @@ preview.video_fullscreen:
   it: Schermo intero
   pl: Pełny ekran
   uk: На весь екран
-  ta: Full screen
+  ta: முழுத் திரை
 preview.video_exit_fullscreen:
   en: Exit full screen
   zh-TW: 結束全螢幕
@@ -6312,7 +6312,7 @@ preview.video_play:
   it: Riproduci
   pl: Odtwórz
   uk: Відтворити
-  ta: Play
+  ta: இயக்கு
 preview.video_pause:
   en: Pause
   zh-TW: 暫停
@@ -6329,7 +6329,7 @@ preview.video_pause:
   it: Pausa
   pl: Wstrzymaj
   uk: Pause
-  ta: Pause
+  ta: நிறுத்து
 preview.video_mute:
   en: Mute
   zh-TW: 靜音
@@ -6346,7 +6346,7 @@ preview.video_mute:
   it: Muto
   pl: Wycisz
   uk: Вимкнути звук
-  ta: Mute
+  ta: ஒலி நிறுத்து
 preview.video_unmute:
   en: Unmute
   zh-TW: 取消靜音
@@ -6397,7 +6397,7 @@ preview.no_preview:
   it: Anteprima non disponibile
   pl: Podgląd niedostępny
   uk: Попередній перегляд недоступний
-  ta: No preview available
+  ta: முன்னோட்டம் இல்லை
 preview.position:
   en: "%{index} of %{total}"
   zh-TW: "%{index} / %{total}"
@@ -6499,7 +6499,7 @@ preview.doc_zoom_tip:
   it: Torna al 100% (Ctrl+rotellina o Ctrl+= e Ctrl+- per lo zoom)
   pl: Wróć do 100% (Ctrl+kółko lub Ctrl+= i Ctrl+- powiększają)
   uk: "Повернути 100% (масштабування: Ctrl+коліщатко або Ctrl+= і Ctrl+-)"
-  ta: மீண்டும் 100% (Ctrl+wheel அல்லது Ctrl+= மற்றும் Ctrl+- ஜூம்)
+  ta: "மீண்டும் 100% (Ctrl+wheel அல்லது Ctrl+= மற்றும் Ctrl+- ஜூம்)"
 preview.pages_n_one:
   en: "1 page"
   zh-TW: "%{count} 頁"
