@@ -168,8 +168,14 @@ impl Workspace {
                         .h_full(),
                 )
                 .child(tabstrip::measure_width(&cells.tail))
-                .children(ops.map(|el| div().pr(theme::s_4()).child(el)))
-                .child(crate::explorer::caption_group(window)),
+                .children(ops.map(|el| div().pr(theme::s_4()).child(el))),
+            )
+            .child(
+                div()
+                    .flex_none()
+                    .h_full()
+                    .bg(theme::header_title_bg())
+                    .child(crate::explorer::caption_group(window)),
             )
             .into_any_element()
     }

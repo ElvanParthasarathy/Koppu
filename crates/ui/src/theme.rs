@@ -558,6 +558,11 @@ scaled!(r_12, 12.);
 /// Pills, progress bars.
 pub const R_FULL: Pixels = px(999.);
 
+/// Rounds only the left corners to a full pill (used by progress bar fills inside a pill track).
+pub fn rounded_l_full<E: gpui::Styled>(el: E) -> E {
+    el.rounded_l(R_FULL)
+}
+
 static FIELD_PILL: AtomicBool = AtomicBool::new(false);
 static FLAT_PAPER: AtomicBool = AtomicBool::new(false);
 

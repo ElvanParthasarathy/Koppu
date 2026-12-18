@@ -385,7 +385,7 @@ impl Workspace {
                 Some(crate::explorer::KoppuPage::Page {
                     label: rust_i18n::t!("settings.title").into_owned(),
                     icon: crate::assets::Icon::Settings,
-                    search: None,
+                    search: self.koppu_settings_search(window, cx),
                     extra: Vec::new(),
                 }),
                 self.over_covered_pane(page, cx),

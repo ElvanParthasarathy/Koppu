@@ -149,7 +149,7 @@ pub(crate) fn caption_group(window: &Window) -> gpui::Div {
     let gap = if koppu { gpui::px(0.) } else { theme::s_2() };
     let button = |id: &'static str, icon: Icon, area: WindowControlArea, close: bool| {
         let icon_size = if koppu {
-            theme::scaled_px(13.)
+            theme::scaled_px(18.)
         } else {
             theme::icon()
         };

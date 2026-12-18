@@ -1165,12 +1165,12 @@ impl Workspace {
                         .rounded(theme::R_FULL)
                         .bg(theme::wash_strong())
                         .overflow_hidden()
-                        .child(
+                        .child(theme::rounded_l_full(
                             div()
                                 .h_full()
                                 .w(gpui::relative(used.clamp(0., 1.)))
                                 .bg(theme::usage_fill(used)),
-                        ),
+                        )),
                 )
             })
             .child(

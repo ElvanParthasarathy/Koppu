@@ -718,6 +718,25 @@ impl Workspace {
         }
     }
 
+    /// The Settings search box rendered in Row 2's header slot when Koppu layout is active.
+    pub(super) fn koppu_settings_search(
+        &self,
+        window: &Window,
+        cx: &mut Context<Self>,
+    ) -> Option<AnyElement> {
+        if !crate::koppu_layout() {
+            return None;
+        }
+        let panel = self
+            .pages
+            .settings
+            .as_ref()
+            .filter(|p| self.shows(&p.owner))?
+            .panel
+            .clone();
+        Some(panel.update(cx, |p, cx| search::search_box(&p.search, window, cx)))
+    }
+
     /// The Settings view for the content area, or `None` when the active tab doesn't show it.
     /// With the tabs on top, the window's tab strip sits under the page's title row, as on the
     /// other pages: the workspace draws it there, over the room the page leaves for it (see
@@ -1563,30 +1582,32 @@ impl Render for SettingsPanel {
         self.sync_dropdown_popup(window, cx);
         let s = SettingsStore::global(cx).read(cx).settings.clone();
         let tabs_in_title = Workspace::tabs_in_title(cx);
-        let search_box = search::search_box(&self.search, window, cx);
-        // Tabs in the title bar: no title row of the page's own (the window's has the tabs and
-        // the window buttons); the search box heads the settings' own column, as wide as the
-        // cards under it, and the categories run the paper's full height beside it.
-        let (top_bar, search_row) = if tabs_in_title {
-            let row = div()
-                .flex_none()
-                .w_full()
-                .px(theme::s_32())
-                .pt(theme::s_16())
-                .flex()
-                .justify_center()
-                .child(
-                    div()
-                        .w_full()
-                        .max_w(page_max_w())
-                        .h(theme::h_ctx())
-                        .flex()
-                        .items_center()
-                        .child(search_box),
-                );
-            (None, Some(row))
+        let single_sidebar = crate::koppu_layout() && tabs_in_title;
+        let (top_bar, search_row) = if single_sidebar {
+            (None, None)
         } else {
-            (Some(self.render_top_bar(search_box, window, cx)), None)
+            let search_box = search::search_box(&self.search, window, cx);
+            if tabs_in_title {
+                let row = div()
+                    .flex_none()
+                    .w_full()
+                    .px(theme::s_32())
+                    .pt(theme::s_16())
+                    .flex()
+                    .justify_center()
+                    .child(
+                        div()
+                            .w_full()
+                            .max_w(page_max_w())
+                            .h(theme::h_ctx())
+                            .flex()
+                            .items_center()
+                            .child(search_box),
+                    );
+                (None, Some(row))
+            } else {
+                (Some(self.render_top_bar(search_box, window, cx)), None)
+            }
         };
         let strip_room = Self::strip_room(cx);
         #[cfg(windows)]
@@ -1610,7 +1631,6 @@ impl Render for SettingsPanel {
             });
         }
         crate::keynav::set_view(Some(self.scroll.clone()));
-        let single_sidebar = crate::koppu_layout() && tabs_in_title;
         let nav = (!single_sidebar).then(|| self.render_nav(compact, window, cx));
         let koppu_nav = single_sidebar.then(|| self.render_koppu_nav(window, cx));
         let content = self.render_content(&s, window, cx);
@@ -1621,7 +1641,18 @@ impl Render for SettingsPanel {
             .track_scroll(&self.scroll)
             .flex()
             .flex_col()
-            .child(
+            .child(if single_sidebar {
+                // Edge-to-edge layout matching Home's outer padding.
+                div()
+                    .w_full()
+                    .px(theme::s_24())
+                    .pt(theme::s_20())
+                    .pb(theme::s_32())
+                    .flex()
+                    .flex_col()
+                    .gap(theme::s_4())
+                    .children(content)
+            } else {
                 // Centered column with symmetric padding.
                 div()
                     .w_full()
@@ -1638,8 +1669,8 @@ impl Render for SettingsPanel {
                             .flex_col()
                             .gap(theme::s_4())
                             .children(content),
-                    ),
-            );
+                    )
+            });
         let paper = div()
             .relative()
             .flex()

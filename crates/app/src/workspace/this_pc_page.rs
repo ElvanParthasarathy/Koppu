@@ -368,12 +368,12 @@ fn drive_usage(used: f32, caption: String) -> AnyElement {
                 .rounded(theme::R_FULL)
                 .bg(theme::wash_strong())
                 .overflow_hidden()
-                .child(
+                .child(theme::rounded_l_full(
                     div()
                         .h_full()
                         .w(gpui::relative(used))
                         .bg(theme::usage_fill(used)),
-                ),
+                )),
         )
         .child(
             div()
