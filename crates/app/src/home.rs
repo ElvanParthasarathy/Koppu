@@ -906,7 +906,7 @@ fn koppu_quick_item(
             let a11y_label = label.to_owned();
             move || a11y_label
         })
-        .w(theme::scaled_px(252.))
+        .w(theme::scaled_px(268.))
         .h(theme::scaled_px(60.))
         .px(theme::s_12())
         .flex()
@@ -2214,7 +2214,7 @@ impl Render for HomePage {
             div()
                 .flex()
                 .flex_wrap()
-                .gap_x(theme::s_20())
+                .gap_x(theme::s_24())
                 .gap_y(theme::s_8())
                 .children(items)
         };

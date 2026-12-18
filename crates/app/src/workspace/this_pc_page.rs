@@ -147,12 +147,11 @@ impl Workspace {
                 .flex_1()
                 .min_w_0()
                 .min_h_0()
-                .mr(theme::s_8())
-                .mb(theme::s_8())
+                .mr(theme::paper_gap())
+                .mb(theme::paper_gap())
                 .rounded(theme::r_paper())
                 .bg(theme::paper())
-                .border_1()
-                .border_color(theme::line())
+                .shadow(theme::elev_2())
                 .overflow_hidden()
                 .child(body)
                 .into_any_element(),
@@ -171,7 +170,14 @@ impl Workspace {
                     .text_color(theme::text())
                     .child(heading),
             )
-            .child(div().flex().flex_wrap().gap(theme::s_12()).children(cards))
+            .child(
+                div()
+                    .flex()
+                    .flex_wrap()
+                    .gap_x(theme::s_24())
+                    .gap_y(theme::s_8())
+                    .children(cards),
+            )
             .into_any_element()
     }
 
@@ -185,6 +191,7 @@ impl Workspace {
         cx: &mut Context<Self>,
     ) -> AnyElement {
         let target: PathBuf = place.path.clone();
+        let menu_path: PathBuf = place.path.clone();
         let fallback_icon = match place.kind {
             PlaceKind::Drive { remote: true, .. } => Icon::NetDrive,
             PlaceKind::Drive { .. } => Icon::Drive,
@@ -206,19 +213,7 @@ impl Workspace {
                 .text_color(theme::text_muted())
                 .into_any_element(),
         };
-        let space = match place.kind {
-            PlaceKind::Drive {
-                space: Some((free, total)),
-                ..
-            } if total > 0 => {
-                let used = (1. - free as f32 / total as f32).clamp(0., 1.);
-                let free_text = arke_core::format::format_size(free);
-                let total_text = arke_core::format::format_size(total);
-                let caption = t!("home.space", free = free_text, total = total_text).into_owned();
-                Some((used, caption))
-            }
-            _ => None,
-        };
+        let space = drive_space(place);
 
         div()
             .id(("this-pc-drive", ix))
@@ -260,6 +255,16 @@ impl Workspace {
                     cx.notify();
                 }
             }))
+            .on_mouse_down(
+                gpui::MouseButton::Right,
+                cx.listener(move |this, e: &gpui::MouseDownEvent, window, cx| {
+                    if let Some(page) = this.pages.this_pc.as_mut() {
+                        page.selected = Some(menu_path.clone());
+                    }
+                    let items = this.tree_menu(&menu_path, 0, cx);
+                    this.open_folder_menu(e.position, items, false, window, cx);
+                }),
+            )
             .child(visual)
             .child(
                 div()
@@ -281,6 +286,22 @@ impl Workspace {
                     }),
             )
             .into_any_element()
+    }
+}
+
+fn drive_space(place: &Place) -> Option<(f32, String)> {
+    match place.kind {
+        PlaceKind::Drive {
+            space: Some((free, total)),
+            ..
+        } if total > 0 => {
+            let used = (1. - free as f32 / total as f32).clamp(0., 1.);
+            let free_text = arke_core::format::format_size(free);
+            let total_text = arke_core::format::format_size(total);
+            let caption = t!("home.space", free = free_text, total = total_text).into_owned();
+            Some((used, caption))
+        }
+        _ => None,
     }
 }
 
