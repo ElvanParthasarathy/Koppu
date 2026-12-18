@@ -112,18 +112,21 @@ impl Sidebar {
             )
             // A favorite dragged over the list (a tile taken out of the grid, or another entry)
             // takes this row's place at once, the rows making room: no insertion line.
-            .on_drag_move(
-                self.on_window(move |this, e: &DragMoveEvent<DraggedPin>, _, cx| {
-                    this.pin_over_row(ix, e, cx);
-                }),
-            )
-            .with_pin_drops(&self.workspace)
-            .on_drag(dragged, move |dragged, grab, _, cx| {
-                start_pin_drag(&workspace, dragged, grab, cx)
-            })
-            .on_drop(self.on_window(move |this, dragged: &DraggedPin, window, cx| {
-                this.drop_pin_in_list(dragged, ix, window, cx);
-            }));
+            // Disabled under Windows 11 layout to prevent accidental drag-to-reorder while clicking.
+            .when(!crate::windows11_layout(), |d| {
+                d.on_drag_move(
+                    self.on_window(move |this, e: &DragMoveEvent<DraggedPin>, _, cx| {
+                        this.pin_over_row(ix, e, cx);
+                    }),
+                )
+                .with_pin_drops(&self.workspace)
+                .on_drag(dragged, move |dragged, grab, _, cx| {
+                    start_pin_drag(&workspace, dragged, grab, cx)
+                })
+                .on_drop(self.on_window(move |this, dragged: &DraggedPin, window, cx| {
+                    this.drop_pin_in_list(dragged, ix, window, cx);
+                }))
+            });
         match crate::workspace::pin_flash(path) {
             // Just pinned here: background fades out from the accent color.
             Some(serial) => row

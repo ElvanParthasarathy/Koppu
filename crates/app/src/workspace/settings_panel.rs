@@ -490,11 +490,11 @@ impl super::sidebar::Sidebar {
             .mr(theme::s_8())
             // Its bottom lines up with the paper's.
             .mb(theme::paper_gap())
-            .pl(theme::s_8())
+            .pl(theme::s_12())
             .flex()
             .items_center()
             .gap(theme::s_8())
-            .rounded(theme::r_8())
+            .rounded(theme::r_nav())
             .cursor_pointer()
             .when(open, |d| {
                 d.text_color(theme::text())

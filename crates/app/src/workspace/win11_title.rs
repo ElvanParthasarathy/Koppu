@@ -151,7 +151,7 @@ impl Workspace {
                         .child(
                             div()
                                 .flex_none()
-                                .when(last_active, |d| d.ml(theme::s_4()))
+                                .when(last_active, |d| d.pl(theme::s_4()))
                                 .child(Self::win11_new_tab(cx)),
                         ),
                 )

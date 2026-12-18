@@ -535,7 +535,7 @@ impl Sidebar {
                     theme::s_4()
                 })
                 .pl(if flat_fav {
-                    theme::s_8()
+                    theme::s_12()
                 } else {
                     indent + theme::s_4()
                 })

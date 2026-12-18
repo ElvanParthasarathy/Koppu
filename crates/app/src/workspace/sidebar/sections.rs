@@ -119,7 +119,7 @@ impl Sidebar {
             .flex()
             .flex_none()
             .items_center()
-            .rounded(theme::r_8())
+            .rounded(theme::r_nav())
             .when(this_pc_active, |d| d.bg(theme::selection()))
             .when(!this_pc_active, |d| d.hover(|s| s.bg(theme::wash())))
             .cursor_pointer()

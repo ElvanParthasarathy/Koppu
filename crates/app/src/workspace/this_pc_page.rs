@@ -3,7 +3,7 @@
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use gpui::{AnyElement, ClickEvent, Context, FocusHandle, Window, div, img, prelude::*, px, svg};
+use gpui::{AnyElement, ClickEvent, Context, FocusHandle, Window, div, img, prelude::*, svg};
 use rust_i18n::t;
 
 use super::Workspace;
@@ -18,6 +18,7 @@ pub(super) struct ThisPcPage {
     pub(super) owner: Owner,
     pub(super) focus: FocusHandle,
     pub(super) icon_owner: gpui::Entity<()>,
+    pub(super) selected: Option<PathBuf>,
 }
 
 impl Workspace {
@@ -67,6 +68,7 @@ impl Workspace {
             owner,
             focus,
             icon_owner,
+            selected: None,
         });
         cx.notify();
     }
@@ -93,7 +95,8 @@ impl Workspace {
                 )
             })
             .collect();
-        let icon_size = theme::scaled_px(48.);
+        let icon_size = crate::home::card_icon();
+        let selected_path = page.selected.as_deref();
         let paths: Vec<&std::path::Path> = items.iter().map(|p| p.path.as_path()).collect();
         let icons = self
             .sidebar
@@ -104,7 +107,8 @@ impl Workspace {
         let mut remote_cards = Vec::new();
         for (ix, (place, custom)) in items.iter().zip(icons).enumerate() {
             let label = crate::place_names::place_label(&place_names, place);
-            let card = Self::this_pc_card(ix, place, label, custom, icon_size, cx);
+            let picked = selected_path.is_some_and(|p| arke_core::path::same(p, &place.path));
+            let card = Self::this_pc_card(ix, place, label, custom, picked, icon_size, cx);
             if matches!(place.kind, PlaceKind::Drive { remote: true, .. }) {
                 remote_cards.push(card);
             } else {
@@ -176,6 +180,7 @@ impl Workspace {
         place: &Place,
         label: String,
         custom: Option<Arc<gpui::RenderImage>>,
+        selected: bool,
         icon_size: gpui::Pixels,
         cx: &mut Context<Self>,
     ) -> AnyElement {
@@ -215,26 +220,45 @@ impl Workspace {
             _ => None,
         };
 
+        let bg = if selected {
+            theme::list_selection(true)
+        } else {
+            theme::card()
+        };
         div()
             .id(("this-pc-drive", ix))
-            .w(theme::scaled_px(268.))
-            .p(theme::s_12())
+            .w(theme::scaled_px(260.))
+            .h(theme::scaled_px(72.))
+            .px(theme::s_16())
             .rounded(theme::r_8())
+            .bg(bg)
+            .border_1()
+            .border_color(theme::line())
             .flex()
             .items_center()
             .gap(theme::s_12())
-            .cursor_pointer()
-            .hover(|s| s.bg(theme::wash()))
+            .cursor(if crate::prefs::single_click() {
+                gpui::CursorStyle::PointingHand
+            } else {
+                gpui::CursorStyle::Arrow
+            })
+            .when(!selected, |d| d.hover(|s| s.bg(theme::wash())))
             .on_click(cx.listener(move |this, e: &ClickEvent, window, cx| {
                 let path = target.clone();
                 if e.modifiers().control {
                     let at = this.tabs.len();
                     this.open_tab(path, at, true, window, cx);
-                } else {
+                    return;
+                }
+                let opens = crate::prefs::single_click() || e.click_count() >= 2;
+                if opens {
                     this.pages.this_pc = None;
                     let view = this.active_view().clone();
                     view.update(cx, |e, cx| e.navigate(path, arke_core::NavKind::New, cx));
                     this.focus_active(window, cx);
+                    cx.notify();
+                } else if let Some(page) = this.pages.this_pc.as_mut() {
+                    page.selected = Some(path);
                     cx.notify();
                 }
             }))
@@ -255,29 +279,39 @@ impl Workspace {
                             .child(label),
                     )
                     .when_some(space, |d, (used, caption)| {
-                        d.child(
-                            div()
-                                .w_full()
-                                .h(theme::scaled_px(12.))
-                                .rounded(px(2.))
-                                .bg(theme::line())
-                                .overflow_hidden()
-                                .child(
-                                    div()
-                                        .h_full()
-                                        .w(gpui::relative(used))
-                                        .bg(theme::usage_fill(used)),
-                                ),
-                        )
-                        .child(
-                            div()
-                                .truncate()
-                                .text_size(theme::fs_12())
-                                .text_color(theme::text_muted())
-                                .child(caption),
-                        )
+                        d.child(drive_usage(used, caption))
                     }),
             )
             .into_any_element()
     }
+}
+
+fn drive_usage(used: f32, caption: String) -> AnyElement {
+    div()
+        .flex()
+        .flex_col()
+        .gap(theme::s_4())
+        .child(
+            div()
+                .w_full()
+                .h(theme::scaled_px(6.))
+                .rounded(theme::R_FULL)
+                .bg(theme::wash_strong())
+                .overflow_hidden()
+                .child(
+                    div()
+                        .h_full()
+                        .w(gpui::relative(used))
+                        .rounded(theme::R_FULL)
+                        .bg(theme::usage_fill(used)),
+                ),
+        )
+        .child(
+            div()
+                .truncate()
+                .text_size(theme::fs_12())
+                .text_color(theme::text_subtle())
+                .child(caption),
+        )
+        .into_any_element()
 }
