@@ -176,7 +176,12 @@ pub(crate) fn open_explorer(
     bench: Option<Bench>,
     started_at: Instant,
 ) -> bool {
-    let asked = path.map(Asked::folder);
+    let asked = path.map(Asked::folder).or_else(|| {
+        crate::koppu_layout().then_some(Asked {
+            target: Target::Home,
+            select: Vec::new(),
+        })
+    });
     open_explorer_window(cx, services, asked, bench, started_at, None).is_some()
 }
 
@@ -245,7 +250,10 @@ pub(crate) fn open_explorer_window(
                 .flatten();
         // Restore the last session only when no other window exists, otherwise each new window
         // would duplicate it. Read before any window opens and saves its own tabs over it.
-        let sessions = if store.loaded
+        let koppu_home_start =
+            crate::koppu_layout() && matches!(asked.as_ref().map(|a| &a.target), Some(Target::Home));
+        let sessions = if !koppu_home_start
+            && store.loaded
             && first_window
             && bench.is_none()
             && start == settings::StartLocation::LastSession

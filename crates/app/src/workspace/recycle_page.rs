@@ -278,15 +278,7 @@ impl Workspace {
         });
         let details_pane = (crate::koppu_layout()
             && SettingsStore::global(cx).read(cx).settings.preview_pane)
-            .then(|| {
-                let heading = t!("recycle.title").into_owned();
-                self.render_koppu_details_panel(
-                    crate::platform::sys::SystemPlaceIcon::RecycleBin,
-                    Icon::Trash,
-                    heading,
-                    cx,
-                )
-            });
+            .then(|| self.render_recycle_details(&page.view, cx));
         Some(
             div()
                 .id("recycle-page")
@@ -322,6 +314,144 @@ impl Workspace {
                         ),
                 )
                 .into_any_element(),
+        )
+    }
+
+    /// Actions placed directly inside the shared top command bar when viewing Recycle Bin.
+    pub(super) fn koppu_recycle_actions(&self, cx: &App) -> Vec<AnyElement> {
+        let Some(page) = self.pages.recycle.as_ref() else {
+            return Vec::new();
+        };
+        if !self.shows(&page.owner) {
+            return Vec::new();
+        }
+        let view = page.view.clone();
+        let (any, some) = view.read(cx).koppu_bar_state(cx);
+        let mut out = Vec::new();
+        let icon = |ic: Icon, on: bool| {
+            gpui::svg()
+                .path(ic.path())
+                .size(theme::icon())
+                .flex_none()
+                .text_color(if on {
+                    theme::text_muted()
+                } else {
+                    theme::text_subtle()
+                })
+                .into_any_element()
+        };
+        let v_empty = view.clone();
+        out.push(crate::explorer::header_cmd_item(
+            "koppu-recycle-empty",
+            icon(Icon::Trash, any),
+            t!("recycle.empty_bin"),
+            t!("recycle.empty_bin"),
+            false,
+            false,
+            any,
+            move |_, _, cx| {
+                v_empty.update(cx, crate::recycle_bin::RecycleBin::empty_bin_action);
+            },
+        ));
+        let v_all = view.clone();
+        out.push(crate::explorer::header_cmd_item(
+            "koppu-recycle-restore-all",
+            icon(Icon::Restore, any),
+            t!("recycle.restore_all"),
+            t!("recycle.restore_all"),
+            false,
+            false,
+            any,
+            move |_, _, cx| {
+                v_all.update(cx, crate::recycle_bin::RecycleBin::restore_all_action);
+            },
+        ));
+        if some {
+            let v_res = view.clone();
+            out.push(crate::explorer::header_cmd_item(
+                "koppu-recycle-restore",
+                icon(Icon::Restore, true),
+                t!("recycle.restore"),
+                t!("recycle.restore"),
+                false,
+                false,
+                true,
+                move |_, _, cx| {
+                    v_res.update(cx, crate::recycle_bin::RecycleBin::restore_selected_action);
+                },
+            ));
+            let v_del = view;
+            out.push(crate::explorer::header_cmd_item(
+                "koppu-recycle-purge",
+                icon(Icon::Trash, true),
+                t!("recycle.purge"),
+                t!("recycle.purge"),
+                false,
+                false,
+                true,
+                move |_, _, cx| {
+                    v_del.update(cx, crate::recycle_bin::RecycleBin::purge_selected_action);
+                },
+            ));
+        }
+        out
+    }
+
+    fn render_recycle_details(
+        &self,
+        view: &gpui::Entity<crate::recycle_bin::RecycleBin>,
+        cx: &mut Context<Self>,
+    ) -> AnyElement {
+        let (selected, count, deleted_text) = {
+            let bin = view.read(cx);
+            let sel = bin.selected_item();
+            let when = sel.as_ref().map_or_default(|item| bin.format_deleted(item));
+            (sel, bin.item_count(), when)
+        };
+        if let Some(item) = selected {
+            let full_path = item.from.join(&item.name).display().to_string();
+            let kind = if item.is_dir {
+                t!("net.folder").into_owned()
+            } else {
+                std::path::Path::new(&item.name)
+                    .extension()
+                    .and_then(|e| e.to_str())
+                    .map_or_else(
+                        || t!("filter.type_document").into_owned(),
+                        str::to_ascii_uppercase,
+                    )
+            };
+            let size = arke_core::format::format_size(item.size);
+            let mut rows = vec![
+                (t!("col.type").into_owned(), kind),
+                (t!("col.size").into_owned(), size),
+                (
+                    t!("recycle.col_from").into_owned(),
+                    item.from.display().to_string(),
+                ),
+            ];
+            if !deleted_text.is_empty() {
+                rows.push((t!("recycle.col_deleted").into_owned(), deleted_text));
+            }
+            let sz = theme::scaled_px(72.);
+            let icon = if item.is_dir {
+                crate::explorer::kind_icon(arke_core::filetype::FileKind::Folder, sz)
+            } else {
+                crate::explorer::path_icon(&item.from.join(&item.name), sz)
+            };
+            return self.render_koppu_details_panel_body(
+                icon,
+                full_path,
+                Self::details_info_box(rows, None),
+                cx,
+            );
+        }
+        let heading = format!("{} ({})", t!("recycle.title"), count);
+        self.render_koppu_details_panel(
+            crate::platform::sys::SystemPlaceIcon::RecycleBin,
+            Icon::Trash,
+            heading,
+            cx,
         )
     }
 }

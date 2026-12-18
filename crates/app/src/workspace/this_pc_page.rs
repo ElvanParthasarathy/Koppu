@@ -372,7 +372,6 @@ fn drive_usage(used: f32, caption: String) -> AnyElement {
                     div()
                         .h_full()
                         .w(gpui::relative(used))
-                        .rounded(theme::R_FULL)
                         .bg(theme::usage_fill(used)),
                 ),
         )

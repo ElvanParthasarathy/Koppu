@@ -386,6 +386,7 @@ impl Workspace {
                     label: rust_i18n::t!("settings.title").into_owned(),
                     icon: crate::assets::Icon::Settings,
                     search: None,
+                    extra: Vec::new(),
                 }),
                 self.over_covered_pane(page, cx),
             );
@@ -396,6 +397,7 @@ impl Workspace {
                     label: rust_i18n::t!("recycle.title").into_owned(),
                     icon: crate::assets::Icon::Trash,
                     search: self.koppu_recycle_search(cx),
+                    extra: self.koppu_recycle_actions(cx),
                 }),
                 self.over_covered_pane(page, cx),
             );
@@ -407,6 +409,7 @@ impl Workspace {
                         label: rust_i18n::t!("home.recent").into_owned(),
                         icon: crate::assets::Icon::Clock,
                         search: self.koppu_home_header(cx).and_then(|(_, search)| search),
+                        extra: Vec::new(),
                     }),
                     page,
                 );
@@ -423,6 +426,7 @@ impl Workspace {
                     label: "What's new".to_owned(),
                     icon: crate::assets::Icon::Bolt,
                     search: None,
+                    extra: Vec::new(),
                 }),
                 self.over_covered_pane(page, cx),
             );
@@ -433,6 +437,7 @@ impl Workspace {
                     label: rust_i18n::t!("sidebar.this_pc").into_owned(),
                     icon: crate::assets::Icon::Drive,
                     search: None,
+                    extra: Vec::new(),
                 }),
                 self.over_covered_pane(page, cx),
             );
@@ -443,6 +448,7 @@ impl Workspace {
                     label: crate::app_name().to_owned(),
                     icon: crate::assets::Icon::KfHome,
                     search: None,
+                    extra: Vec::new(),
                 }),
                 self.over_covered_pane(page, cx),
             );

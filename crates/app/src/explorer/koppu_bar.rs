@@ -30,11 +30,12 @@ pub(crate) enum KoppuPage {
         focus: FocusHandle,
         search: Option<AnyElement>,
     },
-    /// Another workspace page (`Recycle Bin`, `Settings`, `What's new`, `Welcome`).
+    /// Another workspace page (`Recycle Bin`, `Settings`, `What's new`, `Welcome`, `Recents`).
     Page {
         label: String,
         icon: Icon,
         search: Option<AnyElement>,
+        extra: Vec<AnyElement>,
     },
 }
 
@@ -143,8 +144,8 @@ fn header_cmd_icon(
         .into_any_element()
 }
 
-/// Icon + text (and optional trailing chevron) command bar item (`32 px` high, `4 px` radius).
-fn header_cmd_item(
+/// Icon + text (and optional trailing chevron) command bar item (`32 px` high, pill hover).
+pub(crate) fn header_cmd_item(
     id: &'static str,
     lead: AnyElement,
     label: impl Into<SharedString>,
@@ -211,8 +212,9 @@ impl Explorer {
             &page,
             KoppuPage::Page { icon: Icon::Settings, .. }
         );
-        let nav_row = self.render_koppu_nav_row(page, window, cx);
-        let cmd_row = (!hide_cmd).then(|| self.render_koppu_command_bar(is_folder, window, cx));
+        let (nav_row, extra_cmds) = self.render_koppu_nav_row(page, window, cx);
+        let cmd_row =
+            (!hide_cmd).then(|| self.render_koppu_command_bar(is_folder, extra_cmds, window, cx));
         if self.toolbar.end() {
             window.request_animation_frame();
         }
@@ -295,11 +297,11 @@ impl Explorer {
         page: KoppuPage,
         window: &mut Window,
         cx: &mut Context<Self>,
-    ) -> AnyElement {
+    ) -> (AnyElement, Vec<AnyElement>) {
         let is_folder = matches!(page, KoppuPage::Folder);
         let nav_buttons = self.render_koppu_nav(is_folder, cx);
         let search_w = koppu_search_width(window);
-        let (path_el, search_el, overlays) = match page {
+        let (path_el, search_el, overlays, extra_cmds) = match page {
             KoppuPage::Folder => {
                 self.path_bar.home = None;
                 let path = self.render_path_slot(false, false, window, cx);
@@ -312,7 +314,7 @@ impl Explorer {
                     .flex_none()
                     .child(self.render_filter_box(state, search_w, false, window, cx))
                     .into_any_element();
-                (path, Some(filter), None)
+                (path, Some(filter), None, Vec::new())
             }
             KoppuPage::Home { focus, search } => {
                 self.path_bar.home = Some(focus);
@@ -320,22 +322,23 @@ impl Explorer {
                 let overlays = self.render_path_overlays(window, cx);
                 let search_el =
                     search.map(|s| div().w(search_w).flex_none().child(s).into_any_element());
-                (path, search_el, overlays)
+                (path, search_el, overlays, Vec::new())
             }
             KoppuPage::Page {
                 label,
                 icon,
                 search,
+                extra,
             } => {
                 self.path_bar.home = None;
                 let pill = Self::render_static_path_pill(icon, label);
                 let search_el =
                     search.map(|s| div().w(search_w).flex_none().child(s).into_any_element());
-                (pill, search_el, None)
+                (pill, search_el, None, extra)
             }
         };
 
-        div()
+        let row = div()
             .id("koppu-nav-row")
             .debug_selector(|| "koppu-nav-row".to_owned())
             .a11y(gpui::Role::Toolbar, t!("a11y.toolbar"))
@@ -360,7 +363,8 @@ impl Explorer {
             )
             .children(search_el)
             .children(overlays)
-            .into_any_element()
+            .into_any_element();
+        (row, extra_cmds)
     }
 
     /// Read-only address bar lookalike when viewing Workspace pages (`Recycle Bin`, `Settings`).
@@ -405,6 +409,7 @@ impl Explorer {
     fn render_koppu_command_bar(
         &mut self,
         is_folder: bool,
+        extra_cmds: Vec<AnyElement>,
         window: &Window,
         cx: &mut Context<Self>,
     ) -> AnyElement {
@@ -653,6 +658,9 @@ impl Explorer {
             .child(header_divider())
             .child(sort_btn)
             .child(view_btn)
+            .when(!extra_cmds.is_empty(), |d| {
+                d.child(header_divider()).children(extra_cmds)
+            })
             .child(more_btn)
             .child(div().flex_1())
             .child(details_btn)

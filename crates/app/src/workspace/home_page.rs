@@ -1154,14 +1154,9 @@ impl Workspace {
 
     pub(super) fn details_info_box(rows: Vec<(String, String)>, bar: Option<f32>) -> AnyElement {
         div()
-            .p(theme::s_12())
-            .rounded(theme::r_8())
-            .bg(theme::card())
-            .border_1()
-            .border_color(theme::line())
             .flex()
             .flex_col()
-            .gap(theme::s_8())
+            .gap(theme::s_12())
             .when_some(bar, |d, used| {
                 d.child(
                     div()
@@ -1174,29 +1169,47 @@ impl Workspace {
                             div()
                                 .h_full()
                                 .w(gpui::relative(used.clamp(0., 1.)))
-                                .rounded(theme::R_FULL)
                                 .bg(theme::usage_fill(used)),
                         ),
                 )
             })
-            .children(rows.into_iter().map(|(label, value)| {
+            .child(
+                div()
+                    .text_size(theme::fs_13())
+                    .font_weight(theme::FW_STRONG)
+                    .text_color(theme::text())
+                    .child(t!("menu.view_details").into_owned()),
+            )
+            .child(
                 div()
                     .flex()
                     .flex_col()
-                    .gap(gpui::px(2.))
-                    .child(
+                    .gap(theme::s_8())
+                    .children(rows.into_iter().map(|(label, value)| {
                         div()
-                            .text_size(theme::fs_11())
-                            .text_color(theme::text_subtle())
-                            .child(label),
-                    )
-                    .child(
-                        div()
-                            .text_size(theme::fs_13())
-                            .text_color(theme::text())
-                            .child(value),
-                    )
-            }))
+                            .flex()
+                            .items_start()
+                            .gap(theme::s_8())
+                            .child(
+                                div()
+                                    .w(theme::scaled_px(96.))
+                                    .flex_none()
+                                    .truncate()
+                                    .text_size(theme::fs_12())
+                                    .text_color(theme::text_subtle())
+                                    .child(label),
+                            )
+                            .child(
+                                div()
+                                    .flex_1()
+                                    .min_w_0()
+                                    .truncate()
+                                    .text_size(theme::fs_12())
+                                    .text_color(theme::text())
+                                    .child(value),
+                            )
+                    })),
+            )
             .into_any_element()
     }
 

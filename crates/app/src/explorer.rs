@@ -98,7 +98,7 @@ pub(crate) use sizes::{FolderSize, outdate as outdate_sizes};
 mod view;
 mod viewopts;
 mod koppu_bar;
-pub(crate) use koppu_bar::KoppuPage;
+pub(crate) use koppu_bar::{KoppuPage, header_cmd_item};
 
 pub(crate) use dnd::{
     Added, DragPreview, DraggedFiles, DraggingOutside, DropPlace, Edges, FileDrag, Look,

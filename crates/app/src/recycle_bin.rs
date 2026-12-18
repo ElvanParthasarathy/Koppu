@@ -731,6 +731,48 @@ impl RecycleBin {
         }
     }
 
+    /// Number of items currently listed in the Recycle Bin.
+    pub(crate) fn item_count(&self) -> usize {
+        self.items.len()
+    }
+
+    /// The single selected item in the Recycle Bin, if exactly one is selected.
+    pub(crate) fn selected_item(&self) -> Option<RecycledItem> {
+        if self.selected.len() != 1 {
+            return None;
+        }
+        let &ix = self.selected.iter().next()?;
+        self.items.get(ix).cloned()
+    }
+
+    /// Formatted deletion timestamp for a recycled item.
+    pub(crate) fn format_deleted(&self, item: &RecycledItem) -> String {
+        item.deleted
+            .map_or_default(|t| self.shell.format_time_short(t))
+    }
+
+    /// `(can_whole_bin, has_selection)` state for the shared header command bar.
+    pub(crate) fn koppu_bar_state(&self, cx: &App) -> (bool, bool) {
+        let idle = Self::busy(cx).is_none();
+        (self.whole_bin_offered(cx), idle && !self.selected.is_empty())
+    }
+
+    pub(crate) fn empty_bin_action(&mut self, cx: &mut Context<Self>) {
+        self.ask(Job::Purge, self.items.clone(), true, cx);
+    }
+
+    pub(crate) fn restore_all_action(&mut self, cx: &mut Context<Self>) {
+        self.ask(Job::Restore, self.items.clone(), true, cx);
+    }
+
+    pub(crate) fn restore_selected_action(&mut self, cx: &mut Context<Self>) {
+        self.restore_chosen(cx);
+    }
+
+    pub(crate) fn purge_selected_action(&mut self, cx: &mut Context<Self>) {
+        self.ask_purge_chosen(cx);
+    }
+
     /// Lists the bin again unless a listing is running already (window activation: another
     /// program may have changed the bin). The running one is recent enough; starting over on every
     /// activation kept a big bin from ever being shown (#660).
@@ -1845,7 +1887,7 @@ impl RecycleBin {
             .size_full()
             .flex()
             .flex_col()
-            .child(self.render_commands(cx))
+            .when(!crate::koppu_layout(), |d| d.child(self.render_commands(cx)))
             .when(!self.items.is_empty(), |d| {
                 d.child(self.render_header(wide, cx))
             })
@@ -2147,79 +2189,12 @@ impl RecycleBin {
         )
     }
 
-    fn render_koppu_commands(some: bool, any: bool, cx: &mut Context<Self>) -> gpui::Div {
-        div()
-            .flex_none()
-            .h(theme::h_ctx())
-            .px(theme::s_12())
-            .flex()
-            .items_center()
-            .gap(theme::s_6())
-            .child(
-                command(
-                    "recycle-empty",
-                    Icon::Trash,
-                    t!("recycle.empty_bin"),
-                    any,
-                    true,
-                )
-                .when(any, |d| {
-                    d.on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
-                        this.ask(Job::Purge, this.items.clone(), true, cx);
-                    }))
-                }),
-            )
-            .child(
-                command(
-                    "recycle-restore-all",
-                    Icon::Restore,
-                    t!("recycle.restore_all"),
-                    any,
-                    false,
-                )
-                .when(any, |d| {
-                    d.on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
-                        this.ask(Job::Restore, this.items.clone(), true, cx);
-                    }))
-                }),
-            )
-            .when(some, |d| {
-                d.child(
-                    command(
-                        "recycle-restore",
-                        Icon::Restore,
-                        t!("recycle.restore"),
-                        true,
-                        false,
-                    )
-                    .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
-                        this.restore_chosen(cx);
-                    })),
-                )
-                .child(
-                    command(
-                        "recycle-purge",
-                        Icon::Trash,
-                        t!("recycle.purge"),
-                        true,
-                        true,
-                    )
-                    .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
-                        this.ask_purge_chosen(cx);
-                    })),
-                )
-            })
-    }
-
-    /// Command bar: minimal strip in Koppu layout (Empty Recycle Bin + Restore all, plus selection
-    /// actions only when items are selected); status + actions in the classic layout.
+    /// Command bar: status + actions in the classic layout (Koppu places Recycle Bin actions in
+    /// the shared top command bar).
     fn render_commands(&self, cx: &mut Context<Self>) -> impl IntoElement {
         let idle = Self::busy(cx).is_none();
         let some = idle && !self.selected.is_empty();
         let any = self.whole_bin_offered(cx);
-        if crate::koppu_layout() {
-            return Self::render_koppu_commands(some, any, cx);
-        }
         let status = self.status(cx);
         div()
             .flex_none()

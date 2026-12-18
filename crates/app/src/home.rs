@@ -340,7 +340,6 @@ fn usage_bar(used: f32) -> gpui::Div {
             div()
                 .h_full()
                 .w(gpui::relative(used.clamp(0., 1.)))
-                .rounded(theme::R_FULL)
                 .bg(theme::usage_fill(used)),
         )
 }
