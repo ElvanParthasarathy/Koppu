@@ -1,162 +1,183 @@
-<p align="center"><img src="crates/app/assets/brand/arke.svg" width="96" alt="Koppu logo"></p>
+<p align="center">
+  <img src="crates/app/assets/brand/arke.svg" width="88" alt="Koppu logo">
+</p>
 
 <h1 align="center">Koppu</h1>
 
-<p align="center"><b>A file explorer for Windows that never freezes.</b><br>
-GPU-rendered, written in Rust, built on Arke with familiar Windows 11 defaults.</p>
-
 <p align="center">
-  <a href="https://github.com/ElvanParthasarathy/Koppu/releases"><img src="https://img.shields.io/github/v/release/ElvanParthasarathy/Koppu?label=version&color=0078D4" alt="Latest release"></a>
-  <a href="https://github.com/ElvanParthasarathy/Koppu/stargazers"><img src="https://img.shields.io/github/stars/ElvanParthasarathy/Koppu?style=flat&label=stars&color=0078D4" alt="GitHub stars"></a>
-  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4" alt="Windows 10 and 11">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-0078D4" alt="AGPL-3.0"></a>
+  <b>A modern, clean and practical file manager for Windows.</b><br>
+  Built in Rust with GPU-accelerated rendering and familiar Windows 11 ergonomics.
 </p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-dark.webp">
-  <img src=".github/assets/hero.webp" alt="Koppu showing a folder with the preview pane and its context menu">
-</picture>
+<p align="center">
+  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4" alt="Windows 10 and 11">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-0078D4" alt="AGPL-3.0-only"></a>
+  <a href="https://github.com/ElvanParthasarathy/Koppu/issues"><img src="https://img.shields.io/github/issues/ElvanParthasarathy/Koppu?color=0078D4" alt="Issues"></a>
+</p>
 
-<table align="center">
-  <tr>
-    <td align="center" width="25%"><h3>22 s</h3>to copy 20,000 small files<br><sub>File Explorer: 3½ min</sub></td>
-    <td align="center" width="25%"><h3>0.2 s</h3>a folder of 20,000 files to the Recycle Bin<br><sub>File Explorer: 22 s</sub></td>
-    <td align="center" width="25%"><h3>3 s</h3>to find a file anywhere on C:<br><sub>File Explorer: nothing after 90 s</sub></td>
-    <td align="center" width="25%"><h3>0</h3>telemetry, accounts<br>or ads<br><sub>free and open source</sub></td>
-  </tr>
-</table>
+---
 
-## Why Koppu
+## 1. Introduction
 
-- **It stays responsive.** Listing, sorting, thumbnails, search and file operations all run off the UI
-  thread. An offline network share or a folder with 100,000 files doesn't stop you from scrolling,
-  typing or switching tabs.
-- **Familiar Windows 11 ergonomics out of the box.** Tabs sit at the top in the title bar, navigation
-  controls sit beside the address bar, and the accent color follows your Windows OS theme color by
-  default (with preset swatches and custom `#RRGGBB` colors in Settings).
-- **It's quick with files too.** Copies run several files at once, and a whole folder goes to the
-  Recycle Bin in one step, however many files it holds.
-- **It finds anything, instantly.** Keeps a file name index of your local drives, current the moment
-  you open it.
-- **Cleanly separated customization layer.** Built on [Arke](https://github.com/Koimsurai/Arke)'s
-  fast Rust + GPUI core with Koppu's branding and UX defaults isolated in
-  [`crates/koppu`](crates/koppu), so upstream updates stay easy to compare and rebase.
-- **It's safe with your system.** Nothing in Windows changes unless you ask for it ([what can change,
-  and how it is undone](docs/system-changes.md)). Shell extensions from other programs run in a
-  separate process, so a buggy one can't take Koppu down.
+**Koppu** (Tamil: *கோப்பு*, meaning *file*) is an independently maintained Windows file manager focused on everyday clarity, responsive navigation, and familiar Windows Explorer muscle memory.
 
-## Features
+Koppu keeps the fast Rust + GPUI file management core inherited from [Arke](https://github.com/Koimsurai/Arke) while presenting a locked, consistent Windows 11-style interface, isolated application profile (`%APPDATA%\Koppu` and `%LOCALAPPDATA%\Koppu`), native Windows shell icons, Microsoft Fluent UI System Icons, a dedicated **This PC** drives view, and expanded pure-Tamil localization.
+
+## 2. Screenshots
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-dark.webp">
+    <img src=".github/assets/hero.webp" alt="Koppu browsing folders with preview pane">
+  </picture>
+</p>
+
+> *Note: Preview screenshots in `.github/assets/` are retained from the upstream core to illustrate inherited browsing, split view, preview, and theme capabilities.*
 
 <table>
   <tr>
-    <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/layout-editor-dark.webp"><img src=".github/assets/layout-editor.webp" alt="Dragging the Delete button from the toolbar into the layout editor's bin"></picture><br><b>Layout editor</b><br>Drag the toolbar's buttons and the sidebar's sections right on the window, and hide what you don't use.</td>
-    <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/photos-dark.webp"><img src=".github/assets/photos.webp" alt="Scrolling through the Photos view, the months and years beside it"></picture><br><b>Photos view</b><br>Pictures at their own shapes, none cropped, with the months and years beside them.</td>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset=".github/assets/split-view-dark.webp">
+        <img src=".github/assets/split-view.webp" alt="Split view">
+      </picture><br>
+      <b>Split view</b> — Two panes inside one tab with optional sync browsing and comparison.
+    </td>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset=".github/assets/quick-look-dark.webp">
+        <img src=".github/assets/quick-look.webp" alt="Quick Look preview">
+      </picture><br>
+      <b>Quick Look</b> — Press Space to preview images, PDFs, Office files, Markdown, code, archives, audio, and video.
+    </td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/split-view-dark.webp"><img src=".github/assets/split-view.webp" alt="A tab split into two panes, details on the left and icons on the right"></picture><br><b>Split view</b><br>Two panes in a tab that browse in sync or compare their contents.</td>
-    <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/quick-look-dark.webp"><img src=".github/assets/quick-look.webp" alt="Quick Look showing a Markdown file"></picture><br><b>Quick Look</b><br>Space previews images, camera raw files, PDF, Office, Markdown, code, archives, videos and audio.</td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/context-menu-dark.webp"><img src=".github/assets/context-menu.webp" alt="Context menu"></picture><br><b>A fast context menu</b><br>Clean built-in menu with full Windows options one click away.</td>
-    <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/themes-dark.webp"><img src=".github/assets/themes.webp" alt="Theme and accent color settings, light and dark"></picture><br><b>Your colors</b><br>Follows your Windows OS accent color by default, with light/dark themes, swatches, custom `#RRGGBB` colors, and background tints.</td>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset=".github/assets/photos-dark.webp">
+        <img src=".github/assets/photos.webp" alt="Photos view">
+      </picture><br>
+      <b>Photos view</b> — Uncropped media browsing organized by date.
+    </td>
+    <td width="50%" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset=".github/assets/themes-dark.webp">
+        <img src=".github/assets/themes.webp" alt="Themes and Windows materials">
+      </picture><br>
+      <b>Themes &amp; materials</b> — Light and Dark modes, Windows accent color support, Mica/Acrylic on Windows 11, and solid fallback on Windows 10.
+    </td>
   </tr>
 </table>
 
-- **Search**: as you type, in a folder or the whole computer, with filters for type, size and date, and
-  inside files ([search syntax](docs/search.md)).
-- **Views**: Details, List, icons, columns and Photos. Each folder remembers its view, sorting, grouping
-  and columns.
-- **Files**: jobs you can pause one by one, undo and redo, and batch rename.
-- **Places**: network shares that fail fast when offline and take many small files at once, OneDrive
-  status, phones, SFTP, WebDAV and FTP (experimental), and zip, 7z, tar and RAR archives.
-- **Windows**: optionally opens folders instead of File Explorer, and scripts and launchers can talk to
-  it ([integration](docs/integration.md)).
-- **Keyboard and screen readers**: everything can be reached from the keyboard, every shortcut can be
-  changed ([keyboard guide](docs/keyboard.md)), and it works with screen readers.
+## 3. Main Features
 
-[All features](docs/features.md) · [Questions and known limitations](docs/faq.md) · [All documentation](docs/README.md) · [Changelog](CHANGELOG.md)
+### Koppu-Specific Changes
+- **Locked Windows 11 layout:** Three-row top header with Chrome-style unibody tab strip, standard `46 px` flush Windows 11 caption buttons (`— □ ×`), address bar with breadcrumbs and Home icon, and fixed command bar (`+ New`, Cut, Copy, Paste, Rename, Share, Delete, Sort, View, `•••`, Details).
+- **Single Settings sidebar:** Opening Settings replaces the file-tree sidebar with a single Settings navigation sidebar (`← Back` + categories) instead of nested sidebars.
+- **Clean aligned sidebar:** Flat Favorites list without expand chevrons, no drive storage bars inside the sidebar, and no unintended collapse into a narrow icon rail.
+- **This PC drives view:** Clicking **This PC** opens a dedicated drives and connected devices view with native shell icons and horizontal free-space bars; clicking the chevron toggles the sidebar list.
+- **Native Windows shell icons & thumbnails:** Local folders, known folders, drives, phones, and non-thumbnailable file types load live icons from Windows (`IShellItemImageFactory` / registered type icons) so Windows 10 and Windows 11 match natively.
+- **Microsoft Fluent UI System Icons (`MIT`):** Bundled `16×16` vector SVGs for crisp, consistent monochrome toolbar, navigation, and settings icons across both Windows 10 and Windows 11.
+- **Windows OS accent default:** Defaults to the user's Windows accent color with custom preset and `#RRGGBB` overrides in Settings.
+- **Pure Tamil (`ta` — தமிழ்) localization:** Complete Tamil UI localization alongside inherited languages.
+- **Isolated identity & safe migration:** Uses `%APPDATA%\Koppu`, `%LOCALAPPDATA%\Koppu`, `%TEMP%\Koppu`, and taskbar ID `Elvan.Koppu`, with a one-time read-only copy migration from `%APPDATA%\Arke\settings.json` when no Koppu settings file exists yet.
+- **Redesigned About page:** Dedicated Koppu hero card, **Open-source acknowledgements**, and **Legal notices & licences** with one-click access to `LICENSE`, `NOTICE`, and `THIRD_PARTY_LICENSES`.
 
-## Performance
+### Inherited Core Capabilities
+- Off-UI-thread directory listing, sorting, search, thumbnails, and file operations.
+- Multi-threaded file copying and fast bulk Recycle Bin deletion.
+- Local drive search index (`arke-indexd`).
+- Tabs, dual-pane split view, sync browsing, folder comparison, and saved workspaces.
+- Archives browsable as folders (`.zip`, `.7z`, `.tar`, `.rar` via Windows system `libarchive`).
+- Out-of-process shell extension hosting for context menu stability.
+- Quick Look previews and preview pane for documents, media, code, and images.
 
-<p align="center"><img src=".github/assets/responsive.gif" alt="Folder of 100,000 files: scrolling, reversing the sort and opening search while it lists them, then reporting an offline server while browsing goes on (real time)"></p>
+## 4. Design Philosophy
 
-Benchmarks from the underlying Arke 0.14 core engine (side by side on the same PC and files, timed from the key press):
+- **Familiar first:** Keep tab placement, navigation arrows, address bar, and command buttons where Windows users expect them.
+- **Uncluttered surfaces:** Use a continuous unibody Mica/Solid frame, a contrasting Row 1 tab groove, flat aligned sidebar entries, and rounded controls without nested sidebars.
+- **Native where it matters:** Delegate folder, drive, and file-type icons to Windows while using open-source Fluent UI vector icons for toolbar controls.
+- **Consistent identity & safety:** Keep Koppu's settings, caches, and taskbar identity isolated from upstream installations while preserving existing user data safely during migration.
 
-<p align="center"><img src=".github/assets/copy-compare.gif" alt="Copying a folder of 20,011 files (154 MB) into another folder: 22.2 s vs File Explorer 208.1 s (8× speed; timers show real seconds)"><br><sub>Copying 20,011 files (154 MB) into another folder · 8× speed</sub></p>
+## 5. Installation
 
-<p align="center"><img src=".github/assets/delete-compare.gif" alt="Sending a folder of 20,011 files to the Recycle Bin: 0.2 s vs File Explorer 22.0 s (2× speed; timers show real seconds)"><br><sub>Sending that folder to the Recycle Bin · 2× speed</sub></p>
+Pre-built binaries are not currently published via a package manager. Build Koppu directly from source using the instructions below.
 
-<p align="center"><img src=".github/assets/search-compare.gif" alt="Searching all of C: for mintty.exe outside Windows Search indexed folders: 3.4 s vs File Explorer no result after 90 s (6× speed)"><br><sub>Finding one file anywhere on C: · 6× speed</sub></p>
+Requirements:
+- **Windows 10** (64-bit) or **Windows 11** (64-bit)
+- **Rust** toolchain matching `rust-toolchain.toml`
+- **Visual Studio Build Tools** (MSVC C++ linker and Windows SDK)
 
-| | Core (0.14) | For comparison |
-| --- | --- | --- |
-| Copy 20,011 files (154 MB) into another folder | 22.2 s | File Explorer: 208.1 s |
-| Send a folder of 20,011 files to the Recycle Bin | 0.2 s | File Explorer: 22.0 s |
-| Delete a folder of 20,011 files permanently (Shift+Delete) | 9.1 s | File Explorer: 35.3 s |
-| Move 20,000 files into another folder on the same drive | 33.6 s | File Explorer: 82.1 s |
-| Extract 10,019 files from a ZIP | 7.7 s | File Explorer: 120.2 s |
-| Copy 2,050 small files to a network share‡ | 21.8 s | File Explorer: 85.5 s |
-| Copy a 1 GB text log to a network share‡ | 15.8 s | File Explorer: 46.0 s |
-| Find one file anywhere on C:\* | 3.4 s | File Explorer: no result after 90 s |
-| Open a folder with 1,000,000 files† | 2.5 s, 319 MB | File Pilot 0.8.5: 3.1 s, 667 MB · File Explorer: 5.7 s |
-| Index a ReFS drive (1.3 million items) from scratch | 10.2 s | Everything 1.4.1: 118 s |
+## 6. Usage
 
-\* Outside the folders Windows Search indexes; inside them, File Explorer is much faster.<br>
-† With Microsoft Defender alone the gaps are smaller: [numbers from another PC](docs/benchmarks.md#with-microsoft-defender-alone).<br>
-‡ A Windows share on a laptop over Wi-Fi (about 20 MB/s), copying several files at once with SMB compression.<br>
-[How this was measured](docs/benchmarks.md)
+- **Launch:** Run `koppu.exe` after building.
+- **Tabs:** Click `+` to open a new tab on Home (`Ctrl+T` opens the location palette). Middle-click or click `×` to close a tab.
+- **This PC:** Click **This PC** in the sidebar to view drives and connected devices with storage bars. Click the `>` chevron beside **This PC** to expand or collapse drives in the sidebar.
+- **Quick Look:** Select any file and press `Space` to preview it.
+- **Language:** Switch languages anytime under **Settings → Appearance → Language** (supports English, **தமிழ்**, and additional locales).
+- **Existing Arke settings:** On first launch without `%APPDATA%\Koppu\settings.json`, Koppu automatically copies your existing `%APPDATA%\Arke\settings.json` (plus workspaces, folder views, shelf, and trusted host keys) without modifying or deleting the original Arke directory.
 
-## Building from source
-
-You need Windows 10 or 11, the MSVC build tools, and `rustup` (uses the toolchain pinned in [`rust-toolchain.toml`](rust-toolchain.toml)).
+## 7. Build Instructions
 
 ```powershell
-cargo run -p koppu                                     # build and run Koppu
-cargo clippy -p koppu -p arke-app --all-targets -- -D warnings
-cargo nextest run --workspace                          # tests (GPUI UI tests run headless)
+git clone https://github.com/ElvanParthasarathy/Koppu.git
+cd Koppu
+cargo build -p koppu
 ```
 
-[CONTRIBUTING.md](CONTRIBUTING.md) has the code conventions and [docs/architecture.md](docs/architecture.md) shows how the workspace is laid out.
+For an optimized release binary:
 
-## FAQ
+```powershell
+cargo build -p koppu --release
+```
 
-<details>
-<summary><b>Does AGPL affect me if I just use it, at home or at work?</b></summary>
+Run checks and relevant tests:
 
-No. The license only adds obligations when you distribute a modified version (or offer it over a network); using it, including inside a company, carries none.
+```powershell
+cargo clippy -p koppu -p arke-app -p arke-ui -p arke-platform -p arke-lang --all-targets -- -D warnings
+cargo test -p arke-lang
+cargo test -p arke-ui
+cargo test -p arke-app tests::source_checks::
+```
 
-</details>
+> *Tip:* If your project drive has limited space, point `CARGO_TARGET_DIR` to a drive with more free space (e.g. `$env:CARGO_TARGET_DIR = "C:\cargo-targets\koppu"`).
 
-<details>
-<summary><b>What does it change on my system, and how do I remove it?</b></summary>
+## 8. Project Architecture
 
-Nothing unless you ask. The optional search service and the optional "Open folders in Arke/Koppu" setting write to the registry, and each is undone when you turn it off. [What it changes on your system](docs/system-changes.md) lists every key and file.
+| Path | Responsibility |
+| --- | --- |
+| `crates/koppu/` | Koppu binary entry point, Windows resource metadata (`build.rs`), and branding configuration (`BrandConfig`). |
+| `crates/app/` | Main desktop UI, explorer views, Settings pages, About redesign, locale files (`locales/*.yml`), and Windows 11 layout modules (`win11_bar.rs`, `win11_title.rs`, `this_pc_page.rs`). |
+| `crates/ui/` | Reusable UI components, theme tokens, Mica/Acrylic/Solid rendering, and bundled Fluent UI System Icons (`assets/icons/`). |
+| `crates/platform/` | OS integration (`paths.rs`, `windows/app_id.rs`, shell icons, drag images, jump lists, tray). |
+| `crates/core/` | Core filesystem operations, search, archives, formatting, and caching. |
+| `crates/formats/` | Document, image, and metadata preview decoders. |
+| `crates/lang/` | Language registry and locale matching rules (including Tamil `ta`). |
+| `crates/indexd/` | Local drive search indexing daemon. |
+| `crates/remote/` | SFTP / FTP / WebDAV remote filesystem backends. |
+| `crates/video/` & `crates/video-host/` | Video playback and out-of-process media host. |
 
-</details>
+## 9. Technology Stack
 
-<details>
-<summary><b>Why does SmartScreen or my antivirus warn about unsigned builds?</b></summary>
+- **Language:** Rust (edition 2024)
+- **UI & Rendering:** GPUI (`gpui-pre`, Direct3D 11 / wgpu)
+- **Platform APIs:** `windows` crate (Shell items, `IShellItemImageFactory`, DWM Mica/Acrylic, AppUserModelID)
+- **Icons:** Live Windows Shell icons + Microsoft [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) (MIT)
+- **Localization:** `rust-i18n` with YAML locale files
+- **Archives & Formats:** `zip`, `tar`, `flate2`, `sevenz-rust2`, `lopdf`, `image`, `quick-xml`, `roxmltree`
 
-Self-built and unsigned `.exe` binaries have no reputation with Windows SmartScreen yet. You can always inspect and build every line directly from source here.
+## 10. Open-Source Acknowledgements
 
-</details>
+Koppu is built upon **Arke**, originally created by **Koimsurai**. Koppu is independently maintained and further developed by **ElvanParthasarathy**.
 
-## Privacy
+Third-party libraries and assets (including GPUI, `nucleo`, Unicode CLDR pinyin data, Microsoft Fluent UI System Icons, and Rust dependencies) are documented in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
-Koppu doesn't collect or send any telemetry or data about you or your files. It connects only to the network locations you open yourself ([details](docs/system-changes.md#network-access)).
+## 11. Licence
 
-## Upstream & Acknowledgements
+Koppu is a modified version of Arke.
 
-**Koppu** is built on **[Arke](https://github.com/Koimsurai/Arke)** by **[Koimsurai](https://github.com/Koimsurai)**, maintained here by **[ElvanParthasarathy](https://github.com/ElvanParthasarathy)**.
+- **Original Arke:** Copyright © 2026 Koimsurai.
+- **Koppu modifications:** Copyright © 2026 ElvanParthasarathy.
+- **Licence:** GNU Affero General Public License version 3 only (**AGPL-3.0-only**).
 
-Arke itself is built on [GPUI](https://github.com/zed-industries/zed/tree/main/crates/gpui) (Zed's UI framework), with search syntax inspired by [Everything](https://www.voidtools.com/) and visual inspiration from [Files](https://files.community/) and Arc.
-
-## The name
-
-**Koppu** (*கோப்பு* in Tamil) means **file**.
-
-## License
-
-[AGPL-3.0](LICENSE). Third-party notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), and the dependencies' license texts are in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
-
-Copyright © 2026 Koimsurai ([NOTICE](NOTICE)) — Modified in 2026 by ElvanParthasarathy (Koppu).
+See [LICENSE](LICENSE) for the full licence text, [NOTICE](NOTICE) for modification notices, and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for third-party acknowledgements.

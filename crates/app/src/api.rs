@@ -689,8 +689,11 @@ impl Env for NotRunning {
     }
 
     fn search(&self, _: &str, _: usize) -> Result<Vec<Hit>, ApiError> {
-        // The computer index lives in a running Arke (and `arke.exe --api` never reads it).
-        Err(ApiError::new(ErrorCode::Unavailable, "Arke is not running"))
+        // The computer index lives in a running instance (and `--api` never reads it).
+        Err(ApiError::new(
+            ErrorCode::Unavailable,
+            format!("{} is not running", crate::app_name()),
+        ))
     }
 }
 
@@ -700,7 +703,10 @@ pub(crate) fn serve(request: &[u8], target: Target, queue: &flume::Sender<Action
     if let Some(action) = answer.action
         && queue.send(action).is_err()
     {
-        return error_reply(&ApiError::new(ErrorCode::Unavailable, "Arke is quitting"));
+        return error_reply(&ApiError::new(
+            ErrorCode::Unavailable,
+            format!("{} is quitting", crate::app_name()),
+        ));
     }
     answer.reply
 }

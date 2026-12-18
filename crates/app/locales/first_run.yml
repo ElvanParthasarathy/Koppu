@@ -40,21 +40,21 @@ update.desc_short:
   uk: Канал випуску, автоматична перевірка та встановлення нових версій
   ta: சேனலை வெளியிடவும், தானியங்கி சோதனைகள் மற்றும் புதிய பதிப்புகளை நிறுவுதல்
 update.desc:
-  en: "Current version: Arke %{version}"
-  zh-TW: "目前版本：Arke %{version}"
-  zh-CN: "当前版本：Arke %{version}"
-  de: "Aktuelle Version: Arke %{version}"
-  es: "Versión actual: Arke %{version}"
-  pt-BR: "Versão atual: Arke %{version}"
-  ja: "現在のバージョン: Arke %{version}"
-  ru: "Текущая версия: Arke %{version}"
-  fr: "Version actuelle : Arke %{version}"
-  ko: "현재 버전: Arke %{version}"
-  th: "เวอร์ชันปัจจุบัน: Arke %{version}"
-  vi: "Phiên bản hiện tại: Arke %{version}"
-  it: "Versione corrente: Arke %{version}"
-  pl: "Bieżąca wersja: Arke %{version}"
-  uk: "Поточна версія: Arke %{version}"
+  en: "Current version: Koppu %{version}"
+  zh-TW: "目前版本：Koppu %{version}"
+  zh-CN: "当前版本：Koppu %{version}"
+  de: "Aktuelle Version: Koppu %{version}"
+  es: "Versión actual: Koppu %{version}"
+  pt-BR: "Versão atual: Koppu %{version}"
+  ja: "現在のバージョン: Koppu %{version}"
+  ru: "Текущая версия: Koppu %{version}"
+  fr: "Version actuelle : Koppu %{version}"
+  ko: "현재 버전: Koppu %{version}"
+  th: "เวอร์ชันปัจจุบัน: Koppu %{version}"
+  vi: "Phiên bản hiện tại: Koppu %{version}"
+  it: "Versione corrente: Koppu %{version}"
+  pl: "Bieżąca wersja: Koppu %{version}"
+  uk: "Поточна версія: Koppu %{version}"
   ta: "தற்போதைய பதிப்பு: கொப்பு %{version}"
 update.channel:
   en: Channel
@@ -108,21 +108,21 @@ update.auto:
   uk: Оновлювати автоматично
   ta: தானாக புதுப்பிக்கவும்
 update.auto_desc:
-  en: "Checks about once an hour and downloads in the background; installs the next time Arke restarts"
-  zh-TW: "大約每小時檢查一次並在背景下載，下次 Arke 重新啟動時安裝"
-  zh-CN: "大约每小时检查一次并在后台下载，下次 Arke 重启时安装"
-  de: Sucht etwa einmal pro Stunde und lädt im Hintergrund herunter; installiert beim nächsten Neustart von Arke
-  es: Comprueba aproximadamente una vez por hora y descarga en segundo plano; se instala al reiniciar Arke
-  pt-BR: Verifica cerca de uma vez por hora e baixa em segundo plano; instala na próxima vez que o Arke reiniciar
-  ja: 約 1 時間ごとに確認してバックグラウンドでダウンロードし、次回 Arke の再起動時にインストールします
-  ru: "Проверяет примерно раз в час и скачивает в фоне; устанавливает при следующем перезапуске Arke"
-  fr: "Vérifie environ une fois par heure et télécharge en arrière-plan ; installe au prochain redémarrage d'Arke"
-  ko: "약 1시간마다 확인하고 백그라운드에서 다운로드하며, 다음에 Arke를 다시 시작할 때 설치합니다"
-  th: "ตรวจสอบประมาณชั่วโมงละครั้งและดาวน์โหลดในพื้นหลัง แล้วติดตั้งเมื่อเริ่ม Arke ใหม่ครั้งถัดไป"
-  vi: Kiểm tra khoảng mỗi giờ một lần và tải xuống trong nền; cài đặt vào lần khởi động lại Arke tiếp theo
-  it: Controlla circa una volta all’ora e scarica in background; installa al prossimo riavvio di Arke
-  pl: Sprawdza mniej więcej co godzinę i pobiera w tle; instaluje przy następnym uruchomieniu Arke
-  uk: Перевіряє приблизно щогодини й завантажує у фоновому режимі; установлює під час наступного перезапуску Arke
+  en: "Checks about once an hour and downloads in the background; installs the next time Koppu restarts"
+  zh-TW: "大約每小時檢查一次並在背景下載，下次 Koppu 重新啟動時安裝"
+  zh-CN: "大约每小时检查一次并在后台下载，下次 Koppu 重启时安装"
+  de: Sucht etwa einmal pro Stunde und lädt im Hintergrund herunter; installiert beim nächsten Neustart von Koppu
+  es: Comprueba aproximadamente una vez por hora y descarga en segundo plano; se instala al reiniciar Koppu
+  pt-BR: Verifica cerca de uma vez por hora e baixa em segundo plano; instala na próxima vez que o Koppu reiniciar
+  ja: 約 1 時間ごとに確認してバックグラウンドでダウンロードし、次回 Koppu の再起動時にインストールします
+  ru: "Проверяет примерно раз в час и скачивает в фоне; устанавливает при следующем перезапуске Koppu"
+  fr: "Vérifie environ une fois par heure et télécharge en arrière-plan ; installe au prochain redémarrage de Koppu"
+  ko: "약 1시간마다 확인하고 백그라운드에서 다운로드하며, 다음에 Koppu를 다시 시작할 때 설치합니다"
+  th: "ตรวจสอบประมาณชั่วโมงละครั้งและดาวน์โหลดในพื้นหลัง แล้วติดตั้งเมื่อเริ่ม Koppu ใหม่ครั้งถัดไป"
+  vi: Kiểm tra khoảng mỗi giờ một lần và tải xuống trong nền; cài đặt vào lần khởi động lại Koppu tiếp theo
+  it: Controlla circa una volta all’ora e scarica in background; installa al prossimo riavvio di Koppu
+  pl: Sprawdza mniej więcej co godzinę i pobiera w tle; instaluje przy następnym uruchomieniu Koppu
+  uk: Перевіряє приблизно щогодини й завантажує у фоновому режимі; установлює під час наступного перезапуску Koppu
   ta: ஒரு மணி நேரத்திற்கு ஒரு முறை சரிபார்த்து பின்னணியில் பதிவிறக்கம்; அடுத்த முறை கொப்பு மறுதொடக்கம் செய்யும் போது நிறுவுகிறது
 update.check:
   en: Check now
@@ -193,21 +193,21 @@ update.up_to_date:
   uk: У вас найновіша версія
   ta: நீங்கள் புதுப்பித்த நிலையில் உள்ளீர்கள்
 update.available:
-  en: "Arke %{version} is available"
-  zh-TW: 有新版：Arke %{version}
-  zh-CN: 有新版本：Arke %{version}
-  de: Arke %{version} ist verfügbar
-  es: Arke %{version} está disponible
-  pt-BR: O Arke %{version} está disponível
-  ja: Arke %{version} が利用できます
-  ru: "Доступна версия Arke %{version}"
-  fr: "Arke %{version} est disponible"
-  ko: "Arke %{version}을(를) 사용할 수 있습니다"
-  th: "มี Arke %{version} พร้อมให้อัปเดต"
-  vi: Đã có Arke %{version}
-  it: Arke %{version} è disponibile
-  pl: Dostępna jest wersja Arke %{version}
-  uk: "Доступна нова версія: Arke %{version}"
+  en: "Koppu %{version} is available"
+  zh-TW: 有新版：Koppu %{version}
+  zh-CN: 有新版本：Koppu %{version}
+  de: Koppu %{version} ist verfügbar
+  es: Koppu %{version} está disponible
+  pt-BR: O Koppu %{version} está disponível
+  ja: Koppu %{version} が利用できます
+  ru: "Доступна версия Koppu %{version}"
+  fr: "Koppu %{version} est disponible"
+  ko: "Koppu %{version}을(를) 사용할 수 있습니다"
+  th: "มี Koppu %{version} พร้อมให้อัปเดต"
+  vi: Đã có Koppu %{version}
+  it: Koppu %{version} è disponibile
+  pl: Dostępna jest wersja Koppu %{version}
+  uk: "Доступна нова версія: Koppu %{version}"
   ta: "கொப்பு %{version} கிடைக்கிறது"
 update.notes:
   en: What's new
@@ -278,21 +278,21 @@ update.downloading_short:
   uk: Завантаження…
   ta: பதிவிறக்குகிறது…
 update.ready:
-  en: "%{version} downloaded; restart Arke to update"
-  zh-TW: "%{version} 已下載，重新啟動 Arke 後套用"
-  zh-CN: "%{version} 已下载，重启 Arke 后生效"
-  de: "%{version} heruntergeladen; Arke neu starten, um zu aktualisieren"
-  es: "%{version} descargada; reinicie Arke para actualizar"
-  pt-BR: "%{version} baixada; reinicie o Arke para atualizar"
-  ja: "%{version} をダウンロードしました。更新するには Arke を再起動してください"
-  ru: "Версия %{version} скачана; перезапустите Arke, чтобы обновить"
-  fr: "%{version} téléchargée ; redémarrez Arke pour mettre à jour"
-  ko: "%{version}을(를) 다운로드했습니다. 업데이트하려면 Arke를 다시 시작하세요"
-  th: "ดาวน์โหลด %{version} แล้ว เริ่ม Arke ใหม่เพื่ออัปเดต"
-  vi: Đã tải xuống %{version}; hãy khởi động lại Arke để cập nhật
-  it: "%{version} scaricata: riavvia Arke per aggiornare"
-  pl: Pobrano %{version}; uruchom ponownie Arke, aby zaktualizować
-  uk: "%{version} завантажено; перезапустіть Arke, щоб оновити"
+  en: "%{version} downloaded; restart Koppu to update"
+  zh-TW: "%{version} 已下載，重新啟動 Koppu 後套用"
+  zh-CN: "%{version} 已下载，重启 Koppu 后生效"
+  de: "%{version} heruntergeladen; Koppu neu starten, um zu aktualisieren"
+  es: "%{version} descargada; reinicie Koppu para actualizar"
+  pt-BR: "%{version} baixada; reinicie o Koppu para atualizar"
+  ja: "%{version} をダウンロードしました。更新するには Koppu を再起動してください"
+  ru: "Версия %{version} скачана; перезапустите Koppu, чтобы обновить"
+  fr: "%{version} téléchargée ; redémarrez Koppu pour mettre à jour"
+  ko: "%{version}을(를) 다운로드했습니다. 업데이트하려면 Koppu를 다시 시작하세요"
+  th: "ดาวน์โหลด %{version} แล้ว เริ่ม Koppu ใหม่เพื่ออัปเดต"
+  vi: Đã tải xuống %{version}; hãy khởi động lại Koppu để cập nhật
+  it: "%{version} scaricata: riavvia Koppu per aggiornare"
+  pl: Pobrano %{version}; uruchom ponownie Koppu, aby zaktualizować
+  uk: "%{version} завантажено; перезапустіть Koppu, щоб оновити"
   ta: "%{version} பதிவிறக்கப்பட்டது; புதுப்பிக்க கொப்பு ஐ மீண்டும் தொடங்கவும்"
 update.ready_short:
   en: Restart to update
@@ -397,21 +397,21 @@ update.last_checked:
   uk: "Остання перевірка: %{when}"
   ta: "கடைசியாகச் சரிபார்க்கப்பட்டது: %{when}"
 update.ahead_of_stable:
-  en: "This test version is newer than the stable release; Arke switches to the stable channel when %{version} is released"
-  zh-TW: 這個測試版比正式版新；%{version} 正式版推出時，Arke 會自動換到正式版通道
-  zh-CN: 此测试版比正式版新；%{version} 正式版发布时，Arke 会自动切换到正式版通道
-  de: "Diese Testversion ist neuer als die stabile Version; Arke wechselt zum stabilen Kanal, sobald %{version} erscheint"
-  es: "Esta versión de prueba es más reciente que la estable; Arke cambia al canal estable cuando se publique %{version}"
-  pt-BR: "Esta versão de teste é mais nova que a estável; o Arke muda para o canal estável quando a %{version} for lançada"
-  ja: "このテスト版は安定版より新しいです。%{version} が公開されると、Arke は安定版チャンネルに切り替わります"
-  ru: "Эта тестовая версия новее стабильного выпуска; Arke перейдет на стабильный канал, когда выйдет %{version}"
-  fr: "Cette version de test est plus récente que la version stable ; Arke passera au canal stable à la sortie de %{version}"
-  ko: "이 테스트 버전은 안정 버전보다 최신입니다. %{version}이(가) 릴리스되면 Arke가 Stable 채널로 전환됩니다"
-  th: "รุ่นทดสอบนี้ใหม่กว่ารุ่น Stable โดย Arke จะสลับไปใช้ช่องทาง Stable เมื่อ %{version} เปิดตัว"
-  vi: Bản thử nghiệm này mới hơn bản ổn định; Arke sẽ chuyển sang kênh ổn định khi %{version} được phát hành
-  it: Questa versione di prova è più recente di quella stabile; Arke passa al canale stabile quando viene rilasciata la %{version}
-  pl: Ta wersja testowa jest nowsza niż wydanie stabilne; Arke przełączy się na kanał stabilny, gdy zostanie wydana wersja %{version}
-  uk: Ця тестова версія новіша за стабільну; коли вийде %{version}, Arke перейде на стабільний канал
+  en: "This test version is newer than the stable release; Koppu switches to the stable channel when %{version} is released"
+  zh-TW: 這個測試版比正式版新；%{version} 正式版推出時，Koppu 會自動換到正式版通道
+  zh-CN: 此测试版比正式版新；%{version} 正式版发布时，Koppu 会自动切换到正式版通道
+  de: "Diese Testversion ist neuer als die stabile Version; Koppu wechselt zum stabilen Kanal, sobald %{version} erscheint"
+  es: "Esta versión de prueba es más reciente que la estable; Koppu cambia al canal estable cuando se publique %{version}"
+  pt-BR: "Esta versão de teste é mais nova que a estável; o Koppu muda para o canal estável quando a %{version} for lançada"
+  ja: "このテスト版は安定版より新しいです。%{version} が公開されると、Koppu は安定版チャンネルに切り替わります"
+  ru: "Эта тестовая версия новее стабильного выпуска; Koppu перейдет на стабильный канал, когда выйдет %{version}"
+  fr: "Cette version de test est plus récente que la version stable ; Koppu passera au canal stable à la sortie de %{version}"
+  ko: "이 테스트 버전은 안정 버전보다 최신입니다. %{version}이(가) 릴리스되면 Koppu가 Stable 채널로 전환됩니다"
+  th: "รุ่นทดสอบนี้ใหม่กว่ารุ่น Stable โดย Koppu จะสลับไปใช้ช่องทาง Stable เมื่อ %{version} เปิดตัว"
+  vi: Bản thử nghiệm này mới hơn bản ổn định; Koppu sẽ chuyển sang kênh ổn định khi %{version} được phát hành
+  it: Questa versione di prova è più recente di quella stabile; Koppu passa al canale stabile quando viene rilasciata la %{version}
+  pl: Ta wersja testowa jest nowsza niż wydanie stabilne; Koppu przełączy się na kanał stabilny, gdy zostanie wydana wersja %{version}
+  uk: Ця тестова версія новіша за стабільну; коли вийде %{version}, Koppu перейде на стабільний канал
   ta: "இந்த சோதனை பதிப்பு நிலையான வெளியீட்டை விட புதியது; கொப்பு %{version} வெளியிடப்படும் போது நிலையான சேனலுக்கு மாறுகிறது"
 update.failed:
   en: "Couldn't update: %{error}"
@@ -431,38 +431,38 @@ update.failed:
   uk: "Не вдалося оновити: %{error}"
   ta: "புதுப்பிக்க முடியவில்லை: %{error}"
 update.rolled_back:
-  en: "the new version couldn't start (antivirus software may have blocked it), so Arke stays on this version. Allow arke.exe in your antivirus and update again. (%{error})"
-  zh-TW: 新版本無法啟動（可能被防毒軟體擋下），Arke 維持在目前版本。請在防毒軟體中允許 arke.exe 後再更新一次。（%{error}）
-  zh-CN: 新版本无法启动（可能被杀毒软件拦截），Arke 保持在当前版本。请在杀毒软件中允许 arke.exe 后再更新一次。（%{error}）
-  de: Die neue Version konnte nicht gestartet werden (möglicherweise von Antivirensoftware blockiert); Arke bleibt auf dieser Version. Erlauben Sie arke.exe in Ihrer Antivirensoftware und aktualisieren Sie erneut. (%{error})
-  es: la nueva versión no pudo iniciarse (puede que el antivirus la haya bloqueado), por lo que Arke se queda en esta versión. Permita arke.exe en su antivirus y actualice de nuevo. (%{error})
-  pt-BR: a nova versão não pôde iniciar (um antivírus pode tê-la bloqueado), então o Arke permanece nesta versão. Permita o arke.exe no seu antivírus e atualize novamente. (%{error})
-  ja: 新しいバージョンを起動できませんでした（ウイルス対策ソフトがブロックした可能性があります）。Arke はこのバージョンのままです。ウイルス対策ソフトで arke.exe を許可してから、もう一度更新してください。(%{error})
-  ru: "новая версия не смогла запуститься (возможно, ее заблокировал антивирус), поэтому Arke остается на этой версии. Разрешите arke.exe в антивирусе и обновитесь снова. (%{error})"
-  fr: "la nouvelle version n'a pas pu démarrer (un antivirus l'a peut-être bloquée), Arke reste donc sur cette version. Autorisez arke.exe dans votre antivirus et relancez la mise à jour. (%{error})"
-  ko: "새 버전을 시작할 수 없어(바이러스 백신 소프트웨어가 차단했을 수 있습니다) Arke는 현재 버전을 유지합니다. 바이러스 백신에서 arke.exe를 허용한 다음 다시 업데이트하세요. (%{error})"
-  th: "รุ่นใหม่เริ่มทำงานไม่ได้ (ซอฟต์แวร์ป้องกันไวรัสอาจบล็อกไว้) Arke จึงยังคงใช้รุ่นนี้ ให้อนุญาต arke.exe ในซอฟต์แวร์ป้องกันไวรัสแล้วอัปเดตอีกครั้ง (%{error})"
-  vi: phiên bản mới không thể khởi động (có thể phần mềm diệt virus đã chặn), nên Arke vẫn ở phiên bản này. Hãy cho phép arke.exe trong phần mềm diệt virus rồi cập nhật lại. (%{error})
-  it: la nuova versione non è riuscita ad avviarsi (forse un antivirus l’ha bloccata), quindi Arke resta su questa versione. Consenti arke.exe nell’antivirus e aggiorna di nuovo. (%{error})
-  pl: nowa wersja nie mogła się uruchomić (mógł ją zablokować program antywirusowy), więc Arke pozostaje przy tej wersji. Zezwól na arke.exe w programie antywirusowym i zaktualizuj ponownie. (%{error})
-  uk: нова версія не запустилася (можливо, її заблокувала антивірусна програма), тож Arke залишається на цій версії. Дозвольте arke.exe в антивірусі й оновіть ще раз. (%{error})
-  ta: "புதிய பதிப்பைத் தொடங்க முடியவில்லை (ஆன்டிவைரஸ் மென்பொருள் அதைத் தடுத்திருக்கலாம்), எனவே கொப்பு இந்தப் பதிப்பில் இருக்கும். உங்கள் ஆண்டிவைரஸில் arke.exe ஐ அனுமதித்து மீண்டும் புதுப்பிக்கவும். (%{error})"
+  en: "the new version couldn't start (antivirus software may have blocked it), so Koppu stays on this version. Allow koppu.exe in your antivirus and update again. (%{error})"
+  zh-TW: 新版本無法啟動（可能被防毒軟體擋下），Koppu 維持在目前版本。請在防毒軟體中允許 koppu.exe 後再更新一次。（%{error}）
+  zh-CN: 新版本无法启动（可能被杀毒软件拦截），Koppu 保持在当前版本。请在杀毒软件中允许 koppu.exe 后再更新一次。（%{error}）
+  de: Die neue Version konnte nicht gestartet werden (möglicherweise von Antivirensoftware blockiert); Koppu bleibt auf dieser Version. Erlauben Sie koppu.exe in Ihrer Antivirensoftware und aktualisieren Sie erneut. (%{error})
+  es: la nueva versión no pudo iniciarse (puede que el antivirus la haya bloqueado), por lo que Koppu se queda en esta versión. Permita koppu.exe en su antivirus y actualice de nuevo. (%{error})
+  pt-BR: a nova versão não pôde iniciar (um antivírus pode tê-la bloqueado), então o Koppu permanece nesta versão. Permita o koppu.exe no seu antivírus e atualize novamente. (%{error})
+  ja: 新しいバージョンを起動できませんでした（ウイルス対策ソフトがブロックした可能性があります）。Koppu はこのバージョンのままです。ウイルス対策ソフトで koppu.exe を許可してから、もう一度更新してください。(%{error})
+  ru: "новая версия не смогла запуститься (возможно, ее заблокировал антивирус), поэтому Koppu остается на этой версии. Разрешите koppu.exe в антивирусе и обновитесь снова. (%{error})"
+  fr: "la nouvelle version n'a pas pu démarrer (un antivirus l'a peut-être bloquée), Koppu reste donc sur cette version. Autorisez koppu.exe dans votre antivirus et relancez la mise à jour. (%{error})"
+  ko: "새 버전을 시작할 수 없어(바이러스 백신 소프트웨어가 차단했을 수 있습니다) Koppu는 현재 버전을 유지합니다. 바이러스 백신에서 koppu.exe를 허용한 다음 다시 업데이트하세요. (%{error})"
+  th: "รุ่นใหม่เริ่มทำงานไม่ได้ (ซอฟต์แวร์ป้องกันไวรัสอาจบล็อกไว้) Koppu จึงยังคงใช้รุ่นนี้ ให้อนุญาต koppu.exe ในซอฟต์แวร์ป้องกันไวรัสแล้วอัปเดตอีกครั้ง (%{error})"
+  vi: phiên bản mới không thể khởi động (có thể phần mềm diệt virus đã chặn), nên Koppu vẫn ở phiên bản này. Hãy cho phép koppu.exe trong phần mềm diệt virus rồi cập nhật lại. (%{error})
+  it: la nuova versione non è riuscita ad avviarsi (forse un antivirus l’ha bloccata), quindi Koppu resta su questa versione. Consenti koppu.exe nell’antivirus e aggiorna di nuovo. (%{error})
+  pl: nowa wersja nie mogła się uruchomić (mógł ją zablokować program antywirusowy), więc Koppu pozostaje przy tej wersji. Zezwól na koppu.exe w programie antywirusowym i zaktualizuj ponownie. (%{error})
+  uk: нова версія не запустилася (можливо, її заблокувала антивірусна програма), тож Koppu залишається на цій версії. Дозвольте koppu.exe в антивірусі й оновіть ще раз. (%{error})
+  ta: "புதிய பதிப்பைத் தொடங்க முடியவில்லை (ஆன்டிவைரஸ் மென்பொருள் அதைத் தடுத்திருக்கலாம்), எனவே கொப்பு இந்தப் பதிப்பில் இருக்கும். உங்கள் ஆண்டிவைரஸில் koppu.exe ஐ அனுமதித்து மீண்டும் புதுப்பிக்கவும். (%{error})"
 update.setup_canceled:
-  en: "the installer stopped before installing (for example, the Windows approval prompt was declined), so Arke stays on this version. Update again to retry."
-  zh-TW: 安裝程式在安裝前就結束了（例如在 Windows 的權限確認視窗按了「否」），Arke 維持在目前版本。再更新一次即可重試。
-  zh-CN: 安装程序在安装前就退出了（例如在 Windows 的权限确认窗口点了“否”），Arke 保持在当前版本。再更新一次即可重试。
-  de: Das Installationsprogramm wurde vor der Installation beendet (z. B. weil die Windows-Bestätigung abgelehnt wurde); Arke bleibt auf dieser Version. Aktualisieren Sie erneut, um es noch einmal zu versuchen.
-  es: el instalador se detuvo antes de instalar (por ejemplo, se rechazó el aviso de aprobación de Windows), por lo que Arke se queda en esta versión. Actualice de nuevo para reintentar.
-  pt-BR: o instalador parou antes de instalar (por exemplo, a solicitação de aprovação do Windows foi recusada), então o Arke permanece nesta versão. Atualize novamente para tentar de novo.
-  ja: インストールの前にインストーラーが停止しました（Windows の承認画面が拒否された場合など）。Arke はこのバージョンのままです。もう一度更新してください。
-  ru: "установщик остановился до установки (например, был отклонен запрос Windows на разрешение), поэтому Arke остается на этой версии. Обновитесь снова, чтобы повторить."
-  fr: "le programme d'installation s'est arrêté avant d'installer (par exemple, la demande d'autorisation de Windows a été refusée), Arke reste donc sur cette version. Relancez la mise à jour pour réessayer."
-  ko: "설치하기 전에 설치 프로그램이 중지되어(예: Windows 승인 창을 거부함) Arke는 현재 버전을 유지합니다. 다시 시도하려면 한 번 더 업데이트하세요."
-  th: "ตัวติดตั้งหยุดก่อนติดตั้ง (เช่น ปฏิเสธข้อความขออนุมัติของ Windows) Arke จึงยังคงใช้รุ่นนี้ อัปเดตอีกครั้งเพื่อลองใหม่"
-  vi: trình cài đặt đã dừng trước khi cài đặt (ví dụ như bạn từ chối hộp thoại phê duyệt của Windows), nên Arke vẫn ở phiên bản này. Hãy cập nhật lại để thử lần nữa.
-  it: il programma di installazione si è fermato prima di installare (ad esempio la richiesta di approvazione di Windows è stata rifiutata), quindi Arke resta su questa versione. Aggiorna di nuovo per riprovare.
-  pl: instalator zakończył działanie przed instalacją (na przykład odrzucono monit systemu Windows o zgodę), więc Arke pozostaje przy tej wersji. Zaktualizuj ponownie, aby spróbować jeszcze raz.
-  uk: інсталятор зупинився до встановлення (наприклад, ви відхилили запит Windows на підтвердження), тож Arke залишається на цій версії. Оновіть ще раз, щоб повторити спробу.
+  en: "the installer stopped before installing (for example, the Windows approval prompt was declined), so Koppu stays on this version. Update again to retry."
+  zh-TW: 安裝程式在安裝前就結束了（例如在 Windows 的權限確認視窗按了「否」），Koppu 維持在目前版本。再更新一次即可重試。
+  zh-CN: 安装程序在安装前就退出了（例如在 Windows 的权限确认窗口点了“否”），Koppu 保持在当前版本。再更新一次即可重试。
+  de: Das Installationsprogramm wurde vor der Installation beendet (z. B. weil die Windows-Bestätigung abgelehnt wurde); Koppu bleibt auf dieser Version. Aktualisieren Sie erneut, um es noch einmal zu versuchen.
+  es: el instalador se detuvo antes de instalar (por ejemplo, se rechazó el aviso de aprobación de Windows), por lo que Koppu se queda en esta versión. Actualice de nuevo para reintentar.
+  pt-BR: o instalador parou antes de instalar (por exemplo, a solicitação de aprovação do Windows foi recusada), então o Koppu permanece nesta versão. Atualize novamente para tentar de novo.
+  ja: インストールの前にインストーラーが停止しました（Windows の承認画面が拒否された場合など）。Koppu はこのバージョンのままです。もう一度更新してください。
+  ru: "установщик остановился до установки (например, был отклонен запрос Windows на разрешение), поэтому Koppu остается на этой версии. Обновитесь снова, чтобы повторить."
+  fr: "le programme d'installation s'est arrêté avant d'installer (par exemple, la demande d'autorisation de Windows a été refusée), Koppu reste donc sur cette version. Relancez la mise à jour pour réessayer."
+  ko: "설치하기 전에 설치 프로그램이 중지되어(예: Windows 승인 창을 거부함) Koppu는 현재 버전을 유지합니다. 다시 시도하려면 한 번 더 업데이트하세요."
+  th: "ตัวติดตั้งหยุดก่อนติดตั้ง (เช่น ปฏิเสธข้อความขออนุมัติของ Windows) Koppu จึงยังคงใช้รุ่นนี้ อัปเดตอีกครั้งเพื่อลองใหม่"
+  vi: trình cài đặt đã dừng trước khi cài đặt (ví dụ như bạn từ chối hộp thoại phê duyệt của Windows), nên Koppu vẫn ở phiên bản này. Hãy cập nhật lại để thử lần nữa.
+  it: il programma di installazione si è fermato prima di installare (ad esempio la richiesta di approvazione di Windows è stata rifiutata), quindi Koppu resta su questa versione. Aggiorna di nuovo per riprovare.
+  pl: instalator zakończył działanie przed instalacją (na przykład odrzucono monit systemu Windows o zgodę), więc Koppu pozostaje przy tej wersji. Zaktualizuj ponownie, aby spróbować jeszcze raz.
+  uk: інсталятор зупинився до встановлення (наприклад, ви відхилили запит Windows на підтвердження), тож Koppu залишається на цій версії. Оновіть ще раз, щоб повторити спробу.
   ta: நிறுவும் முன் நிறுவி நிறுத்தப்பட்டது (உதாரணமாக, விண்டோஸ் ஒப்புதல் ப்ராம்ட் நிராகரிக்கப்பட்டது), எனவே கொப்பு இந்தப் பதிப்பில் இருக்கும். மீண்டும் முயற்சிக்க மீண்டும் புதுப்பிக்கவும்.
 update.canceled_short:
   en: Not updated
@@ -482,21 +482,21 @@ update.canceled_short:
   uk: Не оновлено
   ta: புதுப்பிக்கப்படவில்லை
 update.canceled:
-  en: "%{version} wasn't installed: the installer stopped before installing (for example, the Windows approval prompt was declined). Arke stays on this version."
-  zh-TW: 沒有安裝 %{version}：安裝程式在安裝前就結束了（例如在 Windows 的權限確認視窗按了「否」）。Arke 維持在目前版本。
-  zh-CN: 没有安装 %{version}：安装程序在安装前就退出了（例如在 Windows 的权限确认窗口点了“否”）。Arke 保持在当前版本。
-  de: "%{version} wurde nicht installiert: Das Installationsprogramm wurde vor der Installation beendet (z. B. weil die Windows-Bestätigung abgelehnt wurde). Arke bleibt auf dieser Version."
-  es: "%{version} no se instaló: el instalador se detuvo antes de instalar (por ejemplo, se rechazó el aviso de aprobación de Windows). Arke se queda en esta versión."
-  pt-BR: "%{version} não foi instalada: o instalador parou antes de instalar (por exemplo, a solicitação de aprovação do Windows foi recusada). O Arke permanece nesta versão."
-  ja: "%{version} はインストールされませんでした。インストールの前にインストーラーが停止しました（Windows の承認画面が拒否された場合など）。Arke はこのバージョンのままです。"
-  ru: "Версия %{version} не установлена: установщик остановился до установки (например, был отклонен запрос Windows на разрешение). Arke остается на этой версии."
-  fr: "%{version} n'a pas été installée : le programme d'installation s'est arrêté avant d'installer (par exemple, la demande d'autorisation de Windows a été refusée). Arke reste sur cette version."
-  ko: "%{version}이(가) 설치되지 않았습니다. 설치하기 전에 설치 프로그램이 중지되었습니다(예: Windows 승인 창을 거부함). Arke는 현재 버전을 유지합니다."
-  th: "ไม่ได้ติดตั้ง %{version}: ตัวติดตั้งหยุดก่อนติดตั้ง (เช่น ปฏิเสธข้อความขออนุมัติของ Windows) Arke ยังคงใช้รุ่นนี้"
-  vi: "%{version} chưa được cài đặt: trình cài đặt đã dừng trước khi cài đặt (ví dụ như bạn từ chối hộp thoại phê duyệt của Windows). Arke vẫn ở phiên bản này."
-  it: "%{version} non è stata installata: il programma di installazione si è fermato prima di installare (ad esempio la richiesta di approvazione di Windows è stata rifiutata). Arke resta su questa versione."
-  pl: "Nie zainstalowano %{version}: instalator zakończył działanie przed instalacją (na przykład odrzucono monit systemu Windows o zgodę). Arke pozostaje przy tej wersji."
-  uk: "Версію %{version} не встановлено: інсталятор зупинився до встановлення (наприклад, ви відхилили запит Windows на підтвердження). Arke залишається на цій версії."
+  en: "%{version} wasn't installed: the installer stopped before installing (for example, the Windows approval prompt was declined). Koppu stays on this version."
+  zh-TW: 沒有安裝 %{version}：安裝程式在安裝前就結束了（例如在 Windows 的權限確認視窗按了「否」）。Koppu 維持在目前版本。
+  zh-CN: 没有安装 %{version}：安装程序在安装前就退出了（例如在 Windows 的权限确认窗口点了“否”）。Koppu 保持在当前版本。
+  de: "%{version} wurde nicht installiert: Das Installationsprogramm wurde vor der Installation beendet (z. B. weil die Windows-Bestätigung abgelehnt wurde). Koppu bleibt auf dieser Version."
+  es: "%{version} no se instaló: el instalador se detuvo antes de instalar (por ejemplo, se rechazó el aviso de aprobación de Windows). Koppu se queda en esta versión."
+  pt-BR: "%{version} não foi instalada: o instalador parou antes de instalar (por exemplo, a solicitação de aprovação do Windows foi recusada). O Koppu permanece nesta versão."
+  ja: "%{version} はインストールされませんでした。インストールの前にインストーラーが停止しました（Windows の承認画面が拒否された場合など）。Koppu はこのバージョンのままです。"
+  ru: "Версия %{version} не установлена: установщик остановился до установки (например, был отклонен запрос Windows на разрешение). Koppu остается на этой версии."
+  fr: "%{version} n'a pas été installée : le programme d'installation s'est arrêté avant d'installer (par exemple, la demande d'autorisation de Windows a été refusée). Koppu reste sur cette version."
+  ko: "%{version}이(가) 설치되지 않았습니다. 설치하기 전에 설치 프로그램이 중지되었습니다(예: Windows 승인 창을 거부함). Koppu는 현재 버전을 유지합니다."
+  th: "ไม่ได้ติดตั้ง %{version}: ตัวติดตั้งหยุดก่อนติดตั้ง (เช่น ปฏิเสธข้อความขออนุมัติของ Windows) Koppu ยังคงใช้รุ่นนี้"
+  vi: "%{version} chưa được cài đặt: trình cài đặt đã dừng trước khi cài đặt (ví dụ như bạn từ chối hộp thoại phê duyệt của Windows). Koppu vẫn ở phiên bản này."
+  it: "%{version} non è stata installata: il programma di installazione si è fermato prima di installare (ad esempio la richiesta di approvazione di Windows è stata rifiutata). Koppu resta su questa versione."
+  pl: "Nie zainstalowano %{version}: instalator zakończył działanie przed instalacją (na przykład odrzucono monit systemu Windows o zgodę). Koppu pozostaje przy tej wersji."
+  uk: "Версію %{version} не встановлено: інсталятор зупинився до встановлення (наприклад, ви відхилили запит Windows на підтвердження). Koppu залишається на цій версії."
   ta: "%{version} நிறுவப்படவில்லை: நிறுவும் முன் நிறுவி நிறுத்தப்பட்டது (உதாரணமாக, Windows ஒப்புதல் ப்ராம்ட் நிராகரிக்கப்பட்டது). கொப்பு இந்தப் பதிப்பில் இருக்கும்."
 update.retry:
   en: Try again
@@ -550,21 +550,21 @@ update.managed:
   uk: Оновлення надходять через %{manager}. Щоб оновити, виконайте `%{command}`.
   ta: "புதுப்பிப்புகள் %{manager} மூலம் வருகின்றன. புதுப்பிக்க `%{command}` ஐ இயக்கவும்."
 update.repository:
-  en: "%{manager} sees new versions of Arke once Arke's package repository is added."
-  zh-TW: "加入 Arke 的套件庫後，%{manager} 才會收到 Arke 的新版本。"
-  zh-CN: "添加 Arke 的软件源后，%{manager} 才会收到 Arke 的新版本。"
-  de: "%{manager} sieht neue Versionen von Arke erst, wenn die Paketquelle von Arke hinzugefügt ist."
-  es: "%{manager} verá las nuevas versiones de Arke cuando se añada el repositorio de paquetes de Arke."
-  pt-BR: "O %{manager} só vê novas versões do Arke depois que o repositório de pacotes do Arke for adicionado."
-  ja: "Arke のパッケージリポジトリを追加すると、%{manager} で Arke の新しいバージョンを受け取れます。"
-  ru: "%{manager} увидит новые версии Arke, когда будет добавлен репозиторий пакетов Arke."
-  fr: "%{manager} voit les nouvelles versions d'Arke une fois le dépôt de paquets d'Arke ajouté."
-  ko: "Arke 패키지 저장소를 추가해야 %{manager}에서 Arke의 새 버전을 받을 수 있습니다."
-  th: "%{manager} จะเห็น Arke เวอร์ชันใหม่เมื่อเพิ่มที่เก็บแพ็กเกจของ Arke แล้ว"
-  vi: "%{manager} chỉ thấy các phiên bản mới của Arke sau khi kho gói của Arke được thêm vào."
-  it: "%{manager} vede le nuove versioni di Arke solo dopo aver aggiunto il repository dei pacchetti di Arke."
-  pl: "%{manager} zobaczy nowe wersje Arke po dodaniu repozytorium pakietów Arke."
-  uk: "%{manager} побачить нові версії Arke, щойно буде додано репозиторій пакетів Arke."
+  en: "%{manager} sees new versions of Koppu once Koppu's package repository is added."
+  zh-TW: "加入 Koppu 的套件庫後，%{manager} 才會收到 Koppu 的新版本。"
+  zh-CN: "添加 Koppu 的软件源后，%{manager} 才会收到 Koppu 的新版本。"
+  de: "%{manager} sieht neue Versionen von Koppu erst, wenn die Paketquelle von Koppu hinzugefügt ist."
+  es: "%{manager} verá las nuevas versiones de Koppu cuando se añada el repositorio de paquetes de Koppu."
+  pt-BR: "O %{manager} só vê novas versões do Koppu depois que o repositório de pacotes do Koppu for adicionado."
+  ja: "Koppu のパッケージリポジトリを追加すると、%{manager} で Koppu の新しいバージョンを受け取れます。"
+  ru: "%{manager} увидит новые версии Koppu, когда будет добавлен репозиторий пакетов Koppu."
+  fr: "%{manager} voit les nouvelles versions de Koppu une fois le dépôt de paquets de Koppu ajouté."
+  ko: "Koppu 패키지 저장소를 추가해야 %{manager}에서 Koppu의 새 버전을 받을 수 있습니다."
+  th: "%{manager} จะเห็น Koppu เวอร์ชันใหม่เมื่อเพิ่มที่เก็บแพ็กเกจของ Koppu แล้ว"
+  vi: "%{manager} chỉ thấy các phiên bản mới của Koppu sau khi kho gói của Koppu được thêm vào."
+  it: "%{manager} vede le nuove versioni di Koppu solo dopo aver aggiunto il repository dei pacchetti di Koppu."
+  pl: "%{manager} zobaczy nowe wersje Koppu po dodaniu repozytorium pakietów Koppu."
+  uk: "%{manager} побачить нові версії Koppu, щойно буде додано репозиторій пакетів Koppu."
   ta: "கொப்பு இன் தொகுப்பு களஞ்சியம் சேர்க்கப்பட்டவுடன் %{manager} கொப்பு இன் புதிய பதிப்புகளைப் பார்க்கிறது."
 update.repository_how:
   en: "How to add it"
@@ -618,21 +618,21 @@ update.bad_hash:
   uk: завантажений файл не збігається з контрольною сумою
   ta: பதிவிறக்கம் அதன் செக்சம் உடன் பொருந்தவில்லை
 update.bad_signature:
-  en: the download isn't signed by Arke, so it wasn't installed
-  zh-TW: "下載的檔案沒有 Arke 的簽章，所以沒有安裝"
-  zh-CN: 下载的文件没有 Arke 的签名，所以没有安装
-  de: Der Download ist nicht von Arke signiert und wurde daher nicht installiert
-  es: la descarga no está firmada por Arke, así que no se instaló
-  pt-BR: o download não está assinado pelo Arke, por isso não foi instalado
-  ja: ダウンロードしたファイルに Arke の署名がないため、インストールしませんでした
-  ru: "скачанный файл не подписан Arke, поэтому он не был установлен"
-  fr: "le téléchargement n'est pas signé par Arke, il n'a donc pas été installé"
-  ko: "다운로드한 파일에 Arke의 서명이 없어 설치하지 않았습니다"
-  th: "ไฟล์ที่ดาวน์โหลดไม่ได้ลงนามโดย Arke จึงไม่ได้ติดตั้ง"
-  vi: tệp tải xuống không được Arke ký, nên đã không được cài đặt
-  it: il file scaricato non è firmato da Arke, quindi non è stato installato
-  pl: pobrany plik nie jest podpisany przez Arke, więc nie został zainstalowany
-  uk: завантажений файл не підписано Arke, тому його не встановлено
+  en: the download isn't signed by Koppu, so it wasn't installed
+  zh-TW: "下載的檔案沒有 Koppu 的簽章，所以沒有安裝"
+  zh-CN: 下载的文件没有 Koppu 的签名，所以没有安装
+  de: Der Download ist nicht von Koppu signiert und wurde daher nicht installiert
+  es: la descarga no está firmada por Koppu, así que no se instaló
+  pt-BR: o download não está assinado pelo Koppu, por isso não foi instalado
+  ja: ダウンロードしたファイルに Koppu の署名がないため、インストールしませんでした
+  ru: "скачанный файл не подписан Koppu, поэтому он не был установлен"
+  fr: "le téléchargement n'est pas signé par Koppu, il n'a donc pas été installé"
+  ko: "다운로드한 파일에 Koppu의 서명이 없어 설치하지 않았습니다"
+  th: "ไฟล์ที่ดาวน์โหลดไม่ได้ลงนามโดย Koppu จึงไม่ได้ติดตั้ง"
+  vi: tệp tải xuống không được Koppu ký, nên đã không được cài đặt
+  it: il file scaricato non è firmato da Koppu, quindi non è stato installato
+  pl: pobrany plik nie jest podpisany przez Koppu, więc nie został zainstalowany
+  uk: завантажений файл не підписано Koppu, тому його не встановлено
   ta: பதிவிறக்கம் கொப்பு ஆல் கையொப்பமிடப்படவில்லை, எனவே அது நிறுவப்படவில்லை
 update.route:
   en: Download route
@@ -771,22 +771,22 @@ update.route_fell_back:
   uk: "%{host} не спрацював (%{error}), тож використано прямий доступ до GitHub"
   ta: "%{host} வேலை செய்யவில்லை (%{error}), எனவே GitHub நேரடியாகப் பயன்படுத்தப்பட்டது"
 update.cannot_replace:
-  en: "couldn't replace arke.exe (%{error}); download it from the release page instead"
-  zh-TW: "無法取代 arke.exe（%{error}）；請從發行頁面手動下載"
-  zh-CN: 无法替换 arke.exe（%{error}）；请从发布页面手动下载
-  de: arke.exe konnte nicht ersetzt werden (%{error}); laden Sie sie stattdessen von der Release-Seite herunter
-  es: no se pudo reemplazar arke.exe (%{error}); descárguelo desde la página de versiones
-  pt-BR: não foi possível substituir o arke.exe (%{error}); baixe-o na página de versões
-  ja: arke.exe を置き換えられませんでした (%{error})。代わりにリリース ページからダウンロードしてください
-  ru: "не удалось заменить arke.exe (%{error}); скачайте его со страницы выпуска"
-  fr: "impossible de remplacer arke.exe (%{error}) ; téléchargez-le plutôt depuis la page de la version"
-  ko: "arke.exe를 바꿀 수 없습니다(%{error}). 대신 릴리스 페이지에서 다운로드하세요"
-  th: "แทนที่ arke.exe ไม่ได้ (%{error}) ให้ดาวน์โหลดจากหน้ารุ่นแทน"
-  vi: không thể thay thế arke.exe (%{error}); hãy tải xuống từ trang phát hành
-  it: impossibile sostituire arke.exe (%{error}); scaricalo invece dalla pagina della release
-  pl: nie można zastąpić arke.exe (%{error}); pobierz go zamiast tego ze strony wydania
-  uk: не вдалося замінити arke.exe (%{error}); натомість завантажте його зі сторінки випуску
-  ta: "arke.exe ஐ மாற்ற முடியவில்லை (%{error}); அதற்கு பதிலாக வெளியீட்டுப் பக்கத்திலிருந்து பதிவிறக்கவும்"
+  en: "couldn't replace koppu.exe (%{error}); download it from the release page instead"
+  zh-TW: "無法取代 koppu.exe（%{error}）；請從發行頁面手動下載"
+  zh-CN: 无法替换 koppu.exe（%{error}）；请从发布页面手动下载
+  de: koppu.exe konnte nicht ersetzt werden (%{error}); laden Sie sie stattdessen von der Release-Seite herunter
+  es: no se pudo reemplazar koppu.exe (%{error}); descárguelo desde la página de versiones
+  pt-BR: não foi possível substituir o koppu.exe (%{error}); baixe-o na página de versões
+  ja: koppu.exe を置き換えられませんでした (%{error})。代わりにリリース ページからダウンロードしてください
+  ru: "не удалось заменить koppu.exe (%{error}); скачайте его со страницы выпуска"
+  fr: "impossible de remplacer koppu.exe (%{error}) ; téléchargez-le plutôt depuis la page de la version"
+  ko: "koppu.exe를 바꿀 수 없습니다(%{error}). 대신 릴리스 페이지에서 다운로드하세요"
+  th: "แทนที่ koppu.exe ไม่ได้ (%{error}) ให้ดาวน์โหลดจากหน้ารุ่นแทน"
+  vi: không thể thay thế koppu.exe (%{error}); hãy tải xuống từ trang phát hành
+  it: impossibile sostituire koppu.exe (%{error}); scaricalo invece dalla pagina della release
+  pl: nie można zastąpić koppu.exe (%{error}); pobierz go zamiast tego ze strony wydania
+  uk: не вдалося замінити koppu.exe (%{error}); натомість завантажте його зі сторінки випуску
+  ta: "koppu.exe ஐ மாற்ற முடியவில்லை (%{error}); அதற்கு பதிலாக வெளியீட்டுப் பக்கத்திலிருந்து பதிவிறக்கவும்"
 update.badge:
   en: Update
   zh-TW: 有更新
@@ -805,21 +805,21 @@ update.badge:
   uk: Оновити
   ta: புதுப்பி
 update.notice_body:
-  en: "Nothing changes until you choose to update; the new version starts when Arke restarts"
-  zh-TW: "按下更新之前不會有任何變動；Arke 重新啟動後才會換成新版本"
-  zh-CN: "点击更新之前不会有任何变化；Arke 重启后才会换成新版本"
-  de: Es ändert sich nichts, bis Sie aktualisieren; die neue Version startet beim Neustart von Arke
-  es: No cambia nada hasta que decida actualizar; la nueva versión se inicia al reiniciar Arke
-  pt-BR: Nada muda até você escolher atualizar; a nova versão inicia quando o Arke reiniciar
-  ja: 更新を選ぶまで何も変わりません。新しいバージョンは Arke の再起動時に開始されます
-  ru: "Ничего не изменится, пока вы не решите обновиться; новая версия запустится при перезапуске Arke"
-  fr: "Rien ne change tant que vous ne choisissez pas de mettre à jour ; la nouvelle version démarre au redémarrage d'Arke"
-  ko: "업데이트를 선택하기 전까지는 아무것도 바뀌지 않습니다. 새 버전은 Arke를 다시 시작할 때 시작됩니다"
-  th: "จะไม่มีอะไรเปลี่ยนแปลงจนกว่าคุณจะเลือกอัปเดต รุ่นใหม่จะเริ่มทำงานเมื่อเริ่ม Arke ใหม่"
-  vi: Sẽ không có gì thay đổi cho đến khi bạn chọn cập nhật; phiên bản mới bắt đầu chạy khi Arke khởi động lại
-  it: Nulla cambia finché non scegli di aggiornare; la nuova versione si avvia al riavvio di Arke
-  pl: Nic się nie zmieni, dopóki nie wybierzesz aktualizacji; nowa wersja uruchomi się po ponownym uruchomieniu Arke
-  uk: Нічого не зміниться, доки ви не вирішите оновитися; нова версія запуститься після перезапуску Arke
+  en: "Nothing changes until you choose to update; the new version starts when Koppu restarts"
+  zh-TW: "按下更新之前不會有任何變動；Koppu 重新啟動後才會換成新版本"
+  zh-CN: "点击更新之前不会有任何变化；Koppu 重启后才会换成新版本"
+  de: Es ändert sich nichts, bis Sie aktualisieren; die neue Version startet beim Neustart von Koppu
+  es: No cambia nada hasta que decida actualizar; la nueva versión se inicia al reiniciar Koppu
+  pt-BR: Nada muda até você escolher atualizar; a nova versão inicia quando o Koppu reiniciar
+  ja: 更新を選ぶまで何も変わりません。新しいバージョンは Koppu の再起動時に開始されます
+  ru: "Ничего не изменится, пока вы не решите обновиться; новая версия запустится при перезапуске Koppu"
+  fr: "Rien ne change tant que vous ne choisissez pas de mettre à jour ; la nouvelle version démarre au redémarrage de Koppu"
+  ko: "업데이트를 선택하기 전까지는 아무것도 바뀌지 않습니다. 새 버전은 Koppu를 다시 시작할 때 시작됩니다"
+  th: "จะไม่มีอะไรเปลี่ยนแปลงจนกว่าคุณจะเลือกอัปเดต รุ่นใหม่จะเริ่มทำงานเมื่อเริ่ม Koppu ใหม่"
+  vi: Sẽ không có gì thay đổi cho đến khi bạn chọn cập nhật; phiên bản mới bắt đầu chạy khi Koppu khởi động lại
+  it: Nulla cambia finché non scegli di aggiornare; la nuova versione si avvia al riavvio di Koppu
+  pl: Nic się nie zmieni, dopóki nie wybierzesz aktualizacji; nowa wersja uruchomi się po ponownym uruchomieniu Koppu
+  uk: Нічого не зміниться, доки ви не вирішите оновитися; нова версія запуститься після перезапуску Koppu
   ta: நீங்கள் புதுப்பிக்கத் தேர்ந்தெடுக்கும் வரை எதுவும் மாறாது; கொப்பு மறுதொடக்கம் செய்யும் போது புதிய பதிப்பு தொடங்குகிறது
 whats_new.title:
   en: "What's new"
@@ -890,21 +890,21 @@ whats_new.auto_desc:
   uk: Після оновлення один раз відкриває вкладку, якщо в новій версії є помітні зміни; інші оновлення показують лише сповіщення
   ta: புதுப்பித்தலுக்குப் பிறகு, புதிய பதிப்பில் சிறப்பம்சங்கள் இருந்தால், ஒரு தாவலைத் திறக்கும்; மற்ற மேம்படுத்தல்கள் ஒரு அறிவிப்பை மட்டுமே காட்டுகின்றன
 whats_new.updated:
-  en: "Arke is now %{version}"
-  zh-TW: "Arke 已更新到 %{version}"
-  zh-CN: "Arke 已更新到 %{version}"
-  de: Arke ist jetzt %{version}
-  es: Arke ahora es %{version}
-  pt-BR: O Arke agora é %{version}
-  ja: Arke は %{version} になりました
-  ru: "Теперь Arke версии %{version}"
-  fr: "Arke est maintenant en version %{version}"
-  ko: "Arke가 %{version}이(가) 되었습니다"
-  th: "Arke เป็นรุ่น %{version} แล้ว"
-  vi: Arke hiện là %{version}
-  it: Arke è ora alla versione %{version}
-  pl: Arke ma teraz wersję %{version}
-  uk: Тепер Arke версії %{version}
+  en: "Koppu is now %{version}"
+  zh-TW: "Koppu 已更新到 %{version}"
+  zh-CN: "Koppu 已更新到 %{version}"
+  de: Koppu ist jetzt %{version}
+  es: Koppu ahora es %{version}
+  pt-BR: O Koppu agora é %{version}
+  ja: Koppu は %{version} になりました
+  ru: "Теперь Koppu версии %{version}"
+  fr: "Koppu est maintenant en version %{version}"
+  ko: "Koppu가 %{version}이(가) 되었습니다"
+  th: "Koppu เป็นรุ่น %{version} แล้ว"
+  vi: Koppu hiện là %{version}
+  it: Koppu è ora alla versione %{version}
+  pl: Koppu ma teraz wersję %{version}
+  uk: Тепер Koppu версії %{version}
   ta: "கொப்பு இப்போது %{version}"
 whats_new.since:
   en: "What changed since %{version}"
@@ -1026,21 +1026,21 @@ whats_new.changelog:
   uk: Повний журнал змін
   ta: முழு சேஞ்ச்லாக்
 whats_new.star:
-  en: "If Arke is useful to you, a ⭐ on GitHub helps other people find it."
-  zh-TW: "覺得 Arke 好用的話，到 GitHub 點個 ⭐，能讓更多人找到它。"
-  zh-CN: "觉得 Arke 好用的话，到 GitHub 点个 ⭐，能让更多人找到它。"
-  de: "Wenn Arke Ihnen nützlich ist, hilft ein ⭐ auf GitHub anderen, es zu finden."
-  es: "Si Arke le resulta útil, una ⭐ en GitHub ayuda a que otras personas lo encuentren."
-  pt-BR: "Se o Arke for útil para você, uma ⭐ no GitHub ajuda outras pessoas a encontrá-lo."
-  ja: "Arke が役に立ったら、GitHub で ⭐ を付けると、ほかの人が見つけやすくなります。"
-  ru: "Если Arke вам полезен, звезда ⭐ на GitHub поможет другим найти его."
-  fr: "Si Arke vous est utile, une ⭐ sur GitHub aide d'autres personnes à le trouver."
-  ko: "Arke가 도움이 되었다면 GitHub에서 ⭐를 눌러 다른 사람들이 찾을 수 있게 도와주세요."
-  th: "หาก Arke มีประโยชน์กับคุณ การกด ⭐ บน GitHub ช่วยให้คนอื่นพบ Arke ได้ง่ายขึ้น"
-  vi: Nếu thấy Arke hữu ích, một ⭐ trên GitHub sẽ giúp nhiều người khác tìm thấy nó.
-  it: Se Arke ti è utile, una ⭐ su GitHub aiuta altre persone a trovarlo.
-  pl: Jeśli Arke jest przydatny, ⭐ na GitHubie pomoże innym go znaleźć.
-  uk: Якщо Arke вам корисний, ⭐ на GitHub допоможе іншим його знайти.
+  en: "If Koppu is useful to you, a ⭐ on GitHub helps other people find it."
+  zh-TW: "覺得 Koppu 好用的話，到 GitHub 點個 ⭐，能讓更多人找到它。"
+  zh-CN: "觉得 Koppu 好用的话，到 GitHub 点个 ⭐，能让更多人找到它。"
+  de: "Wenn Koppu Ihnen nützlich ist, hilft ein ⭐ auf GitHub anderen, es zu finden."
+  es: "Si Koppu le resulta útil, una ⭐ en GitHub ayuda a que otras personas lo encuentren."
+  pt-BR: "Se o Koppu for útil para você, uma ⭐ no GitHub ajuda outras pessoas a encontrá-lo."
+  ja: "Koppu が役に立ったら、GitHub で ⭐ を付けると、ほかの人が見つけやすくなります。"
+  ru: "Если Koppu вам полезен, звезда ⭐ на GitHub поможет другим найти его."
+  fr: "Si Koppu vous est utile, une ⭐ sur GitHub aide d'autres personnes à le trouver."
+  ko: "Koppu가 도움이 되었다면 GitHub에서 ⭐를 눌러 다른 사람들이 찾을 수 있게 도와주세요."
+  th: "หาก Koppu มีประโยชน์กับคุณ การกด ⭐ บน GitHub ช่วยให้คนอื่นพบ Koppu ได้ง่ายขึ้น"
+  vi: Nếu thấy Koppu hữu ích, một ⭐ trên GitHub sẽ giúp nhiều người khác tìm thấy nó.
+  it: Se Koppu ti è utile, una ⭐ su GitHub aiuta altre persone a trovarlo.
+  pl: Jeśli Koppu jest przydatny, ⭐ na GitHubie pomoże innym go znaleźć.
+  uk: Якщо Koppu вам корисний, ⭐ на GitHub допоможе іншим його знайти.
   ta: கொப்பு உங்களுக்கு பயனுள்ளதாக இருந்தால், GitHub இல் உள்ள ⭐ மற்றவர்களுக்கு அதைக் கண்டறிய உதவுகிறது.
 whats_new.others:
   en: "Other new features and fixes"
@@ -1129,21 +1129,21 @@ welcome.later_hint:
   ta: இவற்றை பின்னர் அமைப்புகள் › பொது மற்றும் அமைப்புகள் › ஒருங்கிணைப்பு என்பதில் மாற்றலாம்
 # ─── Welcome page sections (first run, Settings > About, command palette)
 onboarding.welcome:
-  en: "Welcome to Arke"
-  zh-TW: "歡迎使用 Arke"
-  zh-CN: "欢迎使用 Arke"
-  de: "Willkommen bei Arke"
-  es: "Le damos la bienvenida a Arke"
-  pt-BR: "Boas-vindas ao Arke"
-  ja: "Arke へようこそ"
-  ru: "Добро пожаловать в Arke"
-  fr: "Bienvenue dans Arke"
-  ko: "Arke에 오신 것을 환영합니다"
-  th: "ยินดีต้อนรับสู่ Arke"
-  vi: Chào mừng bạn đến với Arke
-  it: Ti diamo il benvenuto in Arke
-  pl: Witamy w Arke
-  uk: Вітаємо в Arke
+  en: "Welcome to Koppu"
+  zh-TW: "歡迎使用 Koppu"
+  zh-CN: "欢迎使用 Koppu"
+  de: "Willkommen bei Koppu"
+  es: "Le damos la bienvenida a Koppu"
+  pt-BR: "Boas-vindas ao Koppu"
+  ja: "Koppu へようこそ"
+  ru: "Добро пожаловать в Koppu"
+  fr: "Bienvenue dans Koppu"
+  ko: "Koppu에 오신 것을 환영합니다"
+  th: "ยินดีต้อนรับสู่ Koppu"
+  vi: Chào mừng bạn đến với Koppu
+  it: Ti diamo il benvenuto in Koppu
+  pl: Witamy w Koppu
+  uk: Вітаємо в Koppu
   ta: கொப்புக்கு வரவேற்கிறோம்
 onboarding.source_title:
   en: "Where are you coming from?"
@@ -1163,21 +1163,21 @@ onboarding.source_title:
   uk: Яким файловим менеджером ви користувалися раніше?
   ta: எங்கிருந்து வருகிறாய்?
 onboarding.source_desc:
-  en: "Arke can work the way you're used to. Everything can be changed later in Settings."
-  zh-TW: "Arke 可以照你習慣的方式運作。之後都能在設定裡更改。"
-  zh-CN: "Arke 可以按你习惯的方式工作。之后都能在设置中更改。"
-  de: "Arke kann so arbeiten, wie Sie es gewohnt sind. Alles lässt sich später in den Einstellungen ändern."
-  es: "Arke puede funcionar como está acostumbrado. Puede cambiarlo todo más tarde en Configuración."
-  pt-BR: "O Arke pode funcionar do jeito que você está acostumado. Tudo pode ser mudado depois em Configurações."
+  en: "Koppu can work the way you're used to. Everything can be changed later in Settings."
+  zh-TW: "Koppu 可以照你習慣的方式運作。之後都能在設定裡更改。"
+  zh-CN: "Koppu 可以按你习惯的方式工作。之后都能在设置中更改。"
+  de: "Koppu kann so arbeiten, wie Sie es gewohnt sind. Alles lässt sich später in den Einstellungen ändern."
+  es: "Koppu puede funcionar como está acostumbrado. Puede cambiarlo todo más tarde en Configuración."
+  pt-BR: "O Koppu pode funcionar do jeito que você está acostumado. Tudo pode ser mudado depois em Configurações."
   ja: "使い慣れた動作に合わせられます。あとから [設定] ですべて変更できます。"
-  ru: "Arke может работать так, как вы привыкли. Все можно изменить позже в параметрах."
-  fr: "Arke peut fonctionner comme vous en avez l'habitude. Tout peut être modifié plus tard dans les paramètres."
-  ko: "Arke는 익숙한 방식대로 동작할 수 있습니다. 모든 항목은 나중에 설정에서 변경할 수 있습니다."
-  th: "Arke ทำงานได้ตามแบบที่คุณคุ้นเคย เปลี่ยนทุกอย่างได้ภายหลังในการตั้งค่า"
-  vi: Arke có thể hoạt động theo cách bạn quen dùng. Mọi thứ đều có thể thay đổi sau trong Cài đặt.
-  it: Arke può funzionare come sei abituato. Tutto si può cambiare in seguito nelle Impostazioni.
-  pl: Arke może działać tak, jak jesteś przyzwyczajony. Wszystko można później zmienić w Ustawieniach.
-  uk: Arke може працювати так, як вам звично. Усе можна змінити пізніше в налаштуваннях.
+  ru: "Koppu может работать так, как вы привыкли. Все можно изменить позже в параметрах."
+  fr: "Koppu peut fonctionner comme vous en avez l'habitude. Tout peut être modifié plus tard dans les paramètres."
+  ko: "Koppu는 익숙한 방식대로 동작할 수 있습니다. 모든 항목은 나중에 설정에서 변경할 수 있습니다."
+  th: "Koppu ทำงานได้ตามแบบที่คุณคุ้นเคย เปลี่ยนทุกอย่างได้ภายหลังในการตั้งค่า"
+  vi: Koppu có thể hoạt động theo cách bạn quen dùng. Mọi thứ đều có thể thay đổi sau trong Cài đặt.
+  it: Koppu può funzionare come sei abituato. Tutto si può cambiare in seguito nelle Impostazioni.
+  pl: Koppu może działać tak, jak jesteś przyzwyczajony. Wszystko można później zmienić w Ustawieniach.
+  uk: Koppu може працювати так, як вам звично. Усе можна змінити пізніше в налаштуваннях.
   ta: நீங்கள் பழகிய விதத்தில் கொப்பு செயல்பட முடியும். எல்லாவற்றையும் பின்னர் அமைப்புகளில் மாற்றலாம்.
 onboarding.from_explorer:
   en: "Windows File Explorer"
@@ -1214,21 +1214,21 @@ onboarding.changes:
   uk: "Після «Почати» буде змінено:"
   ta: "மாற்றங்களைத் தொடங்கவும்:"
 onboarding.no_changes:
-  en: "Arke already works this way."
-  zh-TW: "Arke 已經是這樣設定了。"
-  zh-CN: "Arke 已经是这样设置的。"
-  de: "Arke ist bereits so eingestellt."
-  es: "Arke ya funciona así."
-  pt-BR: "O Arke já funciona assim."
-  ja: "Arke はすでにこの設定です。"
-  ru: "Arke уже работает так."
-  fr: "Arke fonctionne déjà ainsi."
-  ko: "Arke는 이미 이렇게 동작합니다."
-  th: "Arke ทำงานแบบนี้อยู่แล้ว"
-  vi: Arke đã hoạt động theo cách này rồi.
-  it: Arke funziona già in questo modo.
-  pl: Arke już tak działa.
-  uk: Arke вже працює так.
+  en: "Koppu already works this way."
+  zh-TW: "Koppu 已經是這樣設定了。"
+  zh-CN: "Koppu 已经是这样设置的。"
+  de: "Koppu ist bereits so eingestellt."
+  es: "Koppu ya funciona así."
+  pt-BR: "O Koppu já funciona assim."
+  ja: "Koppu はすでにこの設定です。"
+  ru: "Koppu уже работает так."
+  fr: "Koppu fonctionne déjà ainsi."
+  ko: "Koppu는 이미 이렇게 동작합니다."
+  th: "Koppu ทำงานแบบนี้อยู่แล้ว"
+  vi: Koppu đã hoạt động theo cách này rồi.
+  it: Koppu funziona già in questo modo.
+  pl: Koppu już tak działa.
+  uk: Koppu вже працює так.
   ta: கொப்பு ஏற்கனவே இந்த வழியில் செயல்படுகிறது.
 onboarding.column:
   en: "%{name} column"
@@ -1316,38 +1316,38 @@ onboarding.look_desc:
   uk: Зміни застосовуються одразу.
   ta: மாற்றங்கள் உடனடியாக தோன்றும்.
 onboarding.connect_title:
-  en: "Open folders in Arke?"
-  zh-TW: "要用 Arke 開啟資料夾嗎？"
-  zh-CN: "要用 Arke 打开文件夹吗？"
-  de: "Ordner in Arke öffnen?"
-  es: "¿Abrir carpetas en Arke?"
-  pt-BR: "Abrir pastas no Arke?"
-  ja: "フォルダーを Arke で開きますか?"
-  ru: "Открывать папки в Arke?"
-  fr: "Ouvrir les dossiers dans Arke ?"
-  ko: "Arke에서 폴더를 여시겠습니까?"
-  th: "เปิดโฟลเดอร์ใน Arke ไหม"
-  vi: Mở thư mục bằng Arke?
-  it: Aprire le cartelle in Arke?
-  pl: Otwierać foldery w Arke?
-  uk: Відкривати папки в Arke?
+  en: "Open folders in Koppu?"
+  zh-TW: "要用 Koppu 開啟資料夾嗎？"
+  zh-CN: "要用 Koppu 打开文件夹吗？"
+  de: "Ordner in Koppu öffnen?"
+  es: "¿Abrir carpetas en Koppu?"
+  pt-BR: "Abrir pastas no Koppu?"
+  ja: "フォルダーを Koppu で開きますか?"
+  ru: "Открывать папки в Koppu?"
+  fr: "Ouvrir les dossiers dans Koppu ?"
+  ko: "Koppu에서 폴더를 여시겠습니까?"
+  th: "เปิดโฟลเดอร์ใน Koppu ไหม"
+  vi: Mở thư mục bằng Koppu?
+  it: Aprire le cartelle in Koppu?
+  pl: Otwierać foldery w Koppu?
+  uk: Відкривати папки в Koppu?
   ta: கோப்புறைகளை கொப்பு இல் திறக்கவா?
 onboarding.connect_desc:
-  en: "Choose how much of File Explorer's work Arke takes on."
-  zh-TW: "選擇要讓 Arke 接手多少檔案總管的工作。"
-  zh-CN: "选择让 Arke 接手多少文件资源管理器的工作。"
-  de: "Wählen Sie, wie viel Arke vom Datei-Explorer übernimmt."
-  es: "Elija cuánto del trabajo del Explorador de archivos asume Arke."
-  pt-BR: "Escolha quanto do trabalho do Explorador de Arquivos o Arke assume."
-  ja: "エクスプローラーの役割をどこまで Arke に任せるかを選びます。"
-  ru: "Выберите, какую часть работы Проводника возьмет на себя Arke."
-  fr: "Choisissez la part du travail de l'Explorateur de fichiers qu'Arke reprend."
-  ko: "파일 탐색기의 역할을 Arke가 어디까지 맡을지 선택하세요."
-  th: "เลือกว่าจะให้ Arke รับช่วงงานของ File Explorer มากน้อยเพียงใด"
-  vi: Chọn mức độ Arke đảm nhận công việc của File Explorer.
-  it: Scegli quanto del lavoro di Esplora file deve svolgere Arke.
-  pl: Wybierz, jak dużo pracy Eksploratora plików ma przejąć Arke.
-  uk: Виберіть, яку частину роботи Провідника Arke візьме на себе.
+  en: "Choose how much of File Explorer's work Koppu takes on."
+  zh-TW: "選擇要讓 Koppu 接手多少檔案總管的工作。"
+  zh-CN: "选择让 Koppu 接手多少文件资源管理器的工作。"
+  de: "Wählen Sie, wie viel Koppu vom Datei-Explorer übernimmt."
+  es: "Elija cuánto del trabajo del Explorador de archivos asume Koppu."
+  pt-BR: "Escolha quanto do trabalho do Explorador de Arquivos o Koppu assume."
+  ja: "エクスプローラーの役割をどこまで Koppu に任せるかを選びます。"
+  ru: "Выберите, какую часть работы Проводника возьмет на себя Koppu."
+  fr: "Choisissez la part du travail de l'Explorateur de fichiers qu'Koppu reprend."
+  ko: "파일 탐색기의 역할을 Koppu가 어디까지 맡을지 선택하세요."
+  th: "เลือกว่าจะให้ Koppu รับช่วงงานของ File Explorer มากน้อยเพียงใด"
+  vi: Chọn mức độ Koppu đảm nhận công việc của File Explorer.
+  it: Scegli quanto del lavoro di Esplora file deve svolgere Koppu.
+  pl: Wybierz, jak dużo pracy Eksploratora plików ma przejąć Koppu.
+  uk: Виберіть, яку частину роботи Провідника Koppu візьме на себе.
   ta: கோப்பு எக்ஸ்ப்ளோரரின் பணி கொப்பு எவ்வளவு எடுக்கும் என்பதைத் தேர்வு செய்யவும்.
 onboarding.takeover_off:
   en: "Keep File Explorer"
@@ -1386,38 +1386,38 @@ onboarding.takeover_off_linux:
   uk: Залишити поточний файловий менеджер
   ta: தற்போதைய கோப்பு மேலாளரை வைத்திருங்கள்
 onboarding.takeover_off_desc:
-  en: "Arke opens only when you start it"
-  zh-TW: "只有你自己啟動時才開 Arke"
-  zh-CN: "只有你自己启动时才打开 Arke"
-  de: "Arke öffnet sich nur, wenn Sie es starten"
-  es: "Arke solo se abre cuando usted lo inicia"
-  pt-BR: "O Arke só abre quando você o inicia"
-  ja: "Arke は自分で起動したときだけ開きます"
-  ru: "Arke открывается только когда вы его запускаете"
-  fr: "Arke ne s'ouvre que lorsque vous le lancez"
-  ko: "Arke는 직접 실행할 때만 열립니다"
-  th: "Arke จะเปิดเมื่อคุณเริ่มใช้งานเองเท่านั้น"
-  vi: Arke chỉ mở khi bạn tự khởi động nó
-  it: Arke si apre solo quando lo avvii tu
-  pl: Arke otwiera się tylko po jego uruchomieniu
-  uk: Arke відкривається, лише коли ви його запустите
+  en: "Koppu opens only when you start it"
+  zh-TW: "只有你自己啟動時才開 Koppu"
+  zh-CN: "只有你自己启动时才打开 Koppu"
+  de: "Koppu öffnet sich nur, wenn Sie es starten"
+  es: "Koppu solo se abre cuando usted lo inicia"
+  pt-BR: "O Koppu só abre quando você o inicia"
+  ja: "Koppu は自分で起動したときだけ開きます"
+  ru: "Koppu открывается только когда вы его запускаете"
+  fr: "Koppu ne s'ouvre que lorsque vous le lancez"
+  ko: "Koppu는 직접 실행할 때만 열립니다"
+  th: "Koppu จะเปิดเมื่อคุณเริ่มใช้งานเองเท่านั้น"
+  vi: Koppu chỉ mở khi bạn tự khởi động nó
+  it: Koppu si apre solo quando lo avvii tu
+  pl: Koppu otwiera się tylko po jego uruchomieniu
+  uk: Koppu відкривається, лише коли ви його запустите
   ta: நீங்கள் தொடங்கும் போது மட்டுமே கொப்பு திறக்கும்
 onboarding.takeover_folders_desc:
-  en: "Folders from other apps open in Arke"
-  zh-TW: "其他程式開的資料夾改用 Arke 開啟"
-  zh-CN: "其他程序打开的文件夹改用 Arke 打开"
-  de: "Ordner aus anderen Apps öffnen sich in Arke"
-  es: "Las carpetas de otras aplicaciones se abren en Arke"
-  pt-BR: "Pastas de outros apps abrem no Arke"
-  ja: "ほかのアプリのフォルダーを Arke で開きます"
-  ru: "Папки из других приложений открываются в Arke"
-  fr: "Les dossiers d'autres applications s'ouvrent dans Arke"
-  ko: "다른 앱의 폴더를 Arke에서 엽니다"
-  th: "โฟลเดอร์จากแอปอื่นจะเปิดใน Arke"
-  vi: Thư mục từ các ứng dụng khác sẽ mở trong Arke
-  it: Le cartelle aperte da altre app si aprono in Arke
-  pl: Foldery z innych aplikacji otwierają się w Arke
-  uk: Папки з інших застосунків відкриваються в Arke
+  en: "Folders from other apps open in Koppu"
+  zh-TW: "其他程式開的資料夾改用 Koppu 開啟"
+  zh-CN: "其他程序打开的文件夹改用 Koppu 打开"
+  de: "Ordner aus anderen Apps öffnen sich in Koppu"
+  es: "Las carpetas de otras aplicaciones se abren en Koppu"
+  pt-BR: "Pastas de outros apps abrem no Koppu"
+  ja: "ほかのアプリのフォルダーを Koppu で開きます"
+  ru: "Папки из других приложений открываются в Koppu"
+  fr: "Les dossiers d'autres applications s'ouvrent dans Koppu"
+  ko: "다른 앱의 폴더를 Koppu에서 엽니다"
+  th: "โฟลเดอร์จากแอปอื่นจะเปิดใน Koppu"
+  vi: Thư mục từ các ứng dụng khác sẽ mở trong Koppu
+  it: Le cartelle aperte da altre app si aprono in Koppu
+  pl: Foldery z innych aplikacji otwierają się w Koppu
+  uk: Папки з інших застосунків відкриваються в Koppu
   ta: பிற பயன்பாடுகளின் கோப்புறைகள் கொப்பு இல் திறக்கப்படுகின்றன
 onboarding.takeover_all:
   en: "Also Win+E"
@@ -1437,38 +1437,38 @@ onboarding.takeover_all:
   uk: Також Win+E
   ta: மேலும் Win+E
 onboarding.takeover_all_desc:
-  en: "Win+E and the File Explorer icon open Arke too"
-  zh-TW: "Win+E 和檔案總管圖示也開 Arke"
-  zh-CN: "Win+E 和文件资源管理器图标也打开 Arke"
-  de: "Win+E und das Datei-Explorer-Symbol öffnen ebenfalls Arke"
-  es: "Win+E y el icono del Explorador también abren Arke"
-  pt-BR: "Win+E e o ícone do Explorador também abrem o Arke"
-  ja: "Win+E とエクスプローラーのアイコンでも Arke を開きます"
-  ru: "Win+E и значок Проводника тоже открывают Arke"
-  fr: "Win+E et l'icône de l'Explorateur de fichiers ouvrent aussi Arke"
-  ko: "Win+E와 파일 탐색기 아이콘으로도 Arke를 엽니다"
-  th: "Win+E และไอคอน File Explorer จะเปิด Arke ด้วย"
-  vi: Win+E và biểu tượng File Explorer cũng mở Arke
-  it: Win+E e l’icona di Esplora file aprono anche Arke
-  pl: Win+E i ikona Eksploratora plików również otwierają Arke
-  uk: Win+E і значок Провідника теж відкривають Arke
+  en: "Win+E and the File Explorer icon open Koppu too"
+  zh-TW: "Win+E 和檔案總管圖示也開 Koppu"
+  zh-CN: "Win+E 和文件资源管理器图标也打开 Koppu"
+  de: "Win+E und das Datei-Explorer-Symbol öffnen ebenfalls Koppu"
+  es: "Win+E y el icono del Explorador también abren Koppu"
+  pt-BR: "Win+E e o ícone do Explorador também abrem o Koppu"
+  ja: "Win+E とエクスプローラーのアイコンでも Koppu を開きます"
+  ru: "Win+E и значок Проводника тоже открывают Koppu"
+  fr: "Win+E et l'icône de l'Explorateur de fichiers ouvrent aussi Koppu"
+  ko: "Win+E와 파일 탐색기 아이콘으로도 Koppu를 엽니다"
+  th: "Win+E และไอคอน File Explorer จะเปิด Koppu ด้วย"
+  vi: Win+E và biểu tượng File Explorer cũng mở Koppu
+  it: Win+E e l’icona di Esplora file aprono anche Koppu
+  pl: Win+E i ikona Eksploratora plików również otwierają Koppu
+  uk: Win+E і значок Провідника теж відкривають Koppu
   ta: Win+E மற்றும் File Explorer சின்னம் கொப்பு ஐயும் திறக்கும்
 onboarding.registry_note:
-  en: "Arke registers itself for your account only, under HKEY_CURRENT_USER\\Software\\Classes. Turning it off puts back exactly what was there."
-  zh-TW: "Arke 只為你的帳戶登錄，位置在 HKEY_CURRENT_USER\\Software\\Classes。關閉時會原樣還原。"
-  zh-CN: "Arke 只为你的账户注册，位置在 HKEY_CURRENT_USER\\Software\\Classes。关闭时会原样还原。"
-  de: "Arke registriert sich nur für Ihr Konto unter HKEY_CURRENT_USER\\Software\\Classes. Beim Ausschalten wird genau der vorherige Zustand wiederhergestellt."
-  es: "Arke se registra solo para su cuenta, en HKEY_CURRENT_USER\\Software\\Classes. Al desactivarlo se restaura exactamente lo que había."
-  pt-BR: "O Arke se registra só para a sua conta, em HKEY_CURRENT_USER\\Software\\Classes. Ao desativar, tudo volta exatamente como estava."
-  ja: "Arke は HKEY_CURRENT_USER\\Software\\Classes に、このアカウントだけを対象に登録します。オフにすると元の状態にそのまま戻ります。"
-  ru: "Arke регистрируется только для вашей учетной записи, в HKEY_CURRENT_USER\\Software\\Classes. Если отключить, все возвращается точно как было."
-  fr: "Arke s'enregistre uniquement pour votre compte, sous HKEY_CURRENT_USER\\Software\\Classes. Le désactiver remet exactement ce qui était là."
-  ko: "Arke는 HKEY_CURRENT_USER\\Software\\Classes 아래에 현재 계정에 대해서만 등록됩니다. 끄면 원래 상태 그대로 되돌립니다."
-  th: "Arke ลงทะเบียนเฉพาะบัญชีของคุณ ภายใต้ HKEY_CURRENT_USER\\Software\\Classes เมื่อปิดใช้งาน ระบบจะคืนค่าเดิมทุกประการ"
-  vi: "Arke chỉ đăng ký cho tài khoản của bạn, trong HKEY_CURRENT_USER\\Software\\Classes. Khi tắt đi, mọi thứ được trả về đúng như trước."
-  it: "Arke si registra solo per il tuo account, in HKEY_CURRENT_USER\\Software\\Classes. Se lo disattivi, viene ripristinato esattamente ciò che c’era."
-  pl: "Arke rejestruje się tylko dla Twojego konta, w HKEY_CURRENT_USER\\Software\\Classes. Wyłączenie przywraca dokładnie to, co tam było."
-  uk: "Arke реєструється лише для вашого облікового запису, у HKEY_CURRENT_USER\\Software\\Classes. Вимкнення повертає все, як було."
+  en: "Koppu registers itself for your account only, under HKEY_CURRENT_USER\\Software\\Classes. Turning it off puts back exactly what was there."
+  zh-TW: "Koppu 只為你的帳戶登錄，位置在 HKEY_CURRENT_USER\\Software\\Classes。關閉時會原樣還原。"
+  zh-CN: "Koppu 只为你的账户注册，位置在 HKEY_CURRENT_USER\\Software\\Classes。关闭时会原样还原。"
+  de: "Koppu registriert sich nur für Ihr Konto unter HKEY_CURRENT_USER\\Software\\Classes. Beim Ausschalten wird genau der vorherige Zustand wiederhergestellt."
+  es: "Koppu se registra solo para su cuenta, en HKEY_CURRENT_USER\\Software\\Classes. Al desactivarlo se restaura exactamente lo que había."
+  pt-BR: "O Koppu se registra só para a sua conta, em HKEY_CURRENT_USER\\Software\\Classes. Ao desativar, tudo volta exatamente como estava."
+  ja: "Koppu は HKEY_CURRENT_USER\\Software\\Classes に、このアカウントだけを対象に登録します。オフにすると元の状態にそのまま戻ります。"
+  ru: "Koppu регистрируется только для вашей учетной записи, в HKEY_CURRENT_USER\\Software\\Classes. Если отключить, все возвращается точно как было."
+  fr: "Koppu s'enregistre uniquement pour votre compte, sous HKEY_CURRENT_USER\\Software\\Classes. Le désactiver remet exactement ce qui était là."
+  ko: "Koppu는 HKEY_CURRENT_USER\\Software\\Classes 아래에 현재 계정에 대해서만 등록됩니다. 끄면 원래 상태 그대로 되돌립니다."
+  th: "Koppu ลงทะเบียนเฉพาะบัญชีของคุณ ภายใต้ HKEY_CURRENT_USER\\Software\\Classes เมื่อปิดใช้งาน ระบบจะคืนค่าเดิมทุกประการ"
+  vi: "Koppu chỉ đăng ký cho tài khoản của bạn, trong HKEY_CURRENT_USER\\Software\\Classes. Khi tắt đi, mọi thứ được trả về đúng như trước."
+  it: "Koppu si registra solo per il tuo account, in HKEY_CURRENT_USER\\Software\\Classes. Se lo disattivi, viene ripristinato esattamente ciò che c’era."
+  pl: "Koppu rejestruje się tylko dla Twojego konta, w HKEY_CURRENT_USER\\Software\\Classes. Wyłączenie przywraca dokładnie to, co tam było."
+  uk: "Koppu реєструється лише для вашого облікового запису, у HKEY_CURRENT_USER\\Software\\Classes. Вимкнення повертає все, як було."
   ta: "கொப்பு HKEY_CURRENT_USER\\Software\\Classes என்பதன் கீழ் உங்கள் கணக்கிற்கு மட்டுமே பதிவு செய்கிறது. அதை அணைப்பது, இருந்ததைத் திரும்பப் பெறுகிறது."
 onboarding.registry_none:
   en: "Nothing changes in Windows."
@@ -1488,21 +1488,21 @@ onboarding.registry_none:
   uk: У Windows нічого не змінюється.
   ta: விண்டோஸில் எதுவும் மாறாது.
 onboarding.background_needed:
-  en: "Needed to open folders in Arke"
-  zh-TW: "用 Arke 開啟資料夾時必須開著"
-  zh-CN: "用 Arke 打开文件夹时必须开启"
-  de: "Nötig, um Ordner in Arke zu öffnen"
-  es: "Necesario para abrir carpetas en Arke"
-  pt-BR: "Necessário para abrir pastas no Arke"
-  ja: "フォルダーを Arke で開くには必要です"
-  ru: "Нужно, чтобы открывать папки в Arke"
-  fr: "Nécessaire pour ouvrir les dossiers dans Arke"
-  ko: "Arke에서 폴더를 열려면 필요합니다"
-  th: "จำเป็นสำหรับการเปิดโฟลเดอร์ใน Arke"
-  vi: Cần có để mở thư mục bằng Arke
-  it: Necessario per aprire le cartelle in Arke
-  pl: Wymagane do otwierania folderów w Arke
-  uk: Потрібно для відкриття папок в Arke
+  en: "Needed to open folders in Koppu"
+  zh-TW: "用 Koppu 開啟資料夾時必須開著"
+  zh-CN: "用 Koppu 打开文件夹时必须开启"
+  de: "Nötig, um Ordner in Koppu zu öffnen"
+  es: "Necesario para abrir carpetas en Koppu"
+  pt-BR: "Necessário para abrir pastas no Koppu"
+  ja: "フォルダーを Koppu で開くには必要です"
+  ru: "Нужно, чтобы открывать папки в Koppu"
+  fr: "Nécessaire pour ouvrir les dossiers dans Koppu"
+  ko: "Koppu에서 폴더를 열려면 필요합니다"
+  th: "จำเป็นสำหรับการเปิดโฟลเดอร์ใน Koppu"
+  vi: Cần có để mở thư mục bằng Koppu
+  it: Necessario per aprire le cartelle in Koppu
+  pl: Wymagane do otwierania folderów w Koppu
+  uk: Потрібно для відкриття папок в Koppu
   ta: கொப்பு கோப்புறைகளைத் திறக்க வேண்டும்
 onboarding.pins_title:
   en: "Bring your Quick access folders"
@@ -1677,21 +1677,21 @@ onboarding.whats_new_title:
   uk: "Нове: вітальна сторінка"
   ta: "புதியது: வரவேற்பு பக்கம்"
 onboarding.whats_new_body:
-  en: "Tell Arke which file manager you used before, pick a look and where the tabs go, and choose whether Arke opens your folders."
-  zh-TW: "告訴 Arke 你之前用的檔案管理工具、選擇外觀與分頁位置，並決定是否用 Arke 開啟資料夾。"
-  zh-CN: "告诉 Arke 你之前用的文件管理器、选择外观与标签页位置，并决定是否用 Arke 打开文件夹。"
-  de: "Sagen Sie Arke, welchen Dateimanager Sie bisher benutzt haben, wählen Sie das Aussehen und die Position der Registerkarten und ob Arke Ihre Ordner öffnet."
-  es: "Indique a Arke qué administrador de archivos usaba, elija una apariencia y dónde van las pestañas, y decida si Arke abre sus carpetas."
-  pt-BR: "Diga ao Arke qual gerenciador de arquivos você usava, escolha a aparência e onde ficam as guias, e decida se o Arke abre suas pastas."
-  ja: "これまでのファイル マネージャーを選び、外観とタブの位置を決めて、フォルダーを Arke で開くかどうかを選べます。"
-  ru: "Укажите Arke, каким файловым менеджером вы пользовались раньше, выберите оформление и расположение вкладок и решите, будет ли Arke открывать ваши папки."
-  fr: "Indiquez à Arke quel gestionnaire de fichiers vous utilisiez, choisissez une apparence et l'emplacement des onglets, puis décidez si Arke ouvre vos dossiers."
-  ko: "이전에 사용하던 파일 관리자를 알려 주고, 모양과 탭 위치를 고르고, Arke에서 폴더를 열지 선택하세요."
-  th: "บอก Arke ว่าก่อนหน้านี้คุณใช้โปรแกรมจัดการไฟล์ใด เลือกรูปลักษณ์และตำแหน่งของแท็บ และเลือกว่าจะให้ Arke เปิดโฟลเดอร์ของคุณหรือไม่"
-  vi: Cho Arke biết trước đây bạn dùng trình quản lý tệp nào, chọn giao diện và vị trí của các thẻ, rồi chọn có để Arke mở thư mục của bạn hay không.
-  it: Indica ad Arke quale gestore file usavi prima, scegli l’aspetto e dove vanno le schede, e decidi se Arke deve aprire le tue cartelle.
-  pl: Powiedz Arke, z jakiego menedżera plików korzystano wcześniej, wybierz wygląd i miejsce kart oraz zdecyduj, czy Arke ma otwierać foldery.
-  uk: Скажіть Arke, яким файловим менеджером ви користувалися, виберіть вигляд і розташування вкладок та вирішіть, чи відкриватиме Arke ваші папки.
+  en: "Tell Koppu which file manager you used before, pick a look and where the tabs go, and choose whether Koppu opens your folders."
+  zh-TW: "告訴 Koppu 你之前用的檔案管理工具、選擇外觀與分頁位置，並決定是否用 Koppu 開啟資料夾。"
+  zh-CN: "告诉 Koppu 你之前用的文件管理器、选择外观与标签页位置，并决定是否用 Koppu 打开文件夹。"
+  de: "Sagen Sie Koppu, welchen Dateimanager Sie bisher benutzt haben, wählen Sie das Aussehen und die Position der Registerkarten und ob Koppu Ihre Ordner öffnet."
+  es: "Indique a Koppu qué administrador de archivos usaba, elija una apariencia y dónde van las pestañas, y decida si Koppu abre sus carpetas."
+  pt-BR: "Diga ao Koppu qual gerenciador de arquivos você usava, escolha a aparência e onde ficam as guias, e decida se o Koppu abre suas pastas."
+  ja: "これまでのファイル マネージャーを選び、外観とタブの位置を決めて、フォルダーを Koppu で開くかどうかを選べます。"
+  ru: "Укажите Koppu, каким файловым менеджером вы пользовались раньше, выберите оформление и расположение вкладок и решите, будет ли Koppu открывать ваши папки."
+  fr: "Indiquez à Koppu quel gestionnaire de fichiers vous utilisiez, choisissez une apparence et l'emplacement des onglets, puis décidez si Koppu ouvre vos dossiers."
+  ko: "이전에 사용하던 파일 관리자를 알려 주고, 모양과 탭 위치를 고르고, Koppu에서 폴더를 열지 선택하세요."
+  th: "บอก Koppu ว่าก่อนหน้านี้คุณใช้โปรแกรมจัดการไฟล์ใด เลือกรูปลักษณ์และตำแหน่งของแท็บ และเลือกว่าจะให้ Koppu เปิดโฟลเดอร์ของคุณหรือไม่"
+  vi: Cho Koppu biết trước đây bạn dùng trình quản lý tệp nào, chọn giao diện và vị trí của các thẻ, rồi chọn có để Koppu mở thư mục của bạn hay không.
+  it: Indica ad Koppu quale gestore file usavi prima, scegli l’aspetto e dove vanno le schede, e decidi se Koppu deve aprire le tue cartelle.
+  pl: Powiedz Koppu, z jakiego menedżera plików korzystano wcześniej, wybierz wygląd i miejsce kart oraz zdecyduj, czy Koppu ma otwierać foldery.
+  uk: Скажіть Koppu, яким файловим менеджером ви користувалися, виберіть вигляд і розташування вкладок та вирішіть, чи відкриватиме Koppu ваші папки.
   ta: நீங்கள் முன்பு எந்த கோப்பு மேலாளர் பயன்படுத்தியுள்ளீர்கள் என்று கொப்பு கூறவும், ஒரு தோற்றத்தையும் தாவல்கள் எங்கு செல்கின்றன என்பதைத் தேர்ந்தெடுத்து, கொப்பு உங்கள் கோப்புறைகளைத் திறக்கிறதா என்பதைத் தேர்வுசெய்யவும்.
 onboarding.whats_new_open:
   en: "Open the welcome page"
@@ -1728,21 +1728,21 @@ onboarding.settings_title:
   uk: Вітальна сторінка
   ta: வரவேற்பு பக்கம்
 onboarding.settings_desc:
-  en: "Where you're coming from, the look, and how Arke opens folders"
-  zh-TW: "之前用的工具、外觀，以及 Arke 如何開啟資料夾"
-  zh-CN: "之前用的工具、外观，以及 Arke 如何打开文件夹"
-  de: "Bisheriger Dateimanager, Aussehen und wie Arke Ordner öffnet"
-  es: "De dónde viene, la apariencia y cómo abre Arke las carpetas"
-  pt-BR: "De onde você vem, a aparência e como o Arke abre pastas"
-  ja: "以前のツール、外観、Arke でフォルダーを開く方法"
-  ru: "Чем вы пользовались раньше, оформление и способ открытия папок в Arke"
-  fr: "D'où vous venez, l'apparence et la façon dont Arke ouvre les dossiers"
-  ko: "이전에 사용하던 도구, 모양, Arke에서 폴더를 여는 방법"
-  th: "โปรแกรมที่คุณย้ายมา รูปลักษณ์ และวิธีที่ Arke เปิดโฟลเดอร์"
-  vi: Công cụ bạn dùng trước đây, giao diện và cách Arke mở thư mục
-  it: Da dove arrivi, l’aspetto e come Arke apre le cartelle
-  pl: Skąd przychodzisz, wygląd i sposób otwierania folderów przez Arke
-  uk: Звідки ви прийшли, вигляд і спосіб відкриття папок в Arke
+  en: "Where you're coming from, the look, and how Koppu opens folders"
+  zh-TW: "之前用的工具、外觀，以及 Koppu 如何開啟資料夾"
+  zh-CN: "之前用的工具、外观，以及 Koppu 如何打开文件夹"
+  de: "Bisheriger Dateimanager, Aussehen und wie Koppu Ordner öffnet"
+  es: "De dónde viene, la apariencia y cómo abre Koppu las carpetas"
+  pt-BR: "De onde você vem, a aparência e como o Koppu abre pastas"
+  ja: "以前のツール、外観、Koppu でフォルダーを開く方法"
+  ru: "Чем вы пользовались раньше, оформление и способ открытия папок в Koppu"
+  fr: "D'où vous venez, l'apparence et la façon dont Koppu ouvre les dossiers"
+  ko: "이전에 사용하던 도구, 모양, Koppu에서 폴더를 여는 방법"
+  th: "โปรแกรมที่คุณย้ายมา รูปลักษณ์ และวิธีที่ Koppu เปิดโฟลเดอร์"
+  vi: Công cụ bạn dùng trước đây, giao diện và cách Koppu mở thư mục
+  it: Da dove arrivi, l’aspetto e come Koppu apre le cartelle
+  pl: Skąd przychodzisz, wygląd i sposób otwierania folderów przez Koppu
+  uk: Звідки ви прийшли, вигляд і спосіб відкриття папок в Koppu
   ta: நீங்கள் எங்கிருந்து வருகிறீர்கள், தோற்றம் மற்றும் கொப்பு கோப்புறைகளை எவ்வாறு திறக்கிறது
 onboarding.settings_open:
   en: "Reopen"
@@ -1882,38 +1882,38 @@ welcome.sum_pins:
   uk: Швидкий доступ
   ta: விரைவு அணுகல்
 welcome.source_arke:
-  en: "Arke as it is"
-  zh-TW: "維持 Arke 的設定"
-  zh-CN: "保持 Arke 的设置"
-  de: "Arke, wie es ist"
-  es: "Arke tal como está"
-  pt-BR: "O Arke como está"
-  ja: "Arke のまま"
-  ru: "Arke как есть"
-  fr: "Arke tel quel"
-  ko: "Arke 그대로"
-  th: "Arke ตามค่าเดิม"
-  vi: Arke như hiện tại
-  it: Arke così com’è
-  pl: Arke bez zmian
-  uk: Arke як є
+  en: "Koppu as it is"
+  zh-TW: "維持 Koppu 的設定"
+  zh-CN: "保持 Koppu 的设置"
+  de: "Koppu, wie es ist"
+  es: "Koppu tal como está"
+  pt-BR: "O Koppu como está"
+  ja: "Koppu のまま"
+  ru: "Koppu как есть"
+  fr: "Koppu tel quel"
+  ko: "Koppu 그대로"
+  th: "Koppu ตามค่าเดิม"
+  vi: Koppu như hiện tại
+  it: Koppu così com’è
+  pl: Koppu bez zmian
+  uk: Koppu як є
   ta: கொப்பு அப்படியே
 welcome.source_keep:
-  en: "Arke's settings stay as they are."
-  zh-TW: "Arke 的設定維持不變。"
-  zh-CN: "Arke 的设置保持不变。"
-  de: "Die Einstellungen von Arke bleiben, wie sie sind."
-  es: "La configuración de Arke se queda como está."
-  pt-BR: "As configurações do Arke ficam como estão."
-  ja: "Arke の設定はそのままです。"
-  ru: "Параметры Arke остаются как есть."
-  fr: "Les paramètres d'Arke restent inchangés."
-  ko: "Arke의 설정은 그대로 유지됩니다."
-  th: "การตั้งค่าของ Arke จะไม่เปลี่ยนแปลง"
-  vi: Cài đặt của Arke được giữ nguyên.
-  it: Le impostazioni di Arke restano invariate.
-  pl: Ustawienia Arke pozostają bez zmian.
-  uk: Налаштування Arke лишаються без змін.
+  en: "Koppu's settings stay as they are."
+  zh-TW: "Koppu 的設定維持不變。"
+  zh-CN: "Koppu 的设置保持不变。"
+  de: "Die Einstellungen von Koppu bleiben, wie sie sind."
+  es: "La configuración de Koppu se queda como está."
+  pt-BR: "As configurações do Koppu ficam como estão."
+  ja: "Koppu の設定はそのままです。"
+  ru: "Параметры Koppu остаются как есть."
+  fr: "Les paramètres de Koppu restent inchangés."
+  ko: "Koppu의 설정은 그대로 유지됩니다."
+  th: "การตั้งค่าของ Koppu จะไม่เปลี่ยนแปลง"
+  vi: Cài đặt của Koppu được giữ nguyên.
+  it: Le impostazioni di Koppu restano invariate.
+  pl: Ustawienia Koppu pozostają bez zmian.
+  uk: Налаштування Koppu лишаються без змін.
   ta: கொப்பு இன் அமைப்புகள் அப்படியே இருக்கும்.
 welcome.source_sub_one:
   en: "1 setting is set the way it works there"

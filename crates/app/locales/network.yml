@@ -924,21 +924,21 @@ net.key_changed_title:
   uk: "Попередження: ключ сервера змінився"
   ta: "எச்சரிக்கை: சர்வரின் விசை மாறிவிட்டது"
 net.key_changed_body:
-  en: "%{host} no longer has the key Arke saw before. Someone may be intercepting the connection. Only continue if you know the server was reinstalled or its key replaced."
-  zh-TW: "%{host} 的金鑰和 Arke 先前看到的不同，可能有人在攔截連線。只有確定伺服器重灌或換過金鑰時才繼續。"
-  zh-CN: "%{host} 的密钥与 Arke 之前看到的不同，可能有人在拦截连接。只有确定服务器重装或更换过密钥时才继续。"
-  de: "%{host} hat nicht mehr den Schlüssel, den Arke zuvor gesehen hat. Möglicherweise fängt jemand die Verbindung ab. Fahren Sie nur fort, wenn Sie wissen, dass der Server neu installiert oder sein Schlüssel ersetzt wurde."
-  es: "%{host} ya no tiene la clave que Arke vio antes. Es posible que alguien esté interceptando la conexión. Continúe solo si sabe que el servidor se reinstaló o que su clave se reemplazó."
-  pt-BR: "%{host} não tem mais a chave que o Arke viu antes. Alguém pode estar interceptando a conexão. Continue somente se souber que o servidor foi reinstalado ou que a chave foi substituída."
-  ja: "%{host} は、Arke が以前確認したキーを使っていません。接続が傍受されている可能性があります。サーバーを再インストールした、またはキーを入れ替えたと分かっている場合のみ続行してください。"
-  ru: "У %{host} больше нет ключа, который Arke видел раньше. Возможно, кто-то перехватывает подключение. Продолжайте, только если знаете, что сервер переустановили или его ключ заменили."
-  fr: "%{host} n'a plus la clé qu'Arke avait vue auparavant. Quelqu'un intercepte peut-être la connexion. Ne continuez que si vous savez que le serveur a été réinstallé ou que sa clé a été remplacée."
-  ko: "%{host}에서 Arke가 이전에 확인한 키가 더 이상 사용되지 않습니다. 누군가 연결을 가로채고 있을 수 있습니다. 서버를 다시 설치했거나 키를 교체한 것을 알고 있는 경우에만 계속하세요."
-  th: "%{host} ไม่มีคีย์ที่ Arke เคยเห็นอีกต่อไป อาจมีผู้แอบดักการเชื่อมต่อ ดำเนินการต่อเมื่อคุณทราบว่ามีการติดตั้งเซิร์ฟเวอร์ใหม่หรือเปลี่ยนคีย์เท่านั้น"
-  vi: "%{host} không còn khóa mà Arke đã thấy trước đây. Có thể ai đó đang chặn kết nối. Chỉ tiếp tục nếu bạn biết máy chủ đã được cài đặt lại hoặc khóa của nó đã được thay."
-  it: "%{host} non ha più la chiave vista in precedenza da Arke. Qualcuno potrebbe intercettare la connessione. Continua solo se sai che il server è stato reinstallato o che la sua chiave è stata sostituita."
-  pl: Serwer %{host} nie ma już klucza, który Arke widział wcześniej. Ktoś może przechwytywać połączenie. Kontynuuj tylko wtedy, gdy wiesz, że serwer został zainstalowany ponownie lub jego klucz został wymieniony.
-  uk: Сервер %{host} більше не має ключа, який Arke бачив раніше. Підключення могли перехопити. Продовжуйте, лише якщо знаєте, що сервер перевстановлено або його ключ замінено.
+  en: "%{host} no longer has the key Koppu saw before. Someone may be intercepting the connection. Only continue if you know the server was reinstalled or its key replaced."
+  zh-TW: "%{host} 的金鑰和 Koppu 先前看到的不同，可能有人在攔截連線。只有確定伺服器重灌或換過金鑰時才繼續。"
+  zh-CN: "%{host} 的密钥与 Koppu 之前看到的不同，可能有人在拦截连接。只有确定服务器重装或更换过密钥时才继续。"
+  de: "%{host} hat nicht mehr den Schlüssel, den Koppu zuvor gesehen hat. Möglicherweise fängt jemand die Verbindung ab. Fahren Sie nur fort, wenn Sie wissen, dass der Server neu installiert oder sein Schlüssel ersetzt wurde."
+  es: "%{host} ya no tiene la clave que Koppu vio antes. Es posible que alguien esté interceptando la conexión. Continúe solo si sabe que el servidor se reinstaló o que su clave se reemplazó."
+  pt-BR: "%{host} não tem mais a chave que o Koppu viu antes. Alguém pode estar interceptando a conexão. Continue somente se souber que o servidor foi reinstalado ou que a chave foi substituída."
+  ja: "%{host} は、Koppu が以前確認したキーを使っていません。接続が傍受されている可能性があります。サーバーを再インストールした、またはキーを入れ替えたと分かっている場合のみ続行してください。"
+  ru: "У %{host} больше нет ключа, который Koppu видел раньше. Возможно, кто-то перехватывает подключение. Продолжайте, только если знаете, что сервер переустановили или его ключ заменили."
+  fr: "%{host} n'a plus la clé qu'Koppu avait vue auparavant. Quelqu'un intercepte peut-être la connexion. Ne continuez que si vous savez que le serveur a été réinstallé ou que sa clé a été remplacée."
+  ko: "%{host}에서 Koppu가 이전에 확인한 키가 더 이상 사용되지 않습니다. 누군가 연결을 가로채고 있을 수 있습니다. 서버를 다시 설치했거나 키를 교체한 것을 알고 있는 경우에만 계속하세요."
+  th: "%{host} ไม่มีคีย์ที่ Koppu เคยเห็นอีกต่อไป อาจมีผู้แอบดักการเชื่อมต่อ ดำเนินการต่อเมื่อคุณทราบว่ามีการติดตั้งเซิร์ฟเวอร์ใหม่หรือเปลี่ยนคีย์เท่านั้น"
+  vi: "%{host} không còn khóa mà Koppu đã thấy trước đây. Có thể ai đó đang chặn kết nối. Chỉ tiếp tục nếu bạn biết máy chủ đã được cài đặt lại hoặc khóa của nó đã được thay."
+  it: "%{host} non ha più la chiave vista in precedenza da Koppu. Qualcuno potrebbe intercettare la connessione. Continua solo se sai che il server è stato reinstallato o che la sua chiave è stata sostituita."
+  pl: Serwer %{host} nie ma już klucza, który Koppu widział wcześniej. Ktoś może przechwytywać połączenie. Kontynuuj tylko wtedy, gdy wiesz, że serwer został zainstalowany ponownie lub jego klucz został wymieniony.
+  uk: Сервер %{host} більше не має ключа, який Koppu бачив раніше. Підключення могли перехопити. Продовжуйте, лише якщо знаєте, що сервер перевстановлено або його ключ замінено.
   ta: "%{host} முன்பு சாவி கொப்பு இல்லை. இணைப்பை யாரோ குறுக்கிடலாம். சேவையகம் மீண்டும் நிறுவப்பட்டது அல்லது அதன் விசை மாற்றப்பட்டது என்பது உங்களுக்குத் தெரிந்தால் மட்டுமே தொடரவும்."
 net.key_replace:
   en: Replace key and connect
@@ -1026,38 +1026,38 @@ redirect.title:
   uk: Отримати з іншого сервера?
   ta: வேறொரு சர்வரில் இருந்து பெறவா?
 redirect.body:
-  en: "The server sends “%{name}” on to %{host}. Arke goes there without your user name and password, and won't ask again for this location."
+  en: "The server sends “%{name}” on to %{host}. Koppu goes there without your user name and password, and won't ask again for this location."
   zh-TW: "伺服器把「%{name}」轉到 %{host}。前往時不會帶上你的帳號密碼，這個位置之後不會再問。"
   zh-CN: "服务器把「%{name}」转到 %{host}。前往时不会带上你的账号密码，此位置之后不会再问。"
-  de: "Der Server leitet „%{name}“ an %{host} weiter. Arke ruft es dort ohne Ihren Benutzernamen und Ihr Kennwort ab und fragt für diesen Ort nicht erneut."
-  es: "El servidor envía «%{name}» a %{host}. Arke irá allí sin su nombre de usuario ni contraseña y no volverá a preguntar para esta ubicación."
-  pt-BR: "O servidor encaminha “%{name}” para %{host}. O Arke vai até lá sem seu nome de usuário e senha e não perguntará de novo para este local."
-  ja: "サーバーが「%{name}」を %{host} に転送しています。Arke はユーザー名とパスワードを送らずにそこから取得し、この場所では今後確認しません。"
-  ru: "Сервер перенаправляет «%{name}» на %{host}. Arke перейдет туда без вашего имени пользователя и пароля и больше не будет спрашивать для этого расположения."
-  fr: "Le serveur renvoie « %{name} » vers %{host}. Arke s'y rend sans votre nom d'utilisateur ni votre mot de passe et ne redemandera pas pour cet emplacement."
-  ko: "서버가 “%{name}”을(를) %{host}(으)로 보냅니다. Arke는 사용자 이름과 암호 없이 그곳으로 이동하며, 이 위치에서는 다시 묻지 않습니다."
-  th: "เซิร์ฟเวอร์ส่งต่อ “%{name}” ไปยัง %{host} Arke จะไปที่นั่นโดยไม่ส่งชื่อผู้ใช้และรหัสผ่านของคุณ และจะไม่ถามอีกสำหรับตำแหน่งนี้"
-  vi: Máy chủ chuyển “%{name}” sang %{host}. Arke sẽ đến đó mà không kèm tên người dùng và mật khẩu của bạn, và sẽ không hỏi lại cho vị trí này.
-  it: Il server inoltra “%{name}” a %{host}. Arke vi accede senza il tuo nome utente e la tua password e non lo chiederà più per questa posizione.
-  pl: "Serwer przekierowuje „%{name}” do: %{host}. Arke przejdzie tam bez Twojej nazwy użytkownika i hasła i nie zapyta ponownie o tę lokalizację."
-  uk: Сервер перенаправляє «%{name}» на %{host}. Arke перейде туди без вашого імені користувача й пароля й не питатиме про це розташування знову.
+  de: "Der Server leitet „%{name}“ an %{host} weiter. Koppu ruft es dort ohne Ihren Benutzernamen und Ihr Kennwort ab und fragt für diesen Ort nicht erneut."
+  es: "El servidor envía «%{name}» a %{host}. Koppu irá allí sin su nombre de usuario ni contraseña y no volverá a preguntar para esta ubicación."
+  pt-BR: "O servidor encaminha “%{name}” para %{host}. O Koppu vai até lá sem seu nome de usuário e senha e não perguntará de novo para este local."
+  ja: "サーバーが「%{name}」を %{host} に転送しています。Koppu はユーザー名とパスワードを送らずにそこから取得し、この場所では今後確認しません。"
+  ru: "Сервер перенаправляет «%{name}» на %{host}. Koppu перейдет туда без вашего имени пользователя и пароля и больше не будет спрашивать для этого расположения."
+  fr: "Le serveur renvoie « %{name} » vers %{host}. Koppu s'y rend sans votre nom d'utilisateur ni votre mot de passe et ne redemandera pas pour cet emplacement."
+  ko: "서버가 “%{name}”을(를) %{host}(으)로 보냅니다. Koppu는 사용자 이름과 암호 없이 그곳으로 이동하며, 이 위치에서는 다시 묻지 않습니다."
+  th: "เซิร์ฟเวอร์ส่งต่อ “%{name}” ไปยัง %{host} Koppu จะไปที่นั่นโดยไม่ส่งชื่อผู้ใช้และรหัสผ่านของคุณ และจะไม่ถามอีกสำหรับตำแหน่งนี้"
+  vi: Máy chủ chuyển “%{name}” sang %{host}. Koppu sẽ đến đó mà không kèm tên người dùng và mật khẩu của bạn, và sẽ không hỏi lại cho vị trí này.
+  it: Il server inoltra “%{name}” a %{host}. Koppu vi accede senza il tuo nome utente e la tua password e non lo chiederà più per questa posizione.
+  pl: "Serwer przekierowuje „%{name}” do: %{host}. Koppu przejdzie tam bez Twojej nazwy użytkownika i hasła i nie zapyta ponownie o tę lokalizację."
+  uk: Сервер перенаправляє «%{name}» на %{host}. Koppu перейде туди без вашого імені користувача й пароля й не питатиме про це розташування знову.
   ta: "சேவையகம் “%{name}” ஐ %{host}க்கு அனுப்புகிறது. கொப்பு உங்கள் பயனர் பெயர் மற்றும் கடவுச்சொல் இல்லாமல் அங்கு செல்கிறது, மேலும் இந்த இருப்பிடத்தை மீண்டும் கேட்காது."
 redirect.sign_in_body:
-  en: "This location sends Arke on to %{host}. Arke goes there without your user name and password, and won't ask again for this location."
-  zh-TW: "這個位置把 Arke 轉到 %{host}。前往時不會帶上你的帳號密碼，這個位置之後不會再問。"
-  zh-CN: "此位置把 Arke 转到 %{host}。前往时不会带上你的账号密码，此位置之后不会再问。"
-  de: "Dieser Ort leitet Arke an %{host} weiter. Arke wechselt ohne Ihren Benutzernamen und Ihr Kennwort dorthin und fragt für diesen Ort nicht erneut."
-  es: "Esta ubicación envía Arke a %{host}. Arke irá allí sin su nombre de usuario ni contraseña y no volverá a preguntar para esta ubicación."
-  pt-BR: "Este local encaminha o Arke para %{host}. O Arke vai até lá sem seu nome de usuário e senha e não perguntará de novo para este local."
-  ja: "この場所は Arke を %{host} に転送しています。Arke はユーザー名とパスワードを送らずにそこへ移動し、この場所では今後確認しません。"
-  ru: "Это расположение перенаправляет Arke на %{host}. Arke перейдет туда без вашего имени пользователя и пароля и больше не будет спрашивать для этого расположения."
-  fr: "Cet emplacement renvoie Arke vers %{host}. Arke s'y rend sans votre nom d'utilisateur ni votre mot de passe et ne redemandera pas pour cet emplacement."
-  ko: "이 위치는 Arke를 %{host}(으)로 보냅니다. Arke는 사용자 이름과 암호 없이 그곳으로 이동하며, 이 위치에서는 다시 묻지 않습니다."
-  th: "ตำแหน่งนี้ส่ง Arke ต่อไปยัง %{host} Arke จะไปที่นั่นโดยไม่ส่งชื่อผู้ใช้และรหัสผ่านของคุณ และจะไม่ถามอีกสำหรับตำแหน่งนี้"
-  vi: Vị trí này chuyển Arke sang %{host}. Arke sẽ đến đó mà không kèm tên người dùng và mật khẩu của bạn, và sẽ không hỏi lại cho vị trí này.
-  it: Questa posizione indirizza Arke a %{host}. Arke vi accede senza il tuo nome utente e la tua password e non lo chiederà più per questa posizione.
-  pl: "Ta lokalizacja przekierowuje Arke do: %{host}. Arke przejdzie tam bez Twojej nazwy użytkownika i hasła i nie zapyta ponownie o tę lokalizację."
-  uk: Це розташування перенаправляє Arke на %{host}. Arke перейде туди без вашого імені користувача й пароля й не питатиме про це розташування знову.
+  en: "This location sends Koppu on to %{host}. Koppu goes there without your user name and password, and won't ask again for this location."
+  zh-TW: "這個位置把 Koppu 轉到 %{host}。前往時不會帶上你的帳號密碼，這個位置之後不會再問。"
+  zh-CN: "此位置把 Koppu 转到 %{host}。前往时不会带上你的账号密码，此位置之后不会再问。"
+  de: "Dieser Ort leitet Koppu an %{host} weiter. Koppu wechselt ohne Ihren Benutzernamen und Ihr Kennwort dorthin und fragt für diesen Ort nicht erneut."
+  es: "Esta ubicación envía Koppu a %{host}. Koppu irá allí sin su nombre de usuario ni contraseña y no volverá a preguntar para esta ubicación."
+  pt-BR: "Este local encaminha o Koppu para %{host}. O Koppu vai até lá sem seu nome de usuário e senha e não perguntará de novo para este local."
+  ja: "この場所は Koppu を %{host} に転送しています。Koppu はユーザー名とパスワードを送らずにそこへ移動し、この場所では今後確認しません。"
+  ru: "Это расположение перенаправляет Koppu на %{host}. Koppu перейдет туда без вашего имени пользователя и пароля и больше не будет спрашивать для этого расположения."
+  fr: "Cet emplacement renvoie Koppu vers %{host}. Koppu s'y rend sans votre nom d'utilisateur ni votre mot de passe et ne redemandera pas pour cet emplacement."
+  ko: "이 위치는 Koppu를 %{host}(으)로 보냅니다. Koppu는 사용자 이름과 암호 없이 그곳으로 이동하며, 이 위치에서는 다시 묻지 않습니다."
+  th: "ตำแหน่งนี้ส่ง Koppu ต่อไปยัง %{host} Koppu จะไปที่นั่นโดยไม่ส่งชื่อผู้ใช้และรหัสผ่านของคุณ และจะไม่ถามอีกสำหรับตำแหน่งนี้"
+  vi: Vị trí này chuyển Koppu sang %{host}. Koppu sẽ đến đó mà không kèm tên người dùng và mật khẩu của bạn, và sẽ không hỏi lại cho vị trí này.
+  it: Questa posizione indirizza Koppu a %{host}. Koppu vi accede senza il tuo nome utente e la tua password e non lo chiederà più per questa posizione.
+  pl: "Ta lokalizacja przekierowuje Koppu do: %{host}. Koppu przejdzie tam bez Twojej nazwy użytkownika i hasła i nie zapyta ponownie o tę lokalizację."
+  uk: Це розташування перенаправляє Koppu на %{host}. Koppu перейде туди без вашого імені користувача й пароля й не питатиме про це розташування знову.
   ta: "இந்த இருப்பிடம் கொப்பு ஐ %{host}க்கு அனுப்புகிறது. கொப்பு உங்கள் பயனர் பெயர் மற்றும் கடவுச்சொல் இல்லாமல் அங்கு செல்கிறது, மேலும் இந்த இருப்பிடத்தை மீண்டும் கேட்காது."
 redirect.go:
   en: "Go there"

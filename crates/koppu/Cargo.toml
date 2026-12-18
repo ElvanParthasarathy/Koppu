@@ -1,6 +1,6 @@
 [package]
 name = "koppu"
-description = "Koppu: One UI-style customization layer over Arke"
+description = "Koppu: A modern, clean and practical file manager for Windows"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

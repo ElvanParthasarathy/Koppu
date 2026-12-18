@@ -243,10 +243,43 @@ pub fn run_with(brand: BrandConfig) -> std::process::ExitCode {
     crate::platform::paths::set_app_dir(brand.app_name);
     if brand.windows11_layout {
         crate::platform::sys::set_brand_identity("Elvan.Koppu", brand.app_name);
+        migrate_legacy_profile(brand.app_name);
     }
     crate::theme::set_field_pill(brand.windows11_layout);
     let _ = BRAND.set(brand);
     run()
+}
+
+/// Safely copies existing user data from `%APPDATA%\Arke` into `%APPDATA%\<app_name>` once if the
+/// new profile has no `settings.json` yet. Never modifies or removes the original Arke folder.
+fn migrate_legacy_profile(new_dir_name: &str) {
+    if crate::platform::paths::is_portable() || new_dir_name.eq_ignore_ascii_case("Arke") {
+        return;
+    }
+    let Some(root) = crate::platform::paths::roaming_root() else {
+        return;
+    };
+    let legacy = root.join("Arke");
+    let target = root.join(new_dir_name);
+    if target.join("settings.json").exists() || !legacy.join("settings.json").exists() {
+        return;
+    }
+    if std::fs::create_dir_all(&target).is_err() {
+        return;
+    }
+    for file in [
+        "settings.json",
+        "workspaces.json",
+        "folder_views.json",
+        "shelf.json",
+        "known_hosts",
+    ] {
+        let src = legacy.join(file);
+        let dst = target.join(file);
+        if src.is_file() && !dst.exists() {
+            let _ = std::fs::copy(&src, &dst);
+        }
+    }
 }
 
 /// Runs Arke with this process's command line: what `arke.exe` does (its `main` only calls

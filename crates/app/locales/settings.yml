@@ -550,21 +550,21 @@ material.solid:
   uk: Цільний
   ta: திண்மம்
 accent.arke:
-  en: Arke orange
-  zh-TW: Arke 橘
-  zh-CN: Arke 橙
-  de: Arke-Orange
-  es: Naranja Arke
-  pt-BR: Laranja Arke
-  ja: Arke オレンジ
-  ru: "Оранжевый Arke"
-  fr: "Orange Arke"
-  ko: "Arke 주황"
-  th: "ส้ม Arke"
-  vi: Cam Arke
-  it: Arancione Arke
-  pl: Pomarańczowy Arke
-  uk: Помаранчевий Arke
+  en: Koppu orange
+  zh-TW: Koppu 橘
+  zh-CN: Koppu 橙
+  de: Koppu-Orange
+  es: Naranja Koppu
+  pt-BR: Laranja Koppu
+  ja: Koppu オレンジ
+  ru: "Оранжевый Koppu"
+  fr: "Orange Koppu"
+  ko: "Koppu 주황"
+  th: "ส้ม Koppu"
+  vi: Cam Koppu
+  it: Arancione Koppu
+  pl: Pomarańczowy Koppu
+  uk: Помаранчевий Koppu
   ta: கொப்பு ஆரஞ்சு
 accent.blue:
   en: Blue
@@ -737,21 +737,21 @@ settings.font:
   uk: Шрифт
   ta: எழுத்துரு
 settings.font_sample:
-  en: "Arke File Explorer Aa 123"
-  zh-TW: "Arke 檔案總管 Aa 123"
-  zh-CN: "Arke 文件管理器 Aa 123"
-  de: Arke Datei-Explorer Aa 123
-  es: Arke Explorador de archivos Aa 123
-  pt-BR: Arke Explorador de Arquivos Aa 123
-  ja: Arke エクスプローラー Aa 123
-  ru: "Arke Проводник Aa 123"
-  fr: "Arke Explorateur de fichiers Aa 123"
-  ko: "Arke 파일 탐색기 Aa 123"
-  th: "Arke File Explorer Aa 123"
-  vi: Arke File Explorer Aa 123
-  it: Arke Esplora file Aa 123
-  pl: Arke Eksplorator plików Aa 123
-  uk: Arke Файловий провідник Aa 123
+  en: "Koppu File Explorer Aa 123"
+  zh-TW: "Koppu 檔案總管 Aa 123"
+  zh-CN: "Koppu 文件管理器 Aa 123"
+  de: Koppu Datei-Explorer Aa 123
+  es: Koppu Explorador de archivos Aa 123
+  pt-BR: Koppu Explorador de Arquivos Aa 123
+  ja: Koppu エクスプローラー Aa 123
+  ru: "Koppu Проводник Aa 123"
+  fr: "Koppu Explorateur de fichiers Aa 123"
+  ko: "Koppu 파일 탐색기 Aa 123"
+  th: "Koppu File Explorer Aa 123"
+  vi: Koppu File Explorer Aa 123
+  it: Koppu Esplora file Aa 123
+  pl: Koppu Eksplorator plików Aa 123
+  uk: Koppu Файловий провідник Aa 123
   ta: கொப்பு கோப்பு உலாவி அஆ 123
 settings.font_default:
   en: Default
@@ -958,21 +958,21 @@ settings.background_preview:
   uk: "Ліворуч попередній перегляд: список файлів над зображенням із цією непрозорістю"
   ta: "இடதுபுறத்தில் முன்னோட்டம்: இந்த ஒளிபுகாநிலையில் படத்தின் மேல் கோப்பு பட்டியல்"
 settings.background_hint:
-  en: "You can also right-click an image › Set as Arke background"
-  zh-TW: "也可以在圖片上按右鍵 →「設為 Arke 背景」"
-  zh-CN: "也可以右键单击图片 →“设为 Arke 背景”"
-  de: Sie können auch ein Bild mit der rechten Maustaste anklicken › Als Arke-Hintergrund festlegen
-  es: También puede hacer clic derecho en una imagen › Establecer como fondo de Arke
-  pt-BR: Você também pode clicar com o botão direito em uma imagem › Definir como plano de fundo do Arke
-  ja: 画像を右クリック › Arke の背景に設定 でも設定できます
-  ru: "Можно также щелкнуть изображение правой кнопкой › Сделать фоном Arke"
-  fr: "Vous pouvez aussi faire un clic droit sur une image › Définir comme arrière-plan d'Arke"
-  ko: "이미지를 마우스 오른쪽 단추로 클릭하고 'Arke 배경으로 설정'을 선택해도 됩니다"
-  th: "คุณยังสามารถคลิกขวาที่รูปภาพ › ตั้งเป็นพื้นหลัง Arke"
-  vi: Bạn cũng có thể bấm chuột phải vào hình ảnh › Đặt làm nền của Arke
-  it: Puoi anche fare clic con il pulsante destro su un’immagine › Imposta come sfondo di Arke
-  pl: Możesz też kliknąć obraz prawym przyciskiem › Ustaw jako tło Arke
-  uk: Також можна клацнути зображення правою кнопкою › Зробити фоном Arke
+  en: "You can also right-click an image › Set as Koppu background"
+  zh-TW: "也可以在圖片上按右鍵 →「設為 Koppu 背景」"
+  zh-CN: "也可以右键单击图片 →“设为 Koppu 背景”"
+  de: Sie können auch ein Bild mit der rechten Maustaste anklicken › Als Koppu-Hintergrund festlegen
+  es: También puede hacer clic derecho en una imagen › Establecer como fondo de Koppu
+  pt-BR: Você também pode clicar com o botão direito em uma imagem › Definir como plano de fundo do Koppu
+  ja: 画像を右クリック › Koppu の背景に設定 でも設定できます
+  ru: "Можно также щелкнуть изображение правой кнопкой › Сделать фоном Koppu"
+  fr: "Vous pouvez aussi faire un clic droit sur une image › Définir comme arrière-plan de Koppu"
+  ko: "이미지를 마우스 오른쪽 단추로 클릭하고 'Koppu 배경으로 설정'을 선택해도 됩니다"
+  th: "คุณยังสามารถคลิกขวาที่รูปภาพ › ตั้งเป็นพื้นหลัง Koppu"
+  vi: Bạn cũng có thể bấm chuột phải vào hình ảnh › Đặt làm nền của Koppu
+  it: Puoi anche fare clic con il pulsante destro su un’immagine › Imposta come sfondo di Koppu
+  pl: Możesz też kliknąć obraz prawym przyciskiem › Ustaw jako tło Koppu
+  uk: Також можна клацнути зображення правою кнопкою › Зробити фоном Koppu
   ta: நீங்கள் படத்தை வலது சொடுக்கவும் › கொப்பு பின்புலமாக அமைக்கவும்
 settings.checkboxes:
   en: Item check boxes
@@ -1791,21 +1791,21 @@ report.saved:
   uk: "Збережено: %{path}"
   ta: "சேமிக்கப்பட்டது: %{path}"
 report.file_stem:
-  en: Arke problem report
-  zh-TW: Arke 問題回報
-  zh-CN: Arke 问题反馈
-  de: Arke-Problembericht
-  es: Informe de problema de Arke
-  pt-BR: Relatório de problema do Arke
-  ja: Arke 問題レポート
-  ru: "Отчет о проблеме Arke"
-  fr: "Rapport de problème Arke"
-  ko: "Arke 문제 보고서"
-  th: "รายงานปัญหา Arke"
-  vi: Báo cáo sự cố Arke
-  it: Segnalazione problema Arke
-  pl: Zgłoszenie problemu Arke
-  uk: Звіт про проблему Arke
+  en: Koppu problem report
+  zh-TW: Koppu 問題回報
+  zh-CN: Koppu 问题反馈
+  de: Koppu-Problembericht
+  es: Informe de problema de Koppu
+  pt-BR: Relatório de problema do Koppu
+  ja: Koppu 問題レポート
+  ru: "Отчет о проблеме Koppu"
+  fr: "Rapport de problème Koppu"
+  ko: "Koppu 문제 보고서"
+  th: "รายงานปัญหา Koppu"
+  vi: Báo cáo sự cố Koppu
+  it: Segnalazione problema Koppu
+  pl: Zgłoszenie problemu Koppu
+  uk: Звіт про проблему Koppu
   ta: கொப்பு சிக்கல் அறிக்கை
 report.environment:
   en: Environment
@@ -1842,21 +1842,21 @@ report.settings:
   uk: Налаштування
   ta: அமைப்புகள்
 report.shell:
-  en: "Open folders in Arke and Win+E"
-  zh-TW: "用 Arke 開啟資料夾與 Win+E"
-  zh-CN: "用 Arke 打开文件夹与 Win+E"
-  de: Ordner in Arke öffnen und Win+E
-  es: Abrir carpetas en Arke y Win+E
-  pt-BR: Abrir pastas no Arke e Win+E
-  ja: Arke でフォルダーを開く / Win+E
-  ru: "Открывать папки в Arke и Win+E"
-  fr: "Ouvrir les dossiers dans Arke et Win+E"
-  ko: "Arke로 폴더 열기 / Win+E"
-  th: "เปิดโฟลเดอร์ใน Arke และ Win+E"
-  vi: Mở thư mục bằng Arke và Win+E
-  it: Apertura delle cartelle in Arke e Win+E
-  pl: Otwieranie folderów w Arke i Win+E
-  uk: Відкривати папки в Arke і Win+E
+  en: "Open folders in Koppu and Win+E"
+  zh-TW: "用 Koppu 開啟資料夾與 Win+E"
+  zh-CN: "用 Koppu 打开文件夹与 Win+E"
+  de: Ordner in Koppu öffnen und Win+E
+  es: Abrir carpetas en Koppu y Win+E
+  pt-BR: Abrir pastas no Koppu e Win+E
+  ja: Koppu でフォルダーを開く / Win+E
+  ru: "Открывать папки в Koppu и Win+E"
+  fr: "Ouvrir les dossiers dans Koppu et Win+E"
+  ko: "Koppu로 폴더 열기 / Win+E"
+  th: "เปิดโฟลเดอร์ใน Koppu และ Win+E"
+  vi: Mở thư mục bằng Koppu và Win+E
+  it: Apertura delle cartelle in Koppu e Win+E
+  pl: Otwieranie folderów w Koppu i Win+E
+  uk: Відкривати папки в Koppu і Win+E
   ta: கொப்பு மற்றும் Win+E கோப்புறைகளைத் திறக்கவும்
 report.security:
   en: Security software
@@ -2114,55 +2114,55 @@ backup.import_title:
   uk: Імпорт
   ta: இறக்குமதி
 backup.import_desc:
-  en: "Browse for a .json file or paste its path and press Enter. You can also right-click the file › Import as Arke settings"
-  zh-TW: "瀏覽選擇 .json 檔，或貼上路徑後按 Enter；也可以在檔案上按右鍵 →「匯入 Arke 設定」"
-  zh-CN: "浏览选择 .json 文件，或粘贴路径后按 Enter；也可以右键单击该文件 →“导入 Arke 设置”"
-  de: Wählen Sie eine .json-Datei aus oder fügen Sie ihren Pfad ein und drücken Sie die Eingabetaste. Sie können auch mit der rechten Maustaste auf die Datei klicken › Als Arke-Einstellungen importieren
-  es: Busque un archivo .json o pegue su ruta y presione Intro. También puede hacer clic derecho en el archivo › Importar como configuración de Arke
-  pt-BR: Procure um arquivo .json ou cole o caminho e pressione Enter. Você também pode clicar com o botão direito no arquivo › Importar como configurações do Arke
-  ja: ".json ファイルを参照するか、パスを貼り付けて Enter を押してください。ファイルを右クリック › Arke の設定としてインポート でも可能です"
-  ru: "Выберите файл .json или вставьте путь к нему и нажмите Enter. Можно также щелкнуть файл правой кнопкой › Импортировать как параметры Arke"
-  fr: "Parcourez pour choisir un fichier .json ou collez son chemin et appuyez sur Entrée. Vous pouvez aussi faire un clic droit sur le fichier › Importer comme paramètres d'Arke"
-  ko: ".json 파일을 찾아보거나 경로를 붙여넣고 Enter 키를 누르세요. 파일을 마우스 오른쪽 단추로 클릭하고 'Arke 설정으로 가져오기'를 선택해도 됩니다"
-  th: "เรียกดูไฟล์ .json หรือวางพาธแล้วกด Enter คุณยังสามารถคลิกขวาที่ไฟล์ › นำเข้าเป็นการตั้งค่า Arke"
-  vi: Duyệt tìm tệp .json hoặc dán đường dẫn của nó rồi nhấn Enter. Bạn cũng có thể bấm chuột phải vào tệp › Nhập làm cài đặt Arke
-  it: Cerca un file .json o incolla il percorso e premi Invio. Puoi anche fare clic con il pulsante destro sul file › Importa come impostazioni di Arke
-  pl: Wskaż plik .json lub wklej jego ścieżkę i naciśnij Enter. Możesz też kliknąć plik prawym przyciskiem › Importuj jako ustawienia Arke
-  uk: Виберіть файл .json або вставте шлях і натисніть Enter. Також можна клацнути файл правою кнопкою › Імпортувати як налаштування Arke
+  en: "Browse for a .json file or paste its path and press Enter. You can also right-click the file › Import as Koppu settings"
+  zh-TW: "瀏覽選擇 .json 檔，或貼上路徑後按 Enter；也可以在檔案上按右鍵 →「匯入 Koppu 設定」"
+  zh-CN: "浏览选择 .json 文件，或粘贴路径后按 Enter；也可以右键单击该文件 →“导入 Koppu 设置”"
+  de: Wählen Sie eine .json-Datei aus oder fügen Sie ihren Pfad ein und drücken Sie die Eingabetaste. Sie können auch mit der rechten Maustaste auf die Datei klicken › Als Koppu-Einstellungen importieren
+  es: Busque un archivo .json o pegue su ruta y presione Intro. También puede hacer clic derecho en el archivo › Importar como configuración de Koppu
+  pt-BR: Procure um arquivo .json ou cole o caminho e pressione Enter. Você também pode clicar com o botão direito no arquivo › Importar como configurações do Koppu
+  ja: ".json ファイルを参照するか、パスを貼り付けて Enter を押してください。ファイルを右クリック › Koppu の設定としてインポート でも可能です"
+  ru: "Выберите файл .json или вставьте путь к нему и нажмите Enter. Можно также щелкнуть файл правой кнопкой › Импортировать как параметры Koppu"
+  fr: "Parcourez pour choisir un fichier .json ou collez son chemin et appuyez sur Entrée. Vous pouvez aussi faire un clic droit sur le fichier › Importer comme paramètres de Koppu"
+  ko: ".json 파일을 찾아보거나 경로를 붙여넣고 Enter 키를 누르세요. 파일을 마우스 오른쪽 단추로 클릭하고 'Koppu 설정으로 가져오기'를 선택해도 됩니다"
+  th: "เรียกดูไฟล์ .json หรือวางพาธแล้วกด Enter คุณยังสามารถคลิกขวาที่ไฟล์ › นำเข้าเป็นการตั้งค่า Koppu"
+  vi: Duyệt tìm tệp .json hoặc dán đường dẫn của nó rồi nhấn Enter. Bạn cũng có thể bấm chuột phải vào tệp › Nhập làm cài đặt Koppu
+  it: Cerca un file .json o incolla il percorso e premi Invio. Puoi anche fare clic con il pulsante destro sul file › Importa come impostazioni di Koppu
+  pl: Wskaż plik .json lub wklej jego ścieżkę i naciśnij Enter. Możesz też kliknąć plik prawym przyciskiem › Importuj jako ustawienia Koppu
+  uk: Виберіть файл .json або вставте шлях і натисніть Enter. Також можна клацнути файл правою кнопкою › Імпортувати як налаштування Koppu
   ta: ".json கோப்பை உலாவவும் அல்லது அதன் பாதையை ஒட்டவும் மற்றும் Enter ஐ அழுத்தவும். கொப்பு அமைப்புகளாக இறக்குமதி செய்யும் கோப்பை வலது சொடுக்கவும்"
 backup.pick_title:
-  en: Choose an Arke settings file
-  zh-TW: 選擇 Arke 設定檔
-  zh-CN: 选择 Arke 设置文件
-  de: Arke-Einstellungsdatei auswählen
-  es: Elegir un archivo de configuración de Arke
-  pt-BR: Escolher um arquivo de configurações do Arke
-  ja: Arke の設定ファイルを選択
-  ru: "Выберите файл параметров Arke"
-  fr: "Choisir un fichier de paramètres Arke"
-  ko: "Arke 설정 파일 선택"
-  th: "เลือกไฟล์การตั้งค่า Arke"
-  vi: Chọn tệp cài đặt Arke
-  it: Scegli un file di impostazioni di Arke
-  pl: Wybierz plik ustawień Arke
-  uk: Виберіть файл налаштувань Arke
+  en: Choose an Koppu settings file
+  zh-TW: 選擇 Koppu 設定檔
+  zh-CN: 选择 Koppu 设置文件
+  de: Koppu-Einstellungsdatei auswählen
+  es: Elegir un archivo de configuración de Koppu
+  pt-BR: Escolher um arquivo de configurações do Koppu
+  ja: Koppu の設定ファイルを選択
+  ru: "Выберите файл параметров Koppu"
+  fr: "Choisir un fichier de paramètres Koppu"
+  ko: "Koppu 설정 파일 선택"
+  th: "เลือกไฟล์การตั้งค่า Koppu"
+  vi: Chọn tệp cài đặt Koppu
+  it: Scegli un file di impostazioni di Koppu
+  pl: Wybierz plik ustawień Koppu
+  uk: Виберіть файл налаштувань Koppu
   ta: கொப்பு அமைப்புகள் கோப்பைத் தேர்ந்தெடுக்கவும்
 backup.filter:
-  en: Arke settings (JSON)
-  zh-TW: Arke 設定（JSON）
-  zh-CN: Arke 设置（JSON）
-  de: Arke-Einstellungen (JSON)
-  es: Configuración de Arke (JSON)
-  pt-BR: Configurações do Arke (JSON)
-  ja: Arke の設定 (JSON)
-  ru: "Параметры Arke (JSON)"
-  fr: "Paramètres Arke (JSON)"
-  ko: "Arke 설정 (JSON)"
-  th: "การตั้งค่า Arke (JSON)"
-  vi: Cài đặt Arke (JSON)
-  it: Impostazioni di Arke (JSON)
-  pl: Ustawienia Arke (JSON)
-  uk: Налаштування Arke (JSON)
+  en: Koppu settings (JSON)
+  zh-TW: Koppu 設定（JSON）
+  zh-CN: Koppu 设置（JSON）
+  de: Koppu-Einstellungen (JSON)
+  es: Configuración de Koppu (JSON)
+  pt-BR: Configurações do Koppu (JSON)
+  ja: Koppu の設定 (JSON)
+  ru: "Параметры Koppu (JSON)"
+  fr: "Paramètres Koppu (JSON)"
+  ko: "Koppu 설정 (JSON)"
+  th: "การตั้งค่า Koppu (JSON)"
+  vi: Cài đặt Koppu (JSON)
+  it: Impostazioni di Koppu (JSON)
+  pl: Ustawienia Koppu (JSON)
+  uk: Налаштування Koppu (JSON)
   ta: கொப்பு அமைப்புகள் (JSON)
 backup.import_placeholder:
   en: Path to the .json file
@@ -2182,38 +2182,38 @@ backup.import_placeholder:
   uk: Шлях до файлу .json
   ta: ".json கோப்பிற்கான பாதை"
 backup.file_stem:
-  en: Arke settings
-  zh-TW: Arke 設定
-  zh-CN: Arke 设置
-  de: Arke-Einstellungen
-  es: Configuración de Arke
-  pt-BR: Configurações do Arke
-  ja: Arke の設定
-  ru: "Параметры Arke"
-  fr: "Paramètres Arke"
-  ko: "Arke 설정"
-  th: "การตั้งค่า Arke"
-  vi: Cài đặt Arke
-  it: Impostazioni di Arke
-  pl: Ustawienia Arke
-  uk: Налаштування Arke
+  en: Koppu settings
+  zh-TW: Koppu 設定
+  zh-CN: Koppu 设置
+  de: Koppu-Einstellungen
+  es: Configuración de Koppu
+  pt-BR: Configurações do Koppu
+  ja: Koppu の設定
+  ru: "Параметры Koppu"
+  fr: "Paramètres Koppu"
+  ko: "Koppu 설정"
+  th: "การตั้งค่า Koppu"
+  vi: Cài đặt Koppu
+  it: Impostazioni di Koppu
+  pl: Ustawienia Koppu
+  uk: Налаштування Koppu
   ta: கொப்பு அமைப்புகள்
 backup.file_stem_dated:
-  en: Arke settings %{date}
-  zh-TW: Arke 設定 %{date}
-  zh-CN: Arke 设置 %{date}
-  de: Arke-Einstellungen %{date}
-  es: Configuración de Arke %{date}
-  pt-BR: Configurações do Arke %{date}
-  ja: Arke の設定 %{date}
-  ru: "Параметры Arke %{date}"
-  fr: "Paramètres Arke %{date}"
-  ko: "Arke 설정 %{date}"
-  th: "การตั้งค่า Arke %{date}"
-  vi: Cài đặt Arke %{date}
-  it: Impostazioni di Arke %{date}
-  pl: Ustawienia Arke %{date}
-  uk: Налаштування Arke %{date}
+  en: Koppu settings %{date}
+  zh-TW: Koppu 設定 %{date}
+  zh-CN: Koppu 设置 %{date}
+  de: Koppu-Einstellungen %{date}
+  es: Configuración de Koppu %{date}
+  pt-BR: Configurações do Koppu %{date}
+  ja: Koppu の設定 %{date}
+  ru: "Параметры Koppu %{date}"
+  fr: "Paramètres Koppu %{date}"
+  ko: "Koppu 설정 %{date}"
+  th: "การตั้งค่า Koppu %{date}"
+  vi: Cài đặt Koppu %{date}
+  it: Impostazioni di Koppu %{date}
+  pl: Ustawienia Koppu %{date}
+  uk: Налаштування Koppu %{date}
   ta: "கொப்பு அமைப்புகள் %{date}"
 backup.exported:
   en: "Exported: %{path}"
@@ -2233,21 +2233,21 @@ backup.exported:
   uk: "Експортовано: %{path}"
   ta: "ஏற்றுமதி செய்யப்பட்டது: %{path}"
 backup.reveal:
-  en: Show in Arke
-  zh-TW: 在 Arke 裡顯示
-  zh-CN: 在 Arke 中显示
-  de: In Arke anzeigen
-  es: Mostrar en Arke
-  pt-BR: Mostrar no Arke
-  ja: Arke で表示
-  ru: "Показать в Arke"
-  fr: "Afficher dans Arke"
-  ko: "Arke에서 표시"
-  th: "แสดงใน Arke"
-  vi: Hiển thị trong Arke
-  it: Mostra in Arke
-  pl: Pokaż w Arke
-  uk: Показати в Arke
+  en: Show in Koppu
+  zh-TW: 在 Koppu 裡顯示
+  zh-CN: 在 Koppu 中显示
+  de: In Koppu anzeigen
+  es: Mostrar en Koppu
+  pt-BR: Mostrar no Koppu
+  ja: Koppu で表示
+  ru: "Показать в Koppu"
+  fr: "Afficher dans Koppu"
+  ko: "Koppu에서 표시"
+  th: "แสดงใน Koppu"
+  vi: Hiển thị trong Koppu
+  it: Mostra in Koppu
+  pl: Pokaż w Koppu
+  uk: Показати в Koppu
   ta: கொப்பு இல் காட்டு
 backup.imported:
   en: Imported settings from “%{name}”
@@ -2386,21 +2386,21 @@ backup.not_json:
   uk: це не файл JSON
   ta: இது JSON கோப்பு அல்ல
 backup.not_arke:
-  en: this isn't an Arke settings backup
-  zh-TW: 這不是 Arke 的設定備份
-  zh-CN: 这不是 Arke 的设置备份
-  de: Dies ist keine Arke-Einstellungssicherung
-  es: no es una copia de seguridad de la configuración de Arke
-  pt-BR: isto não é um backup de configurações do Arke
-  ja: Arke の設定バックアップではありません
-  ru: "это не резервная копия параметров Arke"
-  fr: "ce n'est pas une sauvegarde de paramètres Arke"
-  ko: "Arke 설정 백업이 아닙니다"
-  th: "นี่ไม่ใช่ไฟล์สำรองการตั้งค่า Arke"
-  vi: đây không phải là bản sao lưu cài đặt Arke
-  it: questo non è un backup delle impostazioni di Arke
-  pl: to nie jest kopia zapasowa ustawień Arke
-  uk: це не резервна копія налаштувань Arke
+  en: this isn't an Koppu settings backup
+  zh-TW: 這不是 Koppu 的設定備份
+  zh-CN: 这不是 Koppu 的设置备份
+  de: Dies ist keine Koppu-Einstellungssicherung
+  es: no es una copia de seguridad de la configuración de Koppu
+  pt-BR: isto não é um backup de configurações do Koppu
+  ja: Koppu の設定バックアップではありません
+  ru: "это не резервная копия параметров Koppu"
+  fr: "ce n'est pas une sauvegarde de paramètres Koppu"
+  ko: "Koppu 설정 백업이 아닙니다"
+  th: "นี่ไม่ใช่ไฟล์สำรองการตั้งค่า Koppu"
+  vi: đây không phải là bản sao lưu cài đặt Koppu
+  it: questo non è un backup delle impostazioni di Koppu
+  pl: to nie jest kopia zapasowa ustawień Koppu
+  uk: це не резервна копія налаштувань Koppu
   ta: இது கொப்பு அமைப்புகள் காப்புப்பிரதி அல்ல
 backup.broken:
   en: "the backup is damaged (%{error})"
@@ -2726,22 +2726,22 @@ settings.last_tab_home:
   uk: Відкрити Головну
   ta: முகப்புத் திற
 settings.portable:
-  en: "Portable mode: everything stays in the data folder next to arke.exe, so the options that would write to Windows (Start menu, startup, folder handling, the search service) are off."
-  zh-TW: "可攜模式：所有檔案都放在 arke.exe 旁的 data 資料夾，所以會寫入 Windows 的選項（開始功能表、開機啟動、資料夾接管、搜尋服務）都已關閉。"
-  zh-CN: "便携模式：所有文件都放在 arke.exe 旁的 data 文件夹，所以会写入 Windows 的选项（开始菜单、开机启动、文件夹接管、搜索服务）都已关闭。"
-  de: "Portabler Modus: Alles bleibt im Ordner data neben arke.exe, daher sind die Optionen, die in Windows schreiben würden (Startmenü, Autostart, Ordnerübernahme, Suchdienst), aus."
-  es: "Modo portátil: todo queda en la carpeta data junto a arke.exe, así que las opciones que escribirían en Windows (menú Inicio, inicio automático, gestión de carpetas, servicio de búsqueda) están desactivadas."
-  pt-BR: "Modo portátil: tudo fica na pasta data ao lado do arke.exe, então as opções que gravariam no Windows (menu Iniciar, inicialização, tratamento de pastas, serviço de pesquisa) estão desativadas."
-  ja: "ポータブルモード: すべてのファイルは arke.exe の隣の data フォルダーに保存されるため、Windows に書き込む設定（スタートメニュー、自動起動、フォルダーの引き継ぎ、検索サービス）はオフです。"
-  ru: "Переносной режим: все хранится в папке данных рядом с arke.exe, поэтому параметры, которые записывали бы данные в Windows (меню «Пуск», автозапуск, обработка папок, служба поиска), отключены."
-  fr: "Mode portable : tout reste dans le dossier de données à côté d'arke.exe ; les options qui écriraient dans Windows (menu Démarrer, démarrage, gestion des dossiers, service de recherche) sont donc désactivées."
-  ko: "포터블 모드: 모든 파일이 arke.exe 옆의 data 폴더에 저장되므로 Windows에 기록하는 옵션(시작 메뉴, 시작 프로그램, 폴더 처리, 검색 서비스)은 꺼져 있습니다."
-  th: "โหมดพกพา: ทุกอย่างอยู่ในโฟลเดอร์ข้อมูลข้าง arke.exe ดังนั้นตัวเลือกที่จะเขียนลง Windows (เมนูเริ่ม การเริ่มต้นระบบ การจัดการโฟลเดอร์ บริการค้นหา) จึงปิดอยู่"
-  vi: "Chế độ di động: mọi thứ nằm trong thư mục data cạnh arke.exe, nên các tùy chọn sẽ ghi vào Windows (menu Bắt đầu, khởi động cùng Windows, xử lý thư mục, dịch vụ tìm kiếm) đều tắt."
-  it: "Modalità portatile: tutto resta nella cartella data accanto ad arke.exe, quindi le opzioni che scriverebbero in Windows (menu Start, avvio automatico, gestione delle cartelle, servizio di ricerca) sono disattivate."
-  pl: "Tryb przenośny: wszystko pozostaje w folderze data obok arke.exe, więc opcje zapisujące dane w systemie Windows (menu Start, uruchamianie, obsługa folderów, usługa wyszukiwania) są wyłączone."
-  uk: "Портативний режим: усе зберігається в папці data поруч з arke.exe, тому параметри, що пишуть у Windows (меню «Пуск», автозапуск, обробка папок, служба пошуку), вимкнено."
-  ta: "போர்ட்டபிள் பயன்முறை: அனைத்தும் arke.exe க்கு அடுத்துள்ள தரவு கோப்புறையில் இருக்கும், எனவே Windows இல் எழுதும் விருப்பங்கள் (தொடக்க பட்டியல், தொடக்க, கோப்புறை கையாளுதல், தேடல் சேவை) முடக்கப்பட்டுள்ளன."
+  en: "Portable mode: everything stays in the data folder next to koppu.exe, so the options that would write to Windows (Start menu, startup, folder handling, the search service) are off."
+  zh-TW: "可攜模式：所有檔案都放在 koppu.exe 旁的 data 資料夾，所以會寫入 Windows 的選項（開始功能表、開機啟動、資料夾接管、搜尋服務）都已關閉。"
+  zh-CN: "便携模式：所有文件都放在 koppu.exe 旁的 data 文件夹，所以会写入 Windows 的选项（开始菜单、开机启动、文件夹接管、搜索服务）都已关闭。"
+  de: "Portabler Modus: Alles bleibt im Ordner data neben koppu.exe, daher sind die Optionen, die in Windows schreiben würden (Startmenü, Autostart, Ordnerübernahme, Suchdienst), aus."
+  es: "Modo portátil: todo queda en la carpeta data junto a koppu.exe, así que las opciones que escribirían en Windows (menú Inicio, inicio automático, gestión de carpetas, servicio de búsqueda) están desactivadas."
+  pt-BR: "Modo portátil: tudo fica na pasta data ao lado do koppu.exe, então as opções que gravariam no Windows (menu Iniciar, inicialização, tratamento de pastas, serviço de pesquisa) estão desativadas."
+  ja: "ポータブルモード: すべてのファイルは koppu.exe の隣の data フォルダーに保存されるため、Windows に書き込む設定（スタートメニュー、自動起動、フォルダーの引き継ぎ、検索サービス）はオフです。"
+  ru: "Переносной режим: все хранится в папке данных рядом с koppu.exe, поэтому параметры, которые записывали бы данные в Windows (меню «Пуск», автозапуск, обработка папок, служба поиска), отключены."
+  fr: "Mode portable : tout reste dans le dossier de données à côté de koppu.exe ; les options qui écriraient dans Windows (menu Démarrer, démarrage, gestion des dossiers, service de recherche) sont donc désactivées."
+  ko: "포터블 모드: 모든 파일이 koppu.exe 옆의 data 폴더에 저장되므로 Windows에 기록하는 옵션(시작 메뉴, 시작 프로그램, 폴더 처리, 검색 서비스)은 꺼져 있습니다."
+  th: "โหมดพกพา: ทุกอย่างอยู่ในโฟลเดอร์ข้อมูลข้าง koppu.exe ดังนั้นตัวเลือกที่จะเขียนลง Windows (เมนูเริ่ม การเริ่มต้นระบบ การจัดการโฟลเดอร์ บริการค้นหา) จึงปิดอยู่"
+  vi: "Chế độ di động: mọi thứ nằm trong thư mục data cạnh koppu.exe, nên các tùy chọn sẽ ghi vào Windows (menu Bắt đầu, khởi động cùng Windows, xử lý thư mục, dịch vụ tìm kiếm) đều tắt."
+  it: "Modalità portatile: tutto resta nella cartella data accanto ad koppu.exe, quindi le opzioni che scriverebbero in Windows (menu Start, avvio automatico, gestione delle cartelle, servizio di ricerca) sono disattivate."
+  pl: "Tryb przenośny: wszystko pozostaje w folderze data obok koppu.exe, więc opcje zapisujące dane w systemie Windows (menu Start, uruchamianie, obsługa folderów, usługa wyszukiwania) są wyłączone."
+  uk: "Портативний режим: усе зберігається в папці data поруч з koppu.exe, тому параметри, що пишуть у Windows (меню «Пуск», автозапуск, обробка папок, служба пошуку), вимкнено."
+  ta: "போர்ட்டபிள் பயன்முறை: அனைத்தும் koppu.exe க்கு அடுத்துள்ள தரவு கோப்புறையில் இருக்கும், எனவே Windows இல் எழுதும் விருப்பங்கள் (தொடக்க பட்டியல், தொடக்க, கோப்புறை கையாளுதல், தேடல் சேவை) முடக்கப்பட்டுள்ளன."
 settings.sidebar_peek:
   en: Open the collapsed sidebar when the pointer rests at the window's left edge
   zh-TW: 滑鼠停在視窗左緣時展開收起的側邊欄
@@ -3049,21 +3049,21 @@ settings.start:
   uk: Нові вікна відкриваються на
   ta: புதிய ஜன்னல்கள் திறக்கப்படுகின்றன
 settings.keep_running_alone:
-  en: "Not while Arke runs as administrator or as another account: it then quits with its last window"
+  en: "Not while Koppu runs as administrator or as another account: it then quits with its last window"
   zh-TW: "以系統管理員或其他帳號執行時不適用：關掉最後一個視窗就會結束"
   zh-CN: "以管理员或其他账户运行时不适用：关闭最后一个窗口就会退出"
-  de: "Nicht, solange Arke als Administrator oder unter einem anderen Konto läuft: Es beendet sich dann mit dem letzten Fenster"
-  es: "No mientras Arke se ejecute como administrador o con otra cuenta: entonces se cierra con su última ventana"
-  pt-BR: "Não enquanto o Arke roda como administrador ou com outra conta: ele fecha junto com a última janela"
+  de: "Nicht, solange Koppu als Administrator oder unter einem anderen Konto läuft: Es beendet sich dann mit dem letzten Fenster"
+  es: "No mientras Koppu se ejecute como administrador o con otra cuenta: entonces se cierra con su última ventana"
+  pt-BR: "Não enquanto o Koppu roda como administrador ou com outra conta: ele fecha junto com a última janela"
   ja: "管理者または別のアカウントで実行中は使えません。最後のウィンドウを閉じると終了します"
-  ru: "Не работает, пока Arke запущен от имени администратора или другой учётной записи: он закрывается вместе с последним окном"
-  fr: "Pas tant qu'Arke s'exécute en tant qu'administrateur ou sous un autre compte : il se ferme alors avec sa dernière fenêtre"
+  ru: "Не работает, пока Koppu запущен от имени администратора или другой учётной записи: он закрывается вместе с последним окном"
+  fr: "Pas tant qu'Koppu s'exécute en tant qu'administrateur ou sous un autre compte : il se ferme alors avec sa dernière fenêtre"
   ko: "관리자나 다른 계정으로 실행 중일 때는 적용되지 않습니다. 마지막 창을 닫으면 종료됩니다"
-  th: "ไม่ใช้ขณะที่ Arke ทำงานในฐานะผู้ดูแลระบบหรือบัญชีอื่น: Arke จะออกพร้อมหน้าต่างสุดท้าย"
-  vi: "Không áp dụng khi Arke chạy với quyền quản trị viên hoặc dưới tài khoản khác: khi đó nó thoát cùng cửa sổ cuối cùng"
-  it: "Non vale quando Arke è eseguito come amministratore o con un altro account: in quel caso termina con la sua ultima finestra"
-  pl: "Nie dotyczy, gdy Arke działa jako administrator lub inne konto: wtedy kończy działanie wraz z ostatnim oknem"
-  uk: "Не діє, коли Arke працює від імені адміністратора чи іншого облікового запису: тоді він закривається разом з останнім вікном"
+  th: "ไม่ใช้ขณะที่ Koppu ทำงานในฐานะผู้ดูแลระบบหรือบัญชีอื่น: Koppu จะออกพร้อมหน้าต่างสุดท้าย"
+  vi: "Không áp dụng khi Koppu chạy với quyền quản trị viên hoặc dưới tài khoản khác: khi đó nó thoát cùng cửa sổ cuối cùng"
+  it: "Non vale quando Koppu è eseguito come amministratore o con un altro account: in quel caso termina con la sua ultima finestra"
+  pl: "Nie dotyczy, gdy Koppu działa jako administrator lub inne konto: wtedy kończy działanie wraz z ostatnim oknem"
+  uk: "Не діє, коли Koppu працює від імені адміністратора чи іншого облікового запису: тоді він закривається разом з останнім вікном"
   ta: "கொப்பு நிர்வாகியாகவோ அல்லது வேறொரு கணக்காகவோ இயங்கும் போது அல்ல: அது அதன் கடைசி சாளரத்துடன் வெளியேறும்"
 settings.start_words:
   en: "startup, session, restore, reopen, previous tabs, last tabs"
@@ -4052,21 +4052,21 @@ settings.autostart_linux:
   uk: Запускати під час входу
   ta: நான் உள்நுழையும்போது தொடங்கவும்
 settings.start_menu_linux:
-  en: "Show Arke in the application menu"
-  zh-TW: "在應用程式選單顯示 Arke"
-  zh-CN: "在应用程序菜单中显示 Arke"
-  de: Arke im Anwendungsmenü anzeigen
-  es: Mostrar Arke en el menú de aplicaciones
-  pt-BR: Mostrar o Arke no menu de aplicativos
-  ja: アプリケーション メニューに Arke を表示
-  ru: "Показывать Arke в меню приложений"
-  fr: "Afficher Arke dans le menu des applications"
-  ko: "애플리케이션 메뉴에 Arke 표시"
-  th: "แสดง Arke ในเมนูแอปพลิเคชัน"
-  vi: Hiển thị Arke trong menu ứng dụng
-  it: Mostra Arke nel menu delle applicazioni
-  pl: Pokaż Arke w menu aplikacji
-  uk: Показувати Arke в меню застосунків
+  en: "Show Koppu in the application menu"
+  zh-TW: "在應用程式選單顯示 Koppu"
+  zh-CN: "在应用程序菜单中显示 Koppu"
+  de: Koppu im Anwendungsmenü anzeigen
+  es: Mostrar Koppu en el menú de aplicaciones
+  pt-BR: Mostrar o Koppu no menu de aplicativos
+  ja: アプリケーション メニューに Koppu を表示
+  ru: "Показывать Koppu в меню приложений"
+  fr: "Afficher Koppu dans le menu des applications"
+  ko: "애플리케이션 메뉴에 Koppu 표시"
+  th: "แสดง Koppu ในเมนูแอปพลิเคชัน"
+  vi: Hiển thị Koppu trong menu ứng dụng
+  it: Mostra Koppu nel menu delle applicazioni
+  pl: Pokaż Koppu w menu aplikacji
+  uk: Показувати Koppu в меню застосунків
   ta: பயன்பாட்டு பட்டியலில் கொப்பு ஐக் காட்டு
 # Arke's entry in the Linux application menu (its desktop file): what kind of program it is, what
 # it does, and the action that opens a new window.
@@ -4173,21 +4173,21 @@ settings.keep_running:
   uk: Продовжувати працювати після закриття вікон
   ta: ஜன்னல்களை மூடிய பின் தொடர்ந்து இயங்கவும்
 settings.keep_running_takeover:
-  en: "Turning this off also stops opening folders in Arke"
-  zh-TW: "關閉後，也會停止用 Arke 開啟資料夾"
-  zh-CN: "关闭后，也会停止用 Arke 打开文件夹"
-  de: "Ohne diese Option werden Ordner auch nicht mehr in Arke geöffnet"
-  es: "Si lo desactiva, las carpetas también dejarán de abrirse en Arke"
-  pt-BR: "Ao desativar, as pastas também deixam de abrir no Arke"
-  ja: "オフにすると、フォルダーを Arke で開く機能もオフになります"
-  ru: "Если выключить, папки также перестанут открываться в Arke"
-  fr: "Si vous désactivez cette option, les dossiers ne s'ouvriront plus dans Arke"
-  ko: "끄면 폴더를 Arke에서 여는 기능도 꺼집니다"
-  th: "การปิดตัวเลือกนี้จะหยุดการเปิดโฟลเดอร์ใน Arke ด้วย"
-  vi: Tắt mục này cũng sẽ ngừng mở thư mục bằng Arke
-  it: Disattivandolo si smette anche di aprire le cartelle in Arke
-  pl: Wyłączenie tej opcji zatrzymuje także otwieranie folderów w Arke
-  uk: Вимкнення також припиняє відкривання папок в Arke
+  en: "Turning this off also stops opening folders in Koppu"
+  zh-TW: "關閉後，也會停止用 Koppu 開啟資料夾"
+  zh-CN: "关闭后，也会停止用 Koppu 打开文件夹"
+  de: "Ohne diese Option werden Ordner auch nicht mehr in Koppu geöffnet"
+  es: "Si lo desactiva, las carpetas también dejarán de abrirse en Koppu"
+  pt-BR: "Ao desativar, as pastas também deixam de abrir no Koppu"
+  ja: "オフにすると、フォルダーを Koppu で開く機能もオフになります"
+  ru: "Если выключить, папки также перестанут открываться в Koppu"
+  fr: "Si vous désactivez cette option, les dossiers ne s'ouvriront plus dans Koppu"
+  ko: "끄면 폴더를 Koppu에서 여는 기능도 꺼집니다"
+  th: "การปิดตัวเลือกนี้จะหยุดการเปิดโฟลเดอร์ใน Koppu ด้วย"
+  vi: Tắt mục này cũng sẽ ngừng mở thư mục bằng Koppu
+  it: Disattivandolo si smette anche di aprire le cartelle in Koppu
+  pl: Wyłączenie tej opcji zatrzymuje także otwieranie folderów w Koppu
+  uk: Вимкнення також припиняє відкривання папок в Koppu
   ta: இதை முடக்குவது கொப்பு கோப்புறைகளைத் திறப்பதை நிறுத்துகிறது
 settings.keep_running_desc:
   en: "Opens faster next time"
@@ -4207,38 +4207,38 @@ settings.keep_running_desc:
   uk: Наступного разу відкриється швидше
   ta: அடுத்த முறை வேகமாக திறக்கும்
 settings.takeover:
-  en: "Open folders in Arke"
-  zh-TW: "用 Arke 開啟資料夾"
-  zh-CN: "用 Arke 打开文件夹"
-  de: Ordner in Arke öffnen
-  es: Abrir carpetas en Arke
-  pt-BR: Abrir pastas no Arke
-  ja: フォルダーを Arke で開く
-  ru: "Открывать папки в Arke"
-  fr: "Ouvrir les dossiers dans Arke"
-  ko: "Arke에서 폴더 열기"
-  th: "เปิดโฟลเดอร์ใน Arke"
-  vi: Mở thư mục bằng Arke
-  it: Apri le cartelle in Arke
-  pl: Otwieraj foldery w Arke
-  uk: Відкривати папки в Arke
+  en: "Open folders in Koppu"
+  zh-TW: "用 Koppu 開啟資料夾"
+  zh-CN: "用 Koppu 打开文件夹"
+  de: Ordner in Koppu öffnen
+  es: Abrir carpetas en Koppu
+  pt-BR: Abrir pastas no Koppu
+  ja: フォルダーを Koppu で開く
+  ru: "Открывать папки в Koppu"
+  fr: "Ouvrir les dossiers dans Koppu"
+  ko: "Koppu에서 폴더 열기"
+  th: "เปิดโฟลเดอร์ใน Koppu"
+  vi: Mở thư mục bằng Koppu
+  it: Apri le cartelle in Koppu
+  pl: Otwieraj foldery w Koppu
+  uk: Відкривати папки в Koppu
   ta: கோப்புறைகளை கொப்பு இல் திற
 settings.takeover_desc:
-  en: "Folders other apps open, \"Show in folder\" included, open in Arke; turn it off to undo it"
-  zh-TW: "其他程式開的資料夾（含「在資料夾中顯示」）也用 Arke；關閉即還原"
-  zh-CN: "其他程序打开的文件夹（含“在文件夹中显示”）也用 Arke；关闭即还原"
-  de: "Ordner aus anderen Apps, auch „Im Ordner anzeigen“, öffnen in Arke; zum Rückgängigmachen ausschalten"
-  es: "Las carpetas que abren otras aplicaciones, también «Mostrar en carpeta», se abren en Arke; desactívelo para deshacerlo"
-  pt-BR: "Pastas abertas por outros aplicativos, incluindo \"Mostrar na pasta\", abrem no Arke; desative para desfazer"
-  ja: "他のアプリが開くフォルダー（「フォルダーを開く」を含む）も Arke で開きます。オフで元に戻ります"
-  ru: "Папки, которые открывают другие приложения, включая «Показать в папке», открываются в Arke; отключите, чтобы отменить"
-  fr: "Les dossiers ouverts par d'autres applications, « Afficher dans le dossier » compris, s'ouvrent dans Arke ; désactivez l'option pour annuler"
-  ko: "다른 앱이 여는 폴더('폴더에서 보기' 포함)를 Arke에서 엽니다. 끄면 원래대로 돌아갑니다"
-  th: "โฟลเดอร์ที่แอปอื่นเปิด รวมถึง \"แสดงในโฟลเดอร์\" จะเปิดใน Arke ปิดตัวเลือกนี้เพื่อยกเลิก"
-  vi: Các thư mục mà ứng dụng khác mở, gồm cả “Hiển thị trong thư mục”, sẽ mở trong Arke; tắt đi để hoàn tác
-  it: Le cartelle aperte da altre app, “Mostra nella cartella” incluso, si aprono in Arke; disattivalo per annullare
-  pl: Foldery otwierane przez inne aplikacje, także „Pokaż w folderze”, otwierają się w Arke; wyłącz, aby to cofnąć
-  uk: Папки, які відкривають інші застосунки (зокрема «Показати в папці»), відкриваються в Arke; вимкніть, щоб скасувати
+  en: "Folders other apps open, \"Show in folder\" included, open in Koppu; turn it off to undo it"
+  zh-TW: "其他程式開的資料夾（含「在資料夾中顯示」）也用 Koppu；關閉即還原"
+  zh-CN: "其他程序打开的文件夹（含“在文件夹中显示”）也用 Koppu；关闭即还原"
+  de: "Ordner aus anderen Apps, auch „Im Ordner anzeigen“, öffnen in Koppu; zum Rückgängigmachen ausschalten"
+  es: "Las carpetas que abren otras aplicaciones, también «Mostrar en carpeta», se abren en Koppu; desactívelo para deshacerlo"
+  pt-BR: "Pastas abertas por outros aplicativos, incluindo \"Mostrar na pasta\", abrem no Koppu; desative para desfazer"
+  ja: "他のアプリが開くフォルダー（「フォルダーを開く」を含む）も Koppu で開きます。オフで元に戻ります"
+  ru: "Папки, которые открывают другие приложения, включая «Показать в папке», открываются в Koppu; отключите, чтобы отменить"
+  fr: "Les dossiers ouverts par d'autres applications, « Afficher dans le dossier » compris, s'ouvrent dans Koppu ; désactivez l'option pour annuler"
+  ko: "다른 앱이 여는 폴더('폴더에서 보기' 포함)를 Koppu에서 엽니다. 끄면 원래대로 돌아갑니다"
+  th: "โฟลเดอร์ที่แอปอื่นเปิด รวมถึง \"แสดงในโฟลเดอร์\" จะเปิดใน Koppu ปิดตัวเลือกนี้เพื่อยกเลิก"
+  vi: Các thư mục mà ứng dụng khác mở, gồm cả “Hiển thị trong thư mục”, sẽ mở trong Koppu; tắt đi để hoàn tác
+  it: Le cartelle aperte da altre app, “Mostra nella cartella” incluso, si aprono in Koppu; disattivalo per annullare
+  pl: Foldery otwierane przez inne aplikacje, także „Pokaż w folderze”, otwierają się w Koppu; wyłącz, aby to cofnąć
+  uk: Папки, які відкривають інші застосунки (зокрема «Показати в папці»), відкриваються в Koppu; вимкніть, щоб скасувати
   ta: "கோப்புறைகள் மற்ற பயன்பாடுகள் திறக்க, \"கோப்புறையில் காட்டு\" சேர்க்கப்பட்டுள்ளது, கொப்பு திறக்க; செயல்தவிர்க்க அதை அணைக்கவும்"
 settings.takeover_admin:
   en: "Programs run as administrator, like Task Manager, still open File Explorer"
@@ -4275,21 +4275,21 @@ settings.takeover_admin_fix:
   uk: Виправити
   ta: சரி
 settings.takeover_icon:
-  en: "On this PC the taskbar's File Explorer icon still opens File Explorer; unpin it and pin Arke instead"
-  zh-TW: "這台電腦工作列上的檔案總管圖示仍會開啟檔案總管；可取消釘選它，改把 Arke 釘選到工作列"
-  zh-CN: "这台电脑任务栏上的文件资源管理器图标仍会打开文件资源管理器；可取消固定它，改把 Arke 固定到任务栏"
-  de: "Auf diesem PC öffnet das Datei-Explorer-Symbol der Taskleiste weiterhin den Datei-Explorer; lösen Sie es und heften Sie stattdessen Arke an"
-  es: "En este equipo el icono del Explorador de archivos de la barra de tareas sigue abriendo el Explorador de archivos; desancle ese icono y ancle Arke en su lugar"
-  pt-BR: "Neste PC, o ícone do Explorador de Arquivos na barra de tarefas ainda abre o Explorador de Arquivos; desafixe-o e fixe o Arke no lugar"
-  ja: "この PC では、タスク バーのエクスプローラーのアイコンは引き続きエクスプローラーを開きます。ピン留めを外し、代わりに Arke をピン留めしてください"
-  ru: "На этом ПК значок Проводника на панели задач по-прежнему открывает Проводник; открепите его и закрепите вместо него Arke"
-  fr: "Sur ce PC, l'icône de l'Explorateur de fichiers de la barre des tâches ouvre toujours l'Explorateur de fichiers ; détachez-la et épinglez Arke à la place"
-  ko: "이 PC에서는 작업 표시줄의 파일 탐색기 아이콘이 여전히 파일 탐색기를 엽니다. 고정을 해제하고 대신 Arke를 고정하세요"
-  th: "บนเครื่องนี้ ไอคอน File Explorer บนแถบงานยังเปิด File Explorer อยู่ ให้เลิกปักหมุดแล้วปักหมุด Arke แทน"
-  vi: Trên PC này, biểu tượng File Explorer trên thanh tác vụ vẫn mở File Explorer; hãy bỏ ghim nó và ghim Arke thay vào
-  it: Su questo PC l’icona di Esplora file nella barra delle applicazioni apre ancora Esplora file; rimuovila e fissa Arke al suo posto
-  pl: Na tym komputerze ikona Eksploratora plików na pasku zadań nadal otwiera Eksplorator plików; odepnij ją i przypnij Arke
-  uk: На цьому ПК значок Провідника на панелі завдань і далі відкриває Провідник; відкріпіть його й закріпіть Arke
+  en: "On this PC the taskbar's File Explorer icon still opens File Explorer; unpin it and pin Koppu instead"
+  zh-TW: "這台電腦工作列上的檔案總管圖示仍會開啟檔案總管；可取消釘選它，改把 Koppu 釘選到工作列"
+  zh-CN: "这台电脑任务栏上的文件资源管理器图标仍会打开文件资源管理器；可取消固定它，改把 Koppu 固定到任务栏"
+  de: "Auf diesem PC öffnet das Datei-Explorer-Symbol der Taskleiste weiterhin den Datei-Explorer; lösen Sie es und heften Sie stattdessen Koppu an"
+  es: "En este equipo el icono del Explorador de archivos de la barra de tareas sigue abriendo el Explorador de archivos; desancle ese icono y ancle Koppu en su lugar"
+  pt-BR: "Neste PC, o ícone do Explorador de Arquivos na barra de tarefas ainda abre o Explorador de Arquivos; desafixe-o e fixe o Koppu no lugar"
+  ja: "この PC では、タスク バーのエクスプローラーのアイコンは引き続きエクスプローラーを開きます。ピン留めを外し、代わりに Koppu をピン留めしてください"
+  ru: "На этом ПК значок Проводника на панели задач по-прежнему открывает Проводник; открепите его и закрепите вместо него Koppu"
+  fr: "Sur ce PC, l'icône de l'Explorateur de fichiers de la barre des tâches ouvre toujours l'Explorateur de fichiers ; détachez-la et épinglez Koppu à la place"
+  ko: "이 PC에서는 작업 표시줄의 파일 탐색기 아이콘이 여전히 파일 탐색기를 엽니다. 고정을 해제하고 대신 Koppu를 고정하세요"
+  th: "บนเครื่องนี้ ไอคอน File Explorer บนแถบงานยังเปิด File Explorer อยู่ ให้เลิกปักหมุดแล้วปักหมุด Koppu แทน"
+  vi: Trên PC này, biểu tượng File Explorer trên thanh tác vụ vẫn mở File Explorer; hãy bỏ ghim nó và ghim Koppu thay vào
+  it: Su questo PC l’icona di Esplora file nella barra delle applicazioni apre ancora Esplora file; rimuovila e fissa Koppu al suo posto
+  pl: Na tym komputerze ikona Eksploratora plików na pasku zadań nadal otwiera Eksplorator plików; odepnij ją i przypnij Koppu
+  uk: На цьому ПК значок Провідника на панелі завдань і далі відкриває Провідник; відкріпіть його й закріпіть Koppu
   ta: இந்த கணினியில் பணிப்பட்டியின் கோப்பு எக்ஸ்ப்ளோரர் சின்னம் இன்னும் கோப்பு எக்ஸ்ப்ளோரரைத் திறக்கும்; அதை அவிழ்த்துவிட்டு, அதற்குப் பதிலாக கொப்பு பின் செய்யவும்
 settings.single_window:
   en: "Single window"
@@ -4326,21 +4326,21 @@ settings.single_window_desc:
   uk: Папки, відкриті ззовні, відкриваються як вкладки, а не нові вікна
   ta: வேறொரு இடத்திலிருந்து திறக்கப்பட்ட கோப்புறைகள் தாவல்களாகத் திறக்கப்படுகின்றன, புதிய சாளரங்கள் அல்ல
 settings.win_e:
-  en: "Win+E and the File Explorer icon open Arke too"
-  zh-TW: "Win+E 和檔案總管圖示也開 Arke"
-  zh-CN: "Win+E 和文件资源管理器图标也打开 Arke"
-  de: Win+E und das Datei-Explorer-Symbol öffnen ebenfalls Arke
-  es: Win+E y el icono del Explorador de archivos también abren Arke
-  pt-BR: Win+E e o ícone do Explorador de Arquivos também abrem o Arke
-  ja: Win+E とエクスプローラーのアイコンでも Arke を開く
-  ru: "Win+E и значок Проводника тоже открывают Arke"
-  fr: "Win+E et l'icône de l'Explorateur de fichiers ouvrent aussi Arke"
-  ko: "Win+E와 파일 탐색기 아이콘으로도 Arke 열기"
-  th: "Win+E และไอคอน File Explorer จะเปิด Arke ด้วย"
-  vi: Win+E và biểu tượng File Explorer cũng mở Arke
-  it: Win+E e l’icona di Esplora file aprono anche Arke
-  pl: Win+E i ikona Eksploratora plików również otwierają Arke
-  uk: Win+E і значок Провідника теж відкривають Arke
+  en: "Win+E and the File Explorer icon open Koppu too"
+  zh-TW: "Win+E 和檔案總管圖示也開 Koppu"
+  zh-CN: "Win+E 和文件资源管理器图标也打开 Koppu"
+  de: Win+E und das Datei-Explorer-Symbol öffnen ebenfalls Koppu
+  es: Win+E y el icono del Explorador de archivos también abren Koppu
+  pt-BR: Win+E e o ícone do Explorador de Arquivos também abrem o Koppu
+  ja: Win+E とエクスプローラーのアイコンでも Koppu を開く
+  ru: "Win+E и значок Проводника тоже открывают Koppu"
+  fr: "Win+E et l'icône de l'Explorateur de fichiers ouvrent aussi Koppu"
+  ko: "Win+E와 파일 탐색기 아이콘으로도 Koppu 열기"
+  th: "Win+E และไอคอน File Explorer จะเปิด Koppu ด้วย"
+  vi: Win+E và biểu tượng File Explorer cũng mở Koppu
+  it: Win+E e l’icona di Esplora file aprono anche Koppu
+  pl: Win+E i ikona Eksploratora plików również otwierają Koppu
+  uk: Win+E і значок Провідника теж відкривають Koppu
   ta: Win+E மற்றும் File Explorer சின்னம் கொப்பு ஐயும் திறக்கும்
 settings.win_e_desc:
   en: "Off: File Explorer you start yourself stays File Explorer"
@@ -4717,7 +4717,7 @@ settings.about:
   uk: Про програму й оновлення
   ta: பற்றியும் புதுப்பிப்புகளும்
 settings.about_tagline:
-  en: A fast file explorer for Windows
+  en: A modern, clean and practical file manager for Windows.
   zh-TW: 快速的 Windows 檔案總管
   zh-CN: 快速的 Windows 文件管理器
   de: Ein schneller Datei-Explorer für Windows
@@ -4735,7 +4735,7 @@ settings.about_tagline:
   ta: Windows க்கான வேகமான கோப்பு உலாவி
 # The same line on Linux.
 settings.about_tagline_linux:
-  en: A fast file explorer for Linux
+  en: A modern, clean and practical file manager.
   zh-TW: 快速的 Linux 檔案管理員
   zh-CN: 快速的 Linux 文件管理器
   de: Ein schneller Dateimanager für Linux
@@ -4769,22 +4769,22 @@ settings.version_line:
   uk: Версія %{version}
   ta: "பதிப்பு %{version}"
 settings.about_legal:
-  en: "Arke is free software under the AGPL-3.0 and comes with no warranty."
-  zh-TW: "Arke 是採用 AGPL-3.0 授權的自由軟體，不提供任何擔保。"
-  zh-CN: "Arke 是采用 AGPL-3.0 许可证的自由软件，不提供任何担保。"
-  de: Arke ist freie Software unter der AGPL-3.0 und wird ohne Gewährleistung bereitgestellt.
-  es: Arke es software libre bajo la AGPL-3.0 y se ofrece sin garantía.
-  pt-BR: O Arke é software livre sob a AGPL-3.0 e não oferece nenhuma garantia.
-  ja: Arke は AGPL-3.0 に基づくフリーソフトウェアで、無保証です。
-  ru: "Arke — свободное программное обеспечение по лицензии AGPL-3.0, поставляется без гарантий."
-  fr: "Arke est un logiciel libre sous licence AGPL-3.0 et est fourni sans aucune garantie."
-  ko: "Arke는 AGPL-3.0에 따른 자유 소프트웨어이며 어떠한 보증도 제공하지 않습니다."
-  th: "Arke เป็นซอฟต์แวร์เสรีภายใต้ AGPL-3.0 และไม่มีการรับประกันใด ๆ"
-  vi: Arke là phần mềm tự do theo giấy phép AGPL-3.0 và không có bảo hành.
-  it: Arke è software libero con licenza AGPL-3.0 e non offre alcuna garanzia.
-  pl: Arke to wolne oprogramowanie na licencji AGPL-3.0 i jest dostarczane bez gwarancji.
-  uk: Arke — вільне програмне забезпечення за ліцензією AGPL-3.0, без жодних гарантій.
-  ta: கொப்பு என்பது AGPL-3.0 இன் கீழ் இலவச மென்பொருள் மற்றும் எந்த உத்தரவாதமும் இல்லாமல் வருகிறது.
+  en: Koppu is a modified version of Arke (AGPL-3.0-only).
+  zh-TW: "Koppu 是 Arke 的修改版本（AGPL-3.0-only），不提供任何擔保。"
+  zh-CN: "Koppu 是 Arke 的修改版本（AGPL-3.0-only），不提供任何担保。"
+  de: "Koppu ist eine modifizierte Version von Arke (AGPL-3.0-only) und wird ohne Gewährleistung bereitgestellt."
+  es: "Koppu es una versión modificada de Arke (AGPL-3.0-only) y se ofrece sin garantía."
+  pt-BR: "O Koppu é uma versão modificada do Arke (AGPL-3.0-only) e não oferece nenhuma garantia."
+  ja: "Koppu は Arke を改変したバージョンです（AGPL-3.0-only、無保証）。"
+  ru: "Koppu — изменённая версия Arke (AGPL-3.0-only), поставляется без гарантий."
+  fr: "Koppu est une version modifiée d'Arke (AGPL-3.0-only) et est fourni sans aucune garantie."
+  ko: "Koppu는 Arke를 수정한 버전입니다(AGPL-3.0-only, 보증 없음)."
+  th: "Koppu เป็นเวอร์ชันดัดแปลงของ Arke (AGPL-3.0-only) และไม่มีการรับประกันใด ๆ"
+  vi: "Koppu là phiên bản sửa đổi của Arke (AGPL-3.0-only) và không có bảo hành."
+  it: "Koppu è una versione modificata di Arke (AGPL-3.0-only) e non offre alcuna garanzia."
+  pl: "Koppu to zmodyfikowana wersja Arke (AGPL-3.0-only) i jest dostarczana bez gwarancji."
+  uk: "Koppu — змінена версія Arke (AGPL-3.0-only), без жодних гарантій."
+  ta: "கொப்பு என்பது Arke-இன் மாற்றியமைக்கப்பட்ட பதிப்பு (AGPL-3.0-only)."
 settings.source_code:
   en: "Source code"
   zh-TW: "原始碼"
@@ -4820,21 +4820,21 @@ settings.licenses:
   uk: Ліцензії
   ta: உரிமங்கள்
 settings.star_on_github:
-  en: "Star Arke on GitHub"
-  zh-TW: "到 GitHub 幫 Arke 點星"
-  zh-CN: "到 GitHub 给 Arke 点星"
-  de: Arke auf GitHub einen Stern geben
-  es: Dar una estrella a Arke en GitHub
-  pt-BR: Dar uma estrela ao Arke no GitHub
-  ja: GitHub で Arke にスターを付ける
-  ru: "Поставить звезду Arke на GitHub"
-  fr: "Mettre une étoile à Arke sur GitHub"
-  ko: "GitHub에서 Arke에 별 달기"
-  th: "ติดดาว Arke บน GitHub"
-  vi: Gắn sao cho Arke trên GitHub
-  it: Metti una stella ad Arke su GitHub
-  pl: Oznacz Arke gwiazdką na GitHubie
-  uk: Поставити зірку Arke на GitHub
+  en: View Koppu on GitHub
+  zh-TW: "到 GitHub 幫 Koppu 點星"
+  zh-CN: "到 GitHub 给 Koppu 点星"
+  de: Koppu auf GitHub einen Stern geben
+  es: Dar una estrella a Koppu en GitHub
+  pt-BR: Dar uma estrela ao Koppu no GitHub
+  ja: GitHub で Koppu にスターを付ける
+  ru: "Поставить звезду Koppu на GitHub"
+  fr: "Mettre une étoile à Koppu sur GitHub"
+  ko: "GitHub에서 Koppu에 별 달기"
+  th: "ติดดาว Koppu บน GitHub"
+  vi: Gắn sao cho Koppu trên GitHub
+  it: Metti una stella ad Koppu su GitHub
+  pl: Oznacz Koppu gwiazdką na GitHubie
+  uk: Поставити зірку Koppu на GitHub
   ta: GitHub இல் கொப்பு நட்சத்திரம்
 settings.settings_file:
   en: Settings file
@@ -4854,21 +4854,21 @@ settings.settings_file:
   uk: Файл налаштувань
   ta: அமைப்புகள் கோப்பு
 settings.version:
-  en: "Arke %{version}"
-  zh-TW: "Arke %{version}"
-  zh-CN: "Arke %{version}"
-  de: Arke %{version}
-  es: Arke %{version}
-  pt-BR: Arke %{version}
-  ja: Arke %{version}
-  ru: "Arke %{version}"
-  fr: "Arke %{version}"
-  ko: "Arke %{version}"
-  th: "Arke %{version}"
-  vi: Arke %{version}
-  it: Arke %{version}
-  pl: Arke %{version}
-  uk: Arke %{version}
+  en: "Koppu %{version}"
+  zh-TW: "Koppu %{version}"
+  zh-CN: "Koppu %{version}"
+  de: Koppu %{version}
+  es: Koppu %{version}
+  pt-BR: Koppu %{version}
+  ja: Koppu %{version}
+  ru: "Koppu %{version}"
+  fr: "Koppu %{version}"
+  ko: "Koppu %{version}"
+  th: "Koppu %{version}"
+  vi: Koppu %{version}
+  it: Koppu %{version}
+  pl: Koppu %{version}
+  uk: Koppu %{version}
   ta: "கொப்பு %{version}"
 settings.open_folder:
   en: Show settings file
@@ -4905,55 +4905,55 @@ settings.service:
   uk: Оновлення наживо (фонова служба)
   ta: நேரடி அறிவிப்புகள் (பின்னணி சேவை)
 settings.service_desc:
-  en: "Changes made while Arke is closed are caught up too; needs administrator approval"
-  zh-TW: "Arke 關閉時的變更也會補上；需系統管理員同意"
-  zh-CN: "Arke 关闭时的更改也会补上；需要管理员批准"
-  de: "Auch Änderungen bei geschlossenem Arke werden nachgeholt; erfordert Administratorgenehmigung"
-  es: "También se ponen al día los cambios hechos con Arke cerrado; requiere aprobación de administrador"
-  pt-BR: "Alterações feitas com o Arke fechado também são recuperadas; requer aprovação de administrador"
-  ja: "Arke を閉じている間の変更も反映します。管理者の承認が必要です"
-  ru: "Изменения, сделанные при закрытом Arke, тоже учитываются; требуется разрешение администратора"
-  fr: "Les modifications effectuées pendant qu'Arke est fermé sont aussi rattrapées ; nécessite l'approbation d'un administrateur"
-  ko: "Arke가 닫혀 있는 동안의 변경 사항도 반영합니다. 관리자 승인이 필요합니다"
-  th: "การเปลี่ยนแปลงที่เกิดขึ้นขณะปิด Arke จะถูกตามให้ทันด้วย ต้องได้รับอนุมัติจากผู้ดูแลระบบ"
-  vi: Các thay đổi khi Arke đang đóng cũng được ghi nhận; cần quản trị viên phê duyệt
-  it: Vengono recuperate anche le modifiche fatte quando Arke è chiuso; richiede l’approvazione di un amministratore
-  pl: Uwzględnia także zmiany wprowadzone, gdy Arke jest zamknięty; wymaga zgody administratora
-  uk: Зміни, внесені, коли Arke закрито, теж наздоганяються; потрібне підтвердження адміністратора
+  en: "Changes made while Koppu is closed are caught up too; needs administrator approval"
+  zh-TW: "Koppu 關閉時的變更也會補上；需系統管理員同意"
+  zh-CN: "Koppu 关闭时的更改也会补上；需要管理员批准"
+  de: "Auch Änderungen bei geschlossenem Koppu werden nachgeholt; erfordert Administratorgenehmigung"
+  es: "También se ponen al día los cambios hechos con Koppu cerrado; requiere aprobación de administrador"
+  pt-BR: "Alterações feitas com o Koppu fechado também são recuperadas; requer aprovação de administrador"
+  ja: "Koppu を閉じている間の変更も反映します。管理者の承認が必要です"
+  ru: "Изменения, сделанные при закрытом Koppu, тоже учитываются; требуется разрешение администратора"
+  fr: "Les modifications effectuées pendant qu'Koppu est fermé sont aussi rattrapées ; nécessite l'approbation d'un administrateur"
+  ko: "Koppu가 닫혀 있는 동안의 변경 사항도 반영합니다. 관리자 승인이 필요합니다"
+  th: "การเปลี่ยนแปลงที่เกิดขึ้นขณะปิด Koppu จะถูกตามให้ทันด้วย ต้องได้รับอนุมัติจากผู้ดูแลระบบ"
+  vi: Các thay đổi khi Koppu đang đóng cũng được ghi nhận; cần quản trị viên phê duyệt
+  it: Vengono recuperate anche le modifiche fatte quando Koppu è chiuso; richiede l’approvazione di un amministratore
+  pl: Uwzględnia także zmiany wprowadzone, gdy Koppu jest zamknięty; wymaga zgody administratora
+  uk: Зміни, внесені, коли Koppu закрито, теж наздоганяються; потрібне підтвердження адміністратора
   ta: கொப்பு மூடப்பட்டிருக்கும் போது செய்யப்பட்ட மாற்றங்கள் கூட பிடிக்கப்படுகின்றன; நிர்வாகி ஒப்புதல் தேவை
 settings.service_outdated:
-  en: "Installed with another version of Arke, so it misses this version's improvements. Update it to match; needs administrator approval."
-  zh-TW: "是用另一個版本的 Arke 安裝的，沒有這個版本的改進。請更新成相同版本；需要系統管理員同意。"
-  zh-CN: "是用另一个版本的 Arke 安装的，没有这个版本的改进。请更新成相同版本；需要管理员批准。"
-  de: Mit einer anderen Arke-Version installiert und deshalb ohne die Verbesserungen dieser Version. Aktualisieren Sie ihn; erfordert Administratorgenehmigung.
-  es: Instalado con otra versión de Arke, por lo que no tiene las mejoras de esta versión. Actualícelo para que coincida; requiere aprobación de administrador.
-  pt-BR: Instalado com outra versão do Arke, por isso não tem as melhorias desta versão. Atualize para corresponder; requer aprovação de administrador.
-  ja: 別のバージョンの Arke でインストールされているため、このバージョンの改善が反映されません。更新して合わせてください。管理者の承認が必要です。
-  ru: "Установлена с другой версией Arke, поэтому в ней нет улучшений этой версии. Обновите ее; требуется разрешение администратора."
-  fr: "Installé avec une autre version d'Arke, il ne bénéficie donc pas des améliorations de cette version. Mettez-le à jour pour qu'il corresponde ; nécessite l'approbation d'un administrateur."
-  ko: "다른 버전의 Arke로 설치되어 이 버전의 개선 사항이 반영되지 않습니다. 업데이트하여 맞추세요. 관리자 승인이 필요합니다."
-  th: "ติดตั้งไว้กับ Arke คนละเวอร์ชัน จึงไม่ได้รับการปรับปรุงของเวอร์ชันนี้ อัปเดตให้ตรงกัน ต้องได้รับอนุมัติจากผู้ดูแลระบบ"
-  vi: Được cài đặt bằng một phiên bản Arke khác, nên thiếu các cải tiến của phiên bản này. Hãy cập nhật cho khớp; cần quản trị viên phê duyệt.
-  it: Installato con un’altra versione di Arke, quindi mancano i miglioramenti di questa versione. Aggiornalo per farlo corrispondere; richiede l’approvazione di un amministratore.
-  pl: Zainstalowano ją z inną wersją Arke, więc brakuje jej ulepszeń tej wersji. Zaktualizuj ją, aby się zgadzała; wymaga zgody administratora.
-  uk: Установлено з іншою версією Arke, тому не має покращень цієї версії. Оновіть її до тієї самої версії; потрібне підтвердження адміністратора.
+  en: "Installed with another version of Koppu, so it misses this version's improvements. Update it to match; needs administrator approval."
+  zh-TW: "是用另一個版本的 Koppu 安裝的，沒有這個版本的改進。請更新成相同版本；需要系統管理員同意。"
+  zh-CN: "是用另一个版本的 Koppu 安装的，没有这个版本的改进。请更新成相同版本；需要管理员批准。"
+  de: Mit einer anderen Koppu-Version installiert und deshalb ohne die Verbesserungen dieser Version. Aktualisieren Sie ihn; erfordert Administratorgenehmigung.
+  es: Instalado con otra versión de Koppu, por lo que no tiene las mejoras de esta versión. Actualícelo para que coincida; requiere aprobación de administrador.
+  pt-BR: Instalado com outra versão do Koppu, por isso não tem as melhorias desta versão. Atualize para corresponder; requer aprovação de administrador.
+  ja: 別のバージョンの Koppu でインストールされているため、このバージョンの改善が反映されません。更新して合わせてください。管理者の承認が必要です。
+  ru: "Установлена с другой версией Koppu, поэтому в ней нет улучшений этой версии. Обновите ее; требуется разрешение администратора."
+  fr: "Installé avec une autre version de Koppu, il ne bénéficie donc pas des améliorations de cette version. Mettez-le à jour pour qu'il corresponde ; nécessite l'approbation d'un administrateur."
+  ko: "다른 버전의 Koppu로 설치되어 이 버전의 개선 사항이 반영되지 않습니다. 업데이트하여 맞추세요. 관리자 승인이 필요합니다."
+  th: "ติดตั้งไว้กับ Koppu คนละเวอร์ชัน จึงไม่ได้รับการปรับปรุงของเวอร์ชันนี้ อัปเดตให้ตรงกัน ต้องได้รับอนุมัติจากผู้ดูแลระบบ"
+  vi: Được cài đặt bằng một phiên bản Koppu khác, nên thiếu các cải tiến của phiên bản này. Hãy cập nhật cho khớp; cần quản trị viên phê duyệt.
+  it: Installato con un’altra versione di Koppu, quindi mancano i miglioramenti di questa versione. Aggiornalo per farlo corrispondere; richiede l’approvazione di un amministratore.
+  pl: Zainstalowano ją z inną wersją Koppu, więc brakuje jej ulepszeń tej wersji. Zaktualizuj ją, aby się zgadzała; wymaga zgody administratora.
+  uk: Установлено з іншою версією Koppu, тому не має покращень цієї версії. Оновіть її до тієї самої версії; потрібне підтвердження адміністратора.
   ta: கொப்பு இன் மற்றொரு பதிப்பில் நிறுவப்பட்டதால், இந்தப் பதிப்பின் மேம்பாடுகளை இது தவறவிடுகிறது. பொருந்துமாறு புதுப்பிக்கவும்; நிர்வாகி ஒப்புதல் தேவை.
 settings.service_from_config:
-  en: "On NixOS, your system's configuration turns this on: import the NixOS module of Arke's flake (github:Koimsurai/arke-packages) and set programs.arke.searchService.enable = true."
-  zh-TW: "在 NixOS 上，這要在系統設定裡開啟：匯入 Arke 的 flake（github:Koimsurai/arke-packages）的 NixOS 模組，並設定 programs.arke.searchService.enable = true。"
-  zh-CN: "在 NixOS 上，这要在系统配置里开启：导入 Arke 的 flake（github:Koimsurai/arke-packages）的 NixOS 模块，并设置 programs.arke.searchService.enable = true。"
-  de: "Unter NixOS schaltet die Systemkonfiguration dies ein: Importieren Sie das NixOS-Modul von Arkes Flake (github:Koimsurai/arke-packages) und setzen Sie programs.arke.searchService.enable = true."
-  es: "En NixOS, esto se activa en la configuración del sistema: importe el módulo de NixOS del flake de Arke (github:Koimsurai/arke-packages) y establezca programs.arke.searchService.enable = true."
-  pt-BR: "No NixOS, isto é ativado na configuração do sistema: importe o módulo NixOS do flake do Arke (github:Koimsurai/arke-packages) e defina programs.arke.searchService.enable = true."
-  ja: "NixOS では、システムの設定でオンにします。Arke の flake（github:Koimsurai/arke-packages）の NixOS モジュールをインポートし、programs.arke.searchService.enable = true を設定してください。"
-  ru: "В NixOS это включается в конфигурации системы: импортируйте модуль NixOS из flake Arke (github:Koimsurai/arke-packages) и задайте programs.arke.searchService.enable = true."
-  fr: "Sous NixOS, cela s'active dans la configuration du système : importez le module NixOS du flake d'Arke (github:Koimsurai/arke-packages) et définissez programs.arke.searchService.enable = true."
-  ko: "NixOS에서는 시스템 구성에서 켭니다. Arke flake(github:Koimsurai/arke-packages)의 NixOS 모듈을 가져오고 programs.arke.searchService.enable = true로 설정하세요."
-  th: "บน NixOS การตั้งค่าระบบของคุณเป็นตัวเปิดใช้สิ่งนี้: นำเข้าโมดูล NixOS จาก flake ของ Arke (github:Koimsurai/arke-packages) และตั้งค่า programs.arke.searchService.enable = true"
-  vi: "Trên NixOS, cấu hình hệ thống của bạn bật mục này: nhập mô-đun NixOS của flake Arke (github:Koimsurai/arke-packages) và đặt programs.arke.searchService.enable = true."
-  it: "Su NixOS lo attiva la configurazione del sistema: importa il modulo NixOS del flake di Arke (github:Koimsurai/arke-packages) e imposta programs.arke.searchService.enable = true."
-  pl: "W systemie NixOS włącza to konfiguracja systemu: zaimportuj moduł NixOS z flake Arke (github:Koimsurai/arke-packages) i ustaw programs.arke.searchService.enable = true."
-  uk: "У NixOS це вмикається в конфігурації системи: імпортуйте модуль NixOS з flake Arke (github:Koimsurai/arke-packages) і задайте programs.arke.searchService.enable = true."
+  en: "On NixOS, your system's configuration turns this on: import the NixOS module of Koppu's flake (github:Koimsurai/arke-packages) and set programs.arke.searchService.enable = true."
+  zh-TW: "在 NixOS 上，這要在系統設定裡開啟：匯入 Koppu 的 flake（github:Koimsurai/arke-packages）的 NixOS 模組，並設定 programs.arke.searchService.enable = true。"
+  zh-CN: "在 NixOS 上，这要在系统配置里开启：导入 Koppu 的 flake（github:Koimsurai/arke-packages）的 NixOS 模块，并设置 programs.arke.searchService.enable = true。"
+  de: "Unter NixOS schaltet die Systemkonfiguration dies ein: Importieren Sie das NixOS-Modul von Koppus Flake (github:Koimsurai/arke-packages) und setzen Sie programs.arke.searchService.enable = true."
+  es: "En NixOS, esto se activa en la configuración del sistema: importe el módulo de NixOS del flake de Koppu (github:Koimsurai/arke-packages) y establezca programs.arke.searchService.enable = true."
+  pt-BR: "No NixOS, isto é ativado na configuração do sistema: importe o módulo NixOS do flake do Koppu (github:Koimsurai/arke-packages) e defina programs.arke.searchService.enable = true."
+  ja: "NixOS では、システムの設定でオンにします。Koppu の flake（github:Koimsurai/arke-packages）の NixOS モジュールをインポートし、programs.arke.searchService.enable = true を設定してください。"
+  ru: "В NixOS это включается в конфигурации системы: импортируйте модуль NixOS из flake Koppu (github:Koimsurai/arke-packages) и задайте programs.arke.searchService.enable = true."
+  fr: "Sous NixOS, cela s'active dans la configuration du système : importez le module NixOS du flake de Koppu (github:Koimsurai/arke-packages) et définissez programs.arke.searchService.enable = true."
+  ko: "NixOS에서는 시스템 구성에서 켭니다. Koppu flake(github:Koimsurai/arke-packages)의 NixOS 모듈을 가져오고 programs.arke.searchService.enable = true로 설정하세요."
+  th: "บน NixOS การตั้งค่าระบบของคุณเป็นตัวเปิดใช้สิ่งนี้: นำเข้าโมดูล NixOS จาก flake ของ Koppu (github:Koimsurai/arke-packages) และตั้งค่า programs.arke.searchService.enable = true"
+  vi: "Trên NixOS, cấu hình hệ thống của bạn bật mục này: nhập mô-đun NixOS của flake Koppu (github:Koimsurai/arke-packages) và đặt programs.arke.searchService.enable = true."
+  it: "Su NixOS lo attiva la configurazione del sistema: importa il modulo NixOS del flake di Koppu (github:Koimsurai/arke-packages) e imposta programs.arke.searchService.enable = true."
+  pl: "W systemie NixOS włącza to konfiguracja systemu: zaimportuj moduł NixOS z flake Koppu (github:Koimsurai/arke-packages) i ustaw programs.arke.searchService.enable = true."
+  uk: "У NixOS це вмикається в конфігурації системи: імпортуйте модуль NixOS з flake Koppu (github:Koimsurai/arke-packages) і задайте programs.arke.searchService.enable = true."
   ta: "NixOS இல், உங்கள் கணினியின் உள்ளமைவு இதை இயக்குகிறது: கொப்பு இன் ஃப்ளேக்கின் (github:Koimsurai/arke-packages) NixOS தொகுதியை இறக்குமதி செய்து program.arke.searchService.enable = true என அமைக்கவும்."
 settings.service_by_config:
   en: Set in your system's configuration
@@ -5774,39 +5774,39 @@ settings.copy_path_slash:
   ta: "உடன் / (C:/a/b)"
 # ─── Start menu (Settings > Startup, first-run card)
 settings.start_menu:
-  en: "Show Arke in the Start menu"
-  zh-TW: "在開始功能表顯示 Arke"
-  zh-CN: "在开始菜单中显示 Arke"
-  de: Arke im Startmenü anzeigen
-  es: Mostrar Arke en el menú Inicio
-  pt-BR: Mostrar o Arke no menu Iniciar
-  ja: スタート メニューに Arke を表示
-  ru: "Показывать Arke в меню «Пуск»"
-  fr: "Afficher Arke dans le menu Démarrer"
-  ko: "시작 메뉴에 Arke 표시"
-  th: "แสดง Arke ในเมนูเริ่ม"
-  vi: Hiển thị Arke trong menu Bắt đầu
-  it: Mostra Arke nel menu Start
-  pl: Pokaż Arke w menu Start
-  uk: Показувати Arke в меню «Пуск»
+  en: "Show Koppu in the Start menu"
+  zh-TW: "在開始功能表顯示 Koppu"
+  zh-CN: "在开始菜单中显示 Koppu"
+  de: Koppu im Startmenü anzeigen
+  es: Mostrar Koppu en el menú Inicio
+  pt-BR: Mostrar o Koppu no menu Iniciar
+  ja: スタート メニューに Koppu を表示
+  ru: "Показывать Koppu в меню «Пуск»"
+  fr: "Afficher Koppu dans le menu Démarrer"
+  ko: "시작 메뉴에 Koppu 표시"
+  th: "แสดง Koppu ในเมนูเริ่ม"
+  vi: Hiển thị Koppu trong menu Bắt đầu
+  it: Mostra Koppu nel menu Start
+  pl: Pokaż Koppu w menu Start
+  uk: Показувати Koppu в меню «Пуск»
   ta: தொடக்க பட்டியலில் கொப்பு ஐக் காட்டு
 # ─── Uninstall (Settings > About, arke --uninstall)
 uninstall.title:
-  en: "Remove Arke from this PC"
-  zh-TW: "從這台電腦移除 Arke"
-  zh-CN: "从这台电脑卸载 Arke"
-  de: Arke von diesem PC entfernen
-  es: Quitar Arke de este equipo
-  pt-BR: Remover o Arke deste computador
-  ja: この PC から Arke を削除
-  ru: "Удалить Arke с этого компьютера"
-  fr: "Supprimer Arke de ce PC"
-  ko: "이 PC에서 Arke 제거"
-  th: "ถอด Arke ออกจากพีซีเครื่องนี้"
-  vi: Gỡ Arke khỏi PC này
-  it: Rimuovi Arke da questo PC
-  pl: Usuń Arke z tego komputera
-  uk: Вилучити Arke з цього ПК
+  en: "Remove Koppu from this PC"
+  zh-TW: "從這台電腦移除 Koppu"
+  zh-CN: "从这台电脑卸载 Koppu"
+  de: Koppu von diesem PC entfernen
+  es: Quitar Koppu de este equipo
+  pt-BR: Remover o Koppu deste computador
+  ja: この PC から Koppu を削除
+  ru: "Удалить Koppu с этого компьютера"
+  fr: "Supprimer Koppu de ce PC"
+  ko: "이 PC에서 Koppu 제거"
+  th: "ถอด Koppu ออกจากพีซีเครื่องนี้"
+  vi: Gỡ Koppu khỏi PC này
+  it: Rimuovi Koppu da questo PC
+  pl: Usuń Koppu z tego komputera
+  uk: Вилучити Koppu з цього ПК
   ta: இந்த கணினியிலிருந்து கொப்பு ஐ அகற்றவும்
 uninstall.desc:
   en: "Removes the program, its shortcuts and everything it saved"
@@ -5843,21 +5843,21 @@ uninstall.button:
   uk: Вилучити…
   ta: அகற்று…
 uninstall.confirm_title:
-  en: "Remove Arke from this PC?"
-  zh-TW: "要從這台電腦移除 Arke 嗎？"
-  zh-CN: "要从这台电脑卸载 Arke 吗？"
-  de: Arke von diesem PC entfernen?
-  es: "¿Quitar Arke de este equipo?"
-  pt-BR: Remover o Arke deste computador?
-  ja: この PC から Arke を削除しますか?
-  ru: "Удалить Arke с этого компьютера?"
-  fr: "Supprimer Arke de ce PC ?"
-  ko: "이 PC에서 Arke를 제거하시겠습니까?"
-  th: "ถอด Arke ออกจากพีซีเครื่องนี้ไหม"
-  vi: Gỡ Arke khỏi PC này?
-  it: Rimuovere Arke da questo PC?
-  pl: Usunąć Arke z tego komputera?
-  uk: Вилучити Arke з цього ПК?
+  en: "Remove Koppu from this PC?"
+  zh-TW: "要從這台電腦移除 Koppu 嗎？"
+  zh-CN: "要从这台电脑卸载 Koppu 吗？"
+  de: Koppu von diesem PC entfernen?
+  es: "¿Quitar Koppu de este equipo?"
+  pt-BR: Remover o Koppu deste computador?
+  ja: この PC から Koppu を削除しますか?
+  ru: "Удалить Koppu с этого компьютера?"
+  fr: "Supprimer Koppu de ce PC ?"
+  ko: "이 PC에서 Koppu를 제거하시겠습니까?"
+  th: "ถอด Koppu ออกจากพีซีเครื่องนี้ไหม"
+  vi: Gỡ Koppu khỏi PC này?
+  it: Rimuovere Koppu da questo PC?
+  pl: Usunąć Koppu z tego komputera?
+  uk: Вилучити Koppu з цього ПК?
   ta: இந்த கணினியிலிருந்து கொப்பு ஐ அகற்றவா?
 uninstall.intro:
   en: "This removes:"
@@ -5928,38 +5928,38 @@ uninstall.uac_note:
   uk: Для вилучення служби пошуку Windows попросить підтвердження адміністратора.
   ta: தேடல் சேவையை அகற்ற Windows நிர்வாகி அனுமதி கேட்கும்.
 uninstall.closes_note:
-  en: "Arke closes now, finishes in the background and then shows what was removed."
-  zh-TW: "Arke 會先關閉，在背景完成後顯示移除了哪些項目。"
-  zh-CN: "Arke 会先关闭，在后台完成后显示删除了哪些内容。"
-  de: Arke wird jetzt geschlossen, beendet den Vorgang im Hintergrund und zeigt dann an, was entfernt wurde.
-  es: Arke se cierra ahora, termina en segundo plano y luego muestra lo que se quitó.
-  pt-BR: O Arke fecha agora, termina em segundo plano e depois mostra o que foi removido.
-  ja: Arke は今すぐ閉じ、バックグラウンドで処理を完了してから、削除した内容を表示します。
-  ru: "Arke закроется, завершит удаление в фоне и затем покажет, что было удалено."
-  fr: "Arke se ferme maintenant, termine en arrière-plan puis affiche ce qui a été supprimé."
-  ko: "Arke가 지금 닫히고 백그라운드에서 작업을 마친 다음 제거된 항목을 표시합니다."
-  th: "Arke จะปิดตอนนี้ ดำเนินการต่อให้เสร็จในเบื้องหลัง แล้วแสดงสิ่งที่ถูกลบ"
-  vi: Arke đóng ngay bây giờ, hoàn tất trong nền rồi hiển thị những gì đã được gỡ.
-  it: Arke si chiude ora, termina in background e poi mostra cosa è stato rimosso.
-  pl: Arke zamknie się teraz, dokończy w tle, a potem pokaże, co usunięto.
-  uk: Arke закриється зараз, завершить роботу у фоновому режимі й покаже, що було вилучено.
+  en: "Koppu closes now, finishes in the background and then shows what was removed."
+  zh-TW: "Koppu 會先關閉，在背景完成後顯示移除了哪些項目。"
+  zh-CN: "Koppu 会先关闭，在后台完成后显示删除了哪些内容。"
+  de: Koppu wird jetzt geschlossen, beendet den Vorgang im Hintergrund und zeigt dann an, was entfernt wurde.
+  es: Koppu se cierra ahora, termina en segundo plano y luego muestra lo que se quitó.
+  pt-BR: O Koppu fecha agora, termina em segundo plano e depois mostra o que foi removido.
+  ja: Koppu は今すぐ閉じ、バックグラウンドで処理を完了してから、削除した内容を表示します。
+  ru: "Koppu закроется, завершит удаление в фоне и затем покажет, что было удалено."
+  fr: "Koppu se ferme maintenant, termine en arrière-plan puis affiche ce qui a été supprimé."
+  ko: "Koppu가 지금 닫히고 백그라운드에서 작업을 마친 다음 제거된 항목을 표시합니다."
+  th: "Koppu จะปิดตอนนี้ ดำเนินการต่อให้เสร็จในเบื้องหลัง แล้วแสดงสิ่งที่ถูกลบ"
+  vi: Koppu đóng ngay bây giờ, hoàn tất trong nền rồi hiển thị những gì đã được gỡ.
+  it: Koppu si chiude ora, termina in background e poi mostra cosa è stato rimosso.
+  pl: Koppu zamknie się teraz, dokończy w tle, a potem pokaże, co usunięto.
+  uk: Koppu закриється зараз, завершить роботу у фоновому режимі й покаже, що було вилучено.
   ta: கொப்பு இப்போது மூடுகிறது, பின்புலத்தில் முடித்து, அகற்றப்பட்டதைக் காட்டுகிறது.
 uninstall.ok:
-  en: "Remove Arke"
-  zh-TW: "移除 Arke"
-  zh-CN: "卸载 Arke"
-  de: Arke entfernen
-  es: Quitar Arke
-  pt-BR: Remover o Arke
-  ja: Arke を削除
-  ru: "Удалить Arke"
-  fr: "Supprimer Arke"
-  ko: "Arke 제거"
-  th: "ถอด Arke ออก"
-  vi: Gỡ Arke
-  it: Rimuovi Arke
-  pl: Usuń Arke
-  uk: Вилучити Arke
+  en: "Remove Koppu"
+  zh-TW: "移除 Koppu"
+  zh-CN: "卸载 Koppu"
+  de: Koppu entfernen
+  es: Quitar Koppu
+  pt-BR: Remover o Koppu
+  ja: Koppu を削除
+  ru: "Удалить Koppu"
+  fr: "Supprimer Koppu"
+  ko: "Koppu 제거"
+  th: "ถอด Koppu ออก"
+  vi: Gỡ Koppu
+  it: Rimuovi Koppu
+  pl: Usuń Koppu
+  uk: Вилучити Koppu
   ta: அகற்று கொப்பு
 uninstall.start_failed:
   en: "Couldn't start the removal: %{error}"
@@ -5979,21 +5979,21 @@ uninstall.start_failed:
   uk: "Не вдалося розпочати вилучення: %{error}"
   ta: "அகற்றுதலைத் தொடங்க முடியவில்லை: %{error}"
 uninstall.step_quit:
-  en: "Close Arke"
-  zh-TW: "關閉 Arke"
-  zh-CN: "关闭 Arke"
-  de: Arke schließen
-  es: Cerrar Arke
-  pt-BR: Fechar o Arke
-  ja: Arke を閉じる
-  ru: "Закрытие Arke"
-  fr: "Fermer Arke"
-  ko: "Arke 닫기"
-  th: "ปิด Arke"
-  vi: Đóng Arke
-  it: Chiudi Arke
-  pl: Zamknięcie Arke
-  uk: Закрити Arke
+  en: "Close Koppu"
+  zh-TW: "關閉 Koppu"
+  zh-CN: "关闭 Koppu"
+  de: Koppu schließen
+  es: Cerrar Koppu
+  pt-BR: Fechar o Koppu
+  ja: Koppu を閉じる
+  ru: "Закрытие Koppu"
+  fr: "Fermer Koppu"
+  ko: "Koppu 닫기"
+  th: "ปิด Koppu"
+  vi: Đóng Koppu
+  it: Chiudi Koppu
+  pl: Zamknięcie Koppu
+  uk: Закрити Koppu
   ta: மூடு கொப்பு
 uninstall.step_service:
   en: "The search service"
@@ -6013,21 +6013,21 @@ uninstall.step_service:
   uk: Служба пошуку
   ta: தேடல் சேவை
 uninstall.step_takeover:
-  en: "\"Open folders in Arke\" (folders open in File Explorer again)"
-  zh-TW: "「在 Arke 開啟資料夾」（資料夾改回由檔案總管開啟）"
-  zh-CN: "“在 Arke 中打开文件夹”（文件夹改回由文件资源管理器打开）"
-  de: "„Ordner in Arke öffnen“ (Ordner öffnen sich wieder im Datei-Explorer)"
-  es: "«Abrir carpetas en Arke» (las carpetas vuelven a abrirse en el Explorador de archivos)"
-  pt-BR: "\"Abrir pastas no Arke\" (as pastas voltam a abrir no Explorador de Arquivos)"
-  ja: "「フォルダーを Arke で開く」（フォルダーは再びエクスプローラーで開きます）"
-  ru: "«Открывать папки в Arke» (папки снова будут открываться в Проводнике)"
-  fr: "« Ouvrir les dossiers dans Arke » (les dossiers s'ouvrent à nouveau dans l'Explorateur de fichiers)"
-  ko: "'Arke에서 폴더 열기'(폴더가 다시 파일 탐색기에서 열립니다)"
-  th: "\"เปิดโฟลเดอร์ใน Arke\" (โฟลเดอร์จะเปิดใน File Explorer เหมือนเดิม)"
-  vi: "“Mở thư mục bằng Arke” (thư mục sẽ lại mở trong File Explorer)"
-  it: "“Apri le cartelle in Arke” (le cartelle si aprono di nuovo in Esplora file)"
-  pl: "„Otwieraj foldery w Arke” (foldery znów otwierają się w Eksploratorze plików)"
-  uk: "«Відкривати папки в Arke» (папки знову відкриватиме Провідник)"
+  en: "\"Open folders in Koppu\" (folders open in File Explorer again)"
+  zh-TW: "「在 Koppu 開啟資料夾」（資料夾改回由檔案總管開啟）"
+  zh-CN: "“在 Koppu 中打开文件夹”（文件夹改回由文件资源管理器打开）"
+  de: "„Ordner in Koppu öffnen“ (Ordner öffnen sich wieder im Datei-Explorer)"
+  es: "«Abrir carpetas en Koppu» (las carpetas vuelven a abrirse en el Explorador de archivos)"
+  pt-BR: "\"Abrir pastas no Koppu\" (as pastas voltam a abrir no Explorador de Arquivos)"
+  ja: "「フォルダーを Koppu で開く」（フォルダーは再びエクスプローラーで開きます）"
+  ru: "«Открывать папки в Koppu» (папки снова будут открываться в Проводнике)"
+  fr: "« Ouvrir les dossiers dans Koppu » (les dossiers s'ouvrent à nouveau dans l'Explorateur de fichiers)"
+  ko: "'Koppu에서 폴더 열기'(폴더가 다시 파일 탐색기에서 열립니다)"
+  th: "\"เปิดโฟลเดอร์ใน Koppu\" (โฟลเดอร์จะเปิดใน File Explorer เหมือนเดิม)"
+  vi: "“Mở thư mục bằng Koppu” (thư mục sẽ lại mở trong File Explorer)"
+  it: "“Apri le cartelle in Koppu” (le cartelle si aprono di nuovo in Esplora file)"
+  pl: "„Otwieraj foldery w Koppu” (foldery znów otwierają się w Eksploratorze plików)"
+  uk: "«Відкривати папки в Koppu» (папки знову відкриватиме Провідник)"
   ta: "\"கொப்பு இல் கோப்புறைகளைத் திற\" (கோப்புறைகள் மீண்டும் கோப்பு எக்ஸ்ப்ளோரரில் திறக்கப்படுகின்றன)"
 uninstall.step_start_menu:
   en: "The Start menu shortcut"
@@ -6047,21 +6047,21 @@ uninstall.step_start_menu:
   uk: Ярлик у меню «Пуск»
   ta: தொடக்க பட்டியல் குறுக்குவழி
 uninstall.step_startup:
-  en: "The shortcut that starts Arke when you sign in"
-  zh-TW: "登入時啟動 Arke 的捷徑"
-  zh-CN: "登录时启动 Arke 的快捷方式"
-  de: Die Verknüpfung, die Arke bei der Anmeldung startet
-  es: El acceso directo que inicia Arke al iniciar sesión
-  pt-BR: O atalho que inicia o Arke ao entrar no Windows
-  ja: サインイン時に Arke を起動するショートカット
-  ru: "Ярлык, запускающий Arke при входе в систему"
-  fr: "Le raccourci qui lance Arke à l'ouverture de session"
-  ko: "로그인할 때 Arke를 시작하는 바로 가기"
-  th: "ทางลัดที่เริ่ม Arke เมื่อคุณลงชื่อเข้าใช้"
-  vi: Lối tắt khởi động Arke khi bạn đăng nhập
-  it: Il collegamento che avvia Arke all’accesso
-  pl: Skrót uruchamiający Arke po zalogowaniu
-  uk: Ярлик, що запускає Arke під час входу
+  en: "The shortcut that starts Koppu when you sign in"
+  zh-TW: "登入時啟動 Koppu 的捷徑"
+  zh-CN: "登录时启动 Koppu 的快捷方式"
+  de: Die Verknüpfung, die Koppu bei der Anmeldung startet
+  es: El acceso directo que inicia Koppu al iniciar sesión
+  pt-BR: O atalho que inicia o Koppu ao entrar no Windows
+  ja: サインイン時に Koppu を起動するショートカット
+  ru: "Ярлык, запускающий Koppu при входе в систему"
+  fr: "Le raccourci qui lance Koppu à l'ouverture de session"
+  ko: "로그인할 때 Koppu를 시작하는 바로 가기"
+  th: "ทางลัดที่เริ่ม Koppu เมื่อคุณลงชื่อเข้าใช้"
+  vi: Lối tắt khởi động Koppu khi bạn đăng nhập
+  it: Il collegamento che avvia Koppu all’accesso
+  pl: Skrót uruchamiający Koppu po zalogowaniu
+  uk: Ярлик, що запускає Koppu під час входу
   ta: நீங்கள் உள்நுழையும்போது கொப்பு தொடங்கும் குறுக்குவழி
 uninstall.step_passwords:
   en: "Saved SFTP, WebDAV and FTP passwords"
@@ -6217,55 +6217,55 @@ uninstall.step_keep_exe:
   uk: "Програма залишається, бо її встановив %{manager}: вилучіть її за допомогою %{command}"
   ta: "%{manager} அதை நிறுவியதிலிருந்து நிரல் அப்படியே உள்ளது: அதை %{command} மூலம் அகற்றவும்"
 uninstall.step_leave_to_setup:
-  en: "The program files, Start menu shortcut and entry in Settings › Apps go with Arke's uninstaller"
-  zh-TW: "程式檔案、開始功能表捷徑和「設定 › 應用程式」裡的項目，由 Arke 的解除安裝程式移除"
-  zh-CN: "程序文件、开始菜单快捷方式和“设置 › 应用”中的条目，由 Arke 的卸载程序移除"
-  de: Die Programmdateien, die Startmenü-Verknüpfung und der Eintrag unter Einstellungen › Apps werden vom Deinstallationsprogramm von Arke entfernt
-  es: Los archivos del programa, el acceso directo del menú Inicio y la entrada en Configuración › Aplicaciones se quitan con el desinstalador de Arke
-  pt-BR: Os arquivos do programa, o atalho do menu Iniciar e a entrada em Configurações › Aplicativos saem com o desinstalador do Arke
-  ja: プログラム ファイル、スタート メニューのショートカット、[設定] › [アプリ] の項目は、Arke のアンインストーラーで削除されます
-  ru: "Файлы программы, ярлык в меню «Пуск» и запись в Параметры › Приложения удаляются деинсталлятором Arke"
-  fr: "Les fichiers du programme, le raccourci du menu Démarrer et l'entrée dans Paramètres › Applications sont supprimés avec le désinstallateur d'Arke"
-  ko: "프로그램 파일, 시작 메뉴 바로 가기, 설정 › 앱의 항목은 Arke 제거 프로그램에서 제거됩니다"
-  th: "ไฟล์โปรแกรม ทางลัดในเมนูเริ่ม และรายการในการตั้งค่า › แอป จะถูกลบไปพร้อมกับตัวถอนการติดตั้งของ Arke"
-  vi: Các tệp chương trình, lối tắt menu Bắt đầu và mục trong Cài đặt › Ứng dụng sẽ được trình gỡ cài đặt của Arke gỡ cùng
-  it: I file del programma, il collegamento nel menu Start e la voce in Impostazioni › App vengono rimossi dal programma di disinstallazione di Arke
-  pl: Pliki programu, skrót w menu Start i wpis w obszarze Ustawienia › Aplikacje usuwa dezinstalator Arke
-  uk: Файли програми, ярлик у меню «Пуск» і запис у розділі Налаштування › Застосунки вилучить програма видалення Arke
+  en: "The program files, Start menu shortcut and entry in Settings › Apps go with Koppu's uninstaller"
+  zh-TW: "程式檔案、開始功能表捷徑和「設定 › 應用程式」裡的項目，由 Koppu 的解除安裝程式移除"
+  zh-CN: "程序文件、开始菜单快捷方式和“设置 › 应用”中的条目，由 Koppu 的卸载程序移除"
+  de: Die Programmdateien, die Startmenü-Verknüpfung und der Eintrag unter Einstellungen › Apps werden vom Deinstallationsprogramm von Koppu entfernt
+  es: Los archivos del programa, el acceso directo del menú Inicio y la entrada en Configuración › Aplicaciones se quitan con el desinstalador de Koppu
+  pt-BR: Os arquivos do programa, o atalho do menu Iniciar e a entrada em Configurações › Aplicativos saem com o desinstalador do Koppu
+  ja: プログラム ファイル、スタート メニューのショートカット、[設定] › [アプリ] の項目は、Koppu のアンインストーラーで削除されます
+  ru: "Файлы программы, ярлык в меню «Пуск» и запись в Параметры › Приложения удаляются деинсталлятором Koppu"
+  fr: "Les fichiers du programme, le raccourci du menu Démarrer et l'entrée dans Paramètres › Applications sont supprimés avec le désinstallateur de Koppu"
+  ko: "프로그램 파일, 시작 메뉴 바로 가기, 설정 › 앱의 항목은 Koppu 제거 프로그램에서 제거됩니다"
+  th: "ไฟล์โปรแกรม ทางลัดในเมนูเริ่ม และรายการในการตั้งค่า › แอป จะถูกลบไปพร้อมกับตัวถอนการติดตั้งของ Koppu"
+  vi: Các tệp chương trình, lối tắt menu Bắt đầu và mục trong Cài đặt › Ứng dụng sẽ được trình gỡ cài đặt của Koppu gỡ cùng
+  it: I file del programma, il collegamento nel menu Start e la voce in Impostazioni › App vengono rimossi dal programma di disinstallazione di Koppu
+  pl: Pliki programu, skrót w menu Start i wpis w obszarze Ustawienia › Aplikacje usuwa dezinstalator Koppu
+  uk: Файли програми, ярлик у меню «Пуск» і запис у розділі Налаштування › Застосунки вилучить програма видалення Koppu
   ta: நிரல் கோப்புகள், தொடக்க பட்டியல் குறுக்குவழி மற்றும் அமைப்புகளில் உள்ளீடு › பயன்பாடுகள் கொப்பு இன் நிறுவல் நீக்கியுடன் செல்கின்றன
 uninstall.step_keep_shared:
-  en: "Another Arke stays at %{path}, so the search service, settings, saved passwords and index are kept for it"
-  zh-TW: "另一份 Arke 還在（%{path}），所以搜尋服務、設定、儲存的密碼和索引都留給它"
-  zh-CN: "另一份 Arke 还在（%{path}），所以搜索服务、设置、保存的密码和索引都留给它"
-  de: Ein anderes Arke bleibt unter %{path}, daher werden Suchdienst, Einstellungen, gespeicherte Kennwörter und Index dafür beibehalten
-  es: Otro Arke permanece en %{path}, por lo que se conservan para él el servicio de búsqueda, la configuración, las contraseñas guardadas y el índice
-  pt-BR: Outro Arke permanece em %{path}, então o serviço de pesquisa, as configurações, as senhas salvas e o índice são mantidos para ele
-  ja: 別の Arke が %{path} に残っているため、検索サービス、設定、保存したパスワード、インデックスはそちら用に残します
-  ru: "Другая копия Arke остается в %{path}, поэтому служба поиска, параметры, сохраненные пароли и индекс сохраняются для нее"
-  fr: "Un autre Arke reste dans %{path} ; le service de recherche, les paramètres, les mots de passe enregistrés et l'index sont donc conservés pour lui"
-  ko: "다른 Arke가 %{path}에 남아 있으므로 검색 서비스, 설정, 저장된 암호, 인덱스는 그쪽을 위해 남겨 둡니다"
-  th: "มี Arke อีกชุดอยู่ที่ %{path} จึงเก็บบริการค้นหา การตั้งค่า รหัสผ่านที่บันทึกไว้ และดัชนีไว้ให้ชุดนั้น"
-  vi: Một Arke khác vẫn còn ở %{path}, nên dịch vụ tìm kiếm, cài đặt, mật khẩu đã lưu và chỉ mục được giữ lại cho nó
-  it: Un’altra copia di Arke resta in %{path}, quindi servizio di ricerca, impostazioni, password salvate e indice vengono mantenuti per essa
-  pl: Inny Arke pozostaje w %{path}, więc usługa wyszukiwania, ustawienia, zapisane hasła i indeks są zachowane dla niego
-  uk: Інша копія Arke залишається в %{path}, тому для неї збережено службу пошуку, налаштування, збережені паролі та індекс
+  en: "Another Koppu stays at %{path}, so the search service, settings, saved passwords and index are kept for it"
+  zh-TW: "另一份 Koppu 還在（%{path}），所以搜尋服務、設定、儲存的密碼和索引都留給它"
+  zh-CN: "另一份 Koppu 还在（%{path}），所以搜索服务、设置、保存的密码和索引都留给它"
+  de: Ein anderes Koppu bleibt unter %{path}, daher werden Suchdienst, Einstellungen, gespeicherte Kennwörter und Index dafür beibehalten
+  es: Otro Koppu permanece en %{path}, por lo que se conservan para él el servicio de búsqueda, la configuración, las contraseñas guardadas y el índice
+  pt-BR: Outro Koppu permanece em %{path}, então o serviço de pesquisa, as configurações, as senhas salvas e o índice são mantidos para ele
+  ja: 別の Koppu が %{path} に残っているため、検索サービス、設定、保存したパスワード、インデックスはそちら用に残します
+  ru: "Другая копия Koppu остается в %{path}, поэтому служба поиска, параметры, сохраненные пароли и индекс сохраняются для нее"
+  fr: "Un autre Koppu reste dans %{path} ; le service de recherche, les paramètres, les mots de passe enregistrés et l'index sont donc conservés pour lui"
+  ko: "다른 Koppu가 %{path}에 남아 있으므로 검색 서비스, 설정, 저장된 암호, 인덱스는 그쪽을 위해 남겨 둡니다"
+  th: "มี Koppu อีกชุดอยู่ที่ %{path} จึงเก็บบริการค้นหา การตั้งค่า รหัสผ่านที่บันทึกไว้ และดัชนีไว้ให้ชุดนั้น"
+  vi: Một Koppu khác vẫn còn ở %{path}, nên dịch vụ tìm kiếm, cài đặt, mật khẩu đã lưu và chỉ mục được giữ lại cho nó
+  it: Un’altra copia di Koppu resta in %{path}, quindi servizio di ricerca, impostazioni, password salvate e indice vengono mantenuti per essa
+  pl: Inny Koppu pozostaje w %{path}, więc usługa wyszukiwania, ustawienia, zapisane hasła i indeks są zachowane dla niego
+  uk: Інша копія Koppu залишається в %{path}, тому для неї збережено службу пошуку, налаштування, збережені паролі та індекс
   ta: "மற்றொரு கொப்பு %{path} இல் தங்கியிருப்பதால், தேடல் சேவை, அமைப்புகள், சேமித்த கடவுச்சொற்கள் மற்றும் அட்டவணை ஆகியவை அதற்கென வைக்கப்படுகின்றன."
 uninstall.other_running:
-  en: "the Arke running now is another copy (%{path}), left open"
-  zh-TW: "正在執行的是另一份 Arke（%{path}），保持開著"
-  zh-CN: "正在运行的是另一份 Arke（%{path}），保持打开"
-  de: Das jetzt laufende Arke ist eine andere Kopie (%{path}) und bleibt geöffnet
-  es: el Arke en ejecución es otra copia (%{path}), se deja abierto
-  pt-BR: o Arke em execução agora é outra cópia (%{path}), deixada aberta
-  ja: 現在実行中の Arke は別のコピー (%{path}) のため、開いたままにします
-  ru: "сейчас запущена другая копия Arke (%{path}), она оставлена открытой"
-  fr: "l'Arke en cours d'exécution est une autre copie (%{path}), laissée ouverte"
-  ko: "현재 실행 중인 Arke는 다른 복사본(%{path})이므로 열어 둡니다"
-  th: "Arke ที่กำลังทำงานอยู่ตอนนี้เป็นอีกสำเนาหนึ่ง (%{path}) จึงปล่อยให้เปิดอยู่"
-  vi: Arke đang chạy là một bản khác (%{path}), được để mở
-  it: l’Arke in esecuzione ora è un’altra copia (%{path}), lasciata aperta
-  pl: obecnie uruchomiony Arke to inna kopia (%{path}), pozostawiona otwartą
-  uk: Arke, що працює зараз, — інша копія (%{path}), її залишено відкритою
+  en: "the Koppu running now is another copy (%{path}), left open"
+  zh-TW: "正在執行的是另一份 Koppu（%{path}），保持開著"
+  zh-CN: "正在运行的是另一份 Koppu（%{path}），保持打开"
+  de: Das jetzt laufende Koppu ist eine andere Kopie (%{path}) und bleibt geöffnet
+  es: el Koppu en ejecución es otra copia (%{path}), se deja abierto
+  pt-BR: o Koppu em execução agora é outra cópia (%{path}), deixada aberta
+  ja: 現在実行中の Koppu は別のコピー (%{path}) のため、開いたままにします
+  ru: "сейчас запущена другая копия Koppu (%{path}), она оставлена открытой"
+  fr: "le Koppu en cours d'exécution est une autre copie (%{path}), laissée ouverte"
+  ko: "현재 실행 중인 Koppu는 다른 복사본(%{path})이므로 열어 둡니다"
+  th: "Koppu ที่กำลังทำงานอยู่ตอนนี้เป็นอีกสำเนาหนึ่ง (%{path}) จึงปล่อยให้เปิดอยู่"
+  vi: Koppu đang chạy là một bản khác (%{path}), được để mở
+  it: l’Koppu in esecuzione ora è un’altra copia (%{path}), lasciata aperta
+  pl: obecnie uruchomiony Koppu to inna kopia (%{path}), pozostawiona otwartą
+  uk: Koppu, що працює зараз, — інша копія (%{path}), її залишено відкритою
   ta: "இப்போது இயங்கும் கொப்பு மற்றொரு நகல் (%{path}), திறந்த நிலையில் உள்ளது"
 uninstall.none:
   en: "nothing to remove"
@@ -6319,38 +6319,38 @@ uninstall.passwords_removed_other:
   uk: "Вилучено: %{count}"
   ta: "%{count} அகற்றப்பட்டது"
 uninstall.exe_later:
-  en: "deleted as soon as Arke has closed"
-  zh-TW: "Arke 關閉後就會刪除"
-  zh-CN: "Arke 关闭后即删除"
-  de: wird gelöscht, sobald Arke geschlossen ist
-  es: se elimina en cuanto Arke se cierre
-  pt-BR: excluído assim que o Arke fechar
-  ja: Arke を閉じた後すぐに削除されます
-  ru: "будет удалено сразу после закрытия Arke"
-  fr: "supprimé dès qu'Arke sera fermé"
-  ko: "Arke를 닫는 즉시 삭제됩니다"
-  th: "จะลบทันทีที่ Arke ปิด"
-  vi: sẽ bị xóa ngay khi Arke đóng
-  it: eliminato non appena Arke si chiude
-  pl: zostanie usunięty zaraz po zamknięciu Arke
-  uk: буде видалено одразу після закриття Arke
+  en: "deleted as soon as Koppu has closed"
+  zh-TW: "Koppu 關閉後就會刪除"
+  zh-CN: "Koppu 关闭后即删除"
+  de: wird gelöscht, sobald Koppu geschlossen ist
+  es: se elimina en cuanto Koppu se cierre
+  pt-BR: excluído assim que o Koppu fechar
+  ja: Koppu を閉じた後すぐに削除されます
+  ru: "будет удалено сразу после закрытия Koppu"
+  fr: "supprimé dès qu'Koppu sera fermé"
+  ko: "Koppu를 닫는 즉시 삭제됩니다"
+  th: "จะลบทันทีที่ Koppu ปิด"
+  vi: sẽ bị xóa ngay khi Koppu đóng
+  it: eliminato non appena Koppu si chiude
+  pl: zostanie usunięty zaraz po zamknięciu Koppu
+  uk: буде видалено одразу після закриття Koppu
   ta: கொப்பு மூடப்பட்டவுடன் நீக்கப்பட்டது
 uninstall.still_running:
-  en: "Arke is still running; close it and try again"
-  zh-TW: "Arke 還在執行，請關閉後再試一次"
-  zh-CN: "Arke 仍在运行，请关闭后再试一次"
-  de: Arke läuft noch; schließen Sie es und versuchen Sie es erneut
-  es: Arke sigue en ejecución; ciérrelo y vuelva a intentarlo
-  pt-BR: O Arke ainda está em execução; feche-o e tente novamente
-  ja: Arke がまだ実行中です。閉じてからもう一度お試しください
-  ru: "Arke еще работает; закройте его и повторите попытку"
-  fr: "Arke est toujours en cours d'exécution ; fermez-le et réessayez"
-  ko: "Arke가 아직 실행 중입니다. 닫은 다음 다시 시도하세요"
-  th: "Arke ยังทำงานอยู่ ปิดแล้วลองอีกครั้ง"
-  vi: Arke vẫn đang chạy; hãy đóng nó rồi thử lại
-  it: "Arke è ancora in esecuzione: chiudilo e riprova"
-  pl: Arke nadal działa; zamknij go i spróbuj ponownie
-  uk: Arke ще працює; закрийте його й повторіть спробу
+  en: "Koppu is still running; close it and try again"
+  zh-TW: "Koppu 還在執行，請關閉後再試一次"
+  zh-CN: "Koppu 仍在运行，请关闭后再试一次"
+  de: Koppu läuft noch; schließen Sie es und versuchen Sie es erneut
+  es: Koppu sigue en ejecución; ciérrelo y vuelva a intentarlo
+  pt-BR: O Koppu ainda está em execução; feche-o e tente novamente
+  ja: Koppu がまだ実行中です。閉じてからもう一度お試しください
+  ru: "Koppu еще работает; закройте его и повторите попытку"
+  fr: "Koppu est toujours en cours d'exécution ; fermez-le et réessayez"
+  ko: "Koppu가 아직 실행 중입니다. 닫은 다음 다시 시도하세요"
+  th: "Koppu ยังทำงานอยู่ ปิดแล้วลองอีกครั้ง"
+  vi: Koppu vẫn đang chạy; hãy đóng nó rồi thử lại
+  it: "Koppu è ancora in esecuzione: chiudilo e riprova"
+  pl: Koppu nadal działa; zamknij go i spróbuj ponownie
+  uk: Koppu ще працює; закрийте його й повторіть спробу
   ta: கொப்பு இன்னும் இயங்குகிறது; அதை மூடிவிட்டு மீண்டும் முயற்சிக்கவும்
 uninstall.exit_code:
   en: "not removed (exit code %{code})"
@@ -6387,55 +6387,55 @@ uninstall.settings_unreadable:
   uk: файл налаштувань не вдалося прочитати, тому налаштування залишено як було
   ta: அமைப்புகள் கோப்பை படிக்க முடியவில்லை, எனவே அமைப்பு அப்படியே உள்ளது
 uninstall.refused:
-  en: "not deleted, %{path} is not Arke's own folder"
-  zh-TW: "沒有刪除，%{path} 不是 Arke 自己的資料夾"
-  zh-CN: "未删除，%{path} 不是 Arke 自己的文件夹"
-  de: nicht gelöscht, %{path} ist nicht der eigene Ordner von Arke
-  es: no se eliminó, %{path} no es la carpeta propia de Arke
-  pt-BR: não excluído, %{path} não é a pasta própria do Arke
-  ja: "%{path} は Arke 自身のフォルダーではないため、削除しませんでした"
-  ru: "не удалено, %{path} — не собственная папка Arke"
-  fr: "non supprimé, %{path} n'est pas le dossier d'Arke"
-  ko: "%{path}은(는) Arke 자체의 폴더가 아니므로 삭제하지 않았습니다"
-  th: "ไม่ได้ลบ เพราะ %{path} ไม่ใช่โฟลเดอร์ของ Arke"
-  vi: không xóa, %{path} không phải thư mục của chính Arke
-  it: non eliminato, %{path} non è una cartella di Arke
-  pl: nie usunięto, %{path} nie jest własnym folderem Arke
-  uk: не видалено, %{path} не є власною папкою Arke
+  en: "not deleted, %{path} is not Koppu's own folder"
+  zh-TW: "沒有刪除，%{path} 不是 Koppu 自己的資料夾"
+  zh-CN: "未删除，%{path} 不是 Koppu 自己的文件夹"
+  de: nicht gelöscht, %{path} ist nicht der eigene Ordner von Koppu
+  es: no se eliminó, %{path} no es la carpeta propia de Koppu
+  pt-BR: não excluído, %{path} não é a pasta própria do Koppu
+  ja: "%{path} は Koppu 自身のフォルダーではないため、削除しませんでした"
+  ru: "не удалено, %{path} — не собственная папка Koppu"
+  fr: "non supprimé, %{path} n'est pas le dossier de Koppu"
+  ko: "%{path}은(는) Koppu 자체의 폴더가 아니므로 삭제하지 않았습니다"
+  th: "ไม่ได้ลบ เพราะ %{path} ไม่ใช่โฟลเดอร์ของ Koppu"
+  vi: không xóa, %{path} không phải thư mục của chính Koppu
+  it: non eliminato, %{path} non è una cartella di Koppu
+  pl: nie usunięto, %{path} nie jest własnym folderem Koppu
+  uk: не видалено, %{path} не є власною папкою Koppu
   ta: "நீக்கப்படவில்லை, %{path} என்பது கொப்பு இன் சொந்த கோப்புறை அல்ல"
 uninstall.summary_ok:
-  en: "Arke was removed from this PC."
-  zh-TW: "已從這台電腦移除 Arke。"
-  zh-CN: "已从这台电脑卸载 Arke。"
-  de: Arke wurde von diesem PC entfernt.
-  es: Arke se quitó de este equipo.
-  pt-BR: O Arke foi removido deste computador.
-  ja: この PC から Arke を削除しました。
-  ru: "Arke удален с этого компьютера."
-  fr: "Arke a été supprimé de ce PC."
-  ko: "이 PC에서 Arke를 제거했습니다."
-  th: "ถอด Arke ออกจากพีซีเครื่องนี้แล้ว"
-  vi: Đã gỡ Arke khỏi PC này.
-  it: Arke è stato rimosso da questo PC.
-  pl: Arke został usunięty z tego komputera.
-  uk: Arke вилучено з цього ПК.
+  en: "Koppu was removed from this PC."
+  zh-TW: "已從這台電腦移除 Koppu。"
+  zh-CN: "已从这台电脑卸载 Koppu。"
+  de: Koppu wurde von diesem PC entfernt.
+  es: Koppu se quitó de este equipo.
+  pt-BR: O Koppu foi removido deste computador.
+  ja: この PC から Koppu を削除しました。
+  ru: "Koppu удален с этого компьютера."
+  fr: "Koppu a été supprimé de ce PC."
+  ko: "이 PC에서 Koppu를 제거했습니다."
+  th: "ถอด Koppu ออกจากพีซีเครื่องนี้แล้ว"
+  vi: Đã gỡ Koppu khỏi PC này.
+  it: Koppu è stato rimosso da questo PC.
+  pl: Koppu został usunięty z tego komputera.
+  uk: Koppu вилучено з цього ПК.
   ta: இந்த கணினியிலிருந்து கொப்பு அகற்றப்பட்டது.
 uninstall.summary_failed:
-  en: "Arke was removed, but some steps didn't go through:"
-  zh-TW: "Arke 已移除，但有些步驟沒有完成："
-  zh-CN: "Arke 已卸载，但有些步骤没有完成："
-  de: "Arke wurde entfernt, aber einige Schritte sind fehlgeschlagen:"
-  es: "Arke se quitó, pero algunos pasos no se completaron:"
-  pt-BR: "O Arke foi removido, mas algumas etapas não foram concluídas:"
-  ja: "Arke を削除しましたが、完了しなかった手順があります:"
-  ru: "Arke удален, но некоторые шаги не выполнены:"
-  fr: "Arke a été supprimé, mais certaines étapes n'ont pas abouti :"
-  ko: "Arke를 제거했지만 일부 단계는 완료되지 않았습니다:"
-  th: "ถอด Arke ออกแล้ว แต่บางขั้นตอนไม่สำเร็จ:"
-  vi: "Arke đã được gỡ, nhưng một số bước không thành công:"
-  it: "Arke è stato rimosso, ma alcuni passaggi non sono riusciti:"
-  pl: "Arke został usunięty, ale niektóre kroki się nie powiodły:"
-  uk: "Arke вилучено, але деякі кроки не виконано:"
+  en: "Koppu was removed, but some steps didn't go through:"
+  zh-TW: "Koppu 已移除，但有些步驟沒有完成："
+  zh-CN: "Koppu 已卸载，但有些步骤没有完成："
+  de: "Koppu wurde entfernt, aber einige Schritte sind fehlgeschlagen:"
+  es: "Koppu se quitó, pero algunos pasos no se completaron:"
+  pt-BR: "O Koppu foi removido, mas algumas etapas não foram concluídas:"
+  ja: "Koppu を削除しましたが、完了しなかった手順があります:"
+  ru: "Koppu удален, но некоторые шаги не выполнены:"
+  fr: "Koppu a été supprimé, mais certaines étapes n'ont pas abouti :"
+  ko: "Koppu를 제거했지만 일부 단계는 완료되지 않았습니다:"
+  th: "ถอด Koppu ออกแล้ว แต่บางขั้นตอนไม่สำเร็จ:"
+  vi: "Koppu đã được gỡ, nhưng một số bước không thành công:"
+  it: "Koppu è stato rimosso, ma alcuni passaggi non sono riusciti:"
+  pl: "Koppu został usunięty, ale niektóre kroki się nie powiodły:"
+  uk: "Koppu вилучено, але деякі кроки не виконано:"
   ta: "கொப்பு அகற்றப்பட்டது, ஆனால் சில படிகள் செல்லவில்லை:"
 # ─── Report a problem: privacy
 report.mask_names:
@@ -7308,21 +7308,21 @@ settings.reset_all_title_other:
   uk: Скинути налаштування до значень за замовчуванням (%{count})?
   ta: "%{count} அமைப்புகளை இயல்புநிலைக்கு மீட்டமைக்கவா?"
 settings.reset_all_message:
-  en: "Appearance, browsing, tabs and the other settings go back to their defaults. Your favorites, context menu, keyboard shortcuts, the folders left out of search and how Arke works with Windows (opening folders, Win+E, the Start menu, starting at sign-in, running in the background) stay as they are."
+  en: "Appearance, browsing, tabs and the other settings go back to their defaults. Your favorites, context menu, keyboard shortcuts, the folders left out of search and how Koppu works with Windows (opening folders, Win+E, the Start menu, starting at sign-in, running in the background) stay as they are."
   zh-TW: "外觀、瀏覽、分頁等設定會回到預設。最愛、右鍵選單、快速鍵、搜尋排除的資料夾，以及與 Windows 的整合（開啟資料夾、Win+E、開始功能表、登入時啟動、背景執行）不會變。"
   zh-CN: "外观、浏览、标签页等设置会恢复默认。收藏夹、右键菜单、快捷键、搜索排除的文件夹，以及与 Windows 的集成（打开文件夹、Win+E、开始菜单、登录时启动、后台运行）不会变。"
   de: "Darstellung, Durchsuchen, Registerkarten und die übrigen Einstellungen werden zurückgesetzt. Favoriten, Kontextmenü, Tastenkombinationen, die von der Suche ausgeschlossenen Ordner und die Einbindung in Windows (Ordner öffnen, Win+E, Startmenü, Start bei der Anmeldung, Ausführung im Hintergrund) bleiben, wie sie sind."
   es: "La apariencia, la exploración, las pestañas y los demás ajustes vuelven a sus valores predeterminados. Sus favoritos, el menú contextual, los métodos abreviados, las carpetas excluidas de la búsqueda y la integración con Windows (abrir carpetas, Win+E, el menú Inicio, iniciar al iniciar sesión, ejecutarse en segundo plano) no cambian."
   pt-BR: "Aparência, navegação, guias e as demais configurações voltam ao padrão. Seus favoritos, o menu de contexto, os atalhos de teclado, as pastas excluídas da pesquisa e a integração com o Windows (abrir pastas, Win+E, menu Iniciar, iniciar ao entrar, executar em segundo plano) continuam como estão."
   ja: "外観、閲覧、タブなどの設定が既定に戻ります。お気に入り、コンテキスト メニュー、キーボード ショートカット、検索から除外したフォルダー、Windows との統合（フォルダーを開く、Win+E、スタート メニュー、サインイン時に起動、バックグラウンドで実行）は変わりません。"
-  ru: "Оформление, просмотр, вкладки и остальные параметры вернутся к значениям по умолчанию. Избранное, контекстное меню, сочетания клавиш, папки, исключенные из поиска, и способ работы Arke с Windows (открытие папок, Win+E, меню «Пуск», запуск при входе, работа в фоне) останутся как есть."
-  fr: "L'apparence, la navigation, les onglets et les autres paramètres reviennent à leurs valeurs par défaut. Vos favoris, le menu contextuel, les raccourcis clavier, les dossiers exclus de la recherche et la façon dont Arke fonctionne avec Windows (ouverture des dossiers, Win+E, menu Démarrer, démarrage à l'ouverture de session, exécution en arrière-plan) restent tels quels."
+  ru: "Оформление, просмотр, вкладки и остальные параметры вернутся к значениям по умолчанию. Избранное, контекстное меню, сочетания клавиш, папки, исключенные из поиска, и способ работы Koppu с Windows (открытие папок, Win+E, меню «Пуск», запуск при входе, работа в фоне) останутся как есть."
+  fr: "L'apparence, la navigation, les onglets et les autres paramètres reviennent à leurs valeurs par défaut. Vos favoris, le menu contextuel, les raccourcis clavier, les dossiers exclus de la recherche et la façon dont Koppu fonctionne avec Windows (ouverture des dossiers, Win+E, menu Démarrer, démarrage à l'ouverture de session, exécution en arrière-plan) restent tels quels."
   ko: "모양, 탐색, 탭 등의 설정이 기본값으로 돌아갑니다. 즐겨찾기, 바로 가기 메뉴, 키보드 바로 가기, 검색에서 제외한 폴더, Windows와의 연동 방식(폴더 열기, Win+E, 시작 메뉴, 로그인할 때 시작, 백그라운드 실행)은 그대로 유지됩니다."
-  th: "รูปลักษณ์ การเรียกดู แท็บ และการตั้งค่าอื่น ๆ จะกลับเป็นค่าเริ่มต้น รายการโปรด เมนูบริบท แป้นพิมพ์ลัด โฟลเดอร์ที่ยกเว้นจากการค้นหา และวิธีที่ Arke ทำงานร่วมกับ Windows (การเปิดโฟลเดอร์ Win+E เมนูเริ่ม การเริ่มทำงานเมื่อลงชื่อเข้าใช้ การทำงานเบื้องหลัง) จะคงไว้ตามเดิม"
-  vi: Giao diện, duyệt, thẻ và các cài đặt khác sẽ trở về mặc định. Mục yêu thích, menu ngữ cảnh, phím tắt, các thư mục bị loại khỏi tìm kiếm và cách Arke làm việc với Windows (mở thư mục, Win+E, menu Bắt đầu, khởi động khi đăng nhập, chạy trong nền) được giữ nguyên.
-  it: Aspetto, esplorazione, schede e le altre impostazioni tornano ai valori predefiniti. Preferiti, menu di scelta rapida, scorciatoie da tastiera, cartelle escluse dalla ricerca e modo in cui Arke lavora con Windows (apertura delle cartelle, Win+E, menu Start, avvio all’accesso, esecuzione in background) restano invariati.
-  pl: Wygląd, przeglądanie, karty i pozostałe ustawienia wrócą do wartości domyślnych. Ulubione, menu kontekstowe, skróty klawiaturowe, foldery wykluczone z wyszukiwania i sposób współpracy Arke z systemem Windows (otwieranie folderów, Win+E, menu Start, uruchamianie po zalogowaniu, działanie w tle) pozostaną bez zmian.
-  uk: Зовнішній вигляд, перегляд, вкладки та інші налаштування повернуться до значень за замовчуванням. Ваше вибране, контекстне меню, комбінації клавіш, папки, виключені з пошуку, і взаємодія Arke з Windows (відкриття папок, Win+E, меню «Пуск», запуск під час входу, фонова робота) не зміняться.
+  th: "รูปลักษณ์ การเรียกดู แท็บ และการตั้งค่าอื่น ๆ จะกลับเป็นค่าเริ่มต้น รายการโปรด เมนูบริบท แป้นพิมพ์ลัด โฟลเดอร์ที่ยกเว้นจากการค้นหา และวิธีที่ Koppu ทำงานร่วมกับ Windows (การเปิดโฟลเดอร์ Win+E เมนูเริ่ม การเริ่มทำงานเมื่อลงชื่อเข้าใช้ การทำงานเบื้องหลัง) จะคงไว้ตามเดิม"
+  vi: Giao diện, duyệt, thẻ và các cài đặt khác sẽ trở về mặc định. Mục yêu thích, menu ngữ cảnh, phím tắt, các thư mục bị loại khỏi tìm kiếm và cách Koppu làm việc với Windows (mở thư mục, Win+E, menu Bắt đầu, khởi động khi đăng nhập, chạy trong nền) được giữ nguyên.
+  it: Aspetto, esplorazione, schede e le altre impostazioni tornano ai valori predefiniti. Preferiti, menu di scelta rapida, scorciatoie da tastiera, cartelle escluse dalla ricerca e modo in cui Koppu lavora con Windows (apertura delle cartelle, Win+E, menu Start, avvio all’accesso, esecuzione in background) restano invariati.
+  pl: Wygląd, przeglądanie, karty i pozostałe ustawienia wrócą do wartości domyślnych. Ulubione, menu kontekstowe, skróty klawiaturowe, foldery wykluczone z wyszukiwania i sposób współpracy Koppu z systemem Windows (otwieranie folderów, Win+E, menu Start, uruchamianie po zalogowaniu, działanie w tle) pozostaną bez zmian.
+  uk: Зовнішній вигляд, перегляд, вкладки та інші налаштування повернуться до значень за замовчуванням. Ваше вибране, контекстне меню, комбінації клавіш, папки, виключені з пошуку, і взаємодія Koppu з Windows (відкриття папок, Win+E, меню «Пуск», запуск під час входу, фонова робота) не зміняться.
   ta: தோற்றம், உலாவல், தாவல்கள் மற்றும் பிற அமைப்புகள் அவற்றின் இயல்புநிலைக்கு செல்கின்றன. உங்களுக்குப் பிடித்தவை, சூழல் பட்டியல், விசைப்பலகை குறுக்குவழிகள், தேடலில் விடுபட்ட கோப்புறைகள் மற்றும் Windows உடன் கொப்பு எவ்வாறு இயங்குகிறது (கோப்புறைகளைத் திறத்தல், Win+E, தொடக்க பட்டியல், உள்நுழையும்போது தொடங்கி, பின்னணியில் இயங்கும்) அப்படியே இருக்கும்.
 settings.reset_page_one:
   en: "Reset this page (1 changed)"
@@ -7545,3 +7545,224 @@ settings.reset_undo:
   pl: Cofnij
   uk: Скасувати
   ta: செயல்தவிர்
+about.github_repo:
+  en: "GitHub repository"
+  zh-TW: "GitHub 儲存庫"
+  zh-CN: "GitHub 仓库"
+  de: "GitHub-Repository"
+  es: "Repositorio de GitHub"
+  pt-BR: "Repositório no GitHub"
+  ja: "GitHub リポジトリ"
+  ru: "Репозиторий на GitHub"
+  fr: "Dépôt GitHub"
+  ko: "GitHub 저장소"
+  th: "ที่เก็บ GitHub"
+  vi: "Kho mã nguồn GitHub"
+  it: "Repository GitHub"
+  pl: "Repozytorium GitHub"
+  uk: "Репозиторій GitHub"
+  ta: "GitHub களஞ்சியம்"
+about.report_issue:
+  en: "Report an issue"
+  zh-TW: "回報問題"
+  zh-CN: "报告问题"
+  de: "Problem melden"
+  es: "Informar de un problema"
+  pt-BR: "Relatar um problema"
+  ja: "問題を報告"
+  ru: "Сообщить о проблеме"
+  fr: "Signaler un problème"
+  ko: "문제 신고"
+  th: "รายงานปัญหา"
+  vi: "Báo lỗi"
+  it: "Segnala un problema"
+  pl: "Zgłoś problem"
+  uk: "Повідомити про проблему"
+  ta: "சிக்கலைப் பதிவு செய்"
+about.oss_title:
+  en: "Open-source acknowledgements"
+  zh-TW: "開放原始碼致謝"
+  zh-CN: "开源致谢"
+  de: "Open-Source-Danksagungen"
+  es: "Agradecimientos de código abierto"
+  pt-BR: "Reconhecimentos de código aberto"
+  ja: "オープンソースの謝辞"
+  ru: "Благодарности за открытый исходный код"
+  fr: "Remerciements open source"
+  ko: "오픈 소스 고지"
+  th: "กิตติกรรมประกาศโอเพนซอร์ส"
+  vi: "Ghi nhận mã nguồn mở"
+  it: "Riconoscimenti open source"
+  pl: "Podziękowania open source"
+  uk: "Подяки за відкритий код"
+  ta: "திறந்த மூல நன்றிகள்"
+about.oss_body:
+  en: "Koppu is built upon Arke, originally created by Koimsurai. Koppu is independently maintained and further developed by ElvanParthasarathy."
+  zh-TW: "Koppu 基於最初由 Koimsurai 建立的 Arke 建置。Koppu 由 ElvanParthasarathy 獨立維護與進一步開發。"
+  zh-CN: "Koppu 基于最初由 Koimsurai 创建的 Arke 构建。Koppu 由 ElvanParthasarathy 独立维护与进一步开发。"
+  de: "Koppu basiert auf Arke, ursprünglich erstellt von Koimsurai. Koppu wird unabhängig von ElvanParthasarathy gepflegt und weiterentwickelt."
+  es: "Koppu está basado en Arke, creado originalmente por Koimsurai. Koppu es mantenido y desarrollado de forma independiente por ElvanParthasarathy."
+  pt-BR: "O Koppu é baseado no Arke, criado originalmente por Koimsurai. O Koppu é mantido e desenvolvido de forma independente por ElvanParthasarathy."
+  ja: "Koppu は、もともと Koimsurai によって作成された Arke をベースにしています。Koppu は ElvanParthasarathy によって独立して保守・開発されています。"
+  ru: "Koppu создан на основе Arke, изначально разработанного Koimsurai. Koppu независимо поддерживается и развивается ElvanParthasarathy."
+  fr: "Koppu est basé sur Arke, créé à l'origine par Koimsurai. Koppu est maintenu et développé de manière indépendante par ElvanParthasarathy."
+  ko: "Koppu는 원래 Koimsurai가 만든 Arke를 기반으로 구축되었습니다. Koppu는 ElvanParthasarathy가 독립적으로 유지 관리하고 개발합니다."
+  th: "Koppu สร้างขึ้นต่อยอดจาก Arke ซึ่งเดิมสร้างโดย Koimsurai โดย Koppu ได้รับการดูแลและพัฒนาต่ออย่างอิสระโดย ElvanParthasarathy"
+  vi: "Koppu được xây dựng dựa trên Arke, ban đầu do Koimsurai tạo ra. Koppu được ElvanParthasarathy duy trì và phát triển độc lập."
+  it: "Koppu è basato su Arke, creato originariamente da Koimsurai. Koppu è mantenuto e sviluppato in modo indipendente da ElvanParthasarathy."
+  pl: "Koppu jest zbudowany na bazie Arke, pierwotnie stworzonego przez Koimsurai. Koppu jest niezależnie utrzymywany i rozwijany przez ElvanParthasarathy."
+  uk: "Koppu створено на основі Arke, початково розробленого Koimsurai. Koppu незалежно підтримується та розвивається ElvanParthasarathy."
+  ta: "கொப்பு என்பது Koimsurai முதலில் உருவாக்கிய Arke-இன் அடிப்படையில் கட்டமைக்கப்பட்டது. கொப்பு ElvanParthasarathy அவர்களால் தனியாகப் பராமரிக்கப்பட்டு மேலும் மேம்படுத்தப்படுகிறது."
+about.legal_title:
+  en: "Legal notices & licences"
+  zh-TW: "法律聲明與授權"
+  zh-CN: "法律声明与许可证"
+  de: "Rechtliche Hinweise & Lizenzen"
+  es: "Avisos legales y licencias"
+  pt-BR: "Avisos legais e licenças"
+  ja: "法的通知とライセンス"
+  ru: "Правовая информация и лицензии"
+  fr: "Mentions légales et licences"
+  ko: "법적 고지 및 라이선스"
+  th: "ประกาศทางกฎหมายและใบอนุญาต"
+  vi: "Thông báo pháp lý & giấy phép"
+  it: "Note legali e licenze"
+  pl: "Informacje prawne i licencje"
+  uk: "Правова інформація та ліцензії"
+  ta: "சட்ட அறிவிப்புகள் மற்றும் உரிமங்கள்"
+about.legal_modified:
+  en: "Koppu is a modified version of Arke."
+  zh-TW: "Koppu 是 Arke 的修改版本。"
+  zh-CN: "Koppu 是 Arke 的修改版本。"
+  de: "Koppu ist eine modifizierte Version von Arke."
+  es: "Koppu es una versión modificada de Arke."
+  pt-BR: "O Koppu é uma versão modificada do Arke."
+  ja: "Koppu は Arke を改変したバージョンです。"
+  ru: "Koppu — изменённая версия Arke."
+  fr: "Koppu est une version modifiée d'Arke."
+  ko: "Koppu는 Arke를 수정한 버전입니다."
+  th: "Koppu เป็นเวอร์ชันดัดแปลงของ Arke"
+  vi: "Koppu là phiên bản sửa đổi của Arke."
+  it: "Koppu è una versione modificata di Arke."
+  pl: "Koppu to zmodyfikowana wersja Arke."
+  uk: "Koppu — змінена версія Arke."
+  ta: "கொப்பு என்பது Arke-இன் மாற்றியமைக்கப்பட்ட பதிப்பு."
+about.legal_orig_copyright:
+  en: "Original Arke copyright: Copyright © 2026 Koimsurai."
+  zh-TW: "原始 Arke 版權：Copyright © 2026 Koimsurai。"
+  zh-CN: "原始 Arke 版权：Copyright © 2026 Koimsurai。"
+  de: "Ursprüngliches Arke-Urheberrecht: Copyright © 2026 Koimsurai."
+  es: "Copyright original de Arke: Copyright © 2026 Koimsurai."
+  pt-BR: "Copyright original do Arke: Copyright © 2026 Koimsurai."
+  ja: "元の Arke の著作権: Copyright © 2026 Koimsurai."
+  ru: "Исходные авторские права Arke: Copyright © 2026 Koimsurai."
+  fr: "Droit d'auteur original d'Arke : Copyright © 2026 Koimsurai."
+  ko: "원본 Arke 저작권: Copyright © 2026 Koimsurai."
+  th: "ลิขสิทธิ์ Arke ต้นฉบับ: Copyright © 2026 Koimsurai"
+  vi: "Bản quyền gốc của Arke: Copyright © 2026 Koimsurai."
+  it: "Copyright originale di Arke: Copyright © 2026 Koimsurai."
+  pl: "Oryginalne prawa autorskie Arke: Copyright © 2026 Koimsurai."
+  uk: "Початкове авторське право Arke: Copyright © 2026 Koimsurai."
+  ta: "மூல Arke பதிப்புரிமை: Copyright © 2026 Koimsurai."
+about.legal_koppu_copyright:
+  en: "Koppu modifications: Copyright © 2026 ElvanParthasarathy."
+  zh-TW: "Koppu 修改內容：Copyright © 2026 ElvanParthasarathy。"
+  zh-CN: "Koppu 修改内容：Copyright © 2026 ElvanParthasarathy。"
+  de: "Koppu-Änderungen: Copyright © 2026 ElvanParthasarathy."
+  es: "Modificaciones de Koppu: Copyright © 2026 ElvanParthasarathy."
+  pt-BR: "Modificações do Koppu: Copyright © 2026 ElvanParthasarathy."
+  ja: "Koppu の変更箇所: Copyright © 2026 ElvanParthasarathy."
+  ru: "Изменения Koppu: Copyright © 2026 ElvanParthasarathy."
+  fr: "Modifications de Koppu : Copyright © 2026 ElvanParthasarathy."
+  ko: "Koppu 수정 사항: Copyright © 2026 ElvanParthasarathy."
+  th: "การแก้ไขของ Koppu: Copyright © 2026 ElvanParthasarathy"
+  vi: "Các sửa đổi của Koppu: Copyright © 2026 ElvanParthasarathy."
+  it: "Modifiche di Koppu: Copyright © 2026 ElvanParthasarathy."
+  pl: "Modyfikacje Koppu: Copyright © 2026 ElvanParthasarathy."
+  uk: "Зміни Koppu: Copyright © 2026 ElvanParthasarathy."
+  ta: "கொப்பு மாற்றங்கள்: Copyright © 2026 ElvanParthasarathy."
+about.legal_license_name:
+  en: "Licensed under GNU Affero General Public License version 3 (AGPL-3.0-only)."
+  zh-TW: "採用 GNU Affero 通用公共授權條款第 3 版（AGPL-3.0-only）授權。"
+  zh-CN: "采用 GNU Affero 通用公共许可证第 3 版（AGPL-3.0-only）许可。"
+  de: "Lizenziert unter der GNU Affero General Public License Version 3 (AGPL-3.0-only)."
+  es: "Con licencia GNU Affero General Public License versión 3 (AGPL-3.0-only)."
+  pt-BR: "Licenciado sob a GNU Affero General Public License versão 3 (AGPL-3.0-only)."
+  ja: "GNU Affero General Public License バージョン 3 (AGPL-3.0-only) の下でライセンスされています。"
+  ru: "Лицензировано под GNU Affero General Public License версии 3 (AGPL-3.0-only)."
+  fr: "Sous licence GNU Affero General Public License version 3 (AGPL-3.0-only)."
+  ko: "GNU Affero General Public License 버전 3(AGPL-3.0-only)에 따라 라이선스가 부여됩니다."
+  th: "เผยแพร่ภายใต้สัญญาอนุญาต GNU Affero General Public License เวอร์ชัน 3 (AGPL-3.0-only)"
+  vi: "Được cấp phép theo GNU Affero General Public License phiên bản 3 (AGPL-3.0-only)."
+  it: "Concesso in licenza secondo la GNU Affero General Public License versione 3 (AGPL-3.0-only)."
+  pl: "Licencjonowano na warunkach GNU Affero General Public License w wersji 3 (AGPL-3.0-only)."
+  uk: "Ліцензовано за GNU Affero General Public License версії 3 (AGPL-3.0-only)."
+  ta: "GNU Affero General Public License பதிப்பு 3 (AGPL-3.0-only) உரிமத்தின் கீழ் வழங்கப்படுகிறது."
+about.full_license:
+  en: "Full licence text"
+  zh-TW: "完整授權條文"
+  zh-CN: "完整许可证文本"
+  de: "Vollständiger Lizenztext"
+  es: "Texto completo de la licencia"
+  pt-BR: "Texto completo da licença"
+  ja: "ライセンス全文"
+  ru: "Полный текст лицензии"
+  fr: "Texte intégral de la licence"
+  ko: "전체 라이선스 전문"
+  th: "ข้อความใบอนุญาตฉบับเต็ม"
+  vi: "Toàn văn giấy phép"
+  it: "Testo integrale della licenza"
+  pl: "Pełny tekst licencji"
+  uk: "Повний текст ліцензії"
+  ta: "முழு உரிம உரை"
+about.notice:
+  en: "NOTICE"
+  zh-TW: "NOTICE 聲明"
+  zh-CN: "NOTICE 声明"
+  de: "NOTICE"
+  es: "NOTICE"
+  pt-BR: "NOTICE"
+  ja: "NOTICE"
+  ru: "NOTICE"
+  fr: "NOTICE"
+  ko: "NOTICE"
+  th: "NOTICE"
+  vi: "NOTICE"
+  it: "NOTICE"
+  pl: "NOTICE"
+  uk: "NOTICE"
+  ta: "அறிவிப்பு (NOTICE)"
+about.third_party:
+  en: "Third-party licences"
+  zh-TW: "第三方授權"
+  zh-CN: "第三方许可证"
+  de: "Drittanbieter-Lizenzen"
+  es: "Licencias de terceros"
+  pt-BR: "Licenças de terceiros"
+  ja: "サードパーティライセンス"
+  ru: "Лицензии третьих сторон"
+  fr: "Licences tierces"
+  ko: "타사 라이선스"
+  th: "ใบอนุญาตของบุคคลที่สาม"
+  vi: "Giấy phép bên thứ ba"
+  it: "Licenze di terze parti"
+  pl: "Licencje firm trzecich"
+  uk: "Ліцензії третіх сторін"
+  ta: "மூன்றாம் தரப்பு உரிமங்கள்"
+about.upstream_source:
+  en: "Upstream Arke source"
+  zh-TW: "上游 Arke 原始碼"
+  zh-CN: "上游 Arke 源代码"
+  de: "Upstream-Arke-Quellcode"
+  es: "Código fuente original de Arke"
+  pt-BR: "Código-fonte original do Arke"
+  ja: "元の Arke ソースコード"
+  ru: "Исходный код Arke"
+  fr: "Code source amont d'Arke"
+  ko: "원본 Arke 소스 코드"
+  th: "ซอร์สโค้ด Arke ต้นทาง"
+  vi: "Mã nguồn Arke gốc"
+  it: "Codice sorgente originale di Arke"
+  pl: "Źródłowy kod Arke"
+  uk: "Початковий код Arke"
+  ta: "மூல Arke குறியீடு"

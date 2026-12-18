@@ -16,6 +16,12 @@ const THIRD_PARTY_LICENSES: &[u8] =
 /// references), with its licenses where they apply (Settings › About › Licenses, before the
 /// crates').
 pub(crate) const THIRD_PARTY_NOTICES: &str = include_str!("../../../THIRD_PARTY_NOTICES.md");
+/// Full GNU AGPL-3.0-only license text shipped with the app.
+pub(crate) const LICENSE_TEXT: &str = include_str!("../../../LICENSE");
+/// Project NOTICE file stating original copyright and modifications.
+pub(crate) const NOTICE_TEXT: &str = include_str!("../../../NOTICE");
+/// Issues page URL for Koppu.
+pub(crate) const ISSUES_URL: &str = "https://github.com/ElvanParthasarathy/Koppu/issues";
 
 /// What Settings › About › Licenses shows: the notices, then every crate's license text.
 pub(crate) fn licenses_text() -> String {

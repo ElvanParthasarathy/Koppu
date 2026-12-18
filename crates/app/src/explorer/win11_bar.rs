@@ -112,8 +112,12 @@ impl Explorer {
         cx: &mut Context<Self>,
     ) -> AnyElement {
         let is_folder = matches!(page, Win11Page::Folder);
+        let hide_cmd = matches!(
+            &page,
+            Win11Page::Page { icon: Icon::Settings, .. }
+        );
         let nav_row = self.render_win11_nav_row(page, window, cx);
-        let cmd_row = self.render_win11_command_bar(is_folder, window, cx);
+        let cmd_row = (!hide_cmd).then(|| self.render_win11_command_bar(is_folder, window, cx));
         if self.toolbar.end() {
             window.request_animation_frame();
         }
@@ -124,7 +128,7 @@ impl Explorer {
             .flex_none()
             .w_full()
             .child(nav_row)
-            .child(cmd_row)
+            .children(cmd_row)
             .into_any_element()
     }
 

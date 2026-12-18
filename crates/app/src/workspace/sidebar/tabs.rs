@@ -632,7 +632,7 @@ impl Sidebar {
             )
             .when_some(
                 tab.hover_text()
-                    .filter(|tip| !(win11_connected && !tab.pinned && tip == &drag_title)),
+                    .filter(|_| !win11_connected || tab.pinned),
                 |d, tip| d.tooltip(crate::workspace::tooltip(tip)),
             );
         let row = row.on_drag(

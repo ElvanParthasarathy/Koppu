@@ -3299,21 +3299,21 @@ list.blank_disc:
   uk: Цей диск порожній
   ta: இந்த வட்டு காலியாக உள்ளது
 list.blank_disc_hint:
-  en: Arke can't burn discs yet.
-  zh-TW: Arke 還不能燒錄光碟。
-  zh-CN: Arke 暂时还不能刻录光盘。
-  de: Arke kann noch keine Discs brennen.
-  es: Arke todavía no puede grabar discos.
-  pt-BR: O Arke ainda não consegue gravar discos.
-  ja: Arke はまだディスクに書き込めません。
-  ru: "Arke пока не умеет записывать диски."
-  fr: "Arke ne peut pas encore graver de disques."
-  ko: "Arke는 아직 디스크에 쓸 수 없습니다."
-  th: "Arke ยังไม่สามารถเขียนดิสก์ได้"
-  vi: Arke chưa thể ghi đĩa.
-  it: Arke non può ancora masterizzare dischi.
-  pl: Arke nie potrafi jeszcze nagrywać płyt.
-  uk: Arke поки що не вміє записувати диски.
+  en: Koppu can't burn discs yet.
+  zh-TW: Koppu 還不能燒錄光碟。
+  zh-CN: Koppu 暂时还不能刻录光盘。
+  de: Koppu kann noch keine Discs brennen.
+  es: Koppu todavía no puede grabar discos.
+  pt-BR: O Koppu ainda não consegue gravar discos.
+  ja: Koppu はまだディスクに書き込めません。
+  ru: "Koppu пока не умеет записывать диски."
+  fr: "Koppu ne peut pas encore graver de disques."
+  ko: "Koppu는 아직 디스크에 쓸 수 없습니다."
+  th: "Koppu ยังไม่สามารถเขียนดิสก์ได้"
+  vi: Koppu chưa thể ghi đĩa.
+  it: Koppu non può ancora masterizzare dischi.
+  pl: Koppu nie potrafi jeszcze nagrywać płyt.
+  uk: Koppu поки що не вміє записувати диски.
   ta: கொப்பு இன்னும் வட்டுகளை எரிக்க முடியவில்லை.
 list.burn_in_explorer:
   en: Burn with File Explorer
@@ -5445,21 +5445,21 @@ search.index_live:
   uk: "Цей ПК, елементи: %{count} · наживо"
   ta: "இந்தக் கணினி: %{count} உருப்படிகள் · நேரலை"
 search.service_install:
-  en: "Live updates: install a background service so changes made while Arke is closed are picked up too (needs administrator approval)"
-  zh-TW: "即時更新：安裝背景服務，Arke 關閉期間的變更也能補上（需要系統管理員同意）"
-  zh-CN: "实时更新：安装后台服务，Arke 关闭期间的更改也能补上（需要管理员批准）"
-  de: "Live-Updates: Installieren Sie einen Hintergrunddienst, damit auch Änderungen bei geschlossenem Arke erfasst werden (erfordert Administratorgenehmigung)"
-  es: "Actualizaciones en vivo: instale un servicio en segundo plano para detectar también los cambios hechos con Arke cerrado (requiere aprobación de administrador)"
-  pt-BR: "Atualizações em tempo real: instale um serviço em segundo plano para captar também as alterações feitas com o Arke fechado (requer aprovação de administrador)"
-  ja: "ライブ更新: バックグラウンド サービスをインストールすると、Arke を閉じている間の変更も反映されます（管理者の承認が必要）"
-  ru: "Обновления в реальном времени: установите фоновую службу, чтобы учитывались и изменения, сделанные при закрытом Arke (требуется разрешение администратора)"
-  fr: "Mises à jour en direct : installez un service en arrière-plan pour que les modifications faites pendant qu'Arke est fermé soient aussi prises en compte (nécessite l'approbation d'un administrateur)"
-  ko: "실시간 업데이트: 백그라운드 서비스를 설치하면 Arke가 닫혀 있는 동안의 변경 사항도 반영됩니다(관리자 승인 필요)"
-  th: "อัปเดตแบบเรียลไทม์: ติดตั้งบริการเบื้องหลังเพื่อให้รับการเปลี่ยนแปลงที่เกิดขึ้นขณะปิด Arke ด้วย (ต้องได้รับอนุมัติจากผู้ดูแลระบบ)"
-  vi: "Cập nhật trực tiếp: cài đặt dịch vụ nền để cả các thay đổi khi Arke đang đóng cũng được ghi nhận (cần quản trị viên phê duyệt)"
-  it: "Aggiornamenti in tempo reale: installa un servizio in background per rilevare anche le modifiche fatte quando Arke è chiuso (richiede l’approvazione di un amministratore)"
-  pl: "Aktualizacje na żywo: zainstaluj usługę w tle, aby uwzględniać także zmiany wprowadzone, gdy Arke jest zamknięty (wymaga zgody administratora)"
-  uk: "Оновлення наживо: установіть фонову службу, щоб зміни, внесені, коли Arke закрито, теж враховувалися (потрібне підтвердження адміністратора)"
+  en: "Live updates: install a background service so changes made while Koppu is closed are picked up too (needs administrator approval)"
+  zh-TW: "即時更新：安裝背景服務，Koppu 關閉期間的變更也能補上（需要系統管理員同意）"
+  zh-CN: "实时更新：安装后台服务，Koppu 关闭期间的更改也能补上（需要管理员批准）"
+  de: "Live-Updates: Installieren Sie einen Hintergrunddienst, damit auch Änderungen bei geschlossenem Koppu erfasst werden (erfordert Administratorgenehmigung)"
+  es: "Actualizaciones en vivo: instale un servicio en segundo plano para detectar también los cambios hechos con Koppu cerrado (requiere aprobación de administrador)"
+  pt-BR: "Atualizações em tempo real: instale um serviço em segundo plano para captar também as alterações feitas com o Koppu fechado (requer aprovação de administrador)"
+  ja: "ライブ更新: バックグラウンド サービスをインストールすると、Koppu を閉じている間の変更も反映されます（管理者の承認が必要）"
+  ru: "Обновления в реальном времени: установите фоновую службу, чтобы учитывались и изменения, сделанные при закрытом Koppu (требуется разрешение администратора)"
+  fr: "Mises à jour en direct : installez un service en arrière-plan pour que les modifications faites pendant qu'Koppu est fermé soient aussi prises en compte (nécessite l'approbation d'un administrateur)"
+  ko: "실시간 업데이트: 백그라운드 서비스를 설치하면 Koppu가 닫혀 있는 동안의 변경 사항도 반영됩니다(관리자 승인 필요)"
+  th: "อัปเดตแบบเรียลไทม์: ติดตั้งบริการเบื้องหลังเพื่อให้รับการเปลี่ยนแปลงที่เกิดขึ้นขณะปิด Koppu ด้วย (ต้องได้รับอนุมัติจากผู้ดูแลระบบ)"
+  vi: "Cập nhật trực tiếp: cài đặt dịch vụ nền để cả các thay đổi khi Koppu đang đóng cũng được ghi nhận (cần quản trị viên phê duyệt)"
+  it: "Aggiornamenti in tempo reale: installa un servizio in background per rilevare anche le modifiche fatte quando Koppu è chiuso (richiede l’approvazione di un amministratore)"
+  pl: "Aktualizacje na żywo: zainstaluj usługę w tle, aby uwzględniać także zmiany wprowadzone, gdy Koppu jest zamknięty (wymaga zgody administratora)"
+  uk: "Оновлення наживо: установіть фонову службу, щоб зміни, внесені, коли Koppu закрито, теж враховувалися (потрібне підтвердження адміністратора)"
   ta: "நேரலை புதுப்பிப்புகள்: பின்னணி சேவையை நிறுவவும், அதனால் கொப்பு மூடப்பட்டிருக்கும் போது செய்யப்பட்ட மாற்றங்களும் எடுக்கப்படும் (நிர்வாகி ஒப்புதல் தேவை)"
 search.service_live:
   en: "Updating live. Click to remove the background service."

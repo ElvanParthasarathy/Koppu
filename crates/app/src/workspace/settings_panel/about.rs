@@ -149,39 +149,56 @@ pub(super) fn uninstall(_: &Page<'_>, cx: &mut Context<SettingsPanel>) -> AnyEle
     }
 }
 
-/// About header: the app mark, the name and the version. The only place the version is shown.
+/// About header: redesigned Koppu identity hero, Open-source acknowledgements, and Legal notices
+/// & licences.
 fn about_header() -> AnyElement {
     div()
-        .pt(theme::s_8())
-        .pb(theme::s_16())
-        .px(theme::s_4())
+        .flex()
+        .flex_col()
+        .gap(theme::s_16())
+        .pb(theme::s_8())
+        .child(about_hero_section())
+        .child(about_oss_section())
+        .child(about_legal_section())
+        .into_any_element()
+}
+
+/// Primary Koppu hero section: icon, name, concise description, version, GitHub & issue links.
+fn about_hero_section() -> AnyElement {
+    div()
+        .p(theme::s_20())
+        .rounded(theme::r_8())
+        .bg(theme::card())
+        .border_1()
+        .border_color(theme::line())
         .flex()
         .items_center()
-        .gap(theme::s_16())
+        .gap(theme::s_20())
         .child(crate::brand::about_mark())
         .child(
-            // As wide as the window leaves: the license line goes onto more lines past that.
             div()
                 .debug_selector(|| "about-text".to_owned())
                 .flex_1()
                 .min_w_0()
                 .flex()
                 .flex_col()
-                .gap(theme::s_2())
+                .gap(theme::s_4())
                 .child(
                     div()
-                        .text_size(theme::fs_20())
+                        .text_size(theme::fs_24())
                         .font_weight(theme::FW_STRONG)
+                        .text_color(theme::text())
                         .child(crate::app_name()),
                 )
                 .child(
                     div()
-                        .text_size(theme::fs_13())
+                        .text_size(theme::fs_14())
+                        .text_color(theme::text())
                         .child(t!(TAGLINE).into_owned()),
                 )
                 .child(
                     div()
-                        .text_size(theme::fs_13())
+                        .text_size(theme::fs_12())
                         .text_color(theme::text_muted())
                         .child(
                             t!(
@@ -191,60 +208,157 @@ fn about_header() -> AnyElement {
                             .into_owned(),
                         ),
                 )
-                .child(about_legal())
-                .child(about_star()),
+                .child(
+                    div()
+                        .pt(theme::s_8())
+                        .flex()
+                        .flex_wrap()
+                        .items_center()
+                        .gap(theme::s_8())
+                        .child(text_button(
+                            "about-github",
+                            t!("about.github_repo"),
+                            |_, _, cx| super::super::update_page::open_url(crate::source_url(), cx),
+                        ))
+                        .child(text_button(
+                            "about-issues",
+                            t!("about.report_issue"),
+                            |_, _, cx| {
+                                super::super::update_page::open_url(
+                                    crate::build_info::ISSUES_URL,
+                                    cx,
+                                );
+                            },
+                        )),
+                ),
         )
         .into_any_element()
 }
 
-/// "Star Arke on GitHub": only opens the repository in the browser. Nothing is recorded and
-/// nothing depends on it.
-fn about_star() -> AnyElement {
-    // A row of its own so the button keeps its width instead of filling the column.
+/// Separate Open-source acknowledgements section crediting upstream Arke concisely.
+fn about_oss_section() -> AnyElement {
     div()
-        .pt(theme::s_8())
+        .p(theme::s_16())
+        .rounded(theme::r_8())
+        .bg(theme::card())
+        .border_1()
+        .border_color(theme::line())
         .flex()
-        .child(text_button(
-            "about-star",
-            t!("settings.star_on_github"),
-            |_, _, cx| super::super::update_page::open_url(crate::source_url(), cx),
-        ))
-        .into_any_element()
-}
-
-/// The license line under the version, with links to the source code and the license texts.
-fn about_legal() -> AnyElement {
-    div()
-        .pt(theme::s_4())
-        .flex()
-        .flex_wrap()
-        .items_center()
-        .gap_x(theme::s_12())
-        .text_size(theme::fs_12())
-        .text_color(theme::text_muted())
+        .flex_col()
+        .gap(theme::s_6())
         .child(
             div()
-                .debug_selector(|| "about-legal".to_owned())
-                .max_w_full()
-                .child(t!("settings.about_legal").into_owned()),
+                .text_size(theme::fs_15())
+                .font_weight(theme::FW_STRONG)
+                .text_color(theme::text())
+                .child(t!("about.oss_title").into_owned()),
         )
         .child(
-            crate::components::Link::new("about-source", t!("settings.source_code").into_owned())
-                .key_stop()
-                .on_click(|_, _, cx| {
-                    super::super::update_page::open_url(crate::build_info::SOURCE_URL, cx);
-                }),
-        )
-        .child(
-            crate::components::Link::new("about-licenses", t!("settings.licenses").into_owned())
-                .key_stop()
-                .on_click(|_, _, _| open_licenses()),
+            div()
+                .text_size(theme::fs_13())
+                .text_color(theme::text_muted())
+                .child(t!("about.oss_body").into_owned()),
         )
         .into_any_element()
 }
 
-/// "Licenses": writes the embedded third-party notices and license texts to `%LOCALAPPDATA%\Arke`
-/// as a `.txt`, which every PC can open (Notepad by default), and opens it. On a background thread.
+/// Separate Legal notices & licences section with copyrights, AGPL-3.0-only, and direct file access.
+fn about_legal_section() -> AnyElement {
+    div()
+        .debug_selector(|| "about-legal".to_owned())
+        .p(theme::s_16())
+        .rounded(theme::r_8())
+        .bg(theme::card())
+        .border_1()
+        .border_color(theme::line())
+        .flex()
+        .flex_col()
+        .gap(theme::s_6())
+        .child(
+            div()
+                .text_size(theme::fs_15())
+                .font_weight(theme::FW_STRONG)
+                .text_color(theme::text())
+                .child(t!("about.legal_title").into_owned()),
+        )
+        .child(
+            div()
+                .flex()
+                .flex_col()
+                .gap(theme::s_2())
+                .text_size(theme::fs_13())
+                .text_color(theme::text_muted())
+                .child(t!("about.legal_modified").into_owned())
+                .child(t!("about.legal_orig_copyright").into_owned())
+                .child(t!("about.legal_koppu_copyright").into_owned())
+                .child(t!("about.legal_license_name").into_owned()),
+        )
+        .child(
+            div()
+                .pt(theme::s_6())
+                .flex()
+                .flex_wrap()
+                .items_center()
+                .gap_x(theme::s_16())
+                .gap_y(theme::s_6())
+                .text_size(theme::fs_12())
+                .child(
+                    crate::components::Link::new(
+                        "about-license-full",
+                        t!("about.full_license").into_owned(),
+                    )
+                    .key_stop()
+                    .on_click(|_, _, _| open_doc("LICENSE.txt", crate::build_info::LICENSE_TEXT)),
+                )
+                .child(
+                    crate::components::Link::new("about-notice", t!("about.notice").into_owned())
+                        .key_stop()
+                        .on_click(|_, _, _| open_doc("NOTICE.txt", crate::build_info::NOTICE_TEXT)),
+                )
+                .child(
+                    crate::components::Link::new(
+                        "about-licenses",
+                        t!("about.third_party").into_owned(),
+                    )
+                    .key_stop()
+                    .on_click(|_, _, _| open_licenses()),
+                )
+                .child(
+                    crate::components::Link::new(
+                        "about-source",
+                        t!("about.upstream_source").into_owned(),
+                    )
+                    .key_stop()
+                    .on_click(|_, _, cx| {
+                        super::super::update_page::open_url(crate::build_info::SOURCE_URL, cx);
+                    }),
+                ),
+        )
+        .into_any_element()
+}
+
+/// Writes an embedded legal text file to `%LOCALAPPDATA%\Koppu` and opens it with the default viewer.
+fn open_doc(file_name: &'static str, contents: &'static str) {
+    crate::explorer::spawn_thread("open-doc", move || {
+        let Some(dir) = crate::paths::local_dir() else {
+            return;
+        };
+        let path = dir.join(file_name);
+        let written = std::fs::create_dir_all(&dir).and_then(|()| std::fs::write(&path, contents));
+        match written {
+            Ok(()) => {
+                let _ = std::process::Command::new("rundll32.exe")
+                    .arg("url.dll,FileProtocolHandler")
+                    .arg(&path)
+                    .spawn();
+            }
+            Err(err) => log::warn!("writing {}: {err}", path.display()),
+        }
+    });
+}
+
+/// "Third-party licences": writes the embedded third-party notices and license texts to
+/// `%LOCALAPPDATA%\Koppu` as a `.txt` and opens it. On a background thread.
 fn open_licenses() {
     crate::explorer::spawn_thread("open-licenses", || {
         let Some(dir) = crate::paths::local_dir() else {

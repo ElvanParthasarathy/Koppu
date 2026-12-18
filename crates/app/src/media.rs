@@ -587,49 +587,10 @@ impl MediaKey {
                 ..key
             });
         }
-        // A design file's own thumbnail (#365), until it turns out to have none: then its type's
-        // icon, below. Without thumbnails (Details) that icon at once.
         if let Some(px) = thumbnail_px
-            && can_design_thumbnail(entry)
-            && !has_no_preview(&path, entry)
+            && let Some(key) = Self::early_thumbnail_key(&path, entry, px)
         {
-            return Some(Self {
-                path,
-                modified: entry.modified,
-                size: entry.size,
-                kind: MediaKind::Thumbnail,
-                px,
-            });
-        }
-        // A camera raw file's own preview (#333), until it turns out to carry none this can show:
-        // then its type's icon, below.
-        if let Some(px) = thumbnail_px
-            && can_raw_thumbnail(entry)
-            && !has_no_preview(&path, entry)
-        {
-            return Some(Self {
-                path,
-                modified: entry.modified,
-                size: entry.size,
-                kind: MediaKind::Thumbnail,
-                px,
-            });
-        }
-        // A type the theme has no icon for but Windows has a thumbnail provider for (a macro
-        // document, a Visio drawing, a font): the thumbnail Windows makes in the thumbnail host,
-        // until it turns out to have none for this file: then the type's icon, below.
-        if let Some(px) = thumbnail_px
-            && (can_handler_thumbnail(entry) || can_shell_archive_thumbnail(entry))
-            && !has_no_preview(&path, entry)
-            && has_thumbnail_handler(entry.extension())
-        {
-            return Some(Self {
-                path,
-                modified: entry.modified,
-                size: entry.size,
-                kind: MediaKind::Video,
-                px,
-            });
+            return Some(key);
         }
         if wants_type_icon(entry)
             && !entry.is_cloud_placeholder()
@@ -645,40 +606,81 @@ impl MediaKey {
                 px: 0,
             });
         }
-        if let Some(key) = Self::type_icon(entry) {
+        if !crate::windows11_layout()
+            && let Some(key) = Self::type_icon(entry)
+        {
             return Some(key);
         }
         // An Internet shortcut may name an icon of its own (#1286): read from the file by the
         // icon loader, which leaves the type's icon when it names none.
         // An icon file shows the picture in it where thumbnails are (#1377), else its icon.
         let icon_file_thumbnail = thumbnail_px.is_some() && entry.extension() == "ico";
+        let no_preview = crate::windows11_layout() && has_no_preview(&path, entry);
         let (kind, px) = if (wants_system_icon(entry) && !icon_file_thumbnail)
             || wants_url_icon(entry)
         {
             (MediaKind::SystemIcon, 0)
-        } else if can_video_thumbnail(entry)
-            || can_audio_thumbnail(entry)
-            || maybe_transport_stream(entry)
-            || can_office_thumbnail(entry)
-            || can_oversized_thumbnail(entry)
-            || can_shell_image_thumbnail(entry)
-            || ((can_thumbnail(entry) || can_pdf_thumbnail(entry)) && asks_windows(&path, entry))
+        } else if !no_preview
+            && (can_video_thumbnail(entry)
+                || can_audio_thumbnail(entry)
+                || maybe_transport_stream(entry)
+                || can_office_thumbnail(entry)
+                || can_oversized_thumbnail(entry)
+                || can_shell_image_thumbnail(entry)
+                || ((can_thumbnail(entry) || can_pdf_thumbnail(entry))
+                    && asks_windows(&path, entry)))
         {
+            let Some(px) = thumbnail_px else {
+                return crate::windows11_layout()
+                    .then(|| Self::type_icon(entry))
+                    .flatten();
+            };
             // Made by Windows in the thumbnail host. A `.ts` file is a video only if its first
             // bytes say so, which the loader reads (D703): TypeScript keeps its icon. An Office
             // document without a thumbnail from Windows keeps its icon too, and so does a HEIC
             // picture when no provider for it is installed (#1392).
-            (MediaKind::Video, thumbnail_px?)
-        } else if can_pdf_thumbnail(entry) {
-            (MediaKind::Pdf, thumbnail_px?)
+            (MediaKind::Video, px)
+        } else if !no_preview && can_pdf_thumbnail(entry) {
+            let Some(px) = thumbnail_px else {
+                return crate::windows11_layout()
+                    .then(|| Self::type_icon(entry))
+                    .flatten();
+            };
+            (MediaKind::Pdf, px)
+        } else if !no_preview
+            && let Some(px) = thumbnail_px.filter(|_| can_thumbnail(entry))
+        {
+            (MediaKind::Thumbnail, px)
+        } else if crate::windows11_layout() {
+            return Self::type_icon(entry);
         } else {
-            (
-                MediaKind::Thumbnail,
-                thumbnail_px.filter(|_| can_thumbnail(entry))?,
-            )
+            return None;
         };
         Some(Self {
             path,
+            modified: entry.modified,
+            size: entry.size,
+            kind,
+            px,
+        })
+    }
+
+    fn early_thumbnail_key(path: &Path, entry: &Entry, px: u32) -> Option<Self> {
+        if has_no_preview(path, entry) {
+            return None;
+        }
+        // Design file (#365) or camera raw preview (#333), or Windows shell thumbnail handler.
+        let kind = if can_design_thumbnail(entry) || can_raw_thumbnail(entry) {
+            MediaKind::Thumbnail
+        } else if (can_handler_thumbnail(entry) || can_shell_archive_thumbnail(entry))
+            && has_thumbnail_handler(entry.extension())
+        {
+            MediaKind::Video
+        } else {
+            return None;
+        };
+        Some(Self {
+            path: path.to_path_buf(),
             modified: entry.modified,
             size: entry.size,
             kind,
@@ -770,9 +772,13 @@ impl MediaKey {
     /// extension, shared by every file of that type. Reads no file, so also for folders where
     /// thumbnails and file icons aren't loaded (network shares).
     pub(crate) fn type_icon(entry: &Entry) -> Option<Self> {
-        (wants_type_icon(entry)
-            && (entry.is_cloud_placeholder() || !icon_is_per_file(entry.extension())))
-        .then(|| Self::of_type(entry.extension(), MediaKind::SystemIcon, 0))
+        let wants = if crate::windows11_layout() {
+            !entry.extension().is_empty()
+        } else {
+            wants_type_icon(entry)
+        };
+        (wants && (entry.is_cloud_placeholder() || !icon_is_per_file(entry.extension())))
+            .then(|| Self::of_type(entry.extension(), MediaKind::SystemIcon, 0))
     }
 
     /// A key shared by every file with extension `ext` (no file is read for it).
@@ -793,6 +799,9 @@ impl MediaKey {
     /// which show Windows' icon and with it the app's already), for programs (they open
     /// themselves) and files that show their own icon, and without an extension.
     pub(crate) fn app_badge(entry: &Entry, px: u32) -> Option<Self> {
+        if crate::windows11_layout() {
+            return None;
+        }
         let kind = arke_core::filetype::file_kind(entry);
         let arke_icon =
             !matches!(kind, FileKind::Folder | FileKind::Executable) && !wants_type_icon(entry);
@@ -1805,6 +1814,15 @@ impl MediaStore {
                 // A cloud file without one is only set aside for a while (`media/cloud.rs`).
                 let aside = key.kind == MediaKind::Cloud && thumb.is_none();
                 if !late && !aside {
+                    if crate::windows11_layout()
+                        && thumb.is_none()
+                        && matches!(
+                            key.kind,
+                            MediaKind::Video | MediaKind::Pdf | MediaKind::Thumbnail
+                        )
+                    {
+                        remember_no_preview(&key);
+                    }
                     self.drop_preview(&key, cx);
                     self.insert(key, thumb);
                     self.evict(cx);
