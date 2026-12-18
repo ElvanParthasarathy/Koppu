@@ -252,10 +252,18 @@ fn page_max_w() -> gpui::Pixels {
 }
 /// Quick access card size.
 fn quick_w() -> gpui::Pixels {
-    crate::theme::scaled_px(132.)
+    if crate::koppu_layout() {
+        crate::theme::scaled_px(268.)
+    } else {
+        crate::theme::scaled_px(132.)
+    }
 }
 fn quick_h() -> gpui::Pixels {
-    crate::theme::scaled_px(88.)
+    if crate::koppu_layout() {
+        crate::theme::scaled_px(60.)
+    } else {
+        crate::theme::scaled_px(88.)
+    }
 }
 /// Drive and network card size.
 fn place_w() -> gpui::Pixels {
@@ -1516,6 +1524,9 @@ impl HomePage {
             },
             cx,
         );
+        if koppu {
+            return card.cursor(card_cursor()).into_any_element();
+        }
         // The cursor says how the card opens, over the hand of what drags to reorder.
         let card = crate::reorder::draggable(card, dragged).cursor(card_cursor());
         self.quick_cell(ix, card, drag, cx)

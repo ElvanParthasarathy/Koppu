@@ -948,7 +948,7 @@ impl Workspace {
         place: crate::platform::sys::SystemPlaceIcon,
         fallback: Icon,
         heading: String,
-        cx: &Context<Self>,
+        cx: &mut Context<Self>,
     ) -> AnyElement {
         let icon = self.sidebar.read(cx).sys_icon_lg(
             place,
@@ -956,44 +956,98 @@ impl Workspace {
             fallback,
             theme::text_muted(),
         );
+        let width = crate::prefs::preview_width()
+            .unwrap_or_else(|| theme::scaled_px(280.))
+            .clamp(theme::scaled_px(200.), theme::scaled_px(560.));
+        let hit = div()
+            .flex_none()
+            .w(gpui::px(8.))
+            .ml(gpui::px(-4.))
+            .h_full()
+            .relative();
+        let line = div()
+            .absolute()
+            .top_0()
+            .bottom_0()
+            .left(gpui::px(3.))
+            .w(gpui::px(2.));
+        let splitter = crate::splitter::Splitter::new(
+            "koppu-details-resize",
+            gpui::CursorStyle::ResizeColumn,
+        )
+        .dragging(self.details_drag.is_some())
+        .on_start(cx.listener(move |this, e: &gpui::MouseDownEvent, _, _| {
+            this.details_drag = Some((e.position.x, width));
+        }))
+        .on_double_click(cx.listener(|this, _: &gpui::MouseDownEvent, _, cx| {
+            this.details_drag = None;
+            crate::prefs::set_preview_width(None, cx);
+            SettingsStore::global(cx).update(cx, |s, cx| s.update(|st| st.preview_width = None, cx));
+            cx.notify();
+        }))
+        .on_drag(cx.listener(|this, e: &gpui::MouseMoveEvent, _, cx| {
+            let Some((from_x, start_w)) = this.details_drag else {
+                return;
+            };
+            let next = (start_w + from_x - e.position.x)
+                .clamp(theme::scaled_px(200.), theme::scaled_px(560.));
+            crate::prefs::set_preview_width(Some(next), cx);
+            cx.notify();
+        }))
+        .on_end(cx.listener(|this, _: &crate::splitter::DragEnd, _, cx| {
+            if this.details_drag.take().is_some() {
+                let stored = crate::prefs::stored_preview_width();
+                SettingsStore::global(cx)
+                    .update(cx, |s, cx| s.update(|st| st.preview_width = stored, cx));
+                cx.notify();
+            }
+        }))
+        .render(hit, line);
         div()
-            .w(theme::scaled_px(280.))
+            .flex()
             .flex_none()
             .h_full()
-            .border_l_1()
-            .border_color(theme::line())
-            .p(theme::s_20())
-            .flex()
-            .flex_col()
-            .gap(theme::s_16())
+            .child(splitter)
             .child(
                 div()
-                    .w_full()
-                    .py(theme::s_24())
-                    .flex()
-                    .items_center()
-                    .justify_center()
-                    .rounded(theme::r_8())
-                    .bg(theme::card())
-                    .child(icon),
-            )
-            .child(
-                div()
-                    .text_size(theme::fs_15())
-                    .font_weight(theme::FW_STRONG)
-                    .text_color(theme::text())
-                    .child(heading),
-            )
-            .child(
-                div()
-                    .p(theme::s_12())
-                    .rounded(theme::r_8())
-                    .bg(theme::card())
-                    .border_1()
+                    .w(width)
+                    .flex_none()
+                    .h_full()
+                    .border_l_1()
                     .border_color(theme::line())
-                    .text_size(theme::fs_13())
-                    .text_color(theme::text_muted())
-                    .child(t!("preview.nothing_selected").into_owned()),
+                    .p(theme::s_20())
+                    .flex()
+                    .flex_col()
+                    .gap(theme::s_16())
+                    .child(
+                        div()
+                            .w_full()
+                            .py(theme::s_24())
+                            .flex()
+                            .items_center()
+                            .justify_center()
+                            .rounded(theme::r_8())
+                            .bg(theme::card())
+                            .child(icon),
+                    )
+                    .child(
+                        div()
+                            .text_size(theme::fs_15())
+                            .font_weight(theme::FW_STRONG)
+                            .text_color(theme::text())
+                            .child(heading),
+                    )
+                    .child(
+                        div()
+                            .p(theme::s_12())
+                            .rounded(theme::r_8())
+                            .bg(theme::card())
+                            .border_1()
+                            .border_color(theme::line())
+                            .text_size(theme::fs_13())
+                            .text_color(theme::text_muted())
+                            .child(t!("preview.nothing_selected").into_owned()),
+                    ),
             )
             .into_any_element()
     }

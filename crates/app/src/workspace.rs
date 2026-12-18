@@ -507,6 +507,8 @@ pub(crate) struct Workspace {
     look_seen: u32,
     /// How this window's start is timed; handed to the pane its first frame shows.
     start_clock: StartClock,
+    /// Start `(cursor_x, width)` while dragging the Details panel edge on Home / This PC.
+    details_drag: Option<(gpui::Pixels, gpui::Pixels)>,
 }
 
 impl Workspace {
@@ -724,6 +726,7 @@ impl Workspace {
             session: session_save::SessionSave::new(bounds, cx),
             look_seen: theme::look(),
             start_clock: StartClock::for_window(started_at),
+            details_drag: None,
         };
         let pane = this.make_pane(start_path, bench, started_at, window, cx);
         this.tabs.push(Tab::new(pane));
