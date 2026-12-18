@@ -991,7 +991,7 @@ pub(super) static ROWS: &[Row] = &[
         "settings.tabs",
         tabs_sidebar::tab_layout,
     )
-    .when(|_| !crate::windows11_layout())
+    .when(|_| !crate::koppu_layout())
     .words(&["vertical", "horizontal", "top", "side"])
     .holds(plain!(tab_layout, |s| label_of(
         &tabs_sidebar::tab_layout_options(),

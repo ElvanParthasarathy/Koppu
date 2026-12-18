@@ -113,7 +113,7 @@ impl Sidebar {
             // A favorite dragged over the list (a tile taken out of the grid, or another entry)
             // takes this row's place at once, the rows making room: no insertion line.
             // Disabled under Windows 11 layout to prevent accidental drag-to-reorder while clicking.
-            .when(!crate::windows11_layout(), |d| {
+            .when(!crate::koppu_layout(), |d| {
                 d.on_drag_move(
                     self.on_window(move |this, e: &DragMoveEvent<DraggedPin>, _, cx| {
                         this.pin_over_row(ix, e, cx);
@@ -468,7 +468,7 @@ impl Sidebar {
                 .map(|path| {
                     // Drive roots have no desktop.ini of their own, except under Windows 11
                     // layout where all folders and drives use native Windows shell icons.
-                    ((crate::windows11_layout() || path.parent().is_some())
+                    ((crate::koppu_layout() || path.parent().is_some())
                         && m.media_allowed(path))
                         .then(|| crate::media::MediaKey::favorite_icon(path.to_path_buf(), px))
                 })
@@ -503,7 +503,7 @@ impl Sidebar {
     /// behind). Its menu has its own commands, then the section's: hide it, move it among the
     /// sections (#1026).
     fn render_recycle_row(&self, indent: bool, cx: &mut Context<Self>) -> AnyElement {
-        let indent = indent && !crate::windows11_layout();
+        let indent = indent && !crate::koppu_layout();
         let open = self.props.recycle_open;
         let mut menu = vec![
             (

@@ -379,10 +379,10 @@ impl Workspace {
         start_clock: crate::explorer::StartClock,
         window: &mut Window,
         cx: &mut Context<Self>,
-    ) -> (Option<crate::explorer::Win11Page>, AnyElement) {
+    ) -> (Option<crate::explorer::KoppuPage>, AnyElement) {
         if let Some(page) = self.render_settings_page(window, cx) {
             return (
-                Some(crate::explorer::Win11Page::Page {
+                Some(crate::explorer::KoppuPage::Page {
                     label: rust_i18n::t!("settings.title").into_owned(),
                     icon: crate::assets::Icon::Settings,
                     search: None,
@@ -392,24 +392,24 @@ impl Workspace {
         }
         if let Some(page) = self.render_recycle_page(window, cx) {
             return (
-                Some(crate::explorer::Win11Page::Page {
+                Some(crate::explorer::KoppuPage::Page {
                     label: rust_i18n::t!("recycle.title").into_owned(),
                     icon: crate::assets::Icon::Trash,
-                    search: self.win11_recycle_search(cx),
+                    search: self.koppu_recycle_search(cx),
                 }),
                 self.over_covered_pane(page, cx),
             );
         }
         if let Some(page) = self.render_home_page(window, cx) {
             return (
-                self.win11_home_header(cx)
-                    .map(|(focus, search)| crate::explorer::Win11Page::Home { focus, search }),
+                self.koppu_home_header(cx)
+                    .map(|(focus, search)| crate::explorer::KoppuPage::Home { focus, search }),
                 page,
             );
         }
         if let Some(page) = self.render_whats_new_page(window, cx) {
             return (
-                Some(crate::explorer::Win11Page::Page {
+                Some(crate::explorer::KoppuPage::Page {
                     label: "What's new".to_owned(),
                     icon: crate::assets::Icon::Bolt,
                     search: None,
@@ -419,7 +419,7 @@ impl Workspace {
         }
         if let Some(page) = self.render_this_pc_page(window, cx) {
             return (
-                Some(crate::explorer::Win11Page::Page {
+                Some(crate::explorer::KoppuPage::Page {
                     label: rust_i18n::t!("sidebar.this_pc").into_owned(),
                     icon: crate::assets::Icon::Drive,
                     search: None,
@@ -429,7 +429,7 @@ impl Workspace {
         }
         if let Some(page) = self.render_welcome_page(window, cx) {
             return (
-                Some(crate::explorer::Win11Page::Page {
+                Some(crate::explorer::KoppuPage::Page {
                     label: crate::app_name().to_owned(),
                     icon: crate::assets::Icon::KfHome,
                     search: None,
@@ -439,7 +439,7 @@ impl Workspace {
         }
         self.hand_start_clock(start_clock, cx);
         (
-            Some(crate::explorer::Win11Page::Folder),
+            Some(crate::explorer::KoppuPage::Folder),
             self.render_panes(window, cx),
         )
     }
@@ -465,9 +465,9 @@ impl Workspace {
             .flex_col()
             .child(self.sidebar.clone());
         // Settings and Recycle Bin pages replace the panes; the sidebar stays.
-        let (win11_page, content) = self.resolve_body_content(start_clock, window, cx);
-        let win11_tabs = crate::windows11_layout();
-        let single_settings_sidebar = win11_tabs
+        let (koppu_page, content) = self.resolve_body_content(start_clock, window, cx);
+        let koppu_tabs = crate::koppu_layout();
+        let single_settings_sidebar = koppu_tabs
             && self
                 .pages
                 .settings
@@ -475,7 +475,7 @@ impl Workspace {
                 .is_some_and(|p| self.shows(&p.owner));
         // Tabs in the title bar: the window's title row (tabs, window buttons) is over whatever
         // the tab shows, which then has no title row of its own (`title_bar.rs`).
-        let content = if !win11_tabs && Self::tabs_in_title(cx) {
+        let content = if !koppu_tabs && Self::tabs_in_title(cx) {
             div()
                 .flex()
                 .flex_col()
@@ -526,18 +526,18 @@ impl Workspace {
             .when(!gone && !single_settings_sidebar, |d| {
                 d.children(self.render_sidebar_edge(cx))
             });
-        if win11_tabs {
-            let win11_page = win11_page.unwrap_or(crate::explorer::Win11Page::Folder);
-            let win11_header = self
+        if koppu_tabs {
+            let koppu_page = koppu_page.unwrap_or(crate::explorer::KoppuPage::Folder);
+            let koppu_header = self
                 .active_view()
                 .clone()
-                .update(cx, |e, cx| e.render_win11_header(win11_page, window, cx));
+                .update(cx, |e, cx| e.render_koppu_header(koppu_page, window, cx));
             return div()
                 .flex()
                 .flex_col()
                 .size_full()
-                .child(self.render_title_tabs_win11(window, cx))
-                .child(win11_header)
+                .child(self.render_title_tabs_koppu(window, cx))
+                .child(koppu_header)
                 .child(below)
                 .into_any_element();
         }
@@ -681,14 +681,14 @@ impl Workspace {
         let edges = tabstrip::StripEdges::of(scroll);
         let strip_w = in_title
             .then(|| {
-                if crate::windows11_layout() {
-                    self.title_strip_width_win11()
+                if crate::koppu_layout() {
+                    self.title_strip_width_koppu()
                 } else {
                     self.title_strip_width()
                 }
             })
             .flatten();
-        let win11_connected = in_title && crate::windows11_layout();
+        let connected_tab = in_title && crate::koppu_layout();
         let strip = div()
             .id("tab-strip")
             .debug_selector(|| "tab-strip".to_owned())
@@ -700,9 +700,9 @@ impl Workspace {
             // Tabs closed with the mouse keep their widths until the pointer leaves (#488).
             .children(self.strip_leave_watch(cx))
             .flex()
-            .when(win11_connected, gpui::Styled::items_end)
-            .when(!win11_connected, gpui::Styled::items_center)
-            .gap(if win11_connected {
+            .when(connected_tab, gpui::Styled::items_end)
+            .when(!connected_tab, gpui::Styled::items_center)
+            .gap(if connected_tab {
                 px(0.)
             } else {
                 theme::s_4()
@@ -724,7 +724,7 @@ impl Workspace {
                 d.child(Self::strip_scroll_button(false, edges.back, cx))
             })
             // Under the tabs: where the active tab's highlight travels.
-            .when(!win11_connected, |d| {
+            .when(!connected_tab, |d| {
                 d.child(self.sidebar.read(cx).tabs_glide.layer(scroll.clone()))
             })
             // A drag resting at either end scrolls the tabs that way.
@@ -740,9 +740,9 @@ impl Workspace {
                     .id("tab-strip-tabs")
                     .debug_selector(|| "tab-strip-tabs".to_owned())
                     .flex()
-                    .when(win11_connected, |d| d.h_full().items_end())
-                    .when(!win11_connected, gpui::Styled::items_center)
-                    .gap(if win11_connected {
+                    .when(connected_tab, |d| d.h_full().items_end())
+                    .when(!connected_tab, gpui::Styled::items_center)
+                    .gap(if connected_tab {
                         px(0.)
                     } else {
                         theme::s_4()

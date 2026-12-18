@@ -82,7 +82,7 @@ pub(crate) fn sync(settings: &mut Settings, windows_pinned: &[PathBuf], places: 
     // still come in.
     let arranged = settings.favorites.is_some() || !settings.pinned.is_empty();
     let mut changed = false;
-    if crate::windows11_layout() && settings.quick_access_seen.is_none() && !arranged {
+    if crate::koppu_layout() && settings.quick_access_seen.is_none() && !arranged {
         settings.set_favorites_in_list(true, places);
         changed = true;
     } else if settings.quick_access_seen.is_none() && arranged {

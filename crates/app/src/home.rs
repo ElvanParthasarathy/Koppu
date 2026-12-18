@@ -259,14 +259,14 @@ fn quick_h() -> gpui::Pixels {
 }
 /// Drive and network card size.
 fn place_w() -> gpui::Pixels {
-    if crate::windows11_layout() {
+    if crate::koppu_layout() {
         crate::theme::scaled_px(268.)
     } else {
         crate::theme::scaled_px(260.)
     }
 }
 fn place_h() -> gpui::Pixels {
-    if crate::windows11_layout() {
+    if crate::koppu_layout() {
         crate::theme::scaled_px(64.)
     } else {
         crate::theme::scaled_px(72.)
@@ -274,7 +274,7 @@ fn place_h() -> gpui::Pixels {
 }
 /// Large icons on the cards.
 pub(crate) fn card_icon() -> gpui::Pixels {
-    if crate::windows11_layout() {
+    if crate::koppu_layout() {
         crate::theme::scaled_px(40.)
     } else {
         crate::theme::scaled_px(32.)
@@ -282,7 +282,7 @@ pub(crate) fn card_icon() -> gpui::Pixels {
 }
 /// Drive usage bar thickness.
 fn usage_h() -> gpui::Pixels {
-    if crate::windows11_layout() {
+    if crate::koppu_layout() {
         crate::theme::scaled_px(12.)
     } else {
         crate::theme::scaled_px(6.)
@@ -322,7 +322,7 @@ fn card_bg(selected: bool) -> gpui::Rgba {
 
 /// A drive's usage bar, `used` being the fraction in use.
 fn usage_bar(used: f32) -> gpui::Div {
-    let radius = if crate::windows11_layout() {
+    let radius = if crate::koppu_layout() {
         px(2.)
     } else {
         theme::R_FULL
@@ -889,26 +889,26 @@ fn same_image_map(
             .all(|(path, image)| a.get(path).is_some_and(|old| Arc::ptr_eq(old, image)))
 }
 
-fn win11_quick_item(
+fn koppu_quick_item(
     card_id: String,
     label: &str,
     folder_hint: Option<String>,
     selected: bool,
     icon_el: AnyElement,
 ) -> Stateful<Div> {
-    let tip = label.to_owned();
     let dbg_label = label.to_owned();
     let shown = label.to_owned();
     div()
         .id(SharedString::from(card_id))
         .relative()
+        .flex_none()
         .a11y_lazy(gpui::Role::Button, {
             let a11y_label = label.to_owned();
             move || a11y_label
         })
-        .w(theme::scaled_px(240.))
-        .h(theme::scaled_px(56.))
-        .px(theme::s_8())
+        .w(theme::scaled_px(252.))
+        .h(theme::scaled_px(60.))
+        .px(theme::s_12())
         .flex()
         .items_center()
         .gap(theme::s_12())
@@ -941,7 +941,6 @@ fn win11_quick_item(
                     )
                 }),
         )
-        .tooltip(crate::workspace::tooltip(tip))
 }
 
 fn classic_quick_item(
@@ -986,15 +985,16 @@ fn classic_quick_item(
 }
 
 fn style_place_tile(d: Stateful<Div>, selected: bool) -> Stateful<Div> {
-    let win11 = crate::windows11_layout();
-    d.w(place_w())
+    let koppu = crate::koppu_layout();
+    d.flex_none()
+        .w(place_w())
         .h(place_h())
-        .px(if win11 { theme::s_8() } else { theme::s_16() })
+        .px(if koppu { theme::s_12() } else { theme::s_16() })
         .flex()
         .items_center()
         .gap(theme::s_12())
         .map(|d| {
-            if win11 {
+            if koppu {
                 d.rounded(theme::r_4())
                     .when(selected, |d| {
                         d.bg(theme::list_selection(true))
@@ -1203,7 +1203,7 @@ impl HomePage {
                 })
                 .group(group.clone())
                 .h(recent_row_h())
-                .px(if crate::windows11_layout() {
+                .px(if crate::koppu_layout() {
                     theme::s_8()
                 } else {
                     theme::s_12()
@@ -1212,7 +1212,7 @@ impl HomePage {
                 .items_center()
                 .gap(theme::s_12())
                 .map(|d| {
-                    if crate::windows11_layout() {
+                    if crate::koppu_layout() {
                         d.rounded(theme::r_4())
                     } else {
                         d.when(ix > 0, |d| d.border_t_1().border_color(theme::line()))
@@ -1333,7 +1333,7 @@ impl HomePage {
             )
             .into_any_element()
         });
-        if crate::windows11_layout() {
+        if crate::koppu_layout() {
             div().flex().flex_col().children(rows).into_any_element()
         } else {
             div()
@@ -1439,8 +1439,8 @@ impl HomePage {
         };
         let card_id = format!("home-quick-{}", path.display());
         let selected = self.selected_card.as_deref() == Some(card_id.as_str());
-        let win11 = crate::windows11_layout();
-        let folder_hint = if win11 {
+        let koppu = crate::koppu_layout();
+        let folder_hint = if koppu {
             path.parent()
                 .map(|p| short_folder(p, &self.named_places()))
                 .filter(|s| !s.is_empty())
@@ -1450,7 +1450,7 @@ impl HomePage {
         let icon_el = match self.favorite_images.get(path) {
             // The folder's own icon from its desktop.ini, in its own colors.
             Some(image) => gpui::img(Arc::clone(image))
-                .size(if win11 {
+                .size(if koppu {
                     theme::scaled_px(36.)
                 } else {
                     card_icon()
@@ -1461,7 +1461,7 @@ impl HomePage {
             None => crate::assets::place_visual(
                 path,
                 icon,
-                if win11 {
+                if koppu {
                     theme::scaled_px(36.)
                 } else {
                     card_icon()
@@ -1471,8 +1471,8 @@ impl HomePage {
         };
         // Known by its folder, not its place: after a reorder the card under the pointer is
         // another one, and its hover and tooltip must not carry over.
-        let card = if win11 {
-            win11_quick_item(card_id.clone(), label, folder_hint, selected, icon_el)
+        let card = if koppu {
+            koppu_quick_item(card_id.clone(), label, folder_hint, selected, icon_el)
         } else {
             classic_quick_item(card_id.clone(), label, selected, icon_el)
         };
@@ -2210,8 +2210,14 @@ impl Render for HomePage {
                 .into_any_element()
             })
             .collect();
-        let cards =
-            |items: Vec<AnyElement>| div().flex().flex_wrap().gap(theme::s_12()).children(items);
+        let cards = |items: Vec<AnyElement>| {
+            div()
+                .flex()
+                .flex_wrap()
+                .gap_x(theme::s_20())
+                .gap_y(theme::s_8())
+                .children(items)
+        };
         let has_quick = !quick.is_empty();
         let has_net = !net.is_empty();
         let page = div()
@@ -2256,7 +2262,7 @@ impl Render for HomePage {
                 div()
                     .w_full()
                     .map(|d| {
-                        if crate::windows11_layout() {
+                        if crate::koppu_layout() {
                             d.px(theme::s_24()).pt(theme::s_8()).pb(theme::s_24())
                         } else {
                             d.px(theme::s_32())
@@ -2270,7 +2276,7 @@ impl Render for HomePage {
                     .child(
                         div()
                             .w_full()
-                            .when(!crate::windows11_layout(), |d| d.max_w(page_max_w()))
+                            .when(!crate::koppu_layout(), |d| d.max_w(page_max_w()))
                             .flex()
                             .flex_col()
                             // No heading: the path bar above the page already says "Home" (#479).

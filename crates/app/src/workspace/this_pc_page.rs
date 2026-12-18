@@ -222,9 +222,10 @@ impl Workspace {
 
         div()
             .id(("this-pc-drive", ix))
+            .flex_none()
             .w(theme::scaled_px(268.))
             .h(theme::scaled_px(64.))
-            .px(theme::s_8())
+            .px(theme::s_12())
             .rounded(theme::r_4())
             .when(selected, |d| {
                 d.bg(theme::list_selection(true))

@@ -1280,8 +1280,8 @@ impl SettingsPanel {
     }
 
     /// Unified single Settings sidebar replacing the File Explorer sidebar on the frame when
-    /// `windows11_layout()` is active.
-    fn render_win11_nav(&self, window: &Window, cx: &mut Context<Self>) -> AnyElement {
+    /// `koppu_layout()` is active.
+    fn render_koppu_nav(&self, window: &Window, cx: &mut Context<Self>) -> AnyElement {
         let nav_held = self.nav_focus.is_focused(window);
         let nav_ring = nav_held && window.last_input_was_keyboard();
         let look = NavLook::List {
@@ -1606,9 +1606,9 @@ impl Render for SettingsPanel {
             });
         }
         crate::keynav::set_view(Some(self.scroll.clone()));
-        let single_sidebar = crate::windows11_layout() && tabs_in_title;
+        let single_sidebar = crate::koppu_layout() && tabs_in_title;
         let nav = (!single_sidebar).then(|| self.render_nav(compact, window, cx));
-        let win11_nav = single_sidebar.then(|| self.render_win11_nav(window, cx));
+        let koppu_nav = single_sidebar.then(|| self.render_koppu_nav(window, cx));
         let content = self.render_content(&s, window, cx);
         let body = div()
             .id("settings-scroll")
@@ -1672,7 +1672,7 @@ impl Render for SettingsPanel {
             ))
             .children(uninstall_dialog)
             .children(reset_dialog);
-        let main = match win11_nav {
+        let main = match koppu_nav {
             Some(side) => div()
                 .flex_1()
                 .min_h_0()

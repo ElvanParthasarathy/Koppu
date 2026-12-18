@@ -1884,7 +1884,7 @@ fn home_crumb() -> AnyElement {
         .items_center()
         .gap(theme::s_4())
         .min_w_0()
-        .when(crate::windows11_layout(), |d| {
+        .when(crate::koppu_layout(), |d| {
             d.child(
                 svg()
                     .path(Icon::KfHome.path())

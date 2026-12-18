@@ -83,7 +83,7 @@ pub(crate) fn tabs_in_title_bar(cx: &gpui::App) -> bool {
 
 /// [`tabs_in_title_bar`] for `settings`.
 pub(crate) fn tabs_in_title_bar_of(settings: &crate::settings::Settings) -> bool {
-    crate::windows11_layout()
+    crate::koppu_layout()
         || (settings.tab_layout == crate::settings::TabLayout::Horizontal
             && settings.tab_strip_place == crate::settings::TabStripPlace::TitleBar)
 }

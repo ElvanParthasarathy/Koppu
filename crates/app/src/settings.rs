@@ -1390,12 +1390,12 @@ impl Default for Settings {
             quick_access_seen: None,
             recycle_pinned: true,
             recent: Vec::new(),
-            tab_layout: if crate::windows11_layout() {
+            tab_layout: if crate::koppu_layout() {
                 TabLayout::Horizontal
             } else {
                 TabLayout::default()
             },
-            tab_strip_place: if crate::windows11_layout() {
+            tab_strip_place: if crate::koppu_layout() {
                 TabStripPlace::TitleBar
             } else {
                 TabStripPlace::default()
@@ -1438,7 +1438,7 @@ impl Default for Settings {
             sidebar_peek: false,
             sidebar_follow: false,
             collapsed_sections: Vec::new(),
-            hidden_sections: if crate::windows11_layout() {
+            hidden_sections: if crate::koppu_layout() {
                 vec![SidebarSection::Shelf]
             } else {
                 Vec::new()
@@ -1447,13 +1447,13 @@ impl Default for Settings {
             sidebar_order: Vec::new(),
             pane_bar_order: Vec::new(),
             pane_bar_hidden: Vec::new(),
-            nav_hidden: if crate::windows11_layout() {
+            nav_hidden: if crate::koppu_layout() {
                 vec!["edit_layout".into(), "sidebar_toggle".into()]
             } else {
                 Vec::new()
             },
             nav_sidebar_top: Vec::new(),
-            nav_pane_bar: if crate::windows11_layout() {
+            nav_pane_bar: if crate::koppu_layout() {
                 vec!["back".into(), "forward".into(), "refresh".into()]
             } else {
                 Vec::new()
@@ -2197,7 +2197,7 @@ impl SettingsStore {
     pub(crate) fn update(&mut self, f: impl FnOnce(&mut Settings), cx: &mut Context<Self>) {
         let before = self.settings.clone();
         f(&mut self.settings);
-        if crate::windows11_layout() {
+        if crate::koppu_layout() {
             self.settings.tab_layout = TabLayout::Horizontal;
             self.settings.tab_strip_place = TabStripPlace::TitleBar;
             self.settings.sidebar_collapsed = false;

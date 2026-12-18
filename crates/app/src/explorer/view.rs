@@ -337,7 +337,7 @@ impl Render for Explorer {
                     // beside its accent edge (D779).
                     .children((self.pane.split && self.pane.active).then(active_tint))
                     .when(
-                        !crate::windows11_layout() || self.pane.split,
+                        !crate::koppu_layout() || self.pane.split,
                         |d| d.child(self.render_pane_bar(window, cx)),
                     )
                     .child(

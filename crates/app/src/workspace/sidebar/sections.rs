@@ -81,21 +81,21 @@ impl Sidebar {
                 .into_any_element(),
             None => glyph.with_transformation(turn(1.)).into_any_element(),
         };
-        let win11_this_pc =
-            crate::windows11_layout() && section == SidebarSection::ThisPc;
-        let this_pc_active = win11_this_pc && self.props.this_pc_open;
+        let koppu_this_pc =
+            crate::koppu_layout() && section == SidebarSection::ThisPc;
+        let this_pc_active = koppu_this_pc && self.props.this_pc_open;
         let chevron_box = div()
             .id((id, 1_usize))
             .h(theme::h_row_side())
-            .when(win11_this_pc, |d| d.w(theme::s_20()).justify_center())
-            .when(!win11_this_pc, |d| d.ml(-theme::s_4()))
+            .when(koppu_this_pc, |d| d.w(theme::s_20()).justify_center())
+            .when(!koppu_this_pc, |d| d.ml(-theme::s_4()))
             .flex()
             .flex_none()
             .items_center()
-            .when(!collapsed && !win11_this_pc, |d| {
+            .when(!collapsed && !koppu_this_pc, |d| {
                 d.invisible().group_hover(id, gpui::Styled::visible)
             })
-            .when(win11_this_pc, |d| {
+            .when(koppu_this_pc, |d| {
                 d.rounded(theme::r_4())
                     .hover(|s| s.bg(theme::wash_strong()))
                     .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
@@ -145,7 +145,7 @@ impl Sidebar {
                 )
             })
             .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
-                if win11_this_pc {
+                if koppu_this_pc {
                     cx.emit(SidebarEvent::Action(SidebarAction::OpenThisPc));
                 } else {
                     this.toggle_section(section, cx);
@@ -295,7 +295,7 @@ pub(in crate::workspace) fn item_menu(item: Item, cx: &App) -> Vec<SidebarRow> {
     // The Favorites heading offers the compact list that was there all along but hard to find
     // (#924, #829, #522): every favorite a row, checked while they are.
     if item == Item::Favorites
-        && !crate::windows11_layout()
+        && !crate::koppu_layout()
         && let Some(store) = SettingsStore::try_global(cx)
     {
         let settings = &store.read(cx).settings;

@@ -217,7 +217,7 @@ pub struct BrandConfig {
     /// Whether the default accent follows the OS (Windows) accent color.
     pub default_accent_windows: bool,
     /// Whether defaults match a familiar Windows 11 File Explorer layout.
-    pub windows11_layout: bool,
+    pub koppu_layout: bool,
 }
 
 static BRAND: std::sync::OnceLock<BrandConfig> = std::sync::OnceLock::new();
@@ -234,18 +234,18 @@ pub(crate) fn default_accent_windows() -> bool {
     BRAND.get().is_some_and(|b| b.default_accent_windows)
 }
 
-pub(crate) fn windows11_layout() -> bool {
-    BRAND.get().is_some_and(|b| b.windows11_layout)
+pub(crate) fn koppu_layout() -> bool {
+    BRAND.get().is_some_and(|b| b.koppu_layout)
 }
 
 /// Runs the explorer with custom brand metadata supplied by a wrapper crate.
 pub fn run_with(brand: BrandConfig) -> std::process::ExitCode {
     crate::platform::paths::set_app_dir(brand.app_name);
-    if brand.windows11_layout {
+    if brand.koppu_layout {
         crate::platform::sys::set_brand_identity("Elvan.Koppu", brand.app_name);
         migrate_legacy_profile(brand.app_name);
     }
-    crate::theme::set_field_pill(brand.windows11_layout);
+    crate::theme::set_field_pill(brand.koppu_layout);
     let _ = BRAND.set(brand);
     run()
 }

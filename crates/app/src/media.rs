@@ -606,7 +606,7 @@ impl MediaKey {
                 px: 0,
             });
         }
-        if !crate::windows11_layout()
+        if !crate::koppu_layout()
             && let Some(key) = Self::type_icon(entry)
         {
             return Some(key);
@@ -615,7 +615,7 @@ impl MediaKey {
         // icon loader, which leaves the type's icon when it names none.
         // An icon file shows the picture in it where thumbnails are (#1377), else its icon.
         let icon_file_thumbnail = thumbnail_px.is_some() && entry.extension() == "ico";
-        let no_preview = crate::windows11_layout() && has_no_preview(&path, entry);
+        let no_preview = crate::koppu_layout() && has_no_preview(&path, entry);
         let (kind, px) = if (wants_system_icon(entry) && !icon_file_thumbnail)
             || wants_url_icon(entry)
         {
@@ -631,7 +631,7 @@ impl MediaKey {
                     && asks_windows(&path, entry)))
         {
             let Some(px) = thumbnail_px else {
-                return crate::windows11_layout()
+                return crate::koppu_layout()
                     .then(|| Self::type_icon(entry))
                     .flatten();
             };
@@ -642,7 +642,7 @@ impl MediaKey {
             (MediaKind::Video, px)
         } else if !no_preview && can_pdf_thumbnail(entry) {
             let Some(px) = thumbnail_px else {
-                return crate::windows11_layout()
+                return crate::koppu_layout()
                     .then(|| Self::type_icon(entry))
                     .flatten();
             };
@@ -651,7 +651,7 @@ impl MediaKey {
             && let Some(px) = thumbnail_px.filter(|_| can_thumbnail(entry))
         {
             (MediaKind::Thumbnail, px)
-        } else if crate::windows11_layout() {
+        } else if crate::koppu_layout() {
             return Self::type_icon(entry);
         } else {
             return None;
@@ -716,7 +716,7 @@ impl MediaKey {
     /// view) it is still asked at the icon's size ([`Self::with_icon_px`]), not the thumbnail's: it
     /// is drawn in the same box as the plain folders beside it (#1249).
     fn folder_icon(path: PathBuf, entry: &Entry) -> Option<Self> {
-        let eligible = crate::windows11_layout()
+        let eligible = crate::koppu_layout()
             || crate::localized::may_have_name(entry.attributes);
         (eligible && !entry.is_cloud_placeholder()).then_some(Self {
             path,
@@ -731,7 +731,7 @@ impl MediaKey {
     /// folder, not one with a custom icon of its own ([`Self::folder_icon`]), a link (it may lead
     /// anywhere, a network share included) or an online-only cloud folder (listing it downloads).
     pub(crate) fn shows_pictures(entry: &Entry) -> bool {
-        !crate::windows11_layout()
+        !crate::koppu_layout()
             && entry.kind == arke_core::EntryKind::Dir
             && !entry.is_cloud_placeholder()
             && !crate::localized::may_have_name(entry.attributes)
@@ -772,7 +772,7 @@ impl MediaKey {
     /// extension, shared by every file of that type. Reads no file, so also for folders where
     /// thumbnails and file icons aren't loaded (network shares).
     pub(crate) fn type_icon(entry: &Entry) -> Option<Self> {
-        let wants = if crate::windows11_layout() {
+        let wants = if crate::koppu_layout() {
             !entry.extension().is_empty()
         } else {
             wants_type_icon(entry)
@@ -824,7 +824,7 @@ impl MediaKey {
     /// which show Windows' icon and with it the app's already), for programs (they open
     /// themselves) and files that show their own icon, and without an extension.
     pub(crate) fn app_badge(entry: &Entry, px: u32) -> Option<Self> {
-        if crate::windows11_layout() {
+        if crate::koppu_layout() {
             return None;
         }
         let kind = arke_core::filetype::file_kind(entry);
@@ -1070,7 +1070,7 @@ fn folder_look(
     dir: &Path,
     px: u32,
 ) -> Option<FolderLook> {
-    if crate::windows11_layout() {
+    if crate::koppu_layout() {
         return shell.file_icon(dir, icon_request_px(px)).map(FolderLook::Icon);
     }
     if !fs
@@ -1839,7 +1839,7 @@ impl MediaStore {
                 // A cloud file without one is only set aside for a while (`media/cloud.rs`).
                 let aside = key.kind == MediaKind::Cloud && thumb.is_none();
                 if !late && !aside {
-                    if crate::windows11_layout()
+                    if crate::koppu_layout()
                         && thumb.is_none()
                         && matches!(
                             key.kind,

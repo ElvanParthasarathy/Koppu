@@ -23,7 +23,7 @@ use crate::theme;
 use crate::workspace::TooltipBelowExt as _;
 
 /// What the active tab is currently displaying under the shared Windows 11 header.
-pub(crate) enum Win11Page {
+pub(crate) enum KoppuPage {
     /// A folder view (`Explorer` panes).
     Folder,
     /// Home page covering the pane (`focus`: Home focus handle; `search`: Home search box).
@@ -40,14 +40,14 @@ pub(crate) enum Win11Page {
 }
 
 /// Fixed width for the dedicated right-hand Search box in Row 2.
-fn win11_search_width(window: &Window) -> Pixels {
+fn koppu_search_width(window: &Window) -> Pixels {
     let min = theme::scaled_px(180.);
     let max = theme::scaled_px(280.);
     (window.viewport_size().width * 0.22).clamp(min, max)
 }
 
 /// Icon-only button in the fixed Windows 11 command bar.
-fn win11_cmd_icon(
+fn header_cmd_icon(
     id: &'static str,
     icon: Icon,
     label: impl std::fmt::Display,
@@ -74,7 +74,7 @@ fn win11_cmd_icon(
 }
 
 /// Text + icon button in the fixed Windows 11 command bar (`+ New`, `Details`).
-fn win11_cmd_button(
+fn header_cmd_button(
     id: &'static str,
     icon: Icon,
     label: impl Into<SharedString>,
@@ -105,24 +105,24 @@ impl Explorer {
     /// - Row 2: Back / Forward / Up / Refresh | pure Breadcrumb Address Bar | Search Box
     /// - Row 3: Fixed Command Bar (`+ New` | `Cut` `Copy` `Paste` `Rename` `Share` `Delete` |
     ///   `Sort` `View` `•••` ... `Details`)
-    pub(crate) fn render_win11_header(
+    pub(crate) fn render_koppu_header(
         &mut self,
-        page: Win11Page,
+        page: KoppuPage,
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> AnyElement {
-        let is_folder = matches!(page, Win11Page::Folder);
+        let is_folder = matches!(page, KoppuPage::Folder);
         let hide_cmd = matches!(
             &page,
-            Win11Page::Page { icon: Icon::Settings, .. }
+            KoppuPage::Page { icon: Icon::Settings, .. }
         );
-        let nav_row = self.render_win11_nav_row(page, window, cx);
-        let cmd_row = (!hide_cmd).then(|| self.render_win11_command_bar(is_folder, window, cx));
+        let nav_row = self.render_koppu_nav_row(page, window, cx);
+        let cmd_row = (!hide_cmd).then(|| self.render_koppu_command_bar(is_folder, window, cx));
         if self.toolbar.end() {
             window.request_animation_frame();
         }
         div()
-            .id("win11-header")
+            .id("koppu-header")
             .flex()
             .flex_col()
             .flex_none()
@@ -133,7 +133,7 @@ impl Explorer {
     }
 
     /// Back, Forward, Up, Refresh navigation strip for Row 2 in Windows 11 Explorer order.
-    fn render_win11_nav(&self, is_folder: bool, cx: &mut Context<Self>) -> AnyElement {
+    fn render_koppu_nav(&self, is_folder: bool, cx: &mut Context<Self>) -> AnyElement {
         let (can_back, can_forward, raw_refresh) = self.nav_state();
         let can_up = is_folder && self.can_go_up(cx);
         let can_refresh = is_folder && raw_refresh;
@@ -151,7 +151,7 @@ impl Explorer {
         let back_btn = div()
             .on_mouse_down(MouseButton::Right, history(true))
             .child(ghost_button(
-                "win11-back",
+                "koppu-back",
                 Icon::ArrowLeft,
                 can_back,
                 crate::commands::with_key(t!("nav.back"), "go_back", cx),
@@ -160,21 +160,21 @@ impl Explorer {
         let forward_btn = div()
             .on_mouse_down(MouseButton::Right, history(false))
             .child(ghost_button(
-                "win11-forward",
+                "koppu-forward",
                 Icon::ArrowRight,
                 can_forward,
                 crate::commands::with_key(t!("nav.forward"), "go_forward", cx),
                 cx.listener(|this, _: &ClickEvent, w, cx| this.go_forward(&GoForward, w, cx)),
             ));
         let up_btn = ghost_button(
-            "win11-up",
+            "koppu-up",
             Icon::ArrowUp,
             can_up,
             crate::commands::with_key(t!("nav.up"), "go_up", cx),
             cx.listener(|this, _: &ClickEvent, w, cx| this.go_up(&GoUp, w, cx)),
         );
         let refresh_btn = ghost_button_signal(
-            "win11-refresh",
+            "koppu-refresh",
             Icon::Refresh,
             self.refresh_tinted() && can_refresh,
             can_refresh,
@@ -195,23 +195,23 @@ impl Explorer {
     }
 
     /// Row 2: Navigation buttons (`← → ↑ ↻`), Breadcrumb Address Bar, and dedicated Search Box.
-    fn render_win11_nav_row(
+    fn render_koppu_nav_row(
         &mut self,
-        page: Win11Page,
+        page: KoppuPage,
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> AnyElement {
-        let is_folder = matches!(page, Win11Page::Folder);
-        let nav_buttons = self.render_win11_nav(is_folder, cx);
-        let search_w = win11_search_width(window);
+        let is_folder = matches!(page, KoppuPage::Folder);
+        let nav_buttons = self.render_koppu_nav(is_folder, cx);
+        let search_w = koppu_search_width(window);
         let (path_el, search_el, overlays) = match page {
-            Win11Page::Folder => {
+            KoppuPage::Folder => {
                 self.path_bar.home = None;
                 let path = self.render_path_slot(false, false, window, cx);
                 let state = self.search_box_state(window, cx);
                 self.sync_search_placeholder(search_w, window, cx);
                 let filter = div()
-                    .id("win11-search")
+                    .id("koppu-search")
                     .key_context("Explorer")
                     .map(|d| Self::root_actions(d, cx))
                     .flex_none()
@@ -219,7 +219,7 @@ impl Explorer {
                     .into_any_element();
                 (path, Some(filter), None)
             }
-            Win11Page::Home { focus, search } => {
+            KoppuPage::Home { focus, search } => {
                 self.path_bar.home = Some(focus);
                 let path = self.render_path_slot(false, false, window, cx);
                 let overlays = self.render_path_overlays(window, cx);
@@ -227,7 +227,7 @@ impl Explorer {
                     search.map(|s| div().w(search_w).flex_none().child(s).into_any_element());
                 (path, search_el, overlays)
             }
-            Win11Page::Page {
+            KoppuPage::Page {
                 label,
                 icon,
                 search,
@@ -241,14 +241,14 @@ impl Explorer {
         };
 
         div()
-            .id("win11-nav-row")
-            .debug_selector(|| "win11-nav-row".to_owned())
+            .id("koppu-nav-row")
+            .debug_selector(|| "koppu-nav-row".to_owned())
             .a11y(gpui::Role::Toolbar, t!("a11y.toolbar"))
             .flex()
             .flex_none()
             .items_center()
             .gap(theme::s_4())
-            .h(theme::h_win11_bar())
+            .h(theme::h_header_bar())
             .pl(theme::s_8())
             .pr(theme::s_12())
             .child(nav_buttons)
@@ -307,7 +307,7 @@ impl Explorer {
         clippy::too_many_lines,
         reason = "fixed-order Windows 11 command bar keeps all buttons aligned in one strip"
     )]
-    fn render_win11_command_bar(
+    fn render_koppu_command_bar(
         &mut self,
         is_folder: bool,
         window: &Window,
@@ -341,8 +341,8 @@ impl Explorer {
         let can_delete = has_sel && can_modify_sel && can_delete_sel;
         let preview_on = self.display.preview_pane;
 
-        let new_btn = win11_cmd_button(
-            "win11-new",
+        let new_btn = header_cmd_button(
+            "koppu-new",
             Icon::Plus,
             t!("menu.new"),
             crate::commands::with_key(t!("menu.new_folder"), "new_folder", cx),
@@ -350,8 +350,8 @@ impl Explorer {
             can_new,
             cx.listener(|this, _: &ClickEvent, w, cx| this.new_folder(&NewFolder, w, cx)),
         );
-        let cut_btn = win11_cmd_icon(
-            "win11-cut",
+        let cut_btn = header_cmd_icon(
+            "koppu-cut",
             Icon::Cut,
             t!("sel.cut"),
             false,
@@ -360,8 +360,8 @@ impl Explorer {
             cx.listener(|this, _: &ClickEvent, w, cx| this.cut_files(&CutFiles, w, cx)),
             cx,
         );
-        let copy_btn = win11_cmd_icon(
-            "win11-copy",
+        let copy_btn = header_cmd_icon(
+            "koppu-copy",
             Icon::Copy,
             t!("sel.copy"),
             false,
@@ -370,8 +370,8 @@ impl Explorer {
             cx.listener(|this, _: &ClickEvent, w, cx| this.copy_files(&CopyFiles, w, cx)),
             cx,
         );
-        let paste_btn = win11_cmd_icon(
-            "win11-paste",
+        let paste_btn = header_cmd_icon(
+            "koppu-paste",
             Icon::Paste,
             t!("ctx.paste"),
             false,
@@ -380,8 +380,8 @@ impl Explorer {
             cx.listener(|this, _: &ClickEvent, w, cx| this.paste_files(&PasteFiles, w, cx)),
             cx,
         );
-        let rename_btn = win11_cmd_icon(
-            "win11-rename",
+        let rename_btn = header_cmd_icon(
+            "koppu-rename",
             Icon::Rename,
             t!("sel.rename"),
             false,
@@ -390,8 +390,8 @@ impl Explorer {
             cx.listener(|this, _: &ClickEvent, w, cx| this.rename_file(&RenameFile, w, cx)),
             cx,
         );
-        let share_btn = win11_cmd_icon(
-            "win11-share",
+        let share_btn = header_cmd_icon(
+            "koppu-share",
             Icon::External,
             "Share",
             false,
@@ -400,22 +400,22 @@ impl Explorer {
             cx.listener(|this, _: &ClickEvent, _, cx| this.share_selected(cx)),
             cx,
         );
-        let delete_btn = win11_cmd_icon(
-            "win11-delete",
+        let delete_btn = header_cmd_icon(
+            "koppu-delete",
             Icon::Trash,
             t!("sel.delete"),
             true,
             can_delete,
             Some("delete_files"),
-            cx.listener(Self::win11_delete_clicked),
+            cx.listener(Self::header_delete_clicked),
             cx,
         );
 
         let sort_btn = if is_folder {
             self.render_sort_options(window, cx)
         } else {
-            win11_cmd_icon(
-                "win11-sort-disabled",
+            header_cmd_icon(
+                "koppu-sort-disabled",
                 Icon::Sort,
                 t!("view.sort"),
                 false,
@@ -428,8 +428,8 @@ impl Explorer {
         let view_btn = if is_folder {
             self.render_view_options(false, window, cx)
         } else {
-            win11_cmd_icon(
-                "win11-view-disabled",
+            header_cmd_icon(
+                "koppu-view-disabled",
                 Icon::ViewList,
                 t!("view.options"),
                 false,
@@ -440,7 +440,7 @@ impl Explorer {
             )
         };
         let more_btn = if is_folder {
-            IconButton::new("win11-more", Icon::More, t!("sel.more"))
+            IconButton::new("koppu-more", Icon::More, t!("sel.more"))
                 .size(IconButtonSize::Large)
                 .quiet()
                 .into_div()
@@ -454,8 +454,8 @@ impl Explorer {
                 )
                 .into_any_element()
         } else {
-            win11_cmd_icon(
-                "win11-more",
+            header_cmd_icon(
+                "koppu-more",
                 Icon::More,
                 t!("sel.more"),
                 false,
@@ -470,8 +470,8 @@ impl Explorer {
             Some(shortcut) => t!("ctx.preview", shortcut = shortcut).into_owned(),
             None => t!("settings.preview").into_owned(),
         };
-        let details_btn = win11_cmd_button(
-            "win11-details",
+        let details_btn = header_cmd_button(
+            "koppu-details",
             Icon::Preview,
             "Details",
             preview_tip,
@@ -484,8 +484,8 @@ impl Explorer {
         );
 
         div()
-            .id("win11-command-bar")
-            .debug_selector(|| "win11-command-bar".to_owned())
+            .id("koppu-command-bar")
+            .debug_selector(|| "koppu-command-bar".to_owned())
             .a11y(gpui::Role::Toolbar, t!("a11y.toolbar"))
             .when(held, |d| {
                 d.key_context("Toolbar")
@@ -499,8 +499,8 @@ impl Explorer {
             .flex_none()
             .items_center()
             .gap(theme::s_4())
-            .h(theme::h_win11_bar())
-            .bg(theme::win11_cmd_bg())
+            .h(theme::h_header_bar())
+            .bg(theme::header_cmd_bg())
             .pl(theme::s_8())
             .pr(theme::s_12())
             .child(new_btn)
@@ -521,7 +521,7 @@ impl Explorer {
     }
 
     /// Delete command with Shift support matching `context_bar.rs`.
-    fn win11_delete_clicked(&mut self, e: &ClickEvent, w: &mut Window, cx: &mut Context<Self>) {
+    fn header_delete_clicked(&mut self, e: &ClickEvent, w: &mut Window, cx: &mut Context<Self>) {
         if e.modifiers().shift {
             self.delete_permanently(&DeletePermanently, w, cx);
         } else {

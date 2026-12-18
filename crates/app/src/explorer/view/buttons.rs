@@ -144,22 +144,22 @@ pub(crate) fn caption_buttons(window: &Window) -> impl IntoElement {
 /// [`caption_buttons`] without the space before them (the title row makes that space a drag
 /// area).
 pub(crate) fn caption_group(window: &Window) -> gpui::Div {
-    let win11 = crate::windows11_layout();
+    let koppu = crate::koppu_layout();
     let maximized = window.is_maximized();
-    let gap = if win11 { gpui::px(0.) } else { theme::s_2() };
+    let gap = if koppu { gpui::px(0.) } else { theme::s_2() };
     let button = |id: &'static str, icon: Icon, area: WindowControlArea, close: bool| {
-        let icon_size = if win11 {
+        let icon_size = if koppu {
             theme::scaled_px(13.)
         } else {
             theme::icon()
         };
-        let glyph_idle = if win11 {
+        let glyph_idle = if koppu {
             theme::text()
         } else {
             theme::text_muted()
         };
-        let close_fill = if win11 {
-            theme::win11_close_hover()
+        let close_fill = if koppu {
+            theme::header_close_hover()
         } else {
             theme::danger()
         };
@@ -183,8 +183,8 @@ pub(crate) fn caption_group(window: &Window) -> gpui::Div {
                 _ => window.remove_window(),
             })
             .group(id)
-            .when(win11, |d| d.w(theme::scaled_px(46.)).h_full())
-            .when(!win11, |d| d.size(theme::h_ctl()).rounded(theme::r_8()))
+            .when(koppu, |d| d.w(theme::scaled_px(46.)).h_full())
+            .when(!koppu, |d| d.size(theme::h_ctl()).rounded(theme::r_8()))
             .flex()
             .flex_none()
             .items_center()
@@ -192,12 +192,12 @@ pub(crate) fn caption_group(window: &Window) -> gpui::Div {
             .caption_area(area)
             .when(!close, |d| d.hover(|s| s.bg(theme::wash_strong())))
             .when(close, |d| d.hover(|s| s.bg(close_fill)))
-            .when(!win11, |d| d.child(crate::caption::edge_hit(area, close, gap)))
+            .when(!koppu, |d| d.child(crate::caption::edge_hit(area, close, gap)))
             .child(
                 svg()
                     .path(icon.path())
                     .size(icon_size)
-                    .text_color(if !win11 && close && crate::caption::close_edge_hovered() {
+                    .text_color(if !koppu && close && crate::caption::close_edge_hovered() {
                         theme::on_signal()
                     } else {
                         glyph_idle
@@ -211,7 +211,7 @@ pub(crate) fn caption_group(window: &Window) -> gpui::Div {
         .flex()
         .flex_none()
         .items_center()
-        .when(win11, gpui::Styled::h_full)
+        .when(koppu, gpui::Styled::h_full)
         .gap(gap)
         .child(button(
             "win-min",

@@ -9,20 +9,20 @@ use crate::assets::Icon;
 use crate::theme;
 
 fn groove<S: Styled>(d: S) -> S {
-    d.bg(theme::win11_title_bg())
+    d.bg(theme::header_title_bg())
         .border_b_1()
         .border_color(theme::line())
 }
 
 impl Workspace {
     /// Width of the tab strip in the Windows 11 title bar (no Workspaces button in Row 1).
-    pub(super) fn title_strip_width_win11(&self) -> Option<gpui::Pixels> {
+    pub(super) fn title_strip_width_koppu(&self) -> Option<gpui::Pixels> {
         let cells = &self.strip.title;
         let row = cells.row.get();
         if row <= gpui::Pixels::ZERO {
             return None;
         }
-        let fold = self.title_fold_win11();
+        let fold = self.title_fold_koppu();
         let mut other =
             cells.tail.get() + tabstrip::title_chrome() + theme::h_ctl() + tabstrip::drag_min();
         if fold.new_tab {
@@ -50,7 +50,7 @@ impl Workspace {
     }
 
     /// Which title-row buttons remain visible in the Windows 11 title bar.
-    fn title_fold_win11(&self) -> tabstrip::TitleFold {
+    fn title_fold_koppu(&self) -> tabstrip::TitleFold {
         let cells = &self.strip.title;
         tabstrip::title_fold(
             cells.row.get(),
@@ -64,7 +64,7 @@ impl Workspace {
 
     /// `+` button right after the tabs: opens a new tab immediately on Home (or the
     /// current folder when Home is disabled), leaving `Ctrl+T` for the location palette.
-    fn win11_new_tab(cx: &mut Context<Self>) -> AnyElement {
+    fn koppu_new_tab(cx: &mut Context<Self>) -> AnyElement {
         crate::components::IconButton::new("strip-new-tab", Icon::Plus, t!("sidebar.new_tab"))
             .size(crate::components::IconButtonSize::Medium)
             .into_div()
@@ -83,13 +83,13 @@ impl Workspace {
 
     /// Row 1 of the Windows 11 header: tabs + `+` on the left, drag space in the middle,
     /// active job indicator + system caption buttons (`— □ ×`) on the right.
-    pub(super) fn render_title_tabs_win11(
+    pub(super) fn render_title_tabs_koppu(
         &self,
         window: &Window,
         cx: &mut Context<Self>,
     ) -> AnyElement {
         let cells = self.strip.title.clone();
-        let fold = self.title_fold_win11();
+        let fold = self.title_fold_koppu();
         let edges = tabstrip::StripEdges::of(&self.strip.scroll);
         let list = edges.overflow || !fold.new_tab;
         let ops = self
@@ -97,7 +97,7 @@ impl Workspace {
             .clone()
             .update(cx, |e, cx| e.render_title_ops(window, cx));
         let caption_w = theme::scaled_px(46.) * 3.;
-        let top_gap = (theme::h_win11_title() - theme::h_win11_tab()).max(gpui::px(0.));
+        let top_gap = (theme::h_header_title() - theme::h_header_tab()).max(gpui::px(0.));
         div()
             .id("title-row")
             .debug_selector(|| "title-row".to_owned())
@@ -105,7 +105,7 @@ impl Workspace {
             .flex()
             .flex_none()
             .items_center()
-            .h(theme::h_win11_title())
+            .h(theme::h_header_title())
             .child(tabstrip::measure_width(&cells.row))
             .child(
                 drag_area("title-band-top", cx)
@@ -152,7 +152,7 @@ impl Workspace {
                             div()
                                 .flex_none()
                                 .when(last_active, |d| d.pl(theme::s_4()))
-                                .child(Self::win11_new_tab(cx)),
+                                .child(Self::koppu_new_tab(cx)),
                         ),
                 )
             })

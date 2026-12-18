@@ -205,7 +205,7 @@ impl Workspace {
     }
 
     /// Search box for Recycle Bin when the shared Windows 11 header draws Row 2.
-    pub(super) fn win11_recycle_search(&self, cx: &App) -> Option<AnyElement> {
+    pub(super) fn koppu_recycle_search(&self, cx: &App) -> Option<AnyElement> {
         let page = self
             .pages
             .recycle
@@ -246,7 +246,7 @@ impl Workspace {
         let in_title = Self::tabs_in_title(cx);
         let search_row = search
             .clone()
-            .filter(|_| in_title && !crate::windows11_layout())
+            .filter(|_| in_title && !crate::koppu_layout())
             .map(|s| {
                 crate::explorer::page_search_row(
                     s.into_any_element(),

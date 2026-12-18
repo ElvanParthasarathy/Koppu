@@ -632,7 +632,7 @@ impl Workspace {
         let small_px = crate::media::icon_source_px(f32::from(theme::icon()), scale);
         let show_favs = !favorites.is_empty()
             && !super::sidebar::section_hidden(crate::settings::SidebarSection::Favorites, cx);
-        let win11 = crate::windows11_layout();
+        let koppu = crate::koppu_layout();
         let keys = media.update(cx, |m, _| {
             let fav_keys = if show_favs {
                 favorites
@@ -644,7 +644,7 @@ impl Workspace {
             } else {
                 Vec::new()
             };
-            let drive_keys = if win11 {
+            let drive_keys = if koppu {
                 places
                     .iter()
                     .filter(|p| {
@@ -665,7 +665,7 @@ impl Workspace {
             } else {
                 Vec::new()
             };
-            let recent_keys = if win11 {
+            let recent_keys = if koppu {
                 recent
                     .iter()
                     .map(|path| (path.clone(), MediaKey::path_icon(path.clone(), small_px)))
@@ -858,7 +858,7 @@ impl Workspace {
     }
 
     /// Focus handle and search box for Home when the shared Windows 11 header draws Row 2.
-    pub(super) fn win11_home_header(
+    pub(super) fn koppu_home_header(
         &self,
         cx: &App,
     ) -> Option<(gpui::FocusHandle, Option<AnyElement>)> {
@@ -881,11 +881,11 @@ impl Workspace {
         cx: &mut Context<Self>,
     ) -> gpui::Div {
         use gpui::Focusable as _;
-        let win11 = crate::windows11_layout();
+        let koppu = crate::koppu_layout();
         // Tabs in the title bar: no title row of the page's own (the window's has the tabs); the
         // search box ends the path row, after the path box, as in File Explorer.
         let in_title = Self::tabs_in_title(cx);
-        let path_row = (!win11).then(|| {
+        let path_row = (!koppu).then(|| {
             let in_row = page
                 .view
                 .read(cx)

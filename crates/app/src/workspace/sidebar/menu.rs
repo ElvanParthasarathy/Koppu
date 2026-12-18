@@ -1643,7 +1643,7 @@ impl Workspace {
                 t!("cmd.command_palette").to_string().into(),
                 SidebarAction::OpenCommandPalette,
             ));
-            if !crate::windows11_layout() {
+            if !crate::koppu_layout() {
                 items.push((
                     t!("sidebar.tabs_to_side").to_string().into(),
                     SidebarAction::TabsToSide,

@@ -66,7 +66,7 @@ mod tabstrip;
 mod this_pc_page;
 mod title_bar;
 mod tooltips;
-mod win11_title;
+mod koppu_title;
 // The uninstaller is Windows-only (`crate::uninstall`).
 #[cfg(windows)]
 mod uninstall_page;
@@ -826,7 +826,7 @@ impl Workspace {
 
     /// Tabs are on top (always true in Koppu's Windows 11 layout).
     fn horizontal_tabs(cx: &App) -> bool {
-        if crate::windows11_layout() {
+        if crate::koppu_layout() {
             return true;
         }
         cx.try_global::<crate::settings::GlobalSettings>()

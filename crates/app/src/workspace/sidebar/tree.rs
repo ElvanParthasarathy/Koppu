@@ -473,8 +473,8 @@ impl Sidebar {
         }
         // Shared, not borrowed: the rows under it are drawn with the window's context.
         let children = self.tree.children(path).cloned();
-        let flat_fav = favorite && crate::windows11_layout();
-        let space = space.filter(|_| !crate::windows11_layout());
+        let flat_fav = favorite && crate::koppu_layout();
+        let space = space.filter(|_| !crate::koppu_layout());
         // No chevron when the node was listed with no children, or a background check found no subfolders,
         // so users do not expand a folder only to find it empty.
         let leaf = flat_fav
@@ -900,7 +900,7 @@ impl Sidebar {
             .iter()
             .filter(|p| in_this_pc(p.kind, mapped) && !place_hidden(&p.path, cx))
             .collect();
-        let icons: Vec<Option<Arc<gpui::RenderImage>>> = if crate::windows11_layout() {
+        let icons: Vec<Option<Arc<gpui::RenderImage>>> = if crate::koppu_layout() {
             let paths = visible.iter().map(|p| p.path.as_path());
             self.folder_icons(self.device_icon_owner.entity_id(), paths, theme::icon(), cx)
         } else {

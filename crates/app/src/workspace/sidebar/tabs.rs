@@ -509,13 +509,13 @@ impl Sidebar {
         } else {
             theme::h_row_side()
         };
-        let win11_connected =
-            horizontal && crate::windows11_layout() && Workspace::tabs_in_title(cx);
-        let tab_h = if win11_connected {
+        let connected_tab =
+            horizontal && crate::koppu_layout() && Workspace::tabs_in_title(cx);
+        let tab_h = if connected_tab {
             if active {
-                theme::h_win11_tab()
+                theme::h_header_tab()
             } else {
-                theme::h_win11_tab() - theme::s_2()
+                theme::h_header_tab() - theme::s_2()
             }
         } else if split {
             row_h + theme::s_8()
@@ -536,7 +536,7 @@ impl Sidebar {
             .when(tab.pinned, |d| d.text_size(theme::fs_13()))
             .flex()
             .map(|d| {
-                if win11_connected {
+                if connected_tab {
                     d.w_full().min_w_0()
                 } else {
                     d.flex_none()
@@ -551,7 +551,7 @@ impl Sidebar {
                 theme::s_6()
             })
             .map(|d| {
-                if win11_connected && active {
+                if connected_tab && active {
                     d
                 } else {
                     d.rounded(theme::r_8())
@@ -563,8 +563,8 @@ impl Sidebar {
             // Active Windows 11 tab shares the untouched unibody frame (`clear()`); the single
             // path above it (`active_groove`) draws the top bar and concave corners seam-free.
             .when(active, |d| {
-                if win11_connected {
-                    d.bg(theme::win11_tab_active_bg()).text_color(theme::text())
+                if connected_tab {
+                    d.bg(theme::header_tab_active_bg()).text_color(theme::text())
                 } else {
                     // Drawn by the tab once its highlight has travelled here (#605).
                     let glide = &self.tabs_glide;
@@ -580,7 +580,7 @@ impl Sidebar {
                         .absolute()
                         .inset_0()
                         .map(|el| {
-                            if win11_connected {
+                            if connected_tab {
                                 theme::round_top(el, theme::r_8())
                             } else {
                                 el.rounded(theme::r_8())
@@ -638,7 +638,7 @@ impl Sidebar {
             )
             .when_some(
                 tab.hover_text()
-                    .filter(|_| !win11_connected || tab.pinned),
+                    .filter(|_| !connected_tab || tab.pinned),
                 |d, tip| d.tooltip(crate::workspace::tooltip(tip)),
             );
         let row = row.on_drag(
@@ -719,20 +719,20 @@ impl Sidebar {
             )
         };
         let last_pinned = tab.pinned && tabs.rows.get(ix + 1).is_none_or(|t| !t.pinned);
-        let shell = self.tab_drag_shell(ix, row, win11_connected);
-        if win11_connected {
-            let top_gap = (theme::h_win11_title() - theme::h_win11_tab()).max(px(0.));
+        let shell = self.tab_drag_shell(ix, row, connected_tab);
+        if connected_tab {
+            let top_gap = (theme::h_header_title() - theme::h_header_tab()).max(px(0.));
             let next_active = ix + 1 == tabs.active;
             let is_last = ix + 1 >= tabs.rows.len();
             let wrap = div()
                 .relative()
                 .w_full()
                 .min_w_0()
-                .h(theme::h_win11_title())
+                .h(theme::h_header_title())
                 .flex()
                 .flex_col();
             if active {
-                let color = theme::win11_title_bg();
+                let color = theme::header_title_bg();
                 let radius = theme::r_8();
                 let active_groove = gpui::canvas(
                     |_, _, _| (),
@@ -775,7 +775,7 @@ impl Sidebar {
                     .child(shell)
                     .into_any_element()
             } else {
-                wrap.bg(theme::win11_title_bg())
+                wrap.bg(theme::header_title_bg())
                     .border_b_1()
                     .border_color(theme::line())
                     .pt(top_gap)
@@ -783,7 +783,7 @@ impl Sidebar {
                         div()
                             .w_full()
                             .min_w_0()
-                            .h(theme::h_win11_tab())
+                            .h(theme::h_header_tab())
                             .flex()
                             .items_center()
                             .pl(theme::s_2())

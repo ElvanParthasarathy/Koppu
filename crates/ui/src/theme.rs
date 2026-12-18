@@ -254,9 +254,9 @@ scaled!(h_bar, 48.);
 // Context bar.
 scaled!(h_ctx, 44.);
 // Windows 11 3-row header heights (`title-row`, `tab`, `nav`/`command` rows).
-scaled!(h_win11_title, 46.);
-scaled!(h_win11_tab, 38.);
-scaled!(h_win11_bar, 44.);
+scaled!(h_header_title, 46.);
+scaled!(h_header_tab, 38.);
+scaled!(h_header_bar, 44.);
 // Column header row.
 scaled!(h_header, 30.);
 
@@ -1474,7 +1474,7 @@ pub fn here_line() -> Rgba {
 
 /// Subtle contrasting top-strip groove behind Row 1 tabs and window caption controls while
 /// keeping Row 2, Row 3, and Sidebar unibody over the frame.
-pub fn win11_title_bg() -> Rgba {
+pub fn header_title_bg() -> Rgba {
     if is_dark() {
         alpha(hex(0x0000_0000), 0.28)
     } else {
@@ -1484,17 +1484,17 @@ pub fn win11_title_bg() -> Rgba {
 
 /// Active Windows 11 tab shares the untouched unibody frame (`clear()`) so it flows directly into
 /// Row 2, Row 3, and the Sidebar without any seam.
-pub fn win11_tab_active_bg() -> Rgba {
+pub fn header_tab_active_bg() -> Rgba {
     clear()
 }
 
 /// Windows 11 caption Close hover background (#C42B1C).
-pub fn win11_close_hover() -> Rgba {
+pub fn header_close_hover() -> Rgba {
     hex(0x00c4_2b1c)
 }
 
 /// Transparent over the window's Mica frame so Row 3 blends into the Sidebar with no split.
-pub fn win11_cmd_bg() -> Rgba {
+pub fn header_cmd_bg() -> Rgba {
     clear()
 }
 
