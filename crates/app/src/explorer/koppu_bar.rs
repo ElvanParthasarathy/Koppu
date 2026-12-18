@@ -117,7 +117,7 @@ fn header_cmd_icon(
         .flex()
         .items_center()
         .justify_center()
-        .rounded(theme::r_4())
+        .rounded(theme::R_FULL)
         .when(!enabled, |d| d.opacity(0.45))
         .when(enabled, |d| {
             d.cursor_pointer()
@@ -169,7 +169,7 @@ fn header_cmd_item(
         .flex()
         .items_center()
         .gap(theme::s_6())
-        .rounded(theme::r_4())
+        .rounded(theme::R_FULL)
         .text_size(theme::fs_13())
         .text_color(color)
         .when(!enabled, |d| d.opacity(0.45))
@@ -559,7 +559,7 @@ impl Explorer {
                 .flex()
                 .items_center()
                 .justify_center()
-                .rounded(theme::r_4())
+                .rounded(theme::R_FULL)
                 .cursor_pointer()
                 .text_color(theme::text_muted())
                 .hover(|s| s.bg(theme::wash()).text_color(theme::text()))
@@ -612,7 +612,7 @@ impl Explorer {
             "Details",
             preview_tip,
             false,
-            preview_on,
+            false,
             true,
             cx.listener(move |_, _: &ClickEvent, _, cx| {
                 SettingsStore::global(cx)

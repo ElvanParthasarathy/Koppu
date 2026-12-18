@@ -163,7 +163,7 @@ impl Explorer {
                 std::f32::consts::FRAC_PI_2,
             )));
         let (h, pad, radius) = if koppu {
-            (theme::h_ctl(), theme::s_12(), theme::r_4())
+            (theme::h_ctl(), theme::s_12(), theme::R_FULL)
         } else {
             (theme::h_ctl_sm(), theme::s_6(), theme::r_8())
         };

@@ -730,7 +730,7 @@ impl Explorer {
             .text_color(fg)
             .with_transformation(gpui::Transformation::rotate(gpui::radians(turn)));
         let (gap, h, pad, radius) = if koppu {
-            (theme::s_6(), theme::h_ctl(), theme::s_12(), theme::r_4())
+            (theme::s_6(), theme::h_ctl(), theme::s_12(), theme::R_FULL)
         } else {
             (theme::s_2(), theme::h_ctl_sm(), theme::s_6(), theme::r_8())
         };

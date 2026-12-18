@@ -291,7 +291,7 @@ pub(crate) fn card_icon() -> gpui::Pixels {
 /// Drive usage bar thickness.
 fn usage_h() -> gpui::Pixels {
     if crate::koppu_layout() {
-        crate::theme::scaled_px(12.)
+        crate::theme::scaled_px(14.)
     } else {
         crate::theme::scaled_px(6.)
     }
@@ -330,22 +330,17 @@ fn card_bg(selected: bool) -> gpui::Rgba {
 
 /// A drive's usage bar, `used` being the fraction in use.
 fn usage_bar(used: f32) -> gpui::Div {
-    let radius = if crate::koppu_layout() {
-        px(2.)
-    } else {
-        theme::R_FULL
-    };
     div()
         .h(usage_h())
         .w_full()
-        .rounded(radius)
+        .rounded(theme::R_FULL)
         .bg(theme::wash_strong())
         .overflow_hidden()
         .child(
             div()
                 .h_full()
                 .w(gpui::relative(used.clamp(0., 1.)))
-                .rounded(radius)
+                .rounded(theme::R_FULL)
                 .bg(theme::usage_fill(used)),
         )
 }
@@ -1017,11 +1012,7 @@ fn style_place_tile(d: Stateful<Div>, selected: bool) -> Stateful<Div> {
         .map(|d| {
             if koppu {
                 d.rounded(theme::r_4())
-                    .when(selected, |d| {
-                        d.bg(theme::list_selection(true))
-                            .border_1()
-                            .border_color(theme::line())
-                    })
+                    .when(selected, |d| d.bg(theme::list_selection(true)))
                     .when(!selected, |d| d.hover(|s| s.bg(theme::wash())))
             } else {
                 d.rounded(theme::r_8())
@@ -1033,7 +1024,92 @@ fn style_place_tile(d: Stateful<Div>, selected: bool) -> Stateful<Div> {
         })
 }
 
+/// Details of the currently selected card or recent file on Home / Recents.
+pub(crate) enum HomeSelection {
+    Favorite {
+        path: PathBuf,
+        label: String,
+        icon: Icon,
+        image: Option<Arc<gpui::RenderImage>>,
+    },
+    Drive {
+        path: PathBuf,
+        label: String,
+        icon: Icon,
+        space: Option<(u64, u64)>,
+        image: Option<Arc<gpui::RenderImage>>,
+    },
+    Recycle,
+    Recent {
+        path: PathBuf,
+        name: String,
+        folder: String,
+        when: String,
+        image: Option<Arc<gpui::RenderImage>>,
+    },
+}
+
 impl HomePage {
+    /// Returns the currently selected card or recent file for the right-hand Details panel.
+    pub(crate) fn selected_details(
+        &self,
+        show_ext: bool,
+        network_hidden: bool,
+    ) -> Option<HomeSelection> {
+        if let Some(sel_recent) = &self.selected_recent
+            && let Some(file) = self
+                .recent
+                .as_deref()
+                .into_iter()
+                .flatten()
+                .find(|r| &r.path == sel_recent)
+        {
+            let name = shown_file_name(&file.path, show_ext);
+            let folder = file
+                .path
+                .parent()
+                .map_or_default(|p| short_folder(p, &self.named_places()));
+            return Some(HomeSelection::Recent {
+                path: file.path.clone(),
+                name: name.to_string(),
+                folder,
+                when: self.time_label(file.used),
+                image: self.recent_images.get(&file.path).cloned(),
+            });
+        }
+        let key = self.selected_card.as_deref()?;
+        if key == card_key(("home-recycle", 0)) {
+            return Some(HomeSelection::Recycle);
+        }
+        if let Some((path, label, icon)) = self
+            .favorites
+            .iter()
+            .find(|(path, ..)| format!("home-quick-{}", path.display()) == key)
+        {
+            return Some(HomeSelection::Favorite {
+                path: path.clone(),
+                label: label.clone(),
+                icon: *icon,
+                image: self.favorite_images.get(path).cloned(),
+            });
+        }
+        self.places
+            .iter()
+            .filter_map(|p| drive_card_space(p, network_hidden).map(|space| (p, space)))
+            .enumerate()
+            .find(|(ix, _)| card_key(("home-drive", *ix)) == key)
+            .map(|(_, (p, space))| HomeSelection::Drive {
+                path: p.path.clone(),
+                label: p.label.clone(),
+                icon: if p.kind == PlaceKind::Phone {
+                    Icon::Phone
+                } else {
+                    Icon::Drive
+                },
+                space,
+                image: self.drive_images.get(&p.path).cloned(),
+            })
+    }
 
     /// The favorite card `path` while a card is dragged: whether its cell is left empty (it is
     /// the one dragged), and where it slides in from, if it slides (tests).

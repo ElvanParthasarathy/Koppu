@@ -3,7 +3,7 @@
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use gpui::{AnyElement, ClickEvent, Context, FocusHandle, Window, div, img, prelude::*, px, svg};
+use gpui::{AnyElement, ClickEvent, Context, FocusHandle, Window, div, img, prelude::*, svg};
 use rust_i18n::t;
 
 use super::Workspace;
@@ -77,10 +77,58 @@ impl Workspace {
         cx.notify();
     }
 
+    fn render_this_pc_details(
+        &self,
+        items: &[&Place],
+        selected: Option<&PathBuf>,
+        window: &Window,
+        cx: &mut Context<Self>,
+    ) -> AnyElement {
+        if let Some(sel_path) = selected
+            && let Some(place) = items.iter().find(|p| &p.path == sel_path)
+        {
+            let mut rows = vec![(
+                t!("col.location").into_owned(),
+                place.path.display().to_string(),
+            )];
+            let used = drive_space(place).map(|(used, caption)| {
+                rows.push((t!("home.drives").into_owned(), caption));
+                used
+            });
+            let sz = theme::scaled_px(72.);
+            let media = self.active_view().read(cx).media.read(cx);
+            let fav_px = crate::media::icon_source_px(f32::from(sz), window.scale_factor());
+            let key = crate::media::MediaKey::favorite_icon(place.path.clone(), fav_px);
+            let icon = match media.get(&key) {
+                Some(image) => img(image)
+                    .size(sz)
+                    .flex_none()
+                    .object_fit(gpui::ObjectFit::Contain)
+                    .into_any_element(),
+                None => {
+                    crate::assets::drive_icon(Icon::Drive, sz, theme::text_muted(), &place.path)
+                }
+            };
+            return self.render_koppu_details_panel_body(
+                icon,
+                place.label.clone(),
+                Self::details_info_box(rows, used),
+                cx,
+            );
+        }
+        let heading = format!("{} ({})", t!("sidebar.this_pc"), items.len());
+        self.render_koppu_details_panel(
+            crate::platform::sys::SystemPlaceIcon::ThisPc,
+            Icon::Drive,
+            heading,
+            cx,
+        )
+    }
+
     /// Renders the This PC page when owned by the active tab.
     pub(super) fn render_this_pc_page(
         &self,
-        _window: &mut Window,
+        window: &mut Window,
         cx: &mut Context<Self>,
     ) -> Option<AnyElement> {
         let page = self.pages.this_pc.as_ref()?;
@@ -143,15 +191,7 @@ impl Workspace {
 
         let details_pane = (crate::koppu_layout()
             && SettingsStore::global(cx).read(cx).settings.preview_pane)
-            .then(|| {
-                let heading = format!("{} ({})", t!("sidebar.this_pc"), items.len());
-                self.render_koppu_details_panel(
-                    crate::platform::sys::SystemPlaceIcon::ThisPc,
-                    Icon::Drive,
-                    heading,
-                    cx,
-                )
-            });
+            .then(|| self.render_this_pc_details(&items, page.selected.as_ref(), window, cx));
         Some(
             div()
                 .id("this-pc-page")
@@ -237,11 +277,7 @@ impl Workspace {
             .h(theme::scaled_px(64.))
             .px(theme::s_12())
             .rounded(theme::r_4())
-            .when(selected, |d| {
-                d.bg(theme::list_selection(true))
-                    .border_1()
-                    .border_color(theme::line())
-            })
+            .when(selected, |d| d.bg(theme::list_selection(true)))
             .flex()
             .items_center()
             .gap(theme::s_12())
@@ -328,15 +364,15 @@ fn drive_usage(used: f32, caption: String) -> AnyElement {
         .child(
             div()
                 .w_full()
-                .h(theme::scaled_px(12.))
-                .rounded(px(2.))
+                .h(theme::scaled_px(14.))
+                .rounded(theme::R_FULL)
                 .bg(theme::wash_strong())
                 .overflow_hidden()
                 .child(
                     div()
                         .h_full()
                         .w(gpui::relative(used))
-                        .rounded(px(2.))
+                        .rounded(theme::R_FULL)
                         .bg(theme::usage_fill(used)),
                 ),
         )

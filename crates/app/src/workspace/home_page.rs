@@ -1046,10 +1046,11 @@ impl Workspace {
             .children(toasts)
     }
 
-    fn render_koppu_details_panel_with_icon(
+    pub(super) fn render_koppu_details_panel_body(
         &self,
         icon: AnyElement,
         heading: String,
+        body: AnyElement,
         cx: &mut Context<Self>,
     ) -> AnyElement {
         let width = crate::prefs::preview_width()
@@ -1133,18 +1134,69 @@ impl Workspace {
                             .text_color(theme::text())
                             .child(heading),
                     )
+                    .child(body),
+            )
+            .into_any_element()
+    }
+
+    pub(super) fn details_message_box(text: String) -> AnyElement {
+        div()
+            .p(theme::s_12())
+            .rounded(theme::r_8())
+            .bg(theme::card())
+            .border_1()
+            .border_color(theme::line())
+            .text_size(theme::fs_13())
+            .text_color(theme::text_muted())
+            .child(text)
+            .into_any_element()
+    }
+
+    pub(super) fn details_info_box(rows: Vec<(String, String)>, bar: Option<f32>) -> AnyElement {
+        div()
+            .p(theme::s_12())
+            .rounded(theme::r_8())
+            .bg(theme::card())
+            .border_1()
+            .border_color(theme::line())
+            .flex()
+            .flex_col()
+            .gap(theme::s_8())
+            .when_some(bar, |d, used| {
+                d.child(
+                    div()
+                        .w_full()
+                        .h(theme::scaled_px(12.))
+                        .rounded(theme::R_FULL)
+                        .bg(theme::wash_strong())
+                        .overflow_hidden()
+                        .child(
+                            div()
+                                .h_full()
+                                .w(gpui::relative(used.clamp(0., 1.)))
+                                .rounded(theme::R_FULL)
+                                .bg(theme::usage_fill(used)),
+                        ),
+                )
+            })
+            .children(rows.into_iter().map(|(label, value)| {
+                div()
+                    .flex()
+                    .flex_col()
+                    .gap(gpui::px(2.))
                     .child(
                         div()
-                            .p(theme::s_12())
-                            .rounded(theme::r_8())
-                            .bg(theme::card())
-                            .border_1()
-                            .border_color(theme::line())
+                            .text_size(theme::fs_11())
+                            .text_color(theme::text_subtle())
+                            .child(label),
+                    )
+                    .child(
+                        div()
                             .text_size(theme::fs_13())
-                            .text_color(theme::text_muted())
-                            .child(t!("preview.nothing_selected").into_owned()),
-                    ),
-            )
+                            .text_color(theme::text())
+                            .child(value),
+                    )
+            }))
             .into_any_element()
     }
 
@@ -1161,7 +1213,107 @@ impl Workspace {
             fallback,
             theme::text_muted(),
         );
-        self.render_koppu_details_panel_with_icon(icon, heading, cx)
+        self.render_koppu_details_panel_body(
+            icon,
+            heading,
+            Self::details_message_box(t!("preview.nothing_selected").into_owned()),
+            cx,
+        )
+    }
+
+    fn render_selected_home_details(
+        &self,
+        sel: crate::home::HomeSelection,
+        cx: &mut Context<Self>,
+    ) -> AnyElement {
+        use crate::home::HomeSelection;
+        let sz = theme::scaled_px(72.);
+        let visual = |img: Option<Arc<gpui::RenderImage>>, fallback: Icon| -> AnyElement {
+            if let Some(image) = img {
+                gpui::img(image)
+                    .size(sz)
+                    .flex_none()
+                    .object_fit(gpui::ObjectFit::Contain)
+                    .into_any_element()
+            } else {
+                crate::assets::tinted(fallback, sz, theme::text_muted()).into_any_element()
+            }
+        };
+        match sel {
+            HomeSelection::Favorite {
+                path,
+                label,
+                icon,
+                image,
+            } => {
+                let rows = vec![(
+                    t!("col.location").into_owned(),
+                    path.display().to_string(),
+                )];
+                self.render_koppu_details_panel_body(
+                    visual(image, icon),
+                    label,
+                    Self::details_info_box(rows, None),
+                    cx,
+                )
+            }
+            HomeSelection::Drive {
+                path,
+                label,
+                icon,
+                space,
+                image,
+            } => {
+                let mut rows = vec![(
+                    t!("col.location").into_owned(),
+                    path.display().to_string(),
+                )];
+                let used = space.and_then(|(free, total)| {
+                    if total == 0 {
+                        return None;
+                    }
+                    let free_text = arke_core::format::format_size(free);
+                    let total_text = arke_core::format::format_size(total);
+                    rows.push((
+                        t!("home.drives").into_owned(),
+                        t!("home.space", free = free_text, total = total_text).into_owned(),
+                    ));
+                    Some((1. - free as f32 / total as f32).clamp(0., 1.))
+                });
+                self.render_koppu_details_panel_body(
+                    visual(image, icon),
+                    label,
+                    Self::details_info_box(rows, used),
+                    cx,
+                )
+            }
+            HomeSelection::Recycle => self.render_koppu_details_panel(
+                crate::platform::sys::SystemPlaceIcon::RecycleBin,
+                Icon::Trash,
+                t!("recycle.title").into_owned(),
+                cx,
+            ),
+            HomeSelection::Recent {
+                path,
+                name,
+                folder,
+                when,
+                image,
+            } => {
+                let mut rows = Vec::new();
+                if !folder.is_empty() {
+                    rows.push((t!("col.location").into_owned(), folder));
+                }
+                rows.push((t!("home.recent").into_owned(), when));
+                rows.push(("Path".to_owned(), path.display().to_string()));
+                self.render_koppu_details_panel_body(
+                    visual(image, Icon::Clock),
+                    name,
+                    Self::details_info_box(rows, None),
+                    cx,
+                )
+            }
+        }
     }
 
     fn render_home_details(
@@ -1169,6 +1321,16 @@ impl Workspace {
         view: &Entity<crate::home::HomePage>,
         cx: &mut Context<Self>,
     ) -> AnyElement {
+        let (show_ext, network_hidden) = {
+            let s = &SettingsStore::global(cx).read(cx).settings;
+            (
+                s.show_extensions,
+                !s.home_shows(crate::settings::HomePart::Network),
+            )
+        };
+        if let Some(sel) = view.read(cx).selected_details(show_ext, network_hidden) {
+            return self.render_selected_home_details(sel, cx);
+        }
         if view.read(cx).is_recent_only() {
             let recent_count = view.read(cx).recent_paths().len();
             let heading = format!("{} ({})", t!("home.recent"), recent_count);
@@ -1177,7 +1339,12 @@ impl Workspace {
                 theme::scaled_px(72.),
                 theme::text_muted(),
             );
-            return self.render_koppu_details_panel_with_icon(icon.into_any_element(), heading, cx);
+            return self.render_koppu_details_panel_body(
+                icon.into_any_element(),
+                heading,
+                Self::details_message_box(t!("preview.nothing_selected").into_owned()),
+                cx,
+            );
         }
         let places = Arc::clone(&self.active_view().read(cx).places);
         let fav_count = sidebar_favorites(&places, cx).len();
