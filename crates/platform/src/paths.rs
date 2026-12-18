@@ -34,6 +34,19 @@ pub const APP_DIR: &str = "Arke";
 #[cfg(not(windows))]
 pub const APP_DIR: &str = "arke";
 
+static APP_DIR_OVERRIDE: OnceLock<String> = OnceLock::new();
+
+/// Overrides the per-app folder name under `%APPDATA%`, `%LOCALAPPDATA%`, and `%TEMP%` (call
+/// once at startup before reading any paths, so branded builds stay completely isolated).
+pub fn set_app_dir(name: &str) {
+    let _ = APP_DIR_OVERRIDE.set(name.to_owned());
+}
+
+/// Active per-app folder name under the OS profile roots.
+pub fn app_dir() -> &'static str {
+    APP_DIR_OVERRIDE.get().map_or(APP_DIR, String::as_str)
+}
+
 /// The roaming root itself (`%APPDATA%`, `$XDG_CONFIG_HOME`), for what lives outside Arke's
 /// folder, like the Start menu shortcuts.
 pub fn roaming_root() -> Option<PathBuf> {
@@ -149,21 +162,21 @@ pub fn local_dir() -> Option<PathBuf> {
 fn cache_dir() -> Option<PathBuf> {
     match portable_dir() {
         Some(data) => Some(data.to_path_buf()),
-        None => cache_root().map(|root| root.join(APP_DIR)),
+        None => cache_root().map(|root| root.join(app_dir())),
     }
 }
 
 fn roaming_dir_in(portable: Option<&Path>) -> Option<PathBuf> {
     match portable {
         Some(data) => Some(data.to_path_buf()),
-        None => roaming_root().map(|root| root.join(APP_DIR)),
+        None => roaming_root().map(|root| root.join(app_dir())),
     }
 }
 
 fn local_dir_in(portable: Option<&Path>) -> Option<PathBuf> {
     match portable {
         Some(data) => Some(data.to_path_buf()),
-        None => local_root().map(|root| root.join(APP_DIR)),
+        None => local_root().map(|root| root.join(app_dir())),
     }
 }
 
@@ -245,7 +258,7 @@ pub(crate) fn bin_usage_dir() -> Option<PathBuf> {
 /// `remote` in Arke's temp folder: where remote files are downloaded to. Always has a value (the
 /// temp folder falls back to the Windows folder, or to `/tmp`).
 pub fn remote_cache_dir() -> PathBuf {
-    std::env::temp_dir().join(APP_DIR).join("remote")
+    std::env::temp_dir().join(app_dir()).join("remote")
 }
 
 #[cfg(test)]

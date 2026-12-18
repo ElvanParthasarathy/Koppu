@@ -88,6 +88,11 @@ macro_rules! settings {
             // (the file, a backup, a plain `serde_json` read) leaves them out.
             keys.retain(|key, _| !HANDLED_KEYS.contains(&key.as_str()));
             *other = keys;
+            if crate::windows11_layout() {
+                settings.tab_layout = super::TabLayout::Horizontal;
+                settings.tab_strip_place = super::TabStripPlace::TitleBar;
+                settings.sidebar_collapsed = false;
+            }
             Ok(settings)
         }
     };

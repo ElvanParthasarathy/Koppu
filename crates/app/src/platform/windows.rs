@@ -293,6 +293,10 @@ pub(crate) fn taskbar_app_id() -> &'static str {
 /// Arke's identity on the taskbar for this process (#589): its windows and jump list go by Arke's
 /// AppUserModelID, and each window takes its taskbar properties off as it is destroyed. Before the
 /// first window and the jump list.
+pub(crate) fn set_brand_identity(id: &str, name: &str) {
+    app_id::set_identity(id, name);
+}
+
 pub(crate) fn take_taskbar_identity() {
     app_id::set_for_process(taskbar_identity().0);
     gpui_windows::set_destroy_handler(app_id::forget_window);

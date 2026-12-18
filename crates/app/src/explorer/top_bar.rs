@@ -83,8 +83,9 @@ pub(crate) fn tabs_in_title_bar(cx: &gpui::App) -> bool {
 
 /// [`tabs_in_title_bar`] for `settings`.
 pub(crate) fn tabs_in_title_bar_of(settings: &crate::settings::Settings) -> bool {
-    settings.tab_layout == crate::settings::TabLayout::Horizontal
-        && settings.tab_strip_place == crate::settings::TabStripPlace::TitleBar
+    crate::windows11_layout()
+        || (settings.tab_layout == crate::settings::TabLayout::Horizontal
+            && settings.tab_strip_place == crate::settings::TabStripPlace::TitleBar)
 }
 
 /// Where the active pane's path box was drawn last, and its pane bar. The pages with a search box

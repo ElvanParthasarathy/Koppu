@@ -466,7 +466,7 @@ impl Workspace {
             .child(self.sidebar.clone());
         // Settings and Recycle Bin pages replace the panes; the sidebar stays.
         let (win11_page, content) = self.resolve_body_content(start_clock, window, cx);
-        let win11_tabs = crate::windows11_layout() && Self::tabs_in_title(cx);
+        let win11_tabs = crate::windows11_layout();
         let single_settings_sidebar = win11_tabs
             && self
                 .pages

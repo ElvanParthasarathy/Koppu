@@ -824,8 +824,11 @@ impl Workspace {
         }
     }
 
-    /// Tabs are on top (setting).
+    /// Tabs are on top (always true in Koppu's Windows 11 layout).
     fn horizontal_tabs(cx: &App) -> bool {
+        if crate::windows11_layout() {
+            return true;
+        }
         cx.try_global::<crate::settings::GlobalSettings>()
             .is_some_and(|g| g.0.read(cx).settings.tab_layout == TabLayout::Horizontal)
     }

@@ -263,6 +263,8 @@ pub(crate) fn serve_window_requests(
 pub(crate) fn label_app_window(_window: WindowRef) {}
 
 /// Takes Arke's taskbar identity for this process: none here.
+pub(crate) fn set_brand_identity(_id: &str, _name: &str) {}
+
 pub(crate) fn take_taskbar_identity() {}
 
 /// What the UI thread is busy with: GPUI's message loop keeps no mark here, so never known (and

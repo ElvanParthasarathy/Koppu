@@ -295,6 +295,7 @@ pub(in crate::workspace) fn item_menu(item: Item, cx: &App) -> Vec<SidebarRow> {
     // The Favorites heading offers the compact list that was there all along but hard to find
     // (#924, #829, #522): every favorite a row, checked while they are.
     if item == Item::Favorites
+        && !crate::windows11_layout()
         && let Some(store) = SettingsStore::try_global(cx)
     {
         let settings = &store.read(cx).settings;
@@ -302,14 +303,15 @@ pub(in crate::workspace) fn item_menu(item: Item, cx: &App) -> Vec<SidebarRow> {
             t!("sidebar.show_all_as_list"),
             SidebarAction::FavoritesAsList(settings.favorites_in_list()),
         ));
-        // Desktop, Downloads and the others, taken off by mistake or long ago, come back from
-        // here, where Windows has them (#1081).
-        if !crate::quick_access::default_folders_missing(settings, cx).is_empty() {
-            items.push(row(
-                t!("sidebar.add_back_defaults"),
-                SidebarAction::Layout(super::super::arrange::LayoutAction::DefaultFolders),
-            ));
-        }
+    }
+    if item == Item::Favorites
+        && let Some(store) = SettingsStore::try_global(cx)
+        && !crate::quick_access::default_folders_missing(&store.read(cx).settings, cx).is_empty()
+    {
+        items.push(row(
+            t!("sidebar.add_back_defaults"),
+            SidebarAction::Layout(super::super::arrange::LayoutAction::DefaultFolders),
+        ));
     }
     items.extend(arrange::item_rows(item, &shown));
     items.extend(Workspace::sidebar_space_menu(cx));

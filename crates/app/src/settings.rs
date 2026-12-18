@@ -2197,6 +2197,11 @@ impl SettingsStore {
     pub(crate) fn update(&mut self, f: impl FnOnce(&mut Settings), cx: &mut Context<Self>) {
         let before = self.settings.clone();
         f(&mut self.settings);
+        if crate::windows11_layout() {
+            self.settings.tab_layout = TabLayout::Horizontal;
+            self.settings.tab_strip_place = TabStripPlace::TitleBar;
+            self.settings.sidebar_collapsed = false;
+        }
         if self.settings == before {
             return;
         }

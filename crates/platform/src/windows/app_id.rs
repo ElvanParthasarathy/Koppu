@@ -45,6 +45,25 @@ pub const INSTALLED: &str = "Koimsurai.Arke";
 /// What a relaunch shows: Arke's name.
 const DISPLAY_NAME: &str = "Arke";
 
+static IDENTITY_OVERRIDE: std::sync::OnceLock<(String, String)> = std::sync::OnceLock::new();
+
+/// Overrides the AppUserModelID base and taskbar relaunch display name for branded builds.
+pub fn set_identity(installed_id: &str, display_name: &str) {
+    let _ = IDENTITY_OVERRIDE.set((installed_id.to_owned(), display_name.to_owned()));
+}
+
+fn installed_id() -> &'static str {
+    IDENTITY_OVERRIDE
+        .get()
+        .map_or(INSTALLED, |(id, _)| id.as_str())
+}
+
+fn display_name() -> &'static str {
+    IDENTITY_OVERRIDE
+        .get()
+        .map_or(DISPLAY_NAME, |(_, name)| name.as_str())
+}
+
 /// The window properties Arke sets, the ID first.
 const KEYS: [PROPERTYKEY; 4] = [
     PKEY_AppUserModel_ID,
@@ -67,12 +86,13 @@ static LABELED: Mutex<Vec<isize>> = Mutex::new(Vec::new());
 /// The ID of the copy at `exe`: [`INSTALLED`] for the installer's copy (`installed`), else one of
 /// its own from the exe's path, the same for every spelling of it.
 pub fn for_exe(exe: &Path, installed: bool) -> String {
+    let base = installed_id();
     if installed {
-        return INSTALLED.to_owned();
+        return base.to_owned();
     }
     let path = exe.to_string_lossy().to_lowercase();
     format!(
-        "{INSTALLED}.{:016x}",
+        "{base}.{:016x}",
         arke_core::hash::fnv1a(path.as_bytes())
     )
 }
@@ -166,7 +186,7 @@ pub fn label_window(window: WindowRef, id: &str, exe: &Path) {
     let texts = [
         id.to_owned(),
         relaunch_command(exe),
-        DISPLAY_NAME.to_owned(),
+        display_name().to_owned(),
         icon_resource(exe),
     ];
     for ((key, text), name) in KEYS.iter().zip(texts).zip(KEY_NAMES) {
@@ -196,7 +216,7 @@ pub(crate) fn name_notifier(hwnd: isize) {
         return;
     }
     let result = store_of(hwnd).and_then(|store| {
-        let value = crate::windows::jumplist::string_variant(DISPLAY_NAME)
+        let value = crate::windows::jumplist::string_variant(display_name())
             .ok_or_else(|| windows::core::Error::from(E_OUTOFMEMORY))?;
         let key = PKEY_AppUserModel_ID;
         // SAFETY: a COM call on the window's store; key and value outlive it.
