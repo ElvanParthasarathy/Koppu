@@ -253,10 +253,10 @@ scaled!(h_ctl_md, 30.);
 scaled!(h_bar, 48.);
 // Context bar.
 scaled!(h_ctx, 44.);
-// Slimmer Windows 11 3-row header heights (`title-row`, `tab`, `nav`/`command` rows).
-scaled!(h_win11_title, 40.);
-scaled!(h_win11_tab, 34.);
-scaled!(h_win11_bar, 38.);
+// Windows 11 3-row header heights (`title-row`, `tab`, `nav`/`command` rows).
+scaled!(h_win11_title, 46.);
+scaled!(h_win11_tab, 38.);
+scaled!(h_win11_bar, 44.);
 // Column header row.
 scaled!(h_header, 30.);
 
@@ -378,9 +378,13 @@ pub fn row_wash_inset() -> Pixels {
 }
 
 /// Corner radius of a list row's highlight. A compact row's highlight (19 px) takes a smaller one
-/// so its sides keep some straight edge, as a standard row's do.
+/// so its sides keep some straight edge, as a standard row's do; pill mode rounds fully.
 pub fn r_row() -> Pixels {
-    by_room(6., 8., 8.)
+    if field_pill() {
+        R_FULL
+    } else {
+        by_room(6., 8., 8.)
+    }
 }
 
 // --- The photo wall (#289) ---
@@ -563,6 +567,11 @@ pub fn field_pill() -> bool {
 
 /// Corner radius for address and search boxes (`R_FULL` when pill mode is active, `r_8` otherwise).
 pub fn r_field() -> Pixels {
+    if field_pill() { R_FULL } else { r_8() }
+}
+
+/// Corner radius for sidebar selection and hover rows (`R_FULL` when pill mode is active, `r_8` otherwise).
+pub fn r_nav() -> Pixels {
     if field_pill() { R_FULL } else { r_8() }
 }
 
@@ -1458,32 +1467,23 @@ pub fn here_line() -> Rgba {
     }
 }
 
-/// Darker title-bar strip behind Windows 11 tabs (`Row 1`).
+/// Transparent over the window's Mica frame so Row 1, Row 3, and Sidebar form one unibody.
 pub fn win11_title_bg() -> Rgba {
-    let ground = mix(p().ground, signal(), p().frame_tint);
-    if mica() {
-        alpha(ground, if is_dark() { 0.85 } else { 0.78 })
-    } else {
-        ground
-    }
+    clear()
 }
 
-/// Shared solid surface connecting the active Windows 11 tab seamlessly to Row 2 (nav & address bar).
+/// Soft translucent highlight connecting the active Windows 11 tab seamlessly into Row 2.
 pub fn win11_band_bg() -> Rgba {
     if is_dark() {
-        mix(surface(), p().ink, 0.055)
+        alpha(p().ink, 0.055)
     } else {
-        surface()
+        alpha(hex(0x00ff_ffff), if mica() { 0.60 } else { 1.0 })
     }
 }
 
-/// Subtle command-bar strip (`Row 3`) below Row 2.
+/// Transparent over the window's Mica frame so Row 3 blends into the Sidebar with no split.
 pub fn win11_cmd_bg() -> Rgba {
-    if is_dark() {
-        surface()
-    } else {
-        mix(surface(), p().ground, 0.35)
-    }
+    clear()
 }
 
 /// Paper (list, preview): a translucent layer over the material under Mica (like WinUI's Layer), solid surface otherwise.

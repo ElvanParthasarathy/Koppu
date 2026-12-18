@@ -94,7 +94,7 @@ impl super::sidebar::Sidebar {
             .flex()
             .items_center()
             .gap(theme::s_8())
-            .rounded(theme::r_8())
+            .rounded(theme::r_nav())
             .cursor_pointer()
             .when(open, |d| d.bg(theme::selection()).text_color(theme::text()))
             .when(!open, |d| {

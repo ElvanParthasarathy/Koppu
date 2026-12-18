@@ -17,13 +17,13 @@ impl Workspace {
             return None;
         }
         let fold = self.title_fold_win11();
-        let gap = theme::s_4();
+        let tab_gap = theme::s_2();
         let mut other =
             cells.tail.get() + tabstrip::title_chrome() + theme::h_ctl() + tabstrip::drag_min();
         if fold.new_tab {
             other += theme::h_ctl();
         }
-        let natural = self
+        let tabs_w = self
             .tabs
             .iter()
             .map(|tab| {
@@ -33,7 +33,9 @@ impl Workspace {
                     self.unpinned_tab_width()
                 }
             })
-            .fold(gap, |sum, w| sum + w + gap);
+            .fold(gpui::Pixels::ZERO, |sum, w| sum + w);
+        let gaps_w = tab_gap * self.tabs.len().saturating_sub(1) as f32;
+        let natural = tabs_w + gaps_w;
         Some(natural.min((row - other).max(gpui::Pixels::ZERO)))
     }
 
@@ -108,15 +110,23 @@ impl Workspace {
             .child(self.render_tab_strip(true, window, cx))
             .when(list, |d| d.child(Self::all_tabs_list(fold, cx)))
             .when(fold.new_tab, |d| {
-                d.child(
+                let last_active = self.active + 1 >= self.tabs.len();
+                d.when(!last_active, |d| {
+                    d.child(
+                        div()
+                            .w(gpui::px(1.))
+                            .h(theme::s_16())
+                            .mx(theme::s_2())
+                            .flex_none()
+                            .bg(theme::line()),
+                    )
+                })
+                .child(
                     div()
-                        .w(gpui::px(1.))
-                        .h(theme::s_16())
-                        .mx(theme::s_4())
                         .flex_none()
-                        .bg(theme::line()),
+                        .when(last_active, |d| d.ml(theme::s_4()))
+                        .child(Self::win11_new_tab(cx)),
                 )
-                .child(Self::win11_new_tab(cx))
             })
             .child(
                 drag_area("title-drag", cx)

@@ -1223,7 +1223,7 @@ fn here_layer() -> AnyElement {
         .top_0()
         .left_0()
         .size_full()
-        .rounded(theme::r_8())
+        .rounded(theme::r_nav())
         .bg(theme::here_fill())
         // The outline goes inside: a shadow outside is cut off where a tile or a row touches the
         // edge of the scrolling sidebar (#220).
@@ -1237,7 +1237,7 @@ fn here_look() -> crate::motion::Look {
     crate::motion::Look {
         fill: theme::here_fill(),
         line: Some(theme::here_line()),
-        radius: theme::r_8(),
+        radius: theme::r_nav(),
     }
 }
 

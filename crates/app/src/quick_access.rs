@@ -81,7 +81,11 @@ pub(crate) fn sync(settings: &mut Settings, windows_pinned: &[PathBuf], places: 
     // the sync): Windows' current pins are only noted, not added all at once; ones pinned later
     // still come in.
     let arranged = settings.favorites.is_some() || !settings.pinned.is_empty();
-    if settings.quick_access_seen.is_none() && arranged {
+    let mut changed = false;
+    if crate::windows11_layout() && settings.quick_access_seen.is_none() && !arranged {
+        settings.set_favorites_in_list(true, places);
+        changed = true;
+    } else if settings.quick_access_seen.is_none() && arranged {
         settings.quick_access_seen = Some(windows_pinned.to_vec());
         return true;
     }
@@ -91,7 +95,6 @@ pub(crate) fn sync(settings: &mut Settings, windows_pinned: &[PathBuf], places: 
         .flatten()
         .map(|p| key(p))
         .collect();
-    let mut changed = false;
     for path in windows_pinned {
         if seen.contains(&key(path)) || is_favorite(settings, path, places) {
             continue;

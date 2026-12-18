@@ -85,7 +85,7 @@ impl Sidebar {
             .id(SharedString::from(format!("pin-row-{}", path.display())))
             .debug_selector(move || format!("pin-row-{ix}"))
             .relative()
-            .rounded(theme::r_8())
+            .rounded(theme::r_nav())
             .when(gap, |d| {
                 // Where it lands, drawn like the block that showed the list takes it.
                 // A row's height with its border, so the rows under it don't move when it opens.
@@ -149,7 +149,7 @@ impl Sidebar {
             .flex()
             .items_center()
             .justify_center()
-            .rounded(theme::r_8())
+            .rounded(theme::r_nav())
             .border_1()
             .border_dashed()
             .border_color(theme::signal_line())
@@ -540,7 +540,7 @@ impl Sidebar {
             // under the favorites' list it makes room for the tree's chevron instead (#1028).
             .pl(if indent { theme::s_4() } else { theme::s_8() })
             .pr(theme::s_8())
-            .rounded(theme::r_8())
+            .rounded(theme::r_nav())
             .cursor_pointer()
             // Shown in the active tab: marked like the current folder in the tree above.
             .relative()

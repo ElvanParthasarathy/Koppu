@@ -122,8 +122,6 @@ impl Explorer {
             .flex_col()
             .flex_none()
             .w_full()
-            .border_b_1()
-            .border_color(theme::line())
             .child(nav_row)
             .child(cmd_row)
             .into_any_element()

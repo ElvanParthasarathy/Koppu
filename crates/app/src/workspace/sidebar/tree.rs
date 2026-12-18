@@ -529,7 +529,7 @@ impl Sidebar {
                 .gap(theme::s_4())
                 .pl(indent + theme::s_4())
                 .pr(theme::s_8())
-                .rounded(theme::r_8())
+                .rounded(theme::r_nav())
                 .cursor_pointer()
                 // Current location: neutral wash, drawn by the row once its highlight has
                 // travelled here (#605).
@@ -744,7 +744,7 @@ impl Sidebar {
             .gap(theme::s_4())
             .pl(theme::s_4())
             .pr(theme::s_8())
-            .rounded(theme::r_8())
+            .rounded(theme::r_nav())
             .cursor_pointer()
             .hover(|s| s.bg(theme::wash()))
             .child(div().size(theme::s_20()).flex_none())
@@ -1710,7 +1710,7 @@ fn row_look() -> crate::motion::Look {
     crate::motion::Look {
         fill: theme::selection(),
         line: None,
-        radius: theme::r_8(),
+        radius: theme::r_nav(),
     }
 }
 
