@@ -544,6 +544,31 @@ scaled!(r_8, 8.);
 scaled!(r_12, 12.);
 /// Pills, progress bars.
 pub const R_FULL: Pixels = px(999.);
+
+static FIELD_PILL: AtomicBool = AtomicBool::new(false);
+
+/// Enables pill-shaped address and search fields (used by Koppu's Windows 11 layout).
+pub fn set_field_pill(on: bool) {
+    FIELD_PILL.store(on, Ordering::Relaxed);
+}
+
+/// Whether address and search fields use the pill radius.
+pub fn field_pill() -> bool {
+    FIELD_PILL.load(Ordering::Relaxed)
+}
+
+/// Corner radius for address and search boxes (`R_FULL` when pill mode is active, `r_8` otherwise).
+pub fn r_field() -> Pixels {
+    if field_pill() { R_FULL } else { r_8() }
+}
+
+/// Rounds only the top two corners of a connected tab, keeping the bottom flush.
+pub fn round_top<E: gpui::Styled>(el: E, r: Pixels) -> E {
+    el.rounded_tl(r)
+        .rounded_tr(r)
+        .rounded_bl(px(0.))
+        .rounded_br(px(0.))
+}
 /// Line height (relative to the font size) for text in a box shorter than the default line
 /// (1.618): the rename box in a compact row. Still above the UI fonts' ascent plus descent
 /// (about 1.33 for Segoe UI and the CJK fallbacks), so nothing is cut off.
@@ -1426,6 +1451,34 @@ pub fn here_line() -> Rgba {
         alpha(p().ink, 0.12)
     } else {
         line()
+    }
+}
+
+/// Darker title-bar strip behind Windows 11 tabs (`Row 1`).
+pub fn win11_title_bg() -> Rgba {
+    let ground = mix(p().ground, signal(), p().frame_tint);
+    if mica() {
+        alpha(ground, if is_dark() { 0.85 } else { 0.78 })
+    } else {
+        ground
+    }
+}
+
+/// Shared solid surface connecting the active Windows 11 tab seamlessly to Row 2 (nav & address bar).
+pub fn win11_band_bg() -> Rgba {
+    if is_dark() {
+        mix(surface(), p().ink, 0.055)
+    } else {
+        surface()
+    }
+}
+
+/// Subtle command-bar strip (`Row 3`) below Row 2.
+pub fn win11_cmd_bg() -> Rgba {
+    if is_dark() {
+        surface()
+    } else {
+        mix(surface(), p().ground, 0.35)
     }
 }
 

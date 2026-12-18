@@ -124,7 +124,7 @@ impl Explorer {
             .when(!collapsed && !in_path, |d| d.pl(theme::s_12()).pr(theme::s_4()))
             // The path bar's padding, so the chip sits where the breadcrumbs start.
             .when(in_path, |d| d.px(theme::s_4()))
-            .rounded(theme::r_8())
+            .rounded(theme::r_field())
             .border_1()
             .map(|d| {
                 let (fill, line) = crate::components::search_field(focused, active);

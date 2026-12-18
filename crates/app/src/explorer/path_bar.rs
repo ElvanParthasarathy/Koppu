@@ -1257,8 +1257,12 @@ impl Explorer {
             .h(theme::h_ctl())
             .flex()
             .items_center()
-            .px(theme::s_4())
-            .rounded(theme::r_8())
+            .px(if theme::field_pill() {
+                theme::s_12()
+            } else {
+                theme::s_4()
+            })
+            .rounded(theme::r_field())
             .border_1()
             .bg(fill)
             .border_color(line)

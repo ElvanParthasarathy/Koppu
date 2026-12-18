@@ -670,6 +670,7 @@ impl Workspace {
                 }
             })
             .flatten();
+        let win11_connected = in_title && crate::windows11_layout();
         let strip = div()
             .id("tab-strip")
             .debug_selector(|| "tab-strip".to_owned())
@@ -681,7 +682,8 @@ impl Workspace {
             // Tabs closed with the mouse keep their widths until the pointer leaves (#488).
             .children(self.strip_leave_watch(cx))
             .flex()
-            .items_center()
+            .when(win11_connected, gpui::Styled::items_end)
+            .when(!win11_connected, gpui::Styled::items_center)
             .gap(theme::s_4());
         let strip = if in_title {
             // Its tabs' own widths, or what the title row leaves them when that is less, giving
@@ -700,7 +702,9 @@ impl Workspace {
                 d.child(Self::strip_scroll_button(false, edges.back, cx))
             })
             // Under the tabs: where the active tab's highlight travels.
-            .child(self.sidebar.read(cx).tabs_glide.layer(scroll.clone()))
+            .when(!win11_connected, |d| {
+                d.child(self.sidebar.read(cx).tabs_glide.layer(scroll.clone()))
+            })
             // A drag resting at either end scrolls the tabs that way.
             .children(crate::explorer::edge_scroller(
                 scroll.clone(),
@@ -714,7 +718,8 @@ impl Workspace {
                     .id("tab-strip-tabs")
                     .debug_selector(|| "tab-strip-tabs".to_owned())
                     .flex()
-                    .items_center()
+                    .when(win11_connected, |d| d.h_full().items_end())
+                    .when(!win11_connected, gpui::Styled::items_center)
                     .gap(theme::s_4())
                     .min_w_0()
                     // In the title bar, with the strip's width set: what the strip has left.

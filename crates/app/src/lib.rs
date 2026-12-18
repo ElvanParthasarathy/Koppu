@@ -240,6 +240,7 @@ pub(crate) fn windows11_layout() -> bool {
 
 /// Runs the explorer with custom brand metadata supplied by a wrapper crate.
 pub fn run_with(brand: BrandConfig) -> std::process::ExitCode {
+    crate::theme::set_field_pill(brand.windows11_layout);
     let _ = BRAND.set(brand);
     run()
 }

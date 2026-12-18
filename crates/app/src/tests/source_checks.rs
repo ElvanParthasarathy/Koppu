@@ -869,6 +869,7 @@ const DROPS: &[(&str, usize, usize, &str)] = &[
         "a tab showing a folder, or a page; tabs reordered",
     ),
     ("workspace/title_bar.rs", 1, 0, "a tab after the last one"),
+    ("workspace/win11_title.rs", 1, 0, "a tab after the last one"),
 ];
 
 /// [`every_file_drop_asks_the_drop_policy`] knows a file drop by the type its handler names, which
@@ -936,6 +937,10 @@ const SHARED_STATE: &[(&str, &str)] = &[
     ),
     ("brand.rs LARGE", "the logo, decoded once; never changes"),
     ("brand.rs SMALL", "the logo, decoded once; never changes"),
+    (
+        "lib.rs BRAND",
+        "brand configuration set once before windows open; never changes",
+    ),
     (
         "caption.rs CLOSE_EDGE_HOVERED",
         "drawn by Close; a change refreshes the window (`caption.rs`)",

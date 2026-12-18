@@ -90,6 +90,7 @@ fn win11_cmd_button(
         .variant(ButtonVariant::Quiet)
         .disabled(!enabled)
         .into_div()
+        .rounded(theme::R_FULL)
         .when(active && enabled, |d| {
             d.bg(theme::wash_strong()).text_color(theme::text())
         })
@@ -128,8 +129,8 @@ impl Explorer {
             .into_any_element()
     }
 
-    /// Back, Forward, Up, Refresh buttons for Row 2 in Windows 11 Explorer order.
-    fn render_win11_nav_buttons(&self, is_folder: bool, cx: &mut Context<Self>) -> AnyElement {
+    /// Back, Forward, Up, Refresh navigation strip for Row 2 in Windows 11 Explorer order.
+    fn render_win11_nav(&self, is_folder: bool, cx: &mut Context<Self>) -> AnyElement {
         let (can_back, can_forward, raw_refresh) = self.nav_state();
         let can_up = is_folder && self.can_go_up(cx);
         let can_refresh = is_folder && raw_refresh;
@@ -198,7 +199,7 @@ impl Explorer {
         cx: &mut Context<Self>,
     ) -> AnyElement {
         let is_folder = matches!(page, Win11Page::Folder);
-        let nav_buttons = self.render_win11_nav_buttons(is_folder, cx);
+        let nav_buttons = self.render_win11_nav(is_folder, cx);
         let search_w = win11_search_width(window);
         let (path_el, search_el, overlays) = match page {
             Win11Page::Folder => {
@@ -245,6 +246,9 @@ impl Explorer {
             .items_center()
             .gap(theme::s_4())
             .h(theme::h_ctx())
+            .bg(theme::win11_band_bg())
+            .border_b_1()
+            .border_color(theme::line())
             .pl(theme::s_8())
             .pr(theme::s_12())
             .child(nav_buttons)
@@ -272,7 +276,7 @@ impl Explorer {
             .min_w_0()
             .h(theme::h_ctl())
             .px(theme::s_12())
-            .rounded(theme::r_8())
+            .rounded(theme::r_field())
             .bg(fill)
             .border_1()
             .border_color(line)
@@ -496,6 +500,7 @@ impl Explorer {
             .items_center()
             .gap(theme::s_4())
             .h(theme::h_ctx())
+            .bg(theme::win11_cmd_bg())
             .pl(theme::s_8())
             .pr(theme::s_12())
             .child(new_btn)

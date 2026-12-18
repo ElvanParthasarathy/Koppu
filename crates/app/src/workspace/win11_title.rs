@@ -1,9 +1,11 @@
 //! Windows 11-style full-width title bar for tabs (`Workspace`):
 //! `[Tabs] [+]   <window drag area>   [Ops/Admin] [— □ ×]`.
 
-use gpui::{AnyElement, Context, Window, div, prelude::*};
+use gpui::{AnyElement, ClickEvent, Context, Window, div, prelude::*};
+use rust_i18n::t;
 
-use super::{Workspace, drag_area, tabstrip};
+use super::{NewTab, Workspace, drag_area, tabstrip};
+use crate::assets::Icon;
 use crate::theme;
 
 impl Workspace {
@@ -48,6 +50,25 @@ impl Workspace {
         )
     }
 
+    /// Circular `+` button right after the tabs: opens a new tab immediately on Home (or the
+    /// current folder when Home is disabled), leaving `Ctrl+T` for the location palette.
+    fn win11_new_tab(cx: &mut Context<Self>) -> AnyElement {
+        crate::components::IconButton::new("strip-new-tab", Icon::Plus, t!("sidebar.new_tab"))
+            .into_div()
+            .rounded(theme::R_FULL)
+            .when_some(crate::commands::key_now("go_to_folder", cx), |d, key| {
+                d.aria_keyshortcuts(key)
+            })
+            .on_click(cx.listener(|this, _: &ClickEvent, window, cx| {
+                if super::home_on(cx) {
+                    this.open_home_tab(window, cx);
+                } else {
+                    this.new_tab(&NewTab, window, cx);
+                }
+            }))
+            .into_any_element()
+    }
+
     /// Row 1 of the Windows 11 header: tabs + `+` on the left, drag space in the middle,
     /// active job indicator + system caption buttons (`— □ ×`) on the right.
     pub(super) fn render_title_tabs_win11(
@@ -72,13 +93,21 @@ impl Workspace {
             .flex_none()
             .items_center()
             .h(theme::h_bar())
+            .bg(theme::win11_title_bg())
             .child(tabstrip::measure_width(&cells.row))
-            .children(Self::title_bands(caption_w, cx))
+            .child(
+                drag_area("title-band-top", cx)
+                    .absolute()
+                    .top_0()
+                    .left_0()
+                    .right(caption_w)
+                    .h((theme::h_bar() - theme::h_ctl()) / 2.),
+            )
             .on_drop(cx.listener(Self::drop_tab_at_end))
             .child(drag_area("title-start", cx).flex_none().w(theme::s_8()).h_full())
             .child(self.render_tab_strip(true, window, cx))
             .when(list, |d| d.child(Self::all_tabs_list(fold, cx)))
-            .when(fold.new_tab, |d| d.child(Self::title_new_tab(cx)))
+            .when(fold.new_tab, |d| d.child(Self::win11_new_tab(cx)))
             .child(
                 drag_area("title-drag", cx)
                     .debug_selector(|| "title-drag".to_owned())
