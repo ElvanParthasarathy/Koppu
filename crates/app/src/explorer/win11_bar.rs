@@ -17,7 +17,7 @@ use super::{
 };
 use crate::a11y::A11yExt as _;
 use crate::assets::Icon;
-use crate::components::{Button, ButtonVariant, IconButton, IconButtonSize};
+use crate::components::{Button, ButtonSize, ButtonVariant, IconButton, IconButtonSize};
 use crate::settings::SettingsStore;
 use crate::theme;
 use crate::workspace::TooltipBelowExt as _;
@@ -63,7 +63,7 @@ fn win11_cmd_icon(
         None => label.into(),
     };
     IconButton::new(id, icon, tip.clone())
-        .size(IconButtonSize::Medium)
+        .size(IconButtonSize::Large)
         .quiet()
         .danger(danger)
         .disabled(!enabled)
@@ -86,6 +86,7 @@ fn win11_cmd_button(
     let label: SharedString = label.into();
     let tip: SharedString = tip.into();
     Button::new(id, label)
+        .size(ButtonSize::Regular)
         .icon(icon)
         .variant(ButtonVariant::Quiet)
         .disabled(!enabled)
@@ -244,9 +245,6 @@ impl Explorer {
             .items_center()
             .gap(theme::s_4())
             .h(theme::h_win11_bar())
-            .bg(theme::win11_band_bg())
-            .border_b_1()
-            .border_color(theme::line())
             .pl(theme::s_8())
             .pr(theme::s_12())
             .child(nav_buttons)
@@ -439,7 +437,7 @@ impl Explorer {
         };
         let more_btn = if is_folder {
             IconButton::new("win11-more", Icon::More, t!("sel.more"))
-                .size(IconButtonSize::Medium)
+                .size(IconButtonSize::Large)
                 .quiet()
                 .into_div()
                 .tooltip_below(t!("sel.more").to_string())

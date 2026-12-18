@@ -412,7 +412,7 @@ fn nav_category(
         .flex()
         .items_center()
         .gap(theme::s_8())
-        .rounded(theme::r_8())
+        .rounded(theme::r_nav())
         .cursor_pointer()
         .when(on, |d| d.bg(theme::selection()).text_color(theme::text()))
         .when(!on, |d| {
@@ -1279,6 +1279,62 @@ impl SettingsPanel {
             .into_any_element()
     }
 
+    /// Unified single Settings sidebar replacing the File Explorer sidebar on the frame when
+    /// `windows11_layout()` is active.
+    fn render_win11_nav(&self, window: &Window, cx: &mut Context<Self>) -> AnyElement {
+        let nav_held = self.nav_focus.is_focused(window);
+        let nav_ring = nav_held && window.last_input_was_keyboard();
+        let look = NavLook::List {
+            compact: false,
+            held: nav_held,
+            ring: nav_ring,
+        };
+        let back_row = div()
+            .id("settings-back")
+            .debug_selector(|| "settings-back".to_owned())
+            .a11y_button(t!("nav.back"))
+            .h(theme::h_row_side())
+            .px(theme::s_12())
+            .flex()
+            .flex_none()
+            .items_center()
+            .gap(theme::s_8())
+            .rounded(theme::r_nav())
+            .cursor_pointer()
+            .text_color(theme::text())
+            .hover(|s| s.bg(theme::wash()))
+            .child(
+                svg()
+                    .path(Icon::ArrowLeft.path())
+                    .flex_none()
+                    .size(theme::icon())
+                    .text_color(theme::text_muted()),
+            )
+            .child(t!("nav.back").into_owned())
+            .on_click(cx.listener(|this, _: &gpui::ClickEvent, window, cx| {
+                this.close(&CloseSettings, window, cx);
+            }));
+
+        nav_column(div().id("settings-nav"))
+            .debug_selector(|| "settings-nav".to_owned())
+            .a11y(gpui::Role::TabList, t!("settings.title"))
+            .track_focus(&self.nav_focus)
+            .key_stop_plain()
+            .on_key_down(cx.listener(move |this, event: &gpui::KeyDownEvent, _, cx| {
+                if !event.keystroke.modifiers.modified() && this.nav_key(&event.keystroke.key, cx) {
+                    cx.stop_propagation();
+                }
+            }))
+            .flex_none()
+            .w(theme::sidebar_width())
+            .pl(theme::s_12())
+            .pr(theme::s_8())
+            .child(back_row)
+            .child(nav_line())
+            .children(self.nav_categories(look, cx))
+            .into_any_element()
+    }
+
     /// The categories with their names, over the page and over their icons, each name's row
     /// where its icon is (#772): a click lands on the category it was aimed at whether or not it
     /// opened. It closes a moment after the pointer leaves it, as the collapsed sidebar does.
@@ -1550,7 +1606,9 @@ impl Render for SettingsPanel {
             });
         }
         crate::keynav::set_view(Some(self.scroll.clone()));
-        let nav = self.render_nav(compact, window, cx);
+        let single_sidebar = crate::windows11_layout() && tabs_in_title;
+        let nav = (!single_sidebar).then(|| self.render_nav(compact, window, cx));
+        let win11_nav = single_sidebar.then(|| self.render_win11_nav(window, cx));
         let content = self.render_content(&s, window, cx);
         let body = div()
             .id("settings-scroll")
@@ -1578,6 +1636,53 @@ impl Render for SettingsPanel {
                             .children(content),
                     ),
             );
+        let paper = div()
+            .relative()
+            .flex()
+            .flex_col()
+            .flex_1()
+            .min_h_0()
+            .mr(theme::paper_gap())
+            .mb(theme::paper_gap())
+            .rounded(theme::r_paper())
+            .bg(theme::paper())
+            .shadow(theme::elev_2())
+            .overflow_hidden()
+            .child(
+                div()
+                    .w_full()
+                    .flex_1()
+                    .min_h_0()
+                    .flex()
+                    .children(nav)
+                    .child(
+                        div()
+                            .flex_1()
+                            .min_w_0()
+                            .h_full()
+                            .flex()
+                            .flex_col()
+                            .children(search_row)
+                            .child(div().flex_1().min_h_0().child(body)),
+                    ),
+            )
+            .child(crate::scrollbar::scrollbar(
+                self.scroll.clone(),
+                Rc::clone(&self.scrollbar_drag),
+            ))
+            .children(uninstall_dialog)
+            .children(reset_dialog);
+        let main = match win11_nav {
+            Some(side) => div()
+                .flex_1()
+                .min_h_0()
+                .w_full()
+                .flex()
+                .child(side)
+                .child(paper)
+                .into_any_element(),
+            None => paper.into_any_element(),
+        };
         div()
             .id("settings-page")
             .a11y(gpui::Role::Group, t!("settings.title"))
@@ -1598,39 +1703,7 @@ impl Render for SettingsPanel {
             .flex_col()
             .children(top_bar)
             .children(strip_room)
-            .child(
-                // Same paper surface as the file list.
-                div()
-                    .relative()
-                    .flex()
-                    .flex_col()
-                    .flex_1()
-                    .min_h_0()
-                    .mr(theme::paper_gap())
-                    .mb(theme::paper_gap())
-                    .rounded(theme::r_paper())
-                    .bg(theme::paper())
-                    .shadow(theme::elev_2())
-                    .overflow_hidden()
-                    .child(
-                        div().w_full().flex_1().min_h_0().flex().child(nav).child(
-                            div()
-                                .flex_1()
-                                .min_w_0()
-                                .h_full()
-                                .flex()
-                                .flex_col()
-                                .children(search_row)
-                                .child(div().flex_1().min_h_0().child(body)),
-                        ),
-                    )
-                    .child(crate::scrollbar::scrollbar(
-                        self.scroll.clone(),
-                        Rc::clone(&self.scrollbar_drag),
-                    ))
-                    .children(uninstall_dialog)
-                    .children(reset_dialog),
-            )
+            .child(main)
     }
 }
 

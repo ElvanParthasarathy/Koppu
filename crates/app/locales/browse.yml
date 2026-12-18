@@ -22,6 +22,7 @@ place.profile:
   it: Cartella utente
   pl: Folder użytkownika
   uk: Папка користувача
+  ta: பயனர் கோப்புறை
 place.desktop:
   en: Desktop
   zh-TW: 桌面
@@ -38,6 +39,7 @@ place.desktop:
   it: Desktop
   pl: Pulpit
   uk: Робочий стіл
+  ta: டெஸ்க்டாப்
 place.downloads:
   en: Downloads
   zh-TW: 下載
@@ -54,6 +56,7 @@ place.downloads:
   it: Download
   pl: Pobrane
   uk: Завантаження
+  ta: டவ்ன்லோடுங்க
 place.documents:
   en: Documents
   zh-TW: 文件
@@ -70,6 +73,7 @@ place.documents:
   it: Documenti
   pl: Dokumenty
   uk: Документи
+  ta: ஆவணங்க
 place.pictures:
   en: Pictures
   zh-TW: 圖片
@@ -86,6 +90,7 @@ place.pictures:
   it: Immagini
   pl: Obrazy
   uk: Зображення
+  ta: Pictures
 place.music:
   en: Music
   zh-TW: 音樂
@@ -102,6 +107,7 @@ place.music:
   it: Musica
   pl: Muzyka
   uk: Музика
+  ta: இசய்
 place.videos:
   en: Videos
   zh-TW: 影片
@@ -118,6 +124,7 @@ place.videos:
   it: Video
   pl: Wideo
   uk: Відео
+  ta: காணொளிங்க
 # ─── Top bar
 nav.back:
   en: Back
@@ -135,6 +142,7 @@ nav.back:
   it: Indietro
   pl: Wstecz
   uk: Назад
+  ta: பின்
 nav.forward:
   en: Forward
   zh-TW: 前進
@@ -151,6 +159,7 @@ nav.forward:
   it: Avanti
   pl: Naprzód
   uk: Вперед
+  ta: முன்
 nav.back_to:
   en: "Back to %{folder}"
   zh-TW: "返回「%{folder}」"
@@ -167,6 +176,7 @@ nav.back_to:
   it: Indietro a “%{folder}”
   pl: Wstecz do „%{folder}”
   uk: Назад до «%{folder}»
+  ta: "%{folder} க்கு திரும்பு"
 nav.forward_to:
   en: "Forward to %{folder}"
   zh-TW: "前進到「%{folder}」"
@@ -183,6 +193,7 @@ nav.forward_to:
   it: Avanti a “%{folder}”
   pl: Naprzód do „%{folder}”
   uk: Вперед до «%{folder}»
+  ta: "%{folder} க்கு முன்னேறு"
 nav.up:
   en: Up
   zh-TW: 上一層
@@ -199,6 +210,7 @@ nav.up:
   uk: Вгору
   vi: Lên một cấp
   pl: W górę
+  ta: மேல்
 nav.refresh:
   en: Refresh
   zh-TW: 重新整理
@@ -215,6 +227,7 @@ nav.refresh:
   it: Aggiorna
   pl: Odśwież
   uk: Оновити
+  ta: புதுப்பி
 path.placeholder:
   en: Type a path, e.g. C:\Windows or %USERPROFILE%
   zh-TW: 輸入路徑，例如 C:\Windows 或 %USERPROFILE%
@@ -231,6 +244,7 @@ path.placeholder:
   it: "Digita un percorso, ad esempio C:\\Windows o %USERPROFILE%"
   pl: "Wpisz ścieżkę, np. C:\\Windows lub %USERPROFILE%"
   uk: "Введіть шлях, наприклад C:\\Windows або %USERPROFILE%"
+  ta: "பாதையைத் தட்டச்சு செய்யவும், எ.கா. C:\\Windows அல்லது %USERPROFILE%"
 filter.placeholder:
   en: Search
   zh-TW: 搜尋
@@ -247,6 +261,7 @@ filter.placeholder:
   it: Cerca
   pl: Szukaj
   uk: Пошук
+  ta: தேடு
 filter.placeholder_in:
   en: "Search %{folder}"
   zh-TW: "搜尋「%{folder}」"
@@ -263,6 +278,7 @@ filter.placeholder_in:
   it: Cerca in %{folder}
   pl: "Szukaj w: „%{folder}”"
   uk: Пошук у «%{folder}»
+  ta: "%{folder} இல் தேடு"
 filter.chip_tip:
   en: Show this filter in the search box
   zh-TW: 在搜尋框中顯示這個篩選
@@ -279,6 +295,7 @@ filter.chip_tip:
   it: Mostra questo filtro nella casella di ricerca
   pl: Pokaż ten filtr w polu wyszukiwania
   uk: Показувати цей фільтр у полі пошуку
+  ta: தேடல் பெட்டியில் இந்த வடிப்பானைக் காட்டு
 filter.search_placeholder:
   en: Search subfolders
   zh-TW: 搜尋子資料夾
@@ -295,6 +312,7 @@ filter.search_placeholder:
   it: Cerca nelle sottocartelle
   pl: Szukaj w podfolderach
   uk: Пошук у вкладених папках
+  ta: துணைக் கோப்புறைகளில் தேடு
 filter.search_in_placeholder:
   en: "Search subfolders of %{name}"
   zh-TW: "搜尋「%{name}」的子資料夾"
@@ -311,6 +329,7 @@ filter.search_in_placeholder:
   it: Cerca nelle sottocartelle di %{name}
   pl: "Szukaj w podfolderach: „%{name}”"
   uk: Пошук у вкладених папках «%{name}»
+  ta: "%{name} துணைக் கோப்புறைகளில் தேடு"
 filter.computer_placeholder:
   en: Search this PC
   zh-TW: 搜尋整台電腦
@@ -327,6 +346,7 @@ filter.computer_placeholder:
   it: Cerca in Questo PC
   pl: Szukaj na tym komputerze
   uk: Пошук на цьому ПК
+  ta: இந்த PC இல் தேடு
 search.results_in:
   en: "Search results in %{place}"
   zh-TW: "「%{place}」的搜尋結果"
@@ -343,6 +363,7 @@ search.results_in:
   it: Risultati della ricerca in %{place}
   pl: "Wyniki wyszukiwania w: „%{place}”"
   uk: Результати пошуку в «%{place}»
+  ta: "%{place} இல் தேடல் முடிவுகள்"
 scope.here:
   en: This folder
   zh-TW: 這個資料夾
@@ -359,6 +380,7 @@ scope.here:
   it: Questa cartella
   pl: Ten folder
   uk: Ця папка
+  ta: இந்த கோப்புறை
 scope.subfolders:
   en: Subfolders
   zh-TW: 含子資料夾
@@ -375,6 +397,7 @@ scope.subfolders:
   it: Sottocartelle
   pl: Podfoldery
   uk: З вкладеними папками
+  ta: துணை கோப்புறைகள்
 scope.computer:
   en: This PC
   zh-TW: 整台電腦
@@ -391,6 +414,7 @@ scope.computer:
   it: Questo PC
   pl: Ten komputer
   uk: Цей ПК
+  ta: இந்த PC
 scope.here_hint:
   en: Filters as you type
   zh-TW: 邊打邊篩選
@@ -407,6 +431,7 @@ scope.here_hint:
   it: Filtra mentre digiti
   pl: Filtruje podczas pisania
   uk: Фільтрує під час введення
+  ta: நீங்கள் தட்டச்சு செய்யும் போது வடிகட்டிகள்
 scope.subfolders_hint:
   en: This folder and everything under it
   zh-TW: 這個資料夾與底下所有資料夾
@@ -423,6 +448,7 @@ scope.subfolders_hint:
   it: Questa cartella e tutto ciò che contiene
   pl: Ten folder i wszystko, co w nim jest
   uk: Ця папка й увесь її вміст
+  ta: இந்த கோப்புறை மற்றும் அதன் கீழ் உள்ள அனைத்தும்
 scope.search_in_hint:
   en: "%{name} and everything under it"
   zh-TW: "%{name} 與底下所有資料夾"
@@ -439,6 +465,7 @@ scope.search_in_hint:
   it: "%{name} e tutto ciò che contiene"
   pl: "„%{name}” i wszystko, co w nim jest"
   uk: "%{name} і весь вміст"
+  ta: "%{name} மற்றும் அதன் கீழ் உள்ள அனைத்தும்"
 scope.chip_tip:
   en: Search options (Alt+↓)
   zh-TW: 搜尋選項（Alt+↓）
@@ -455,6 +482,7 @@ scope.chip_tip:
   it: Opzioni di ricerca (Alt+↓)
   pl: Opcje wyszukiwania (Alt+↓)
   uk: Параметри пошуку (Alt+↓)
+  ta: தேடல் விருப்பங்கள் (Alt+↓)
 scope.open_hint:
   en: Alt+↓ for options
   zh-TW: 按 Alt+↓ 調整選項
@@ -471,6 +499,7 @@ scope.open_hint:
   it: Alt+↓ per le opzioni
   pl: Alt+↓ — opcje
   uk: Alt+↓ — параметри
+  ta: விருப்பங்களுக்கு Alt+↓
 scope.keys_hint:
   en: "Arrows to move · Enter to choose · Esc to close"
   zh-TW: "方向鍵移動 · Enter 選擇 · Esc 關閉"
@@ -487,6 +516,7 @@ scope.keys_hint:
   it: Frecce per spostarsi · Invio per scegliere · Esc per chiudere
   pl: "Strzałki: ruch · Enter: wybierz · Esc: zamknij"
   uk: Стрілки — переміщення · Enter — вибір · Esc — закрити
+  ta: நகர்த்த அம்புகள் · தேர்வு செய்ய உள்ளிடவும் · மூட Esc
 scope.section:
   en: Search in
   zh-TW: 搜尋範圍
@@ -503,6 +533,7 @@ scope.section:
   it: Cerca in
   pl: Szukaj w
   uk: Де шукати
+  ta: தேடவும்
 search.panel:
   en: Search options
   zh-TW: 搜尋選項
@@ -519,6 +550,7 @@ search.panel:
   it: Opzioni di ricerca
   pl: Opcje wyszukiwania
   uk: Параметри пошуку
+  ta: தேடல் விருப்பங்கள்
 search.in_place:
   en: "Search in %{place}"
   zh-TW: "在「%{place}」中搜尋"
@@ -535,6 +567,7 @@ search.in_place:
   it: Cerca in %{place}
   pl: "Szukaj w: „%{place}”"
   uk: Пошук у «%{place}»
+  ta: "%{place} இல் தேடவும்"
 search.close_to_path:
   en: Clear the search and show the path
   zh-TW: 清除搜尋並顯示路徑
@@ -551,6 +584,7 @@ search.close_to_path:
   it: Cancella la ricerca e mostra il percorso
   pl: Wyczyść wyszukiwanie i pokaż ścieżkę
   uk: Очистити пошук і показати шлях
+  ta: தேடலை அழித்து பாதையைக் காட்டு
 scope.computer_off:
   en: Searching this PC is off
   zh-TW: 還沒開啟搜尋整台電腦
@@ -567,6 +601,7 @@ scope.computer_off:
   it: La ricerca in Questo PC è disattivata
   pl: Wyszukiwanie na tym komputerze jest wyłączone
   uk: Пошук на цьому ПК вимкнено
+  ta: இந்த கணினியில் தேடுவது முடக்கப்பட்டுள்ளது
 scope.enable:
   en: Turn on
   zh-TW: 開啟
@@ -583,6 +618,7 @@ scope.enable:
   it: Attiva
   pl: Włącz
   uk: Увімкнути
+  ta: இயக்கவும்
 scope.computer_prompt:
   en: Type a name to search this PC
   zh-TW: 輸入名稱搜尋整台電腦
@@ -599,6 +635,7 @@ scope.computer_prompt:
   it: Digita un nome per cercare in Questo PC
   pl: Wpisz nazwę, aby szukać na tym komputerze
   uk: Введіть ім’я для пошуку на цьому ПК
+  ta: இந்த கணினியில் தேட ஒரு பெயரை உள்ளிடவும்
 scope.results_incomplete:
   en: results may be incomplete while indexing
   zh-TW: 索引建立中，結果可能不完整
@@ -615,6 +652,7 @@ scope.results_incomplete:
   it: i risultati potrebbero essere incompleti durante l’indicizzazione
   pl: wyniki mogą być niepełne w trakcie indeksowania
   uk: під час індексування результати можуть бути неповними
+  ta: அட்டவணைப்படுத்தும்போது முடிவுகள் முழுமையடையாமல் இருக்கலாம்
 scope.building_hint:
   en: "Results appear once the index is ready"
   zh-TW: "索引建好後就會顯示結果"
@@ -631,6 +669,7 @@ scope.building_hint:
   it: I risultati compaiono quando l’indice è pronto
   pl: Wyniki pojawią się, gdy indeks będzie gotowy
   uk: Результати з’являться, коли індекс буде готовий
+  ta: அட்டவணை தயாரானதும் முடிவுகள் தோன்றும்
 scope.widen_subfolders:
   en: Search subfolders
   zh-TW: "搜尋子資料夾"
@@ -647,6 +686,7 @@ scope.widen_subfolders:
   it: Cerca nelle sottocartelle
   pl: Szukaj w podfolderach
   uk: Шукати у вкладених папках
+  ta: துணை கோப்புறைகளைத் தேடுங்கள்
 scope.top_hits:
   en: Top %{count} matches
   zh-TW: 最符合的 %{count} 個
@@ -663,6 +703,7 @@ scope.top_hits:
   it: Le prime %{count} corrispondenze
   pl: "Najlepsze dopasowania: %{count}"
   uk: "Найкращі збіги: %{count}"
+  ta: சிறந்த %{count} பொருத்தங்கள்
 scope.widen_computer:
   en: Search this PC
   zh-TW: 搜尋整台電腦
@@ -679,6 +720,7 @@ scope.widen_computer:
   it: Cerca in Questo PC
   pl: Szukaj na tym komputerze
   uk: Шукати на цьому ПК
+  ta: இந்த கணினியில் தேடவும்
 scope.search_here:
   en: Search this folder
   zh-TW: 搜尋這個資料夾
@@ -695,6 +737,7 @@ scope.search_here:
   it: Cerca in questa cartella
   pl: Szukaj w tym folderze
   uk: Шукати в цій папці
+  ta: இந்தக் கோப்புறையைத் தேடவும்
 scope.contents_unavailable:
   en: This PC can't search inside files
   zh-TW: 整台電腦無法搜尋檔案內容
@@ -711,6 +754,7 @@ scope.contents_unavailable:
   it: Questo PC non può cercare nei file
   pl: Ten komputer nie może przeszukiwać zawartości plików
   uk: На цьому ПК не можна шукати вміст файлів
+  ta: இந்த கணினியால் கோப்புகளுக்குள் தேட முடியாது
 scope.contents_unavailable_hint:
   en: "The index only knows names. Search this folder or its subfolders to look inside files."
   zh-TW: "索引只有檔名。要搜尋檔案內容，請改搜這個資料夾或含子資料夾。"
@@ -727,6 +771,7 @@ scope.contents_unavailable_hint:
   it: L’indice conosce solo i nomi. Cerca in questa cartella o nelle sue sottocartelle per guardare dentro i file.
   pl: Indeks zawiera tylko nazwy. Aby szukać w zawartości plików, przeszukaj ten folder lub jego podfoldery.
   uk: Індекс містить лише імена. Щоб шукати вміст файлів, шукайте в цій папці або в її вкладених папках.
+  ta: குறியீட்டுக்கு பெயர்கள் மட்டுமே தெரியும். கோப்புகளுக்குள் பார்க்க இந்தக் கோப்புறை அல்லது அதன் துணைக் கோப்புறைகளைத் தேடவும்.
 filter.type:
   en: Type
   zh-TW: 類型
@@ -743,6 +788,7 @@ filter.type:
   it: Tipo
   pl: Typ
   uk: Тип
+  ta: வகய்
 filter.size:
   en: Size
   zh-TW: 大小
@@ -759,6 +805,7 @@ filter.size:
   it: Dimensione
   pl: Rozmiar
   uk: Розмір
+  ta: அளவு
 filter.date:
   en: Date modified
   zh-TW: 修改日期
@@ -775,6 +822,7 @@ filter.date:
   it: Data modifica
   pl: Data modyfikacji
   uk: Дата змінення
+  ta: Date modified
 filter.contents:
   en: Contents
   zh-TW: 內容
@@ -791,6 +839,7 @@ filter.contents:
   it: Contenuto
   pl: Zawartość
   uk: Вміст
+  ta: உள்ளடக்கம்
 filter.contents_tip:
   en: Search in file contents
   zh-TW: 搜尋檔案內容
@@ -807,6 +856,7 @@ filter.contents_tip:
   it: Cerca nel contenuto dei file
   pl: Szukaj w zawartości plików
   uk: Шукати у вмісті файлів
+  ta: கோப்பு உள்ளடக்கங்களில் தேடு
 filter.contents_unavailable:
   en: "Not available for This PC: the index only knows names"
   zh-TW: "整台電腦無法使用：索引只有檔名"
@@ -823,6 +873,7 @@ filter.contents_unavailable:
   it: "Non disponibile per Questo PC: l’indice contiene solo i nomi"
   pl: "Niedostępne dla tego komputera: indeks zawiera tylko nazwy"
   uk: "Недоступно для цього ПК: індекс містить лише імена"
+  ta: "இந்த கணினிக்கு கிடைக்கவில்லை: குறியீட்டிற்கு பெயர்கள் மட்டுமே தெரியும்"
 filter.contents_remote:
   en: "Not available on servers: every file would be downloaded"
   zh-TW: "伺服器上無法使用：每個檔案都得先下載"
@@ -839,6 +890,7 @@ filter.contents_remote:
   it: "Non disponibile sui server: ogni file dovrebbe essere scaricato"
   pl: "Niedostępne na serwerach: trzeba by pobrać każdy plik"
   uk: "Недоступно на серверах: довелося б завантажити кожен файл"
+  ta: "சேவையகங்களில் கிடைக்காது: ஒவ்வொரு கோப்பும் பதிவிறக்கப்படும்"
 filter.remove:
   en: Remove filter
   zh-TW: 移除篩選
@@ -855,6 +907,7 @@ filter.remove:
   it: Rimuovi filtro
   pl: Usuń filtr
   uk: Вилучити фільтр
+  ta: வடிகட்டியை நீக்கு
 filter.type_folder:
   en: Folders
   zh-TW: 資料夾
@@ -871,6 +924,7 @@ filter.type_folder:
   it: Cartelle
   pl: Foldery
   uk: Папки
+  ta: Folders
 filter.type_document:
   en: Documents
   zh-TW: 文件
@@ -887,6 +941,7 @@ filter.type_document:
   it: Documenti
   pl: Dokumenty
   uk: Документи
+  ta: ஆவணங்க
 filter.type_image:
   en: Images
   zh-TW: 圖片
@@ -903,6 +958,7 @@ filter.type_image:
   it: Immagini
   pl: Obrazy
   uk: Зображення
+  ta: படங்கள்
 filter.type_audio:
   en: Audio
   zh-TW: 音訊
@@ -919,6 +975,7 @@ filter.type_audio:
   it: Audio
   pl: Dźwięk
   uk: Аудіо
+  ta: கேட்பொலி
 filter.type_video:
   en: Video
   zh-TW: 影片
@@ -935,6 +992,7 @@ filter.type_video:
   it: Video
   pl: Wideo
   uk: Відео
+  ta: காணொளி
 filter.type_archive:
   en: Archives
   zh-TW: 壓縮檔
@@ -951,6 +1009,7 @@ filter.type_archive:
   it: Archivi
   pl: Archiwa
   uk: Архіви
+  ta: காப்பகங்கள்
 filter.type_code:
   en: Code
   zh-TW: 程式碼
@@ -967,6 +1026,7 @@ filter.type_code:
   it: Codice
   pl: Kod
   uk: Код
+  ta: நிரல் குறியீடு
 filter.type_app:
   en: Apps
   zh-TW: 應用程式
@@ -983,6 +1043,7 @@ filter.type_app:
   it: App
   pl: Aplikacje
   uk: Застосунки
+  ta: செயலிகள்
 filter.size_over:
   en: "Over %{size}"
   zh-TW: "大於 %{size}"
@@ -999,6 +1060,7 @@ filter.size_over:
   it: Oltre %{size}
   pl: Ponad %{size}
   uk: Понад %{size}
+  ta: "%{size}க்கு மேல்"
 filter.size_empty:
   en: Empty
   zh-TW: 空白
@@ -1015,6 +1077,7 @@ filter.size_empty:
   it: Vuoto
   pl: Puste
   uk: Порожні
+  ta: காலி
 filter.date_today:
   en: Today
   zh-TW: 今天
@@ -1031,6 +1094,7 @@ filter.date_today:
   it: Oggi
   pl: Dzisiaj
   uk: Сьогодні
+  ta: Today
 filter.date_week:
   en: This week
   zh-TW: 本週
@@ -1047,6 +1111,7 @@ filter.date_week:
   it: Questa settimana
   pl: Ten tydzień
   uk: Цього тижня
+  ta: இந்த வாரம்
 filter.date_month:
   en: This month
   zh-TW: 本月
@@ -1063,6 +1128,7 @@ filter.date_month:
   it: Questo mese
   pl: Ten miesiąc
   uk: Цього місяця
+  ta: இந்த மாதம்
 filter.date_year:
   en: This year
   zh-TW: 今年
@@ -1079,6 +1145,7 @@ filter.date_year:
   it: Quest’anno
   pl: Ten rok
   uk: Цього року
+  ta: இந்த ஆண்டு
 filter.section:
   en: Filters
   zh-TW: 篩選條件
@@ -1095,6 +1162,7 @@ filter.section:
   it: Filtri
   pl: Filtry
   uk: Фільтри
+  ta: வடிகட்டிகள்
 filter.clear_all:
   en: Clear filters
   zh-TW: 清除篩選
@@ -1111,6 +1179,7 @@ filter.clear_all:
   it: Cancella filtri
   pl: Wyczyść filtry
   uk: Очистити фільтри
+  ta: வடிகட்டிகளை அழி
 filter.any_type:
   en: Any type
   zh-TW: 所有類型
@@ -1127,6 +1196,7 @@ filter.any_type:
   it: Qualsiasi tipo
   pl: Dowolny typ
   uk: Будь-який тип
+  ta: எந்த வகையும்
 filter.any_size:
   en: Any size
   zh-TW: 不限大小
@@ -1143,6 +1213,7 @@ filter.any_size:
   it: Qualsiasi dimensione
   pl: Dowolny rozmiar
   uk: Будь-який розмір
+  ta: எந்த அளவும்
 filter.any_date:
   en: Any time
   zh-TW: 不限時間
@@ -1159,6 +1230,7 @@ filter.any_date:
   it: Qualsiasi data
   pl: Dowolny czas
   uk: Будь-коли
+  ta: எந்த நேரமும்
 filter.custom:
   en: "Custom: %{term}"
   zh-TW: "自訂：%{term}"
@@ -1175,6 +1247,7 @@ filter.custom:
   it: "Personalizzato: %{term}"
   pl: "Własny: %{term}"
   uk: "Власний: %{term}"
+  ta: "தனிப்பயன்: %{term}"
 filter.contents_desc:
   en: "Finds text inside files, PDFs and Office documents included, typed after content:"
   zh-TW: "找出檔案裡的文字（含 PDF 和 Office 文件），打在 content: 後面"
@@ -1191,6 +1264,7 @@ filter.contents_desc:
   it: "Trova il testo nei file, inclusi PDF e documenti Office, digitato dopo content:"
   pl: "Znajduje tekst w plikach, w tym w plikach PDF i dokumentach pakietu Office, wpisany po content:"
   uk: "Знаходить текст у файлах, зокрема в PDF і документах Office; вводиться після content:"
+  ta: "உள்ளடக்கத்திற்குப் பிறகு தட்டச்சு செய்யப்பட்ட கோப்புகள், PDFகள் மற்றும் அலுவலக ஆவணங்களில் உள்ள உரையைக் கண்டறிகிறது:"
 search.content_match:
   en: "Content match: %{line}"
   zh-TW: "內容符合：%{line}"
@@ -1207,6 +1281,7 @@ search.content_match:
   it: "Corrispondenza nel contenuto: %{line}"
   pl: "Dopasowanie zawartości: %{line}"
   uk: "Збіг у вмісті: %{line}"
+  ta: "உள்ளடக்க பொருத்தம்: %{line}"
 filter.remove_named:
   en: "Remove filter %{name}"
   zh-TW: "移除篩選 %{name}"
@@ -1223,6 +1298,7 @@ filter.remove_named:
   it: Rimuovi filtro %{name}
   pl: Usuń filtr %{name}
   uk: Вилучити фільтр %{name}
+  ta: வடிகட்டியை அகற்று %{name}
 filter.conditions_one:
   en: "1 filter"
   zh-TW: "%{count} 個篩選"
@@ -1239,6 +1315,7 @@ filter.conditions_one:
   it: 1 filtro
   pl: 1 filtr
   uk: 1 фільтр
+  ta: 1 வடிகட்டி
 filter.conditions_other:
   en: "%{count} filters"
   zh-TW: "%{count} 個篩選"
@@ -1255,6 +1332,7 @@ filter.conditions_other:
   it: "%{count} filtri"
   pl: "Filtry: %{count}"
   uk: "Фільтри: %{count}"
+  ta: "%{count} வடிகட்டிகள்"
 view.options:
   en: View options
   zh-TW: 檢視選項
@@ -1271,6 +1349,7 @@ view.options:
   it: Opzioni di visualizzazione
   pl: Opcje widoku
   uk: Параметри подання
+  ta: காட்சி விருப்பங்கள்
 view.sort:
   en: Sort
   zh-TW: 排序
@@ -1287,6 +1366,7 @@ view.sort:
   it: Ordina
   pl: Sortuj
   uk: Сортувати
+  ta: Sort
 view.layout:
   en: Layout
   zh-TW: 版面配置
@@ -1303,6 +1383,7 @@ view.layout:
   it: Layout
   pl: Układ
   uk: Макет
+  ta: Layout
 view.icons:
   en: Icons
   zh-TW: 圖示
@@ -1319,6 +1400,7 @@ view.icons:
   it: Icone
   pl: Ikony
   uk: Значки
+  ta: சின்னங்கள்
 view.icon_size:
   en: Icon size
   zh-TW: 圖示大小
@@ -1335,6 +1417,7 @@ view.icon_size:
   it: Dimensione icone
   pl: Rozmiar ikon
   uk: Розмір значків
+  ta: சின்ன அளவு
 view.icon_px:
   en: "%{px} px"
   zh-TW: "%{px} px"
@@ -1351,6 +1434,7 @@ view.icon_px:
   it: "%{px} px"
   pl: "%{px} px"
   uk: "%{px} px"
+  ta: "%{px} px"
 # ─── Photo wall (#289)
 view.photos:
   en: "Photos"
@@ -1368,6 +1452,7 @@ view.photos:
   it: Foto
   pl: Zdjęcia
   uk: Фотографії
+  ta: புகைப்படங்கள்
 view.photo_size:
   en: "Picture size"
   zh-TW: "相片大小"
@@ -1384,6 +1469,7 @@ view.photo_size:
   it: Dimensione immagini
   pl: Rozmiar zdjęć
   uk: Розмір фотографій
+  ta: பட அளவு
 # ─── List view (#364): small icons and names in columns, scrolled sideways, as File Explorer's
 # "List" (the view switcher, the View menu, Settings' default view).
 view.list:
@@ -1402,6 +1488,7 @@ view.list:
   it: Elenco
   pl: Lista
   uk: Список
+  ta: பட்டியல்
 # A month on the photo wall's timeline: %{month} from photos.months.
 photos.month_year:
   en: "%{month} %{year}"
@@ -1419,6 +1506,7 @@ photos.month_year:
   it: "%{month} %{year}"
   pl: "%{month} %{year}"
   uk: "%{month} %{year}"
+  ta: "%{month} %{year}"
 # A day on the timeline (few pictures): %{month} from photos.months_of.
 photos.day_month_year:
   en: "%{month} %{day}, %{year}"
@@ -1436,6 +1524,7 @@ photos.day_month_year:
   it: "%{day} %{month} %{year}"
   pl: "%{day} %{month} %{year}"
   uk: "%{day} %{month} %{year}"
+  ta: "%{month} %{day}, %{year}"
 # The twelve months, comma-separated, as named alone (with a year).
 photos.months:
   en: "January,February,March,April,May,June,July,August,September,October,November,December"
@@ -1453,6 +1542,7 @@ photos.months:
   it: Gennaio,Febbraio,Marzo,Aprile,Maggio,Giugno,Luglio,Agosto,Settembre,Ottobre,Novembre,Dicembre
   pl: Styczeń,Luty,Marzec,Kwiecień,Maj,Czerwiec,Lipiec,Sierpień,Wrzesień,Październik,Listopad,Grudzień
   uk: Січень,Лютий,Березень,Квітень,Травень,Червень,Липень,Серпень,Вересень,Жовтень,Листопад,Грудень
+  ta: ஜனவரி, பிப்ரவரி, மார்ச், ஏப்ரல், மே, ஜூன், ஜூலை, ஆகஸ்ட், செப்டம்பர், அக்டோபர், நவம்பர், டிசம்பர்
 # The twelve months, comma-separated, as named with a day (Russian takes the genitive).
 photos.months_of:
   en: "January,February,March,April,May,June,July,August,September,October,November,December"
@@ -1470,6 +1560,7 @@ photos.months_of:
   it: gennaio,febbraio,marzo,aprile,maggio,giugno,luglio,agosto,settembre,ottobre,novembre,dicembre
   pl: stycznia,lutego,marca,kwietnia,maja,czerwca,lipca,sierpnia,września,października,listopada,grudnia
   uk: січня,лютого,березня,квітня,травня,червня,липня,серпня,вересня,жовтня,листопада,грудня
+  ta: ஜனவரி, பிப்ரவரி, மார்ச், ஏப்ரல், மே, ஜூன், ஜூலை, ஆகஸ்ட், செப்டம்பர், அக்டோபர், நவம்பர், டிசம்பர்
 # The twelve months, short, comma-separated, for the timeline's jump list.
 photos.months_short:
   en: "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec"
@@ -1487,6 +1578,7 @@ photos.months_short:
   it: gen,feb,mar,apr,mag,giu,lug,ago,set,ott,nov,dic
   pl: sty,lut,mar,kwi,maj,cze,lip,sie,wrz,paź,lis,gru
   uk: січ,лют,бер,квіт,трав,черв,лип,серп,вер,жовт,лист,груд
+  ta: ஜனவரி, பிப்ரவரி, மார்ச், ஏப், மே, ஜூன், ஜூலை, ஆகஸ்ட், செப், அக்டோபர், நவம்பர், டிசம்பர்
 photos.undated:
   en: "No date"
   zh-TW: "沒有日期"
@@ -1503,6 +1595,7 @@ photos.undated:
   it: Senza data
   pl: Bez daty
   uk: Без дати
+  ta: தேதி இல்லை
 photos.jump:
   en: "Go to a month"
   zh-TW: "跳到月份"
@@ -1519,6 +1612,7 @@ photos.jump:
   it: Vai a un mese
   pl: Przejdź do miesiąca
   uk: Перейти до місяця
+  ta: ஒரு மாதத்திற்கு செல்லுங்கள்
 photos.timeline:
   en: "Timeline"
   zh-TW: "時間軸"
@@ -1535,6 +1629,7 @@ photos.timeline:
   it: Sequenza temporale
   pl: Oś czasu
   uk: Часова шкала
+  ta: காலவரிசை
 photos.sort_by_date:
   en: "Sort by date for the timeline"
   zh-TW: "依日期排列以顯示時間軸"
@@ -1551,6 +1646,7 @@ photos.sort_by_date:
   it: Ordina per data per usare la sequenza temporale
   pl: Sortuj według daty, aby zobaczyć oś czasu
   uk: Відсортуйте за датою, щоб побачити часову шкалу
+  ta: காலவரிசைக்கு தேதி வாரியாக வரிசைப்படுத்தவும்
 view.density:
   en: Density
   zh-TW: 清單密度
@@ -1567,6 +1663,7 @@ view.density:
   it: Densità
   pl: Gęstość
   uk: Щільність
+  ta: அடர்த்தி
 view.tree_desc:
   en: "Click the arrow next to a folder to see its contents here"
   zh-TW: "點資料夾旁的箭頭，直接在下方看內容"
@@ -1583,6 +1680,7 @@ view.tree_desc:
   it: Fai clic sulla freccia accanto a una cartella per vederne qui il contenuto
   pl: Kliknij strzałkę obok folderu, aby zobaczyć jego zawartość tutaj
   uk: Клацніть стрілку біля папки, щоб побачити її вміст тут
+  ta: கோப்புறையின் உள்ளடக்கங்களை இங்கே காண, அதன் அருகில் உள்ள அம்புக்குறியைக் கிளிக் செய்யவும்
 sel.count:
   en: "%{count} selected"
   zh-TW: 已選取 %{count} 個
@@ -1599,6 +1697,7 @@ sel.count:
   it: "%{count} selezionati"
   pl: "Zaznaczono: %{count}"
   uk: "Вибрано: %{count}"
+  ta: "%{count} தேர்ந்தெடுக்கப்பட்டன"
 sel.left_out_one:
   en: " (not counting 1 folder)"
   zh-TW: （不含 1 個資料夾）
@@ -1615,6 +1714,7 @@ sel.left_out_one:
   it: " (esclusa 1 cartella)"
   pl: " (bez 1 folderu)"
   uk: " (крім 1 папки)"
+  ta: "(1 கோப்புறையை எண்ணவில்லை)"
 sel.left_out_other:
   en: " (not counting %{count} folders)"
   zh-TW: （不含 %{count} 個資料夾）
@@ -1631,6 +1731,7 @@ sel.left_out_other:
   it: " (escluse %{count} cartelle)"
   pl: " (bez folderów: %{count})"
   uk: " (крім папок: %{count})"
+  ta: "(%{count} கோப்புறைகளை எண்ணவில்லை)"
 sel.calculate_size:
   en: Calculate size
   zh-TW: 計算大小
@@ -1647,6 +1748,7 @@ sel.calculate_size:
   it: Calcola dimensione
   pl: Oblicz rozmiar
   uk: Обчислити розмір
+  ta: அளவைக் கணக்கிடு
 sel.calculate:
   en: Calculate
   zh-TW: 計算
@@ -1663,6 +1765,7 @@ sel.calculate:
   it: Calcola
   pl: Oblicz
   uk: Обчислити
+  ta: கணக்கிடு
 sel.modified:
   en: "Modified %{date}"
   zh-TW: 修改於 %{date}
@@ -1679,6 +1782,7 @@ sel.modified:
   it: Modificato il %{date}
   pl: "Zmodyfikowano: %{date}"
   uk: Змінено %{date}
+  ta: மாற்றப்பட்டது %{date}
 sel.created:
   en: "Created %{date}"
   zh-TW: 建立於 %{date}
@@ -1695,6 +1799,7 @@ sel.created:
   it: Creato il %{date}
   pl: "Utworzono: %{date}"
   uk: Створено %{date}
+  ta: உருவாக்கப்பட்டது %{date}
 sel.copy_to:
   en: Copy to %{name}
   zh-TW: 複製到 %{name}
@@ -1711,6 +1816,7 @@ sel.copy_to:
   it: Copia in %{name}
   pl: "Kopiuj do: %{name}"
   uk: "Копіювати до: %{name}"
+  ta: "%{name} க்கு நகலெடு"
 sel.move_to:
   en: Move to %{name}
   zh-TW: 移動到 %{name}
@@ -1727,6 +1833,7 @@ sel.move_to:
   it: Sposta in %{name}
   pl: "Przenieś do: %{name}"
   uk: "Перемістити до: %{name}"
+  ta: "%{name} க்கு நகர்த்து"
 sel.open:
   en: Open
   zh-TW: 開啟
@@ -1743,6 +1850,7 @@ sel.open:
   it: Apri
   pl: Otwórz
   uk: Відкрити
+  ta: தெற
 sel.cut:
   en: Cut
   zh-TW: 剪下
@@ -1759,6 +1867,7 @@ sel.cut:
   it: Taglia
   pl: Wytnij
   uk: Вирізати
+  ta: வெட்டு
 sel.copy:
   en: Copy
   zh-TW: 複製
@@ -1775,6 +1884,7 @@ sel.copy:
   it: Copia
   pl: Kopiuj
   uk: Копіювати
+  ta: Copy
 sel.rename:
   en: Rename
   zh-TW: 重新命名
@@ -1791,6 +1901,7 @@ sel.rename:
   it: Rinomina
   pl: Zmień nazwę
   uk: Перейменувати
+  ta: Rename
 sel.more:
   en: More actions
   zh-TW: 更多動作
@@ -1807,6 +1918,7 @@ sel.more:
   it: Altre azioni
   pl: Więcej akcji
   uk: Інші дії
+  ta: மேலும் செயல்கள்
 sel.delete:
   en: Delete
   zh-TW: 刪除
@@ -1823,6 +1935,7 @@ sel.delete:
   it: Elimina
   pl: Usuń
   uk: Видалити
+  ta: நீக்கு
 info.matched_one:
   en: "1 match"
   zh-TW: "符合 %{count} 個"
@@ -1839,6 +1952,7 @@ info.matched_one:
   it: 1 corrispondenza
   pl: 1 dopasowanie
   uk: 1 збіг
+  ta: 1 போட்டி
 info.matched_other:
   en: "%{count} matches"
   zh-TW: "符合 %{count} 個"
@@ -1855,6 +1969,7 @@ info.matched_other:
   it: "%{count} corrispondenze"
   pl: "Dopasowania: %{count}"
   uk: "Збігів: %{count}"
+  ta: "%{count} பொருத்தங்கள்"
 info.showing_first:
   en: " (showing the first %{count})"
   zh-TW: （顯示前 %{count} 個）
@@ -1871,6 +1986,7 @@ info.showing_first:
   it: " (visualizzati i primi %{count})"
   pl: " (pokazano pierwsze: %{count})"
   uk: " (показано перші: %{count})"
+  ta: "(முதல் %{count} ஐக் காட்டுகிறது)"
 info.scanned:
   en: Scanned %{count} items
   zh-TW: 已掃描 %{count} 個項目
@@ -1887,6 +2003,7 @@ info.scanned:
   it: "%{count} elementi analizzati"
   pl: "Przeskanowane elementy: %{count}"
   uk: "Проскановано елементів: %{count}"
+  ta: ஸ்கேன் செய்யப்பட்ட %{count} உருப்படிகள்
 info.content_read_one:
   en: "Read 1 file"
   zh-TW: "已讀 %{count} 個檔案"
@@ -1903,6 +2020,7 @@ info.content_read_one:
   it: 1 file letto
   pl: Odczytano 1 plik
   uk: Прочитано 1 файл
+  ta: 1 கோப்பைப் படிக்கவும்
 info.content_read_other:
   en: "Read %{count} files"
   zh-TW: "已讀 %{count} 個檔案"
@@ -1919,6 +2037,7 @@ info.content_read_other:
   it: "%{count} file letti"
   pl: "Odczytane pliki: %{count}"
   uk: "Прочитано файлів: %{count}"
+  ta: "%{count} கோப்புகளைப் படிக்கவும்"
 info.content_reading:
   en: "Searching contents… %{read} of %{total} files"
   zh-TW: "搜尋內容中… %{read} / %{total} 個檔案"
@@ -1935,6 +2054,7 @@ info.content_reading:
   it: Ricerca nel contenuto… %{read} di %{total} file
   pl: Wyszukiwanie zawartości… %{read} z %{total} plików
   uk: "Пошук у вмісті… опрацьовано файлів: %{read} із %{total}"
+  ta: உள்ளடக்கங்களைத் தேடுகிறது… %{total} கோப்புகளில் %{read}
 info.searching:
   en: Searching… %{scanned}
   zh-TW: 搜尋中… %{scanned}
@@ -1951,6 +2071,7 @@ info.searching:
   it: Ricerca in corso… %{scanned}
   pl: Wyszukiwanie… %{scanned}
   uk: Пошук… %{scanned}
+  ta: தேடுகிறது… %{scanned}
 info.truncated:
   en: "Too many results; narrow the search"
   zh-TW: "結果太多，請縮小範圍"
@@ -1967,6 +2088,7 @@ info.truncated:
   it: "Troppi risultati: restringi la ricerca"
   pl: Zbyt wiele wyników; zawęź wyszukiwanie
   uk: Забагато результатів; звузьте пошук
+  ta: பல முடிவுகள்; தேடலை சுருக்கவும்
 info.unreadable_one:
   en: "1 folder couldn't be read"
   zh-TW: "%{count} 個資料夾無法讀取"
@@ -1983,6 +2105,7 @@ info.unreadable_one:
   it: 1 cartella non può essere letta
   pl: Nie można odczytać 1 folderu
   uk: Не вдалося прочитати 1 папку
+  ta: 1 கோப்புறையைப் படிக்க முடியவில்லை
 info.unreadable_other:
   en: "%{count} folders couldn't be read"
   zh-TW: "%{count} 個資料夾無法讀取"
@@ -1999,6 +2122,7 @@ info.unreadable_other:
   it: "%{count} cartelle non possono essere lette"
   pl: "Foldery, których nie można odczytać: %{count}"
   uk: "Не вдалося прочитати папок: %{count}"
+  ta: "%{count} கோப்புறைகளைப் படிக்க முடியவில்லை"
 info.filtered:
   en: "%{shown} of %{total} items match"
   zh-TW: 符合 %{shown} 個，共 %{total} 個項目
@@ -2015,6 +2139,7 @@ info.filtered:
   it: "%{shown} di %{total} elementi corrispondono"
   pl: "Pasujące elementy: %{shown} z %{total}"
   uk: "Відповідає фільтру: %{shown} із %{total}"
+  ta: "%{total} உருப்படிகளில் %{shown} பொருந்துகிறது"
 info.items_one:
   en: "1 item"
   zh-TW: "%{count} 個項目"
@@ -2031,6 +2156,7 @@ info.items_one:
   it: 1 elemento
   pl: 1 element
   uk: 1 елемент
+  ta: 1 உருப்படி
 info.items_other:
   en: "%{count} items"
   zh-TW: "%{count} 個項目"
@@ -2047,6 +2173,7 @@ info.items_other:
   it: "%{count} elementi"
   pl: "Elementy: %{count}"
   uk: "Елементи: %{count}"
+  ta: "%{count} உருப்படிகள்"
 time.today:
   en: "Today %{time}"
   zh-TW: 今天 %{time}
@@ -2063,6 +2190,7 @@ time.today:
   it: Oggi %{time}
   pl: Dzisiaj %{time}
   uk: Сьогодні, %{time}
+  ta: இன்று %{time}
 time.yesterday:
   en: "Yesterday %{time}"
   zh-TW: 昨天 %{time}
@@ -2079,6 +2207,7 @@ time.yesterday:
   it: Ieri %{time}
   pl: Wczoraj %{time}
   uk: Учора, %{time}
+  ta: நேற்று %{time}
 time.this_year:
   en: "%{month}/%{day}"
   zh-TW: "%{month} 月 %{day} 日"
@@ -2095,6 +2224,7 @@ time.this_year:
   it: "%{day}/%{month}"
   pl: "%{day}.%{month}"
   uk: "%{day}.%{month}"
+  ta: "%{month}/%{day}"
 time.date:
   en: "%{year}/%{month}/%{day}"
   zh-TW: "%{year}/%{month}/%{day}"
@@ -2111,6 +2241,7 @@ time.date:
   it: "%{day}/%{month}/%{year}"
   pl: "%{day}.%{month}.%{year}"
   uk: "%{day}.%{month}.%{year}"
+  ta: "%{year}/%{month}/%{day}"
 path.edit_tip:
   en: Click to type a path
   zh-TW: 按一下以輸入路徑
@@ -2127,6 +2258,7 @@ path.edit_tip:
   it: Fai clic per digitare un percorso
   pl: Kliknij, aby wpisać ścieżkę
   uk: Клацніть, щоб ввести шлях
+  ta: பாதையைத் தட்டச்சு செய்ய கிளிக் செய்யவும்
 path.no_folders:
   en: No folders
   zh-TW: 沒有資料夾
@@ -2143,6 +2275,7 @@ path.no_folders:
   it: Nessuna cartella
   pl: Brak folderów
   uk: Немає папок
+  ta: கோப்புறைகள் இல்லை
 path.history:
   en: Recent locations
   zh-TW: 最近的位置
@@ -2159,6 +2292,7 @@ path.history:
   it: Percorsi recenti
   pl: Ostatnie lokalizacje
   uk: Недавні розташування
+  ta: சமீபத்திய இடங்கள்
 path.no_history:
   en: No recent locations
   zh-TW: 沒有最近的位置
@@ -2175,6 +2309,7 @@ path.no_history:
   it: Nessun percorso recente
   pl: Brak ostatnich lokalizacji
   uk: Немає недавніх розташувань
+  ta: சமீபத்திய இருப்பிடங்கள் இல்லை
 path.suggest_hint:
   en: "↑↓ choose · Tab complete · Enter go"
   zh-TW: ↑↓ 選擇 · Tab 補完 · Enter 前往
@@ -2191,6 +2326,7 @@ path.suggest_hint:
   it: "↑↓ scegli · Tab completa · Invio vai"
   pl: "↑↓ wybierz · Tab uzupełnij · Enter przejdź"
   uk: "↑↓ вибір · Tab — доповнити · Enter — перейти"
+  ta: "↑↓ தேர்வு · தாவல் முடிந்தது · செல்ல உள்ளிடவும்"
 group.today:
   en: Today
   zh-TW: 今天
@@ -2207,6 +2343,7 @@ group.today:
   it: Oggi
   pl: Dzisiaj
   uk: Сьогодні
+  ta: Today
 group.yesterday:
   en: Yesterday
   zh-TW: 昨天
@@ -2223,6 +2360,7 @@ group.yesterday:
   it: Ieri
   pl: Wczoraj
   uk: Учора
+  ta: Yesterday
 group.this_week:
   en: Earlier this week
   zh-TW: 本週稍早
@@ -2239,6 +2377,7 @@ group.this_week:
   it: Questa settimana
   pl: Wcześniej w tym tygodniu
   uk: Раніше цього тижня
+  ta: Earlier this week
 group.last_week:
   en: Last week
   zh-TW: 上週
@@ -2255,6 +2394,7 @@ group.last_week:
   it: La settimana scorsa
   pl: Ostatni tydzień
   uk: Минулого тижня
+  ta: Last week
 group.this_month:
   en: Earlier this month
   zh-TW: 本月稍早
@@ -2271,6 +2411,7 @@ group.this_month:
   it: Questo mese
   pl: Wcześniej w tym miesiącu
   uk: Раніше цього місяця
+  ta: Earlier this month
 group.last_month:
   en: Last month
   zh-TW: 上個月
@@ -2287,6 +2428,7 @@ group.last_month:
   it: Il mese scorso
   pl: Ostatni miesiąc
   uk: Минулого місяця
+  ta: போன மாஸம்
 group.this_year:
   en: Earlier this year
   zh-TW: 今年稍早
@@ -2303,6 +2445,7 @@ group.this_year:
   it: "Quest'anno"
   pl: Wcześniej w tym roku
   uk: Раніше цього року
+  ta: Earlier this year
 group.year:
   en: "%{year}"
   zh-TW: "%{year} 年"
@@ -2319,6 +2462,7 @@ group.year:
   it: "%{year}"
   pl: "%{year}"
   uk: "%{year}"
+  ta: "%{year}"
 group.future:
   en: In the future
   zh-TW: 未來
@@ -2335,6 +2479,7 @@ group.future:
   it: In futuro
   pl: W przyszłości
   uk: У майбутньому
+  ta: எதிர்காலத்தில்
 group.unknown:
   en: Unknown
   zh-TW: 不明
@@ -2351,6 +2496,7 @@ group.unknown:
   it: Sconosciuto
   pl: Nieznany
   uk: Невідомо
+  ta: Unknown
 group.other:
   en: Other
   zh-TW: 其他
@@ -2367,6 +2513,7 @@ group.other:
   it: Other
   pl: Other
   uk: Other
+  ta: Other
 group.no_extension:
   en: No extension
   zh-TW: 沒有副檔名
@@ -2383,6 +2530,7 @@ group.no_extension:
   it: Senza estensione
   pl: Bez rozszerzenia
   uk: Без розширення
+  ta: நீட்டிப்பு இல்லை
 group.no_attributes:
   en: No attributes
   zh-TW: 沒有屬性
@@ -2399,6 +2547,7 @@ group.no_attributes:
   it: Senza attributi
   pl: Bez atrybutów
   uk: Без атрибутів
+  ta: பண்புக்கூறுகள் இல்லை
 group.size_empty:
   en: Empty (0 KB)
   zh-TW: 空的（0 KB）
@@ -2415,6 +2564,7 @@ group.size_empty:
   it: Vuoto (0 KB)
   pl: Puste (0 KB)
   uk: Порожній (0 КБ)
+  ta: வெற்று (0 KB)
 group.size_tiny:
   en: Tiny (0 – 16 KB)
   zh-TW: 極小（0 – 16 KB）
@@ -2431,6 +2581,7 @@ group.size_tiny:
   it: Minuscolo (0 – 16 KB)
   pl: Malutkie (0 – 16 KB)
   uk: Крихітний (0 – 16 КБ)
+  ta: சிறியது (0 – 16 KB)
 group.size_small:
   en: Small (16 KB – 1 MB)
   zh-TW: 小（16 KB – 1 MB）
@@ -2447,6 +2598,7 @@ group.size_small:
   it: Piccolo (16 KB – 1 MB)
   pl: Małe (16 KB – 1 MB)
   uk: Малий (16 КБ – 1 МБ)
+  ta: சிறியது (16 KB - 1 MB)
 group.size_medium:
   en: Medium (1 – 128 MB)
   zh-TW: 中（1 – 128 MB）
@@ -2463,6 +2615,7 @@ group.size_medium:
   it: Medio (1 – 128 MB)
   pl: Średnie (1 – 128 MB)
   uk: Середній (1 – 128 МБ)
+  ta: நடுத்தரம் (1 – 128 MB)
 group.size_large:
   en: Large (128 MB – 1 GB)
   zh-TW: 大（128 MB – 1 GB）
@@ -2479,6 +2632,7 @@ group.size_large:
   it: Grande (128 MB – 1 GB)
   pl: Duże (128 MB – 1 GB)
   uk: Великий (128 МБ – 1 ГБ)
+  ta: பெரியது (128 எம்பி - 1 ஜிபி)
 group.size_huge:
   en: Huge (1 – 4 GB)
   zh-TW: 非常大（1 – 4 GB）
@@ -2495,6 +2649,7 @@ group.size_huge:
   it: Enorme (1 – 4 GB)
   pl: Ogromne (1 – 4 GB)
   uk: Величезний (1 – 4 ГБ)
+  ta: பெரியது (1 - 4 ஜிபி)
 group.size_gigantic:
   en: Gigantic (> 4 GB)
   zh-TW: 巨大（超過 4 GB）
@@ -2511,6 +2666,7 @@ group.size_gigantic:
   it: Gigantesco (> 4 GB)
   pl: Gigantyczne (> 4 GB)
   uk: Гігантський (> 4 ГБ)
+  ta: பிரம்மாண்டமான (> 4 ஜிபி)
 key.with:
   en: "%{label} (%{shortcut})"
   zh-TW: "%{label}（%{shortcut}）"
@@ -2527,6 +2683,7 @@ key.with:
   it: "%{label} (%{shortcut})"
   pl: "%{label} (%{shortcut})"
   uk: "%{label} (%{shortcut})"
+  ta: "%{label} (%{shortcut})"
 info.hidden:
   en: "%{count} hidden (%{shortcut} to show)"
   zh-TW: 另有 %{count} 個隱藏（%{shortcut} 顯示）
@@ -2543,6 +2700,7 @@ info.hidden:
   it: "%{count} nascosti (%{shortcut} per mostrare)"
   pl: "Ukryte: %{count} (%{shortcut}, aby pokazać)"
   uk: "Приховано: %{count} (%{shortcut} — показати)"
+  ta: "%{count} மறைக்கப்பட்டுள்ளது (%{shortcut} காட்ட)"
 info.hidden_short:
   en: "%{count} hidden"
   zh-TW: "%{count} 個隱藏"
@@ -2559,6 +2717,7 @@ info.hidden_short:
   it: "%{count} nascosti"
   pl: "Ukryte: %{count}"
   uk: "Приховано: %{count}"
+  ta: "%{count} மறைக்கப்பட்டுள்ளது"
 info.size_files:
   en: "%{size} in files"
   zh-TW: "檔案共 %{size}"
@@ -2575,6 +2734,7 @@ info.size_files:
   it: "%{size} nei file"
   pl: "%{size} w plikach"
   uk: "У файлах: %{size}"
+  ta: கோப்புகளில் %{size}
 info.size_total:
   en: "%{size} with subfolders"
   zh-TW: "含子資料夾共 %{size}"
@@ -2591,6 +2751,7 @@ info.size_total:
   it: "%{size} con le sottocartelle"
   pl: "%{size} z podfolderami"
   uk: "З вкладеними папками: %{size}"
+  ta: துணைக் கோப்புறைகளுடன் %{size}
 info.size_show:
   en: Show the folder's size
   zh-TW: 顯示資料夾大小
@@ -2607,6 +2768,7 @@ info.size_show:
   it: Mostra la dimensione della cartella
   pl: Pokaż rozmiar folderu
   uk: Показувати розмір папки
+  ta: கோப்புறையின் அளவைக் காட்டு
 info.size_hide:
   en: Hide the folder's size
   zh-TW: 隱藏資料夾大小
@@ -2623,6 +2785,7 @@ info.size_hide:
   it: Nascondi la dimensione della cartella
   pl: Ukryj rozmiar folderu
   uk: Не показувати розмір папки
+  ta: கோப்புறையின் அளவை மறைக்கவும்
 info.loading:
   en: Loading…
   zh-TW: 載入中…
@@ -2639,6 +2802,7 @@ info.loading:
   it: Caricamento…
   pl: Wczytywanie…
   uk: Завантаження…
+  ta: ஏற்றுகிறது…
 # ─── List
 col.name:
   en: Name
@@ -2656,6 +2820,7 @@ col.name:
   it: Nome
   pl: Nazwa
   uk: Ім’я
+  ta: பேர்
 col.location:
   en: Location
   zh-TW: 位置
@@ -2672,6 +2837,7 @@ col.location:
   it: Posizione
   pl: Lokalizacja
   uk: Розташування
+  ta: இடம்
 col.created:
   en: Date created
   zh-TW: 建立日期
@@ -2688,6 +2854,7 @@ col.created:
   it: Data creazione
   pl: Data utworzenia
   uk: Дата створення
+  ta: Date created
 col.modified:
   en: Date modified
   zh-TW: 修改日期
@@ -2704,6 +2871,7 @@ col.modified:
   it: Data modifica
   pl: Data modyfikacji
   uk: Дата змінення
+  ta: Date modified
 col.type:
   en: Type
   zh-TW: 類型
@@ -2720,6 +2888,7 @@ col.type:
   it: Tipo
   pl: Typ
   uk: Тип
+  ta: வகய்
 col.size:
   en: Size
   zh-TW: 大小
@@ -2736,6 +2905,7 @@ col.size:
   it: Dimensione
   pl: Rozmiar
   uk: Розмір
+  ta: அளவு
 col.extension:
   en: Extension
   zh-TW: 副檔名
@@ -2752,6 +2922,7 @@ col.extension:
   it: Estensione
   pl: Rozszerzenie
   uk: Розширення
+  ta: நீட்டிப்பு
 col.attributes:
   en: Attributes
   zh-TW: 屬性
@@ -2768,6 +2939,7 @@ col.attributes:
   it: Attributi
   pl: Atrybuty
   uk: "Атрибути:"
+  ta: Attributes
 # The same column on Linux, where it shows the Unix permissions (rwxr-xr-x).
 col.permissions:
   en: Permissions
@@ -2785,6 +2957,7 @@ col.permissions:
   it: Permessi
   pl: Uprawnienia
   uk: Дозволи
+  ta: Permissions
 col.link_target:
   en: Link target
   zh-TW: 連結目標
@@ -2801,6 +2974,7 @@ col.link_target:
   it: Destinazione del collegamento
   pl: Cel łącza
   uk: Ціль посилання
+  ta: இணைப்பு இலக்கு
 col.dimensions:
   en: Dimensions
   zh-TW: 影像尺寸
@@ -2817,6 +2991,7 @@ col.dimensions:
   it: Dimensioni
   pl: Wymiary
   uk: Розміри
+  ta: Dimensions
 col.packed:
   en: Compressed size
   zh-TW: 壓縮後大小
@@ -2833,6 +3008,7 @@ col.packed:
   it: Dimensione compressa
   pl: Rozmiar po kompresji
   uk: Стиснутий розмір
+  ta: சுருக்கப்பட்ட அளவு
 col.ratio:
   en: Ratio
   zh-TW: 比例
@@ -2849,6 +3025,7 @@ col.ratio:
   it: Rapporto
   pl: Współczynnik
   uk: Ступінь стиснення
+  ta: விகிதம்
 ctx.extract:
   en: Extract
   zh-TW: 解壓縮
@@ -2865,6 +3042,7 @@ ctx.extract:
   it: Estrai
   pl: Wypakuj
   uk: Видобути
+  ta: Extract
 props.method:
   en: Compression method
   zh-TW: 壓縮方法
@@ -2881,6 +3059,7 @@ props.method:
   it: Metodo di compressione
   pl: Metoda kompresji
   uk: Метод стиснення
+  ta: சுருக்க முறை
 archive.locked:
   en: Needs the password
   zh-TW: 需要密碼
@@ -2897,6 +3076,7 @@ archive.locked:
   it: Password necessaria
   pl: Wymaga hasła
   uk: Потрібен пароль
+  ta: கடவுச்சொல் தேவை
 col.sort_hint:
   en: "Shift+click to also sort by this"
   zh-TW: "Shift+按一下：同時依此排序"
@@ -2913,6 +3093,7 @@ col.sort_hint:
   it: Maiusc+clic per ordinare anche in base a questo
   pl: "Shift+kliknięcie: sortuj także według tej kolumny"
   uk: Shift+клацання — також сортувати за цим стовпцем
+  ta: இதன் மூலம் வரிசைப்படுத்த Shift+click
 list.here:
   en: (this folder)
   zh-TW: "（這個資料夾）"
@@ -2929,6 +3110,7 @@ list.here:
   it: "(questa cartella)"
   pl: "(ten folder)"
   uk: "(ця папка)"
+  ta: "(இந்த கோப்புறை)"
 list.search_prompt:
   en: "Type a name to search this folder and its subfolders"
   zh-TW: "輸入名稱搜尋這個資料夾與子資料夾"
@@ -2945,6 +3127,7 @@ list.search_prompt:
   it: Digita un nome per cercare in questa cartella e nelle sue sottocartelle
   pl: Wpisz nazwę, aby przeszukać ten folder i jego podfoldery
   uk: Введіть ім’я для пошуку в цій папці та її вкладених папках
+  ta: இந்தக் கோப்புறையையும் அதன் துணைக் கோப்புறைகளையும் தேட ஒரு பெயரை உள்ளிடவும்
 list.search_in_prompt:
   en: "Type a name to search %{name} and its subfolders"
   zh-TW: "輸入名稱搜尋 %{name} 與子資料夾"
@@ -2961,6 +3144,7 @@ list.search_in_prompt:
   it: Digita un nome per cercare in %{name} e nelle sue sottocartelle
   pl: Wpisz nazwę, aby przeszukać „%{name}” i jego podfoldery
   uk: Введіть ім’я для пошуку в «%{name}» і його вкладених папках
+  ta: "%{name} மற்றும் அதன் துணைக் கோப்புறைகளைத் தேட ஒரு பெயரை உள்ளிடவும்"
 list.no_match:
   en: No matching items
   zh-TW: 沒有符合的項目
@@ -2977,6 +3161,7 @@ list.no_match:
   it: Nessun elemento corrispondente
   pl: Brak pasujących elementów
   uk: Немає відповідних елементів
+  ta: பொருந்தக்கூடிய உருப்படிகள் இல்லை
 list.similar:
   en: Similar results
   zh-TW: 相近結果
@@ -2993,6 +3178,7 @@ list.similar:
   it: Risultati simili
   pl: Podobne wyniki
   uk: Схожі результати
+  ta: இதே போன்ற முடிவுகள்
 list.similar_only:
   en: No exact matches; showing similar results
   zh-TW: 沒有完全符合的項目，改為顯示相近結果
@@ -3009,6 +3195,7 @@ list.similar_only:
   it: "Nessuna corrispondenza esatta: vengono mostrati risultati simili"
   pl: Brak dokładnych dopasowań; pokazano podobne wyniki
   uk: Точних збігів немає; показано схожі результати
+  ta: சரியான பொருத்தங்கள் இல்லை; ஒத்த முடிவுகளைக் காட்டுகிறது
 list.searching:
   en: Searching…
   zh-TW: 搜尋中…
@@ -3025,6 +3212,7 @@ list.searching:
   it: Ricerca in corso…
   pl: Wyszukiwanie…
   uk: Пошук…
+  ta: தேடுகிறது…
 list.searching_contents:
   en: Searching file contents…
   zh-TW: 正在搜尋檔案內容…
@@ -3041,6 +3229,7 @@ list.searching_contents:
   it: Ricerca nel contenuto dei file…
   pl: Wyszukiwanie w zawartości plików…
   uk: Пошук у вмісті файлів…
+  ta: கோப்பு உள்ளடக்கங்களைத் தேடுகிறது…
 list.no_filter_match:
   en: No items match the filter
   zh-TW: 沒有符合篩選的項目
@@ -3057,6 +3246,7 @@ list.no_filter_match:
   it: Nessun elemento corrisponde al filtro
   pl: Żaden element nie pasuje do filtru
   uk: Жоден елемент не відповідає фільтру
+  ta: வடிப்பானுடன் எந்த உருப்படிகளும் பொருந்தவில்லை
 list.no_filter_hint:
   en: Press Esc to clear the filter
   zh-TW: 按 Esc 清除篩選
@@ -3073,6 +3263,7 @@ list.no_filter_hint:
   it: Premi Esc per cancellare il filtro
   pl: Naciśnij Esc, aby wyczyścić filtr
   uk: Натисніть Esc, щоб очистити фільтр
+  ta: வடிகட்டியை அழிக்க Esc ஐ அழுத்தவும்
 list.empty:
   en: This folder is empty
   zh-TW: 這個資料夾是空的
@@ -3089,6 +3280,7 @@ list.empty:
   it: Questa cartella è vuota
   pl: Ten folder jest pusty
   uk: Ця папка порожня
+  ta: இந்தக் கோப்புறை காலியாக உள்ளது
 list.blank_disc:
   en: This disc is blank
   zh-TW: 這張光碟是空白的
@@ -3105,6 +3297,7 @@ list.blank_disc:
   it: Questo disco è vuoto
   pl: Ta płyta jest pusta
   uk: Цей диск порожній
+  ta: இந்த வட்டு காலியாக உள்ளது
 list.blank_disc_hint:
   en: Arke can't burn discs yet.
   zh-TW: Arke 還不能燒錄光碟。
@@ -3121,6 +3314,7 @@ list.blank_disc_hint:
   it: Arke non può ancora masterizzare dischi.
   pl: Arke nie potrafi jeszcze nagrywać płyt.
   uk: Arke поки що не вміє записувати диски.
+  ta: Arke இன்னும் வட்டுகளை எரிக்க முடியவில்லை.
 list.burn_in_explorer:
   en: Burn with File Explorer
   zh-TW: 用檔案總管燒錄
@@ -3137,6 +3331,7 @@ list.burn_in_explorer:
   it: Masterizza con Esplora file
   pl: Nagraj w Eksploratorze plików
   uk: Записати у Провіднику
+  ta: கோப்பு எக்ஸ்ப்ளோரர் மூலம் எரிக்கவும்
 list.no_shares:
   en: No shared folders
   zh-TW: 沒有共用資料夾
@@ -3153,6 +3348,7 @@ list.no_shares:
   it: Nessuna cartella condivisa
   pl: Brak folderów udostępnionych
   uk: Немає спільних папок
+  ta: பகிரப்பட்ட கோப்புறைகள் இல்லை
 list.empty_archive:
   en: This archive is empty
   zh-TW: 這個壓縮檔是空的
@@ -3169,6 +3365,7 @@ list.empty_archive:
   it: Questo archivio è vuoto
   pl: To archiwum jest puste
   uk: Цей архів порожній
+  ta: இந்தக் காப்பகம் காலியாக உள்ளது
 list.archive_left_out:
   en: It only has links, or items whose names are unsafe to extract
   zh-TW: 裡面只有連結，或名稱解壓縮時不安全的項目
@@ -3185,6 +3382,7 @@ list.archive_left_out:
   it: Contiene solo collegamenti o elementi con nomi non sicuri da estrarre
   pl: Zawiera tylko łącza lub elementy, których nazwy są niebezpieczne do wypakowania
   uk: У ньому лише посилання або елементи, імена яких небезпечно видобувати
+  ta: அதில் இணைப்புகள் அல்லது பிரித்தெடுக்க பாதுகாப்பற்ற பெயர்கள் மட்டுமே உள்ளன
 list.empty_hint:
   en: "Drag files here, or press %{shortcut} for a new folder"
   zh-TW: "把檔案拖進來，或按 %{shortcut} 新增資料夾"
@@ -3201,6 +3399,7 @@ list.empty_hint:
   it: Trascina qui i file oppure premi %{shortcut} per creare una nuova cartella
   pl: Przeciągnij tu pliki lub naciśnij %{shortcut}, aby utworzyć nowy folder
   uk: Перетягніть сюди файли або натисніть %{shortcut}, щоб створити папку
+  ta: கோப்புகளை இங்கே இழுக்கவும் அல்லது புதிய கோப்புறைக்கு %{shortcut} அழுத்தவும்
 list.empty_drop:
   en: Drag files here
   zh-TW: 把檔案拖進來
@@ -3217,6 +3416,7 @@ list.empty_drop:
   it: Trascina qui i file
   pl: Przeciągnij tu pliki
   uk: Перетягніть сюди файли
+  ta: கோப்புகளை இங்கே இழுக்கவும்
 list.failed_title:
   en: "Couldn't open “%{name}”"
   zh-TW: 無法開啟「%{name}」
@@ -3233,6 +3433,7 @@ list.failed_title:
   it: Impossibile aprire “%{name}”
   pl: Nie można otworzyć „%{name}”
   uk: Не вдалося відкрити «%{name}»
+  ta: "“%{name}” திறக்க முடியவில்லை"
 list.failed_edit:
   en: Edit path
   zh-TW: 修改路徑
@@ -3249,6 +3450,7 @@ list.failed_edit:
   it: Modifica percorso
   pl: Edytuj ścieżkę
   uk: Редагувати шлях
+  ta: பாதையை திருத்து
 # A folder whose permissions refuse the user: adds the user to them for good, after the system's
 # permission prompt, as File Explorer's Continue does (#1085). Also the error toast's button.
 list.get_access:
@@ -3267,6 +3469,7 @@ list.get_access:
   it: Ottieni accesso permanente…
   pl: Uzyskaj dostęp na stałe…
   uk: Отримати постійний доступ…
+  ta: நிரந்தரமாக அணுகலைப் பெறுங்கள்…
 list.access_title:
   en: "You need permission to open “%{name}”"
   zh-TW: 需要權限才能開啟「%{name}」
@@ -3283,6 +3486,7 @@ list.access_title:
   it: Serve l’autorizzazione per aprire “%{name}”
   pl: Do otwarcia „%{name}” potrzebne jest uprawnienie
   uk: Щоб відкрити «%{name}», потрібен дозвіл
+  ta: "“%{name}”ஐத் திறக்க உங்களுக்கு அனுமதி தேவை"
 list.access_continue:
   en: Continue
   zh-TW: 繼續
@@ -3299,6 +3503,7 @@ list.access_continue:
   it: Continua
   pl: Kontynuuj
   uk: Продовжити
+  ta: Continue
 list.access_body:
   en: "You don't have access to this folder yet. Continue to get access to it permanently; Windows asks for administrator approval first."
   zh-TW: 你目前沒有這個資料夾的存取權限。按「繼續」可以永久取得存取權，Windows 會先要求系統管理員確認。
@@ -3315,6 +3520,7 @@ list.access_body:
   it: "Non hai ancora accesso a questa cartella. Scegli Continua per ottenere l’accesso permanente: Windows richiede prima l’approvazione di un amministratore."
   pl: Nie masz jeszcze dostępu do tego folderu. Wybierz Kontynuuj, aby uzyskać do niego dostęp na stałe; system Windows najpierw poprosi o zgodę administratora.
   uk: У вас поки що немає доступу до цієї папки. Натисніть «Продовжити», щоб отримати постійний доступ; спершу Windows попросить підтвердження адміністратора.
+  ta: இந்தக் கோப்புறைக்கான அணுகல் இன்னும் உங்களிடம் இல்லை. அதை நிரந்தரமாக அணுகுவதைத் தொடரவும்; விண்டோஸ் முதலில் நிர்வாகி அனுமதி கேட்கிறது.
 list.cannot_show:
   en: This location can't be shown
   zh-TW: 無法顯示這個位置
@@ -3331,6 +3537,7 @@ list.cannot_show:
   it: Impossibile mostrare questo percorso
   pl: Nie można pokazać tej lokalizacji
   uk: Не вдалося показати це розташування
+  ta: இந்த இடத்தைக் காட்ட முடியாது
 preview.encoding:
   en: Encoding
   zh-TW: 編碼
@@ -3347,6 +3554,7 @@ preview.encoding:
   it: Codifica
   pl: Kodowanie
   uk: Кодування
+  ta: Encoding
 preview.encoding_legacy:
   en: System default (ANSI)
   zh-TW: 系統預設（Big5 等）
@@ -3363,6 +3571,7 @@ preview.encoding_legacy:
   it: Predefinita del sistema (ANSI)
   pl: Domyślne systemowe (ANSI)
   uk: Системна (ANSI)
+  ta: கணினி இயல்புநிலை (ANSI)
 preview.archive_summary:
   en: "%{files}, %{dirs} · %{size} unpacked"
   zh-TW: "%{files}、%{dirs} · 解開後 %{size}"
@@ -3379,6 +3588,7 @@ preview.archive_summary:
   it: "%{files}, %{dirs} · %{size} estratti"
   pl: "%{files}, %{dirs} · %{size} po rozpakowaniu"
   uk: "%{files}, %{dirs} · розпаковано: %{size}"
+  ta: "%{files}, %{dirs} · %{size} திறக்கப்பட்டது"
 preview.archive_partial:
   en: " (first part only)"
   zh-TW: "（只讀取了開頭部分）"
@@ -3395,6 +3605,7 @@ preview.archive_partial:
   it: " (solo la prima parte)"
   pl: " (tylko pierwsza część)"
   uk: " (лише початок)"
+  ta: "(முதல் பகுதி மட்டும்)"
 preview.more_unknown:
   en: More items not shown
   zh-TW: 還有更多項目沒有列出
@@ -3411,6 +3622,7 @@ preview.more_unknown:
   it: Altri elementi non mostrati
   pl: Nie pokazano kolejnych elementów
   uk: Інші елементи не показано
+  ta: மேலும் உருப்படிகள் காட்டப்படவில்லை
 preview.taken:
   en: Taken
   zh-TW: 拍攝時間
@@ -3427,6 +3639,7 @@ preview.taken:
   it: Scattata
   pl: Zrobiono
   uk: Дата зйомки
+  ta: எடுக்கப்பட்டது
 preview.camera:
   en: Camera
   zh-TW: 相機
@@ -3443,6 +3656,7 @@ preview.camera:
   it: Fotocamera
   pl: Aparat
   uk: Камера
+  ta: கேமரா
 preview.lens:
   en: Lens
   zh-TW: 鏡頭
@@ -3459,6 +3673,7 @@ preview.lens:
   it: Obiettivo
   pl: Obiektyw
   uk: Об’єктив
+  ta: லென்ஸ்
 preview.exposure:
   en: Exposure
   zh-TW: 曝光
@@ -3475,6 +3690,7 @@ preview.exposure:
   it: Esposizione
   pl: Ekspozycja
   uk: Експозиція
+  ta: வெளிப்பாடு
 preview.range:
   en: "%{from} – %{to}"
   zh-TW: "%{from} ～ %{to}"
@@ -3491,6 +3707,7 @@ preview.range:
   it: "%{from} – %{to}"
   pl: "%{from} – %{to}"
   uk: "%{from} – %{to}"
+  ta: "%{from} – %{to}"
 preview.selected_one:
   en: "1 item selected"
   zh-TW: "已選取 %{count} 項"
@@ -3507,6 +3724,7 @@ preview.selected_one:
   it: 1 elemento selezionato
   pl: Zaznaczono 1 element
   uk: Вибрано 1 елемент
+  ta: 1 உருப்படி தேர்ந்தெடுக்கப்பட்டது
 preview.selected_other:
   en: "%{count} items selected"
   zh-TW: "已選取 %{count} 項"
@@ -3523,6 +3741,7 @@ preview.selected_other:
   it: "%{count} elementi selezionati"
   pl: "Zaznaczone elementy: %{count}"
   uk: "Вибрано елементів: %{count}"
+  ta: "%{count} உருப்படிகள் தேர்ந்தெடுக்கப்பட்டன"
 preview.selected_parts:
   en: "%{files}, %{dirs}"
   zh-TW: "%{files}、%{dirs}"
@@ -3539,6 +3758,7 @@ preview.selected_parts:
   it: "%{files}, %{dirs}"
   pl: "%{files}, %{dirs}"
   uk: "%{files}, %{dirs}"
+  ta: "%{files}, %{dirs}"
 preview.files_only_one:
   en: "1 file"
   zh-TW: "%{count} 個檔案"
@@ -3555,6 +3775,7 @@ preview.files_only_one:
   it: 1 file
   pl: 1 plik
   uk: 1 файл
+  ta: 1 கோப்பு
 preview.files_only_other:
   en: "%{count} files"
   zh-TW: "%{count} 個檔案"
@@ -3571,6 +3792,7 @@ preview.files_only_other:
   it: "%{count} file"
   pl: "Pliki: %{count}"
   uk: "Файли: %{count}"
+  ta: "%{count} கோப்புகள்"
 preview.dirs_only_one:
   en: "1 folder"
   zh-TW: "%{count} 個資料夾"
@@ -3587,6 +3809,7 @@ preview.dirs_only_one:
   it: 1 cartella
   pl: 1 folder
   uk: 1 папка
+  ta: 1 கோப்புறை
 preview.dirs_only_other:
   en: "%{count} folders"
   zh-TW: "%{count} 個資料夾"
@@ -3603,6 +3826,7 @@ preview.dirs_only_other:
   it: "%{count} cartelle"
   pl: "Foldery: %{count}"
   uk: "Папки: %{count}"
+  ta: "%{count} கோப்புறைகள்"
 preview.total_size:
   en: Total size
   zh-TW: 總大小
@@ -3619,6 +3843,7 @@ preview.total_size:
   it: Dimensione totale
   pl: Łączny rozmiar
   uk: Загальний розмір
+  ta: மொத்த அளவு
 preview.modified_range:
   en: Modified
   zh-TW: 修改日期
@@ -3635,6 +3860,7 @@ preview.modified_range:
   it: Modificato
   pl: Zmodyfikowano
   uk: Змінено
+  ta: Modified
 preview.by_type:
   en: By type
   zh-TW: 類型
@@ -3651,6 +3877,7 @@ preview.by_type:
   it: Per tipo
   pl: Według typu
   uk: За типом
+  ta: வகை மூலம்
 preview.other_types:
   en: "Other types: %{count}"
   zh-TW: 其他類型 %{count} 項
@@ -3667,6 +3894,7 @@ preview.other_types:
   it: "%{count} altri tipi"
   pl: "Inne typy: %{count}"
   uk: "Інші типи: %{count}"
+  ta: "பிற வகைகள்: %{count}"
 preview.too_many:
   en: Too many to summarize
   zh-TW: "項目太多，只顯示數量"
@@ -3683,6 +3911,7 @@ preview.too_many:
   it: Troppi elementi da riepilogare
   pl: Zbyt wiele, aby podsumować
   uk: Забагато для підсумку
+  ta: சுருக்கமாகச் சொல்வதற்குப் பல
 preview.more_items:
   en: "%{count} more"
   zh-TW: 還有 %{count} 項
@@ -3699,6 +3928,7 @@ preview.more_items:
   it: Altri %{count}
   pl: "Jeszcze: %{count}"
   uk: "Ще: %{count}"
+  ta: "%{count} மேலும்"
 search.index_network_total_one:
   en: "Network: 1 item"
   zh-TW: "網路位置 %{count} 項"
@@ -3715,6 +3945,7 @@ search.index_network_total_one:
   it: "Rete: 1 elemento"
   pl: "Sieć: 1 element"
   uk: "Мережа: 1 елемент"
+  ta: "நெட்வொர்க்: 1 உருப்படி"
 search.index_network_total_other:
   en: "Network: %{count} items"
   zh-TW: "網路位置 %{count} 項"
@@ -3731,6 +3962,7 @@ search.index_network_total_other:
   it: "Rete: %{count} elementi"
   pl: "Sieć: elementy: %{count}"
   uk: "Мережа, елементи: %{count}"
+  ta: "நெட்வொர்க்: %{count} உருப்படிகள்"
 search.index_network_items_one:
   en: "1 item indexed"
   zh-TW: "已建立索引 %{count} 項"
@@ -3747,6 +3979,7 @@ search.index_network_items_one:
   it: 1 elemento indicizzato
   pl: Zaindeksowano 1 element
   uk: Проіндексовано 1 елемент
+  ta: 1 உருப்படி அட்டவணையிடப்பட்டது
 search.index_network_items_other:
   en: "%{count} items indexed"
   zh-TW: "已建立索引 %{count} 項"
@@ -3763,6 +3996,7 @@ search.index_network_items_other:
   it: "%{count} elementi indicizzati"
   pl: "Zaindeksowane elementy: %{count}"
   uk: "Проіндексовано елементів: %{count}"
+  ta: "%{count} உருப்படிகள் அட்டவணைப்படுத்தப்பட்டுள்ளன"
 search.index_network_building:
   en: Indexing…
   zh-TW: 建立索引中…
@@ -3779,6 +4013,7 @@ search.index_network_building:
   it: Indicizzazione…
   pl: Indeksowanie…
   uk: Індексування…
+  ta: அட்டவணைப்படுத்துகிறது…
 search.index_network_offline:
   en: " (%{count} offline, showing the last results)"
   zh-TW: "（%{count} 個無法連線，顯示上次的結果）"
@@ -3795,6 +4030,7 @@ search.index_network_offline:
   it: " (non in linea: %{count}, mostrati gli ultimi risultati)"
   pl: " (w trybie offline: %{count}, pokazano ostatnie wyniki)"
   uk: " (недоступно: %{count}, показано останні результати)"
+  ta: "(%{count} ஆஃப்லைனில், கடைசி முடிவுகளைக் காட்டுகிறது)"
 search.index_network_unreachable:
   en: " (offline, showing the last results)"
   zh-TW: "（無法連線，顯示上次的結果）"
@@ -3811,6 +4047,7 @@ search.index_network_unreachable:
   it: " (non in linea, mostrati gli ultimi risultati)"
   pl: " (offline, pokazano ostatnie wyniki)"
   uk: " (офлайн, показано останні результати)"
+  ta: "(ஆஃப்லைன், கடைசி முடிவுகளைக் காட்டுகிறது)"
 search.index_waiting:
   en: " · Low on resources, updating later"
   zh-TW: " · 系統資源不足，稍後再更新"
@@ -3827,6 +4064,7 @@ search.index_waiting:
   it: " · Risorse insufficienti, aggiornamento più tardi"
   pl: " · Mało zasobów, aktualizacja później"
   uk: " · Мало ресурсів, оновлення пізніше"
+  ta: "· குறைந்த வளங்கள், பின்னர் புதுப்பிக்கப்படும்"
 search.index_partial:
   en: " · Too many folders to follow them all; the rest updates daily"
   zh-TW: " · 資料夾太多，無法全部即時追蹤；其餘每天更新"
@@ -3843,6 +4081,7 @@ search.index_partial:
   it: " · Troppe cartelle da monitorare tutte: le altre si aggiornano ogni giorno"
   pl: " · Zbyt wiele folderów, aby śledzić je wszystkie; pozostałe są aktualizowane codziennie"
   uk: " · Забагато папок, щоб стежити за всіма; решта оновлюється щодня"
+  ta: "· பல கோப்புறைகள் அனைத்தையும் பின்தொடர; மீதமுள்ளவை தினசரி புதுப்பிக்கப்படும்"
 search.index_network_large:
   en: "Very large: consider adding only the folders you use"
   zh-TW: "項目很多，建議只加入常用的資料夾"
@@ -3859,6 +4098,7 @@ search.index_network_large:
   it: "Molto grande: valuta di aggiungere solo le cartelle che usi"
   pl: "Bardzo duże: rozważ dodanie tylko używanych folderów"
   uk: "Дуже великий: додайте лише папки, якими користуєтеся"
+  ta: "மிகப் பெரியது: நீங்கள் பயன்படுத்தும் கோப்புறைகளை மட்டும் சேர்ப்பதைக் கவனியுங்கள்"
 search.index_network_dormant:
   en: last results; updates after you open it
   zh-TW: "上次的結果，開啟後才更新"
@@ -3875,6 +4115,7 @@ search.index_network_dormant:
   it: ultimi risultati; si aggiorna dopo l’apertura
   pl: ostatnie wyniki; aktualizacja po otwarciu
   uk: останні результати; оновлюється після відкриття
+  ta: கடைசி முடிவுகள்; நீங்கள் திறந்த பிறகு புதுப்பிப்புகள்
 search.index_network_waiting:
   en: "Indexed after you open it once"
   zh-TW: "開啟過一次後才建立索引"
@@ -3891,6 +4132,7 @@ search.index_network_waiting:
   it: Indicizzato dopo la prima apertura
   pl: Zaindeksowane po jednorazowym otwarciu
   uk: Індексується після першого відкриття
+  ta: நீங்கள் அதை ஒரு முறை திறந்த பிறகு அட்டவணைப்படுத்தப்பட்டது
 props.items_one:
   en: "%{count} item"
   zh-TW: "%{count} 個項目"
@@ -3907,6 +4149,7 @@ props.items_one:
   it: "%{count} elemento"
   pl: "%{count} element"
   uk: "%{count} елемент"
+  ta: "%{count} உருப்படி"
 props.items_other:
   en: "%{count} items"
   zh-TW: "%{count} 個項目"
@@ -3923,6 +4166,7 @@ props.items_other:
   it: "%{count} elementi"
   pl: "Elementy: %{count}"
   uk: "Елементи: %{count}"
+  ta: "%{count} உருப்படிகள்"
 props.n_files_one:
   en: "%{count} file"
   zh-TW: "%{count} 個檔案"
@@ -3939,6 +4183,7 @@ props.n_files_one:
   it: "%{count} file"
   pl: "%{count} plik"
   uk: "%{count} файл"
+  ta: "%{count} கோப்பு"
 props.n_files_other:
   en: "%{count} files"
   zh-TW: "%{count} 個檔案"
@@ -3955,6 +4200,7 @@ props.n_files_other:
   it: "%{count} file"
   pl: "Pliki: %{count}"
   uk: "Файли: %{count}"
+  ta: "%{count} கோப்புகள்"
 props.n_folders_one:
   en: "%{count} folder"
   zh-TW: "%{count} 個資料夾"
@@ -3971,6 +4217,7 @@ props.n_folders_one:
   it: "%{count} cartella"
   pl: "%{count} folder"
   uk: "%{count} папка"
+  ta: "%{count} கோப்புறை"
 props.n_folders_other:
   en: "%{count} folders"
   zh-TW: "%{count} 個資料夾"
@@ -3987,6 +4234,7 @@ props.n_folders_other:
   it: "%{count} cartelle"
   pl: "Foldery: %{count}"
   uk: "Папки: %{count}"
+  ta: "%{count} கோப்புறைகள்"
 props.contains:
   en: "%{files}, %{folders}"
   zh-TW: "%{files}、%{folders}"
@@ -4003,6 +4251,7 @@ props.contains:
   it: "%{files}, %{folders}"
   pl: "%{files}, %{folders}"
   uk: "%{files}, %{folders}"
+  ta: "%{files}, %{folders}"
 props.contains_label:
   en: Contains
   zh-TW: 內含
@@ -4019,6 +4268,7 @@ props.contains_label:
   it: Contiene
   pl: Zawiera
   uk: Містить
+  ta: கொண்டுள்ளது
 props.unreadable_one:
   en: "%{count} item could not be read"
   zh-TW: "無法讀取 %{count} 個項目"
@@ -4035,6 +4285,7 @@ props.unreadable_one:
   it: Impossibile leggere %{count} elemento
   pl: Nie można odczytać %{count} elementu
   uk: Не вдалося прочитати %{count} елемент
+  ta: "%{count} உருப்படியைப் படிக்க முடியவில்லை"
 props.unreadable_other:
   en: "%{count} items could not be read"
   zh-TW: "無法讀取 %{count} 個項目"
@@ -4051,6 +4302,7 @@ props.unreadable_other:
   it: Impossibile leggere %{count} elementi
   pl: "Elementy, których nie można odczytać: %{count}"
   uk: "Не вдалося прочитати елементів: %{count}"
+  ta: "%{count} உருப்படிகளைப் படிக்க முடியவில்லை"
 props.bytes:
   en: "%{size} (%{bytes} bytes)"
   zh-TW: "%{size}（%{bytes} 位元組）"
@@ -4067,6 +4319,7 @@ props.bytes:
   it: "%{size} (%{bytes} byte)"
   pl: "%{size} (%{bytes} bajtów)"
   uk: "%{size} (%{bytes} байт)"
+  ta: "%{size} (%{bytes} பைட்டுகள்)"
 props.bytes_only:
   en: "%{bytes} bytes"
   zh-TW: "%{bytes} 位元組"
@@ -4083,6 +4336,7 @@ props.bytes_only:
   it: "%{bytes} byte"
   pl: "%{bytes} bajtów"
   uk: "%{bytes} байт"
+  ta: "%{bytes} பைட்டுகள்"
 props.at_least:
   en: "%{size}, at least"
   zh-TW: "%{size}，至少"
@@ -4099,6 +4353,7 @@ props.at_least:
   it: almeno %{size}
   pl: "%{size}, co najmniej"
   uk: "%{size}, щонайменше"
+  ta: "%{size}, குறைந்தது"
 props.size_on_disk:
   en: Size on disk
   zh-TW: 磁碟大小
@@ -4115,6 +4370,7 @@ props.size_on_disk:
   it: Dimensione su disco
   pl: Rozmiar na dysku
   uk: Розмір на диску
+  ta: வட்டில் அளவு
 props.accessed:
   en: Date accessed
   zh-TW: 存取日期
@@ -4131,6 +4387,7 @@ props.accessed:
   it: Data ultimo accesso
   pl: Data dostępu
   uk: Дата доступу
+  ta: அணுகப்பட்ட தேதி
 props.calculating:
   en: Calculating…
   zh-TW: 計算中…
@@ -4147,6 +4404,7 @@ props.calculating:
   it: Calcolo in corso…
   pl: Obliczanie…
   uk: Обчислення…
+  ta: கணக்கிடுகிறது…
 props.stop:
   en: Stop
   zh-TW: 停止
@@ -4163,6 +4421,7 @@ props.stop:
   it: Interrompi
   pl: Zatrzymaj
   uk: Зупинити
+  ta: நிறுத்து
 props.read_only:
   en: Read-only
   zh-TW: 唯讀
@@ -4179,6 +4438,7 @@ props.read_only:
   it: Sola lettura
   pl: Tylko do odczytu
   uk: Лише для читання
+  ta: படிக்க மட்டும்
 props.hidden:
   en: Hidden
   zh-TW: 隱藏
@@ -4195,6 +4455,7 @@ props.hidden:
   it: Nascosto
   pl: Ukryte
   uk: Прихований
+  ta: Hidden
 props.attr_failed:
   en: "Could not change the attribute: %{error}"
   zh-TW: "無法變更屬性：%{error}"
@@ -4211,6 +4472,7 @@ props.attr_failed:
   it: "Impossibile cambiare l’attributo: %{error}"
   pl: "Nie można zmienić atrybutu: %{error}"
   uk: "Не вдалося змінити атрибут: %{error}"
+  ta: "பண்புக்கூறை மாற்ற முடியவில்லை: %{error}"
 props.rename_failed:
   en: "Could not rename: %{error}"
   zh-TW: "無法重新命名：%{error}"
@@ -4227,6 +4489,7 @@ props.rename_failed:
   it: "Impossibile rinominare: %{error}"
   pl: "Nie można zmienić nazwy: %{error}"
   uk: "Не вдалося перейменувати: %{error}"
+  ta: "மறுபெயரிட முடியவில்லை: %{error}"
 props.opens_with:
   en: Opens with
   zh-TW: 開啟方式
@@ -4243,6 +4506,7 @@ props.opens_with:
   it: Si apre con
   pl: Otwiera za pomocą
   uk: Відкривається в
+  ta: உடன் திறக்கிறது
 props.no_app:
   en: No program
   zh-TW: 沒有程式
@@ -4259,6 +4523,7 @@ props.no_app:
   it: Nessun programma
   pl: Brak programu
   uk: Немає застосунку
+  ta: நிரல் இல்லை
 props.change:
   en: Change…
   zh-TW: 變更…
@@ -4275,6 +4540,7 @@ props.change:
   it: Cambia…
   pl: Zmień…
   uk: Змінити…
+  ta: மாற்று…
 props.shortcut_target:
   en: Target
   zh-TW: 目標
@@ -4291,6 +4557,7 @@ props.shortcut_target:
   it: Destinazione
   pl: Cel
   uk: Ціль
+  ta: Target
 props.used:
   en: Used
   zh-TW: 已使用
@@ -4307,6 +4574,7 @@ props.used:
   it: Usato
   pl: Zajęte
   uk: Використано
+  ta: பயன்படுத்தப்பட்டது
 props.free:
   en: Free
   zh-TW: 可用
@@ -4323,6 +4591,7 @@ props.free:
   it: Disponibile
   pl: Wolne
   uk: Вільно
+  ta: இலவசம்
 props.capacity:
   en: Capacity
   zh-TW: 容量
@@ -4339,6 +4608,7 @@ props.capacity:
   it: Capacità
   pl: Pojemność
   uk: Ємність
+  ta: திறன்
 props.file_system:
   en: File system
   zh-TW: 檔案系統
@@ -4355,6 +4625,7 @@ props.file_system:
   it: File system
   pl: System plików
   uk: Файлова система
+  ta: File system
 props.windows_properties:
   en: Windows properties…
   zh-TW: Windows 內容…
@@ -4371,6 +4642,7 @@ props.windows_properties:
   it: Proprietà di Windows…
   pl: Właściwości systemu Windows…
   uk: Властивості Windows…
+  ta: விண்டோஸ் பண்புகள்...
 props.used_of:
   en: "%{used} used of %{total}"
   zh-TW: "已使用 %{used}，共 %{total}"
@@ -4387,6 +4659,7 @@ props.used_of:
   it: "%{used} usati su %{total}"
   pl: "Zajęte: %{used} z %{total}"
   uk: Використано %{used} із %{total}
+  ta: "%{used} பயன்படுத்தப்பட்டது %{total}"
 props.taken:
   en: Date taken
   zh-TW: 拍攝日期
@@ -4403,6 +4676,7 @@ props.taken:
   it: Data di acquisizione
   pl: Data wykonania
   uk: Дата зйомки
+  ta: எடுக்கப்பட்ட தேதி
 props.act_open:
   en: Open
   zh-TW: 開啟
@@ -4419,6 +4693,7 @@ props.act_open:
   it: Apri
   pl: Otwórz
   uk: Відкрити
+  ta: தெற
 props.act_open_with:
   en: Open with…
   zh-TW: 開啟方式…
@@ -4435,6 +4710,7 @@ props.act_open_with:
   it: Apri con…
   pl: Otwórz za pomocą…
   uk: Відкрити за допомогою…
+  ta: இதனுடன் திற…
 props.act_favorite:
   en: Add to favorites
   zh-TW: 加入最愛
@@ -4451,6 +4727,7 @@ props.act_favorite:
   it: Aggiungi ai preferiti
   pl: Dodaj do ulubionych
   uk: Додати до вибраного
+  ta: பிடித்தவைகளில் சேர்க்கவும்
 props.act_unfavorite:
   en: Remove from favorites
   zh-TW: 從最愛移除
@@ -4467,6 +4744,7 @@ props.act_unfavorite:
   it: Rimuovi dai preferiti
   pl: Usuń z ulubionych
   uk: Вилучити з вибраного
+  ta: பிடித்தவற்றிலிருந்து அகற்று
 props.act_show:
   en: Show in folder
   zh-TW: 在資料夾中顯示
@@ -4483,6 +4761,7 @@ props.act_show:
   it: Mostra nella cartella
   pl: Pokaż w folderze
   uk: Показати в папці
+  ta: கோப்புறையில் காட்டு
 props.general:
   en: General
   zh-TW: 一般
@@ -4499,6 +4778,7 @@ props.general:
   it: Generale
   pl: Ogólne
   uk: Основні
+  ta: பொது
 props.times:
   en: Time
   zh-TW: 時間
@@ -4515,6 +4795,7 @@ props.times:
   it: Ora
   pl: Czas
   uk: Час
+  ta: நேரம்
 props.attributes:
   en: Attributes and security
   zh-TW: 屬性與安全性
@@ -4531,6 +4812,7 @@ props.attributes:
   it: Attributi e sicurezza
   pl: Atrybuty i zabezpieczenia
   uk: Атрибути та безпека
+  ta: பண்புகள் மற்றும் பாதுகாப்பு
 props.apply_inside:
   en: Apply to items inside
   zh-TW: 套用到內含項目
@@ -4547,6 +4829,7 @@ props.apply_inside:
   it: Applica agli elementi contenuti
   pl: Zastosuj do elementów wewnątrz
   uk: Застосувати до вкладених елементів
+  ta: உள்ளே உள்ள பொருட்களுக்கு விண்ணப்பிக்கவும்
 props.downloaded:
   en: Downloaded from the internet
   zh-TW: 來自網際網路
@@ -4563,6 +4846,7 @@ props.downloaded:
   it: Scaricato da Internet
   pl: Pobrano z Internetu
   uk: Завантажено з інтернету
+  ta: இணையத்தில் இருந்து பதிவிறக்கம் செய்யப்பட்டது
 props.unblock:
   en: Unblock
   zh-TW: 解除封鎖
@@ -4579,6 +4863,7 @@ props.unblock:
   it: Sblocca
   pl: Odblokuj
   uk: Розблокувати
+  ta: தடைநீக்கு
 props.hash_calculate:
   en: Calculate
   zh-TW: 計算
@@ -4595,6 +4880,7 @@ props.hash_calculate:
   it: Calcola
   pl: Oblicz
   uk: Обчислити
+  ta: கணக்கிடு
 props.hash_copy:
   en: Copy
   zh-TW: 複製
@@ -4611,6 +4897,7 @@ props.hash_copy:
   it: Copia
   pl: Kopiuj
   uk: Копіювати
+  ta: Copy
 props.cancel:
   en: Cancel
   zh-TW: 取消
@@ -4627,6 +4914,7 @@ props.cancel:
   it: Annulla
   pl: Anuluj
   uk: Скасувати
+  ta: ரத்து
 props.space:
   en: Where the space goes
   zh-TW: 空間用在哪裡
@@ -4643,6 +4931,7 @@ props.space:
   it: Dove va lo spazio
   pl: Na co idzie miejsce
   uk: Куди йде місце
+  ta: இடம் எங்கு செல்கிறது
 props.cat_code:
   en: Code and build
   zh-TW: 程式碼與建置
@@ -4659,6 +4948,7 @@ props.cat_code:
   it: Codice e compilazione
   pl: Kod i kompilacja
   uk: Код і збірка
+  ta: குறியீடு மற்றும் உருவாக்க
 props.cat_video:
   en: Video
   zh-TW: 影片
@@ -4675,6 +4965,7 @@ props.cat_video:
   it: Video
   pl: Wideo
   uk: Відео
+  ta: காணொளி
 props.cat_images:
   en: Images
   zh-TW: 圖片
@@ -4691,6 +4982,7 @@ props.cat_images:
   it: Immagini
   pl: Obrazy
   uk: Зображення
+  ta: படங்கள்
 props.cat_documents:
   en: Documents
   zh-TW: 文件
@@ -4707,6 +4999,7 @@ props.cat_documents:
   it: Documenti
   pl: Dokumenty
   uk: Документи
+  ta: ஆவணங்க
 props.cat_audio:
   en: Audio
   zh-TW: 音訊
@@ -4723,6 +5016,7 @@ props.cat_audio:
   it: Audio
   pl: Dźwięk
   uk: Аудіо
+  ta: கேட்பொலி
 props.cat_archives:
   en: Archives
   zh-TW: 壓縮檔
@@ -4739,6 +5033,7 @@ props.cat_archives:
   it: Archivi
   pl: Archiwa
   uk: Архіви
+  ta: காப்பகங்கள்
 props.cat_other:
   en: Other
   zh-TW: 其他
@@ -4755,6 +5050,7 @@ props.cat_other:
   it: Other
   pl: Other
   uk: Other
+  ta: Other
 props.close:
   en: Close
   zh-TW: 關閉
@@ -4771,6 +5067,7 @@ props.close:
   it: Chiudi
   pl: Zamknij
   uk: Закрити
+  ta: மூடு
 # ─── Tab dragging
 split.drop_here:
   en: Drop to open “%{name}” side by side
@@ -4788,6 +5085,7 @@ split.drop_here:
   it: Rilascia per aprire “%{name}” affiancato
   pl: Upuść, aby otworzyć „%{name}” obok siebie
   uk: Відпустіть, щоб відкрити «%{name}» поруч
+  ta: "“%{name}” ஐ அருகருகே திறக்க கைவிடவும்"
 preview.dimensions:
   en: Dimensions
   zh-TW: 尺寸
@@ -4804,6 +5102,7 @@ preview.dimensions:
   it: Dimensioni
   pl: Wymiary
   uk: Розміри
+  ta: Dimensions
 preview.duration:
   en: Length
   zh-TW: 長度
@@ -4820,6 +5119,7 @@ preview.duration:
   it: Durata
   pl: Czas trwania
   uk: Тривалість
+  ta: நீளம்
 preview.bitrate:
   en: Bit rate
   zh-TW: 位元速率
@@ -4836,6 +5136,7 @@ preview.bitrate:
   it: Velocità in bit
   pl: Szybkość transmisji
   uk: Бітрейт
+  ta: பிட் விகிதம்
 preview.frame_rate:
   en: Frame rate
   zh-TW: 畫面播放速率
@@ -4852,6 +5153,7 @@ preview.frame_rate:
   it: Frequenza fotogrammi
   pl: Liczba klatek na sekundę
   uk: Частота кадрів
+  ta: பிரேம் வீதம்
 preview.nothing_selected:
   en: Select an item to preview it
   zh-TW: "選取要預覽的項目"
@@ -4868,6 +5170,7 @@ preview.nothing_selected:
   it: Seleziona un elemento per visualizzarne l’anteprima
   pl: Zaznacz element, aby wyświetlić jego podgląd
   uk: Виберіть елемент, щоб переглянути його
+  ta: ஒரு உருப்படியை முன்னோட்டமிட தேர்ந்தெடுக்கவும்
 preview.info:
   en: Info
   zh-TW: 資訊
@@ -4884,6 +5187,7 @@ preview.info:
   it: Info
   pl: Informacje
   uk: Інформація
+  ta: தகவல்
 preview.hide_info:
   en: Hide details
   zh-TW: 隱藏詳細資料
@@ -4900,6 +5204,7 @@ preview.hide_info:
   it: Nascondi dettagli
   pl: Ukryj szczegóły
   uk: Сховати подробиці
+  ta: விவரங்களை மறை
 preview.show_info:
   en: Show details
   zh-TW: 顯示詳細資料
@@ -4916,6 +5221,7 @@ preview.show_info:
   it: Mostra dettagli
   pl: Pokaż szczegóły
   uk: Показати подробиці
+  ta: விவரங்களைக் காட்டு
 preview.md_link_tip:
   en: "%{url}\nCtrl+click to open"
   zh-TW: "%{url}\nCtrl+點擊開啟"
@@ -4932,6 +5238,7 @@ preview.md_link_tip:
   it: "%{url}\nCtrl+clic per aprire"
   pl: "%{url}\nCtrl+kliknięcie, aby otworzyć"
   uk: "%{url}\nCtrl+клацання — відкрити"
+  ta: "%{url}\nCtrl+click திறக்க"
 preview.md_image:
   en: "[image]"
   zh-TW: "[圖片]"
@@ -4948,6 +5255,7 @@ preview.md_image:
   it: "[immagine]"
   pl: "[obraz]"
   uk: "[зображення]"
+  ta: "[படம்]"
 preview.in_last_column:
   en: Previewed in the last column
   zh-TW: "預覽顯示在最後一欄"
@@ -4964,6 +5272,7 @@ preview.in_last_column:
   it: Anteprima nell’ultima colonna
   pl: Podgląd w ostatniej kolumnie
   uk: Попередній перегляд — в останньому стовпці
+  ta: கடைசி நெடுவரிசையில் முன்னோட்டமிடப்பட்டது
 preview.cloud:
   en: "Online-only file; it downloads when opened"
   zh-TW: "這個檔案只在雲端，開啟時會下載"
@@ -4980,6 +5289,7 @@ preview.cloud:
   it: "File solo online: viene scaricato all’apertura"
   pl: Plik tylko online; zostanie pobrany po otwarciu
   uk: Файл лише в хмарі; завантажиться під час відкриття
+  ta: ஆன்லைனில் மட்டும் கோப்பு; திறக்கும் போது பதிவிறக்குகிறது
 preview.locked:
   en: A password is needed to see this file
   zh-TW: 需要密碼才能看到這個檔案
@@ -4996,6 +5306,7 @@ preview.locked:
   it: Serve una password per vedere questo file
   pl: Aby zobaczyć ten plik, potrzebne jest hasło
   uk: Щоб побачити цей файл, потрібен пароль
+  ta: இந்தக் கோப்பைப் பார்க்க கடவுச்சொல் தேவை
 # ─── Whole-computer search (search box scope)
 search.index_enable_tip:
   en: "Index file names on local drives"
@@ -5013,6 +5324,7 @@ search.index_enable_tip:
   it: Indicizza i nomi dei file sui dischi locali
   pl: Indeksuj nazwy plików na dyskach lokalnych
   uk: Індексувати імена файлів на локальних дисках
+  ta: லோக்கல் டிரைவ்களில் இன்டெக்ஸ் கோப்பு பெயர்கள்
 search.index_building:
   en: Indexing… %{count} found
   zh-TW: 建立索引中… 已找到 %{count} 項
@@ -5029,6 +5341,7 @@ search.index_building:
   it: Indicizzazione… trovati %{count}
   pl: "Indeksowanie… znaleziono: %{count}"
   uk: "Індексування… знайдено: %{count}"
+  ta: அட்டவணையிடுகிறது… %{count} கண்டறியப்பட்டது
 search.index_updating:
   en: "This PC: %{count} items · updating"
   zh-TW: 整台電腦 %{count} 項 · 更新中
@@ -5045,6 +5358,7 @@ search.index_updating:
   it: "Questo PC: %{count} elementi · aggiornamento"
   pl: "Ten komputer: elementy: %{count} · aktualizowanie"
   uk: "Цей ПК, елементи: %{count} · оновлення"
+  ta: "இந்த PC: %{count} உருப்படிகள் · புதுப்பிக்கிறது"
 search.index_ready:
   en: "This PC: %{count} items"
   zh-TW: 整台電腦 %{count} 項
@@ -5061,6 +5375,7 @@ search.index_ready:
   it: "Questo PC: %{count} elementi"
   pl: "Ten komputer: elementy: %{count}"
   uk: "Цей ПК, елементи: %{count}"
+  ta: "இந்த PC: %{count} உருப்படிகள்"
 search.syntax:
   en: "ext:pdf  size:>10mb  dm:today"
   zh-TW: "ext:pdf  size:>10mb  dm:今天"
@@ -5077,6 +5392,7 @@ search.syntax:
   it: ext:pdf  size:>10mb  dm:oggi
   pl: ext:pdf  size:>10mb  dm:dzisiaj
   uk: ext:pdf  size:>10mb  dm:сьогодні
+  ta: ext:pdf அளவு:>10mb dm:இன்று
 search.index_rebuild:
   en: "Rebuild the index now"
   zh-TW: "重新建立索引"
@@ -5093,6 +5409,7 @@ search.index_rebuild:
   it: Ricrea l’indice ora
   pl: Przebuduj indeks teraz
   uk: Перебудувати індекс зараз
+  ta: இப்போது குறியீட்டை மீண்டும் உருவாக்கவும்
 search.index_rebuild_live:
   en: Rescan now
   zh-TW: "立即重新掃描"
@@ -5109,6 +5426,7 @@ search.index_rebuild_live:
   it: Analizza di nuovo ora
   pl: Skanuj ponownie teraz
   uk: Сканувати знову
+  ta: இப்போது மீண்டும் ஸ்கேன் செய்யவும்
 search.index_live:
   en: "This PC: %{count} items · live"
   zh-TW: 整台電腦 %{count} 項 · 即時更新
@@ -5125,6 +5443,7 @@ search.index_live:
   it: "Questo PC: %{count} elementi · in tempo reale"
   pl: "Ten komputer: elementy: %{count} · na żywo"
   uk: "Цей ПК, елементи: %{count} · наживо"
+  ta: "இந்த PC: %{count} உருப்படிகள் · நேரலை"
 search.service_install:
   en: "Live updates: install a background service so changes made while Arke is closed are picked up too (needs administrator approval)"
   zh-TW: "即時更新：安裝背景服務，Arke 關閉期間的變更也能補上（需要系統管理員同意）"
@@ -5141,6 +5460,7 @@ search.service_install:
   it: "Aggiornamenti in tempo reale: installa un servizio in background per rilevare anche le modifiche fatte quando Arke è chiuso (richiede l’approvazione di un amministratore)"
   pl: "Aktualizacje na żywo: zainstaluj usługę w tle, aby uwzględniać także zmiany wprowadzone, gdy Arke jest zamknięty (wymaga zgody administratora)"
   uk: "Оновлення наживо: установіть фонову службу, щоб зміни, внесені, коли Arke закрито, теж враховувалися (потрібне підтвердження адміністратора)"
+  ta: "நேரலை புதுப்பிப்புகள்: பின்னணி சேவையை நிறுவவும், அதனால் Arke மூடப்பட்டிருக்கும் போது செய்யப்பட்ட மாற்றங்களும் எடுக்கப்படும் (நிர்வாகி ஒப்புதல் தேவை)"
 search.service_live:
   en: "Updating live. Click to remove the background service."
   zh-TW: "即時更新中。按一下移除背景服務。"
@@ -5157,6 +5477,7 @@ search.service_live:
   it: Aggiornamento in tempo reale. Fai clic per rimuovere il servizio in background.
   pl: Aktualizowanie na żywo. Kliknij, aby usunąć usługę w tle.
   uk: Оновлення наживо. Клацніть, щоб вилучити фонову службу.
+  ta: நேரலையில் புதுப்பிக்கிறது. பின்னணி சேவையை அகற்ற கிளிக் செய்யவும்.
 search.service_building:
   en: Building the index; live updates start when it's done. Click to remove the background service.
   zh-TW: 正在建立索引，建好後開始即時更新。按一下移除背景服務。
@@ -5173,6 +5494,7 @@ search.service_building:
   it: "Creazione dell’indice: gli aggiornamenti in tempo reale iniziano al termine. Fai clic per rimuovere il servizio in background."
   pl: Trwa tworzenie indeksu; aktualizacje na żywo rozpoczną się po jego ukończeniu. Kliknij, aby usunąć usługę w tle.
   uk: Триває створення індексу; оновлення наживо почнуться після його завершення. Клацніть, щоб вилучити фонову службу.
+  ta: குறியீட்டை உருவாக்குதல்; அது முடிந்ததும் நேரடி புதுப்பிப்புகள் தொடங்கும். பின்னணி சேவையை அகற்ற கிளிக் செய்யவும்.
 search.service_offline:
   en: "The background service isn't connected; using normal updates for now. Click to remove it."
   zh-TW: "背景服務沒有連上，暫時用一般方式更新。按一下移除。"
@@ -5189,6 +5511,7 @@ search.service_offline:
   it: "Il servizio in background non è connesso: per ora si usano gli aggiornamenti normali. Fai clic per rimuoverlo."
   pl: Usługa w tle nie jest połączona; na razie używane są zwykłe aktualizacje. Kliknij, aby ją usunąć.
   uk: Фонова служба не підключена; поки що використовується звичайне оновлення. Клацніть, щоб вилучити її.
+  ta: பின்னணி சேவை இணைக்கப்படவில்லை; தற்போது சாதாரண புதுப்பிப்புகளைப் பயன்படுத்துகிறது. அதை அகற்ற கிளிக் செய்யவும்.
 search.service_busy:
   en: Waiting for administrator approval…
   zh-TW: 等待系統管理員同意…
@@ -5205,6 +5528,7 @@ search.service_busy:
   it: In attesa dell’approvazione di un amministratore…
   pl: Oczekiwanie na zgodę administratora…
   uk: Очікування підтвердження адміністратора…
+  ta: நிர்வாகி ஒப்புதலுக்காகக் காத்திருக்கிறது…
 info.cached_refreshing:
   en: Showing last contents, refreshing…
   zh-TW: 先顯示上次的內容，更新中…
@@ -5221,6 +5545,7 @@ info.cached_refreshing:
   it: Ultimo contenuto mostrato, aggiornamento in corso…
   pl: Pokazano ostatnią zawartość, odświeżanie…
   uk: Показано останній вміст, оновлення…
+  ta: கடைசி உள்ளடக்கங்களைக் காட்டுகிறது, புதுப்பிக்கிறது…
 info.cached_offline:
   en: Showing last contents (server unreachable)
   zh-TW: "顯示的是上次的內容（無法連線到伺服器）"
@@ -5237,6 +5562,7 @@ info.cached_offline:
   it: Ultimo contenuto mostrato (server non raggiungibile)
   pl: Pokazano ostatnią zawartość (serwer jest nieosiągalny)
   uk: Показано останній вміст (сервер недоступний)
+  ta: கடைசி உள்ளடக்கங்களைக் காட்டுகிறது (சேவையகத்தை அணுக முடியவில்லை)
 compare.sync_tip:
   en: Synchronized browsing
   zh-TW: 同步瀏覽
@@ -5253,6 +5579,7 @@ compare.sync_tip:
   it: Esplorazione sincronizzata
   pl: Przeglądanie synchroniczne
   uk: Синхронний перегляд
+  ta: ஒத்திசைக்கப்பட்ட உலாவல்
 compare.compare_tip:
   en: Compare folders
   zh-TW: 比較資料夾
@@ -5269,6 +5596,7 @@ compare.compare_tip:
   it: Confronta cartelle
   pl: Porównaj foldery
   uk: Порівняти папки
+  ta: கோப்புறைகளை ஒப்பிடுக
 compare.working:
   en: Comparing…
   zh-TW: 比較中…
@@ -5285,6 +5613,7 @@ compare.working:
   it: Confronto in corso…
   pl: Porównywanie…
   uk: Порівняння…
+  ta: ஒப்பிடுகிறது…
 compare.same:
   en: Same items
   zh-TW: 內容相同
@@ -5301,6 +5630,7 @@ compare.same:
   it: Elementi uguali
   pl: Takie same elementy
   uk: Однакові елементи
+  ta: அதே பொருட்கள்
 compare.differ_one:
   en: 1 differs
   zh-TW: "%{count} 項不同"
@@ -5317,6 +5647,7 @@ compare.differ_one:
   it: 1 diverso
   pl: 1 różni się
   uk: 1 відрізняється
+  ta: 1 வேறுபடுகிறது
 compare.differ_other:
   en: "%{count} differ"
   zh-TW: "%{count} 項不同"
@@ -5333,6 +5664,7 @@ compare.differ_other:
   it: "%{count} diversi"
   pl: "Różnią się: %{count}"
   uk: "Відмінностей: %{count}"
+  ta: "%{count} வேறுபடுகின்றன"
 compare.select:
   en: Select
   zh-TW: 選取
@@ -5349,6 +5681,7 @@ compare.select:
   it: Seleziona
   pl: Wybierz
   uk: Виділити
+  ta: "Select'u"
 compare.select_tip:
   en: Select the differences in both panes
   zh-TW: 在兩個窗格選取不同的項目
@@ -5365,6 +5698,7 @@ compare.select_tip:
   it: Seleziona le differenze in entrambi i riquadri
   pl: Zaznacz różnice w obu okienkach
   uk: Виділити відмінності в обох панелях
+  ta: இரண்டு பேனிலும் உள்ள வேறுபாடுகளைத் தேர்ந்தெடுக்கவும்
 compare.only_here:
   en: Only here
   zh-TW: 僅此側
@@ -5381,6 +5715,7 @@ compare.only_here:
   it: Solo qui
   pl: Tylko tutaj
   uk: Лише тут
+  ta: இங்கு மட்டும்
 compare.newer:
   en: Newer
   zh-TW: 較新
@@ -5397,6 +5732,7 @@ compare.newer:
   it: Più recente
   pl: Nowsze
   uk: Новіші
+  ta: புதியது
 compare.older:
   en: Older
   zh-TW: 較舊
@@ -5413,6 +5749,7 @@ compare.older:
   it: Meno recente
   pl: Starsze
   uk: Старіші
+  ta: பழையது
 compare.differs:
   en: Differs
   zh-TW: 不同
@@ -5429,6 +5766,7 @@ compare.differs:
   it: Diverso
   pl: Różni się
   uk: Відрізняється
+  ta: வேறுபடுகிறது
 # ─── PDF preview
 preview.pdf_unreadable:
   en: "This PDF can't be previewed (it may be protected or damaged)"
@@ -5446,6 +5784,7 @@ preview.pdf_unreadable:
   it: Impossibile visualizzare l’anteprima di questo PDF (potrebbe essere protetto o danneggiato)
   pl: Nie można wyświetlić podglądu tego pliku PDF (może być chroniony lub uszkodzony)
   uk: Цей PDF не можна переглянути (він може бути захищений або пошкоджений)
+  ta: இதை PDF முன்னோட்டமிட முடியாது (இது பாதுகாக்கப்படலாம் அல்லது சேதமடைந்திருக்கலாம்)
 preview.pdf_missing:
   en: "This PC's Windows has no PDF preview component"
   zh-TW: "這台電腦的 Windows 沒有 PDF 預覽元件"
@@ -5462,6 +5801,7 @@ preview.pdf_missing:
   it: Windows su questo PC non ha il componente per l’anteprima dei PDF
   pl: System Windows na tym komputerze nie ma składnika podglądu plików PDF
   uk: У Windows на цьому ПК немає компонента попереднього перегляду PDF
+  ta: இந்த கணினியின் விண்டோஸில் PDF மாதிரிக்காட்சி கூறு இல்லை
 preview.pages:
   en: Pages
   zh-TW: 頁數
@@ -5478,6 +5818,7 @@ preview.pages:
   it: Pagine
   pl: Strony
   uk: Сторінки
+  ta: பக்கங்கள்
 preview.gzip_name:
   en: Contains
   zh-TW: 內含檔案
@@ -5494,6 +5835,7 @@ preview.gzip_name:
   it: Contiene
   pl: Zawiera
   uk: Вміст
+  ta: கொண்டுள்ளது
 preview.gzip_size:
   en: Original size
   zh-TW: 原始大小
@@ -5510,6 +5852,7 @@ preview.gzip_size:
   it: Dimensione originale
   pl: Oryginalny rozmiar
   uk: Початковий розмір
+  ta: அசல் அளவு
 preview.page_of:
   en: "Page %{page} of %{pages}"
   zh-TW: "第 %{page} 頁，共 %{pages} 頁"
@@ -5526,6 +5869,7 @@ preview.page_of:
   it: Pagina %{page} di %{pages}
   pl: Strona %{page} z %{pages}
   uk: Сторінка %{page} із %{pages}
+  ta: "%{pages} இன் பக்கம் %{page}"
 preview.prev_page:
   en: Previous page
   zh-TW: 上一頁
@@ -5542,6 +5886,7 @@ preview.prev_page:
   it: Pagina precedente
   pl: Poprzednia strona
   uk: Попередня сторінка
+  ta: முந்தைய பக்கம்
 preview.next_page:
   en: Next page
   zh-TW: 下一頁
@@ -5558,6 +5903,7 @@ preview.next_page:
   it: Pagina successiva
   pl: Następna strona
   uk: Наступна сторінка
+  ta: அடுத்த பக்கம்
 # ─── Office preview (.docx, .xlsx, .pptx)
 preview.office_unreadable:
   en: "Can't preview this file"
@@ -5575,6 +5921,7 @@ preview.office_unreadable:
   it: Impossibile visualizzare l’anteprima di questo file
   pl: Nie można wyświetlić podglądu tego pliku
   uk: Не вдається переглянути цей файл
+  ta: இந்தக் கோப்பை முன்னோட்டமிட முடியவில்லை
 preview.office_protected:
   en: This file is password-protected
   zh-TW: 這個檔案受密碼保護
@@ -5591,6 +5938,7 @@ preview.office_protected:
   it: Questo file è protetto da password
   pl: Ten plik jest chroniony hasłem
   uk: Цей файл захищено паролем
+  ta: இந்த கோப்பு கடவுச்சொல் மூலம் பாதுகாக்கப்பட்டுள்ளது
 preview.office_too_large:
   en: Too large to preview
   zh-TW: 檔案太大，無法預覽
@@ -5607,6 +5955,7 @@ preview.office_too_large:
   it: Troppo grande per l’anteprima
   pl: Za duży, aby wyświetlić podgląd
   uk: Завеликий для перегляду
+  ta: முன்னோட்டமிட மிகவும் பெரியது
 preview.office_truncated:
   en: Preview truncated
   zh-TW: 預覽內容已截斷
@@ -5623,6 +5972,7 @@ preview.office_truncated:
   it: Anteprima troncata
   pl: Podgląd został obcięty
   uk: Попередній перегляд обрізано
+  ta: முன்னோட்டம் துண்டிக்கப்பட்டது
 preview.office_image:
   en: Image
   zh-TW: 圖片
@@ -5639,6 +5989,7 @@ preview.office_image:
   it: Immagine
   pl: Obraz
   uk: Зображення
+  ta: Image
 preview.sheet_partial:
   en: "Showing the first %{rows} rows and %{cols} columns"
   zh-TW: "只顯示前 %{rows} 列、%{cols} 欄"
@@ -5655,6 +6006,7 @@ preview.sheet_partial:
   it: Mostrate le prime %{rows} righe e %{cols} colonne
   pl: "Pokazano pierwsze wiersze: %{rows} i kolumny: %{cols}"
   uk: Показано лише перші рядки (%{rows}) і стовпці (%{cols})
+  ta: முதல் %{rows} வரிசைகள் மற்றும் %{cols} நெடுவரிசைகளைக் காட்டுகிறது
 preview.sheet_more_rows:
   en: "Showing the first %{rows} rows"
   zh-TW: "只顯示前 %{rows} 列"
@@ -5671,6 +6023,7 @@ preview.sheet_more_rows:
   it: Mostrate le prime %{rows} righe
   pl: "Pokazano pierwsze wiersze: %{rows}"
   uk: "Показано лише перші рядки: %{rows}"
+  ta: முதல் %{rows} வரிசைகளைக் காட்டுகிறது
 preview.sheet_more_cols:
   en: "Showing the first %{cols} columns"
   zh-TW: "只顯示前 %{cols} 欄"
@@ -5687,6 +6040,7 @@ preview.sheet_more_cols:
   it: Mostrate le prime %{cols} colonne
   pl: "Pokazano pierwsze kolumny: %{cols}"
   uk: "Показано лише перші стовпці: %{cols}"
+  ta: முதல் %{cols} நெடுவரிசைகளைக் காட்டுகிறது
 preview.sheet_empty:
   en: This sheet is empty
   zh-TW: 這個工作表是空的
@@ -5703,6 +6057,7 @@ preview.sheet_empty:
   it: Questo foglio è vuoto
   pl: Ten arkusz jest pusty
   uk: Цей аркуш порожній
+  ta: இந்த தாள் காலியாக உள்ளது
 preview.sheets:
   en: Sheets
   zh-TW: 工作表
@@ -5719,6 +6074,7 @@ preview.sheets:
   it: Fogli
   pl: Arkusze
   uk: Аркуші
+  ta: தாள்கள்
 preview.slides:
   en: Slides
   zh-TW: 投影片
@@ -5735,6 +6091,7 @@ preview.slides:
   it: Diapositive
   pl: Slajdy
   uk: Слайди
+  ta: ஸ்லைடுகள்
 preview.slide_of:
   en: "Slide %{page} of %{pages}"
   zh-TW: "第 %{page} 張投影片，共 %{pages} 張"
@@ -5751,6 +6108,7 @@ preview.slide_of:
   it: Diapositiva %{page} di %{pages}
   pl: Slajd %{page} z %{pages}
   uk: Слайд %{page} із %{pages}
+  ta: ஸ்லைடு %{page} இன் %{pages}
 preview.prev_slide:
   en: Previous slide
   zh-TW: 上一張投影片
@@ -5767,6 +6125,7 @@ preview.prev_slide:
   it: Diapositiva precedente
   pl: Poprzedni slajd
   uk: Попередній слайд
+  ta: முந்தைய ஸ்லைடு
 preview.next_slide:
   en: Next slide
   zh-TW: 下一張投影片
@@ -5783,6 +6142,7 @@ preview.next_slide:
   it: Diapositiva successiva
   pl: Następny slajd
   uk: Наступний слайд
+  ta: அடுத்த ஸ்லைடு
 preview.slide_n:
   en: "Slide %{n}"
   zh-TW: "第 %{n} 張投影片"
@@ -5799,6 +6159,7 @@ preview.slide_n:
   it: Diapositiva %{n}
   pl: Slajd %{n}
   uk: Слайд %{n}
+  ta: ஸ்லைடு %{n}
 preview.slide_no_text:
   en: No text on this slide
   zh-TW: 這張投影片沒有文字
@@ -5815,6 +6176,7 @@ preview.slide_no_text:
   it: Nessun testo in questa diapositiva
   pl: Na tym slajdzie nie ma tekstu
   uk: На цьому слайді немає тексту
+  ta: இந்த ஸ்லைடில் உரை இல்லை
 preview.ql_key_move:
   en: Previous / next
   zh-TW: 上一個／下一個
@@ -5831,6 +6193,7 @@ preview.ql_key_move:
   it: Precedente / successivo
   pl: Poprzedni / następny
   uk: Попередній / наступний
+  ta: முந்தைய / அடுத்தது
 preview.ql_key_pages:
   en: Pages
   zh-TW: 翻頁
@@ -5847,6 +6210,7 @@ preview.ql_key_pages:
   it: Pagine
   pl: Strony
   uk: Сторінки
+  ta: பக்கங்கள்
 preview.ql_key_play:
   en: Play / pause
   zh-TW: 播放／暫停
@@ -5863,6 +6227,7 @@ preview.ql_key_play:
   it: Riproduci / pausa
   pl: Odtwórz / wstrzymaj
   uk: Відтворити / призупинити
+  ta: விளையாடு / இடைநிறுத்தம்
 preview.ql_key_seek:
   en: Back / forward 5 s
   zh-TW: 倒轉／快轉 5 秒
@@ -5879,6 +6244,7 @@ preview.ql_key_seek:
   it: Indietro / avanti di 5 s
   pl: Wstecz / naprzód o 5 s
   uk: Назад / вперед на 5 с
+  ta: பின் / முன்னோக்கி 5 வி
 preview.ql_key_fullscreen:
   en: Full screen
   zh-TW: 全螢幕
@@ -5895,6 +6261,7 @@ preview.ql_key_fullscreen:
   it: Schermo intero
   pl: Pełny ekran
   uk: На весь екран
+  ta: Full screen
 preview.video_fullscreen:
   en: Full screen
   zh-TW: 全螢幕
@@ -5911,6 +6278,7 @@ preview.video_fullscreen:
   it: Schermo intero
   pl: Pełny ekran
   uk: На весь екран
+  ta: Full screen
 preview.video_exit_fullscreen:
   en: Exit full screen
   zh-TW: 結束全螢幕
@@ -5927,6 +6295,7 @@ preview.video_exit_fullscreen:
   it: Esci da schermo intero
   pl: Zakończ pełny ekran
   uk: Вийти з повноекранного режиму
+  ta: முழுத்திரையிலிருந்து வெளியேறவும்
 preview.video_play:
   en: Play
   zh-TW: 播放
@@ -5943,6 +6312,7 @@ preview.video_play:
   it: Riproduci
   pl: Odtwórz
   uk: Відтворити
+  ta: Play
 preview.video_pause:
   en: Pause
   zh-TW: 暫停
@@ -5959,6 +6329,7 @@ preview.video_pause:
   it: Pausa
   pl: Wstrzymaj
   uk: Pause
+  ta: Pause
 preview.video_mute:
   en: Mute
   zh-TW: 靜音
@@ -5975,6 +6346,7 @@ preview.video_mute:
   it: Muto
   pl: Wycisz
   uk: Вимкнути звук
+  ta: Mute
 preview.video_unmute:
   en: Unmute
   zh-TW: 取消靜音
@@ -5991,6 +6363,7 @@ preview.video_unmute:
   it: Riattiva audio
   pl: Włącz dźwięk
   uk: Увімкнути звук
+  ta: ஒலியடக்கவும்
 preview.video_cant_play:
   en: This video can't be played here.
   zh-TW: 這部影片無法在這裡播放。
@@ -6007,6 +6380,7 @@ preview.video_cant_play:
   it: Impossibile riprodurre questo video qui.
   pl: Nie można tutaj odtworzyć tego wideo.
   uk: Це відео не можна відтворити тут.
+  ta: இந்த வீடியோவை இங்கே இயக்க முடியாது.
 preview.no_preview:
   en: No preview available
   zh-TW: 無法預覽
@@ -6023,6 +6397,7 @@ preview.no_preview:
   it: Anteprima non disponibile
   pl: Podgląd niedostępny
   uk: Попередній перегляд недоступний
+  ta: No preview available
 preview.position:
   en: "%{index} of %{total}"
   zh-TW: "%{index} / %{total}"
@@ -6039,6 +6414,7 @@ preview.position:
   it: "%{index} di %{total}"
   pl: "%{index} z %{total}"
   uk: "%{index} із %{total}"
+  ta: "%{index} இல் %{total}"
 preview.prev_item:
   en: Previous item
   zh-TW: 上一個項目
@@ -6055,6 +6431,7 @@ preview.prev_item:
   it: Elemento precedente
   pl: Poprzedni element
   uk: Попередній елемент
+  ta: முந்தைய உருப்படி
 preview.next_item:
   en: Next item
   zh-TW: 下一個項目
@@ -6071,6 +6448,7 @@ preview.next_item:
   it: Elemento successivo
   pl: Następny element
   uk: Наступний елемент
+  ta: அடுத்த உருப்படி
 preview.zoom_fit:
   en: Fit
   zh-TW: 符合視窗
@@ -6087,6 +6465,7 @@ preview.zoom_fit:
   it: Adatta
   pl: Dopasuj
   uk: Вмістити
+  ta: பொருத்தம்
 preview.zoom_tip:
   en: Switch between fit and actual size (the wheel zooms too)
   zh-TW: 在符合視窗與實際大小間切換（也可用滾輪縮放）
@@ -6103,6 +6482,7 @@ preview.zoom_tip:
   it: Passa da adatta alla finestra a dimensioni reali (anche la rotellina esegue lo zoom)
   pl: Przełącz między dopasowaniem a rzeczywistym rozmiarem (kółko myszy również powiększa)
   uk: Перемикання між вписуванням у вікно та фактичним розміром (масштабувати можна й коліщатком)
+  ta: பொருத்தம் மற்றும் உண்மையான அளவு இடையே மாறவும் (சக்கரமும் பெரிதாகிறது)
 preview.doc_zoom_tip:
   en: Back to 100% (Ctrl+wheel or Ctrl+= and Ctrl+- zoom)
   zh-TW: 回到 100%（以 Ctrl+滾輪或 Ctrl+= 與 Ctrl+- 縮放）
@@ -6119,6 +6499,7 @@ preview.doc_zoom_tip:
   it: Torna al 100% (Ctrl+rotellina o Ctrl+= e Ctrl+- per lo zoom)
   pl: Wróć do 100% (Ctrl+kółko lub Ctrl+= i Ctrl+- powiększają)
   uk: "Повернути 100% (масштабування: Ctrl+коліщатко або Ctrl+= і Ctrl+-)"
+  ta: மீண்டும் 100% (Ctrl+wheel அல்லது Ctrl+= மற்றும் Ctrl+- ஜூம்)
 preview.pages_n_one:
   en: "1 page"
   zh-TW: "%{count} 頁"
@@ -6135,6 +6516,7 @@ preview.pages_n_one:
   it: 1 pagina
   pl: 1 strona
   uk: 1 сторінка
+  ta: 1 பக்கம்
 preview.pages_n_other:
   en: "%{count} pages"
   zh-TW: "%{count} 頁"
@@ -6151,6 +6533,7 @@ preview.pages_n_other:
   it: "%{count} pagine"
   pl: "Strony: %{count}"
   uk: "Сторінки: %{count}"
+  ta: "%{count} பக்கங்கள்"
 preview.slides_n_one:
   en: "1 slide"
   zh-TW: "%{count} 張投影片"
@@ -6167,6 +6550,7 @@ preview.slides_n_one:
   it: 1 diapositiva
   pl: 1 slajd
   uk: 1 слайд
+  ta: 1 ஸ்லைடு
 preview.slides_n_other:
   en: "%{count} slides"
   zh-TW: "%{count} 張投影片"
@@ -6183,6 +6567,7 @@ preview.slides_n_other:
   it: "%{count} diapositive"
   pl: "Slajdy: %{count}"
   uk: "Слайди: %{count}"
+  ta: "%{count} ஸ்லைடுகள்"
 preview.sheets_n_one:
   en: "1 sheet"
   zh-TW: "%{count} 個工作表"
@@ -6199,6 +6584,7 @@ preview.sheets_n_one:
   it: 1 foglio
   pl: 1 arkusz
   uk: 1 аркуш
+  ta: 1 தாள்
 preview.sheets_n_other:
   en: "%{count} sheets"
   zh-TW: "%{count} 個工作表"
@@ -6215,6 +6601,7 @@ preview.sheets_n_other:
   it: "%{count} fogli"
   pl: "Arkusze: %{count}"
   uk: "Аркуші: %{count}"
+  ta: "%{count} தாள்கள்"
 tabs.drop_new_window:
   en: Release to open in a new window
   zh-TW: 放開以在新視窗開啟
@@ -6231,6 +6618,7 @@ tabs.drop_new_window:
   it: Rilascia per aprire in una nuova finestra
   pl: Zwolnij, aby otworzyć w nowym oknie
   uk: Відпустіть, щоб відкрити в новому вікні
+  ta: புதிய சாளரத்தில் திறக்க வெளியிடவும்
 tabs.drop_into_window:
   en: Release to move to this window
   zh-TW: 放開以移到這個視窗
@@ -6247,6 +6635,7 @@ tabs.drop_into_window:
   it: Rilascia per spostare in questa finestra
   pl: Zwolnij, aby przenieść do tego okna
   uk: Відпустіть, щоб перемістити в це вікно
+  ta: இந்த சாளரத்திற்கு செல்ல விடுவிக்கவும்
 tabs.all:
   en: All tabs
   zh-TW: 所有分頁
@@ -6263,3 +6652,4 @@ tabs.all:
   it: Tutte le schede
   pl: Wszystkie karty
   uk: Усі вкладки
+  ta: அனைத்து தாவல்கள்

@@ -498,6 +498,7 @@ impl Sidebar {
     /// behind). Its menu has its own commands, then the section's: hide it, move it among the
     /// sections (#1026).
     fn render_recycle_row(&self, indent: bool, cx: &mut Context<Self>) -> AnyElement {
+        let indent = indent && !crate::windows11_layout();
         let open = self.props.recycle_open;
         let mut menu = vec![
             (
@@ -535,7 +536,11 @@ impl Sidebar {
             .flex()
             .flex_none()
             .items_center()
-            .gap(theme::s_4())
+            .gap(if indent {
+                theme::s_4()
+            } else {
+                theme::s_8()
+            })
             // Standing alone, its icon is where Home's and the headings' are (the row's 8 px);
             // under the favorites' list it makes room for the tree's chevron instead (#1028).
             .pl(if indent { theme::s_4() } else { theme::s_8() })

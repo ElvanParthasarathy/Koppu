@@ -457,6 +457,12 @@ impl Workspace {
         // Settings and Recycle Bin pages replace the panes; the sidebar stays.
         let (win11_page, content) = self.resolve_body_content(start_clock, window, cx);
         let win11_tabs = crate::windows11_layout() && Self::tabs_in_title(cx);
+        let single_settings_sidebar = win11_tabs
+            && self
+                .pages
+                .settings
+                .as_ref()
+                .is_some_and(|p| self.shows(&p.owner));
         // Tabs in the title bar: the window's title row (tabs, window buttons) is over whatever
         // the tab shows, which then has no title row of its own (`title_bar.rs`).
         let content = if !win11_tabs && Self::tabs_in_title(cx) {
@@ -505,9 +511,11 @@ impl Workspace {
             .flex()
             .flex_1()
             .min_h_0()
-            .child(left)
+            .when(!single_settings_sidebar, |d| d.child(left))
             .child(content)
-            .when(!gone, |d| d.children(self.render_sidebar_edge(cx)));
+            .when(!gone && !single_settings_sidebar, |d| {
+                d.children(self.render_sidebar_edge(cx))
+            });
         if win11_tabs {
             let win11_page = win11_page.unwrap_or(crate::explorer::Win11Page::Folder);
             let win11_header = self

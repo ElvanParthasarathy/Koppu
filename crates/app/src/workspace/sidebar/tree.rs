@@ -473,10 +473,13 @@ impl Sidebar {
         }
         // Shared, not borrowed: the rows under it are drawn with the window's context.
         let children = self.tree.children(path).cloned();
+        let flat_fav = favorite && crate::windows11_layout();
+        let space = space.filter(|_| !crate::windows11_layout());
         // No chevron when the node was listed with no children, or a background check found no subfolders,
         // so users do not expand a folder only to find it empty.
-        let leaf =
-            matches!(&children, Some(Some(list)) if list.is_empty()) || self.tree.is_leaf(path);
+        let leaf = flat_fav
+            || matches!(&children, Some(Some(list)) if list.is_empty())
+            || self.tree.is_leaf(path);
         // An expanded folder can draw hundreds of rows on every frame: the row's handlers share
         // one copy of its path, and copy it again only when they fire.
         let shared: Rc<Path> = Rc::from(path);
@@ -526,8 +529,16 @@ impl Sidebar {
                 .flex()
                 .flex_none()
                 .items_center()
-                .gap(theme::s_4())
-                .pl(indent + theme::s_4())
+                .gap(if flat_fav {
+                    theme::s_8()
+                } else {
+                    theme::s_4()
+                })
+                .pl(if flat_fav {
+                    theme::s_8()
+                } else {
+                    indent + theme::s_4()
+                })
                 .pr(theme::s_8())
                 .rounded(theme::r_nav())
                 .cursor_pointer()
@@ -539,15 +550,17 @@ impl Sidebar {
                         .child(glide.mark(row_look()))
                 })
                 .when(!here, |d| d.hover(|s| s.bg(theme::wash())))
-                .child(Self::tree_chevron(
-                    Rc::clone(&shared),
-                    depth,
-                    favorite,
-                    expanded,
-                    leaf,
-                    cue,
-                    cx,
-                ))
+                .when(!flat_fav, |d| {
+                    d.child(Self::tree_chevron(
+                        Rc::clone(&shared),
+                        depth,
+                        favorite,
+                        expanded,
+                        leaf,
+                        cue,
+                        cx,
+                    ))
+                })
                 .child(match icon {
                     TreeIcon::Place(Icon::Drive) => crate::assets::drive_icon(
                         Icon::Drive,

@@ -241,6 +241,16 @@ pub const LANGS: &[Lang] = &[
         text_locale: None,
         readme: false,
     },
+    Lang {
+        code: "ta",
+        native: "தமிழ\u{bcd}",
+        system: &["ta"],
+        system_scripts: &[],
+        keys: AccessKeys::AfterText,
+        plural: Plural::OneOther,
+        text_locale: None,
+        readme: false,
+    },
     // xtask i18n add inserts a new language above this line.
 ];
 
@@ -410,6 +420,6 @@ mod tests {
             .filter(|lang| lang.keys_after_text())
             .map(|lang| lang.code)
             .collect();
-        assert_eq!(after, ["zh-TW", "zh-CN", "ja", "ko", "th"]);
+        assert_eq!(after, ["zh-TW", "zh-CN", "ja", "ko", "th", "ta"]);
     }
 }

@@ -94,7 +94,7 @@ impl Workspace {
     /// with the window's width.
     fn drag_sidebar_edge(&mut self, x: Pixels, window: &mut Window, cx: &mut Context<Self>) {
         let base = f32::from(x) * 100. / theme::scale_pct() as f32;
-        let collapse = base < theme::SIDEBAR_COLLAPSE_BELOW;
+        let collapse = !crate::windows11_layout() && base < theme::SIDEBAR_COLLAPSE_BELOW;
         if collapse != theme::sidebar_collapsed() {
             log::debug!(
                 target: "arke::splitter",

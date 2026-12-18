@@ -550,10 +550,10 @@ impl Sidebar {
             .cursor_pointer()
             // Slides from the old position after a reorder (the offset is relative).
             .relative()
-            // The active tab shares the connected header band (Win11) or paper surface.
+            // The active tab shares a soft translucent highlight over the unibody frame.
             .when(active, |d| {
                 if win11_connected {
-                    d.bg(theme::win11_band_bg()).text_color(theme::text())
+                    d.bg(theme::win11_tab_active_bg()).text_color(theme::text())
                 } else {
                     // Drawn by the tab once its highlight has travelled here (#605).
                     let glide = &self.tabs_glide;

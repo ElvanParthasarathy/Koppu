@@ -355,9 +355,14 @@ pub fn paper_gap() -> Pixels {
 }
 
 /// The paper's corner radius. It shrinks with [`paper_gap`] so the paper's corner keeps close to
-/// the window's own (8 px) corner; a large radius in a thin gap looks loose.
+/// the window's own (8 px) corner; a large radius in a thin gap looks loose. Pill mode uses softer
+/// rounded corners to complement pill fields and rows.
 pub fn r_paper() -> Pixels {
-    by_room(6., 8., 12.)
+    if field_pill() {
+        by_room(10., 14., 16.)
+    } else {
+        by_room(6., 8., 12.)
+    }
 }
 
 // --- The file list's insets (#448) ---
@@ -1472,12 +1477,12 @@ pub fn win11_title_bg() -> Rgba {
     clear()
 }
 
-/// Soft translucent highlight connecting the active Windows 11 tab seamlessly into Row 2.
-pub fn win11_band_bg() -> Rgba {
+/// Soft translucent highlight for the active Windows 11 tab over the unibody Mica frame.
+pub fn win11_tab_active_bg() -> Rgba {
     if is_dark() {
-        alpha(p().ink, 0.055)
+        alpha(p().ink, 0.065)
     } else {
-        alpha(hex(0x00ff_ffff), if mica() { 0.60 } else { 1.0 })
+        alpha(hex(0x00ff_ffff), if mica() { 0.65 } else { 1.0 })
     }
 }
 
