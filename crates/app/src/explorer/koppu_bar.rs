@@ -131,7 +131,13 @@ fn header_cmd_icon(
                 .active(|s| s.bg(theme::wash_strong()))
         })
         .text_color(color)
-        .child(svg().path(icon.path()).size(theme::icon()).flex_none())
+        .child(
+            svg()
+                .path(icon.path())
+                .size(theme::icon())
+                .flex_none()
+                .text_color(color),
+        )
         .when(enabled, |d| d.toolbar_button(id, on_click))
         .tooltip_below(tip)
         .into_any_element()
@@ -558,7 +564,13 @@ impl Explorer {
                 .text_color(theme::text_muted())
                 .hover(|s| s.bg(theme::wash()).text_color(theme::text()))
                 .active(|s| s.bg(theme::wash_strong()))
-                .child(svg().path(Icon::More.path()).size(theme::icon()).flex_none())
+                .child(
+                    svg()
+                        .path(Icon::More.path())
+                        .size(theme::icon())
+                        .flex_none()
+                        .text_color(theme::text_muted()),
+                )
                 .tooltip_below(t!("sel.more").to_string())
                 .on_mouse_down(
                     MouseButton::Left,
