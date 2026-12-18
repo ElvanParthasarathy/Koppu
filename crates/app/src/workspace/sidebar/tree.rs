@@ -1260,6 +1260,7 @@ fn map_drive_button(cx: &mut Context<Sidebar>) -> impl IntoElement + use<> {
     .size(IconButtonSize::Compact)
     .icon_color(theme::text_subtle())
     .into_div()
+    .when(crate::koppu_layout(), |d| d.rounded(theme::R_FULL))
     .on_click(cx.listener(|_, _: &ClickEvent, _, cx| {
         cx.emit(SidebarEvent::Action(SidebarAction::MapDrive));
     }))

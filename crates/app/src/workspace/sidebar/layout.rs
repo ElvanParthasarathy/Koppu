@@ -635,7 +635,11 @@ impl Sidebar {
             .flex_1()
             .min_h_0()
             .pl(theme::s_12())
-            .pr(theme::s_8())
+            .pr(if crate::koppu_layout() {
+                theme::s_12()
+            } else {
+                theme::s_8()
+            })
             .pb(theme::s_8())
             .gap(theme::s_2())
             // A right click that no row, tab or heading takes (the space below the tabs, between

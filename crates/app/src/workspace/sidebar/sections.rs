@@ -139,6 +139,8 @@ impl Sidebar {
                     div()
                         .flex()
                         .flex_none()
+                        .items_center()
+                        .when(crate::koppu_layout(), |d| d.pr(theme::s_4()))
                         // A click on a button doesn't collapse the section too.
                         .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
                         .children(buttons),

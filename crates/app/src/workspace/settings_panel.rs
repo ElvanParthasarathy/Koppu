@@ -487,7 +487,11 @@ impl super::sidebar::Sidebar {
             .h(theme::h_row_side())
             // The places and tabs' left edge, so its icon and text line up with theirs (#686).
             .ml(theme::s_12())
-            .mr(theme::s_8())
+            .mr(if crate::koppu_layout() {
+                theme::s_12()
+            } else {
+                theme::s_8()
+            })
             // Its bottom lines up with the paper's.
             .mb(theme::paper_gap())
             .pl(theme::s_12())
