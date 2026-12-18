@@ -717,7 +717,6 @@ impl Sidebar {
         let mapped = match icon {
             Icon::KfHome => Some(SystemPlaceIcon::Home),
             Icon::Trash => Some(SystemPlaceIcon::RecycleBin),
-            Icon::Settings => Some(SystemPlaceIcon::Settings),
             Icon::Drive => Some(SystemPlaceIcon::ThisPc),
             Icon::Globe => Some(SystemPlaceIcon::Network),
             _ => None,

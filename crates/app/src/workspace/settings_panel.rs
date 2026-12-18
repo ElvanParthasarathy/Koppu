@@ -508,18 +508,7 @@ impl super::sidebar::Sidebar {
                 d.text_color(theme::text_muted())
                     .hover(|s| s.bg(theme::wash()).text_color(theme::text()))
             })
-            .child(if crate::koppu_layout() {
-                self.sys_icon(
-                    crate::platform::sys::SystemPlaceIcon::Settings,
-                    theme::icon(),
-                    Icon::Settings,
-                    if open {
-                        theme::text()
-                    } else {
-                        theme::text_subtle()
-                    },
-                )
-            } else {
+            .child(
                 svg()
                     .path(Icon::Settings.path())
                     .size(theme::icon())
@@ -527,9 +516,8 @@ impl super::sidebar::Sidebar {
                         theme::text()
                     } else {
                         theme::text_subtle()
-                    })
-                    .into_any_element()
-            })
+                    }),
+            )
             .child(t!("settings.title").into_owned())
             // Update badge when a new version is available.
             .children(super::update_page::sidebar_badge(cx))
