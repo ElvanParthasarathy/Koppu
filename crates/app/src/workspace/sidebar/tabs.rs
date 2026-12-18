@@ -511,8 +511,8 @@ impl Sidebar {
         };
         let win11_connected =
             horizontal && crate::windows11_layout() && Workspace::tabs_in_title(cx);
-        let tab_h = if win11_connected && active {
-            theme::h_row() + theme::s_8()
+        let tab_h = if win11_connected {
+            theme::h_win11_tab()
         } else if split {
             row_h + theme::s_8()
         } else if tab.pinned {
@@ -529,7 +529,6 @@ impl Sidebar {
             .debug_selector(|| format!("tab-{ix}"))
             .group(group.clone())
             .h(tab_h)
-            .when(win11_connected && !active, |d| d.mb(theme::s_4()))
             .when(tab.pinned, |d| d.text_size(theme::fs_13()))
             .flex()
             .flex_none()
@@ -542,10 +541,8 @@ impl Sidebar {
                 theme::s_6()
             })
             .map(|d| {
-                if win11_connected && active {
-                    theme::round_top(d, theme::r_12())
-                } else if win11_connected {
-                    d.rounded(theme::R_FULL)
+                if win11_connected {
+                    theme::round_top(d, theme::r_8())
                 } else {
                     d.rounded(theme::r_8())
                 }
@@ -556,12 +553,7 @@ impl Sidebar {
             // The active tab shares the connected header band (Win11) or paper surface.
             .when(active, |d| {
                 if win11_connected {
-                    d.bg(theme::win11_band_bg())
-                        .border_t_1()
-                        .border_l_1()
-                        .border_r_1()
-                        .border_color(theme::here_line())
-                        .text_color(theme::text())
+                    d.bg(theme::win11_band_bg()).text_color(theme::text())
                 } else {
                     // Drawn by the tab once its highlight has travelled here (#605).
                     let glide = &self.tabs_glide;
@@ -576,10 +568,12 @@ impl Sidebar {
                     div()
                         .absolute()
                         .inset_0()
-                        .rounded(if win11_connected {
-                            theme::R_FULL
-                        } else {
-                            theme::r_8()
+                        .map(|el| {
+                            if win11_connected {
+                                theme::round_top(el, theme::r_8())
+                            } else {
+                                el.rounded(theme::r_8())
+                            }
                         })
                         .with_animation(
                             ("tab-flash", serial as usize),
@@ -589,14 +583,8 @@ impl Sidebar {
                 )
             })
             .when(!active, |d| {
-                d.text_color(theme::text_muted()).hover(|s| {
-                    s.bg(if win11_connected {
-                        theme::wash_strong()
-                    } else {
-                        theme::wash()
-                    })
-                    .text_color(theme::text())
-                })
+                d.text_color(theme::text_muted())
+                    .hover(|s| s.bg(theme::wash()).text_color(theme::text()))
             })
             // Dragging another tab over this one reorders live (workspace/tabdrag.rs); dropping on the right half
             // of the content area opens it side by side. Files dropped on a tab go into its current folder (#32).

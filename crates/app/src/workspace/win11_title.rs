@@ -50,12 +50,12 @@ impl Workspace {
         )
     }
 
-    /// Circular `+` button right after the tabs: opens a new tab immediately on Home (or the
+    /// `+` button right after the tabs: opens a new tab immediately on Home (or the
     /// current folder when Home is disabled), leaving `Ctrl+T` for the location palette.
     fn win11_new_tab(cx: &mut Context<Self>) -> AnyElement {
         crate::components::IconButton::new("strip-new-tab", Icon::Plus, t!("sidebar.new_tab"))
+            .size(crate::components::IconButtonSize::Medium)
             .into_div()
-            .rounded(theme::R_FULL)
             .when_some(crate::commands::key_now("go_to_folder", cx), |d, key| {
                 d.aria_keyshortcuts(key)
             })
@@ -92,7 +92,7 @@ impl Workspace {
             .flex()
             .flex_none()
             .items_center()
-            .h(theme::h_bar())
+            .h(theme::h_win11_title())
             .bg(theme::win11_title_bg())
             .child(tabstrip::measure_width(&cells.row))
             .child(
@@ -101,13 +101,23 @@ impl Workspace {
                     .top_0()
                     .left_0()
                     .right(caption_w)
-                    .h((theme::h_bar() - theme::h_ctl()) / 2.),
+                    .h((theme::h_win11_title() - theme::h_ctl()) / 2.),
             )
             .on_drop(cx.listener(Self::drop_tab_at_end))
             .child(drag_area("title-start", cx).flex_none().w(theme::s_8()).h_full())
             .child(self.render_tab_strip(true, window, cx))
             .when(list, |d| d.child(Self::all_tabs_list(fold, cx)))
-            .when(fold.new_tab, |d| d.child(Self::win11_new_tab(cx)))
+            .when(fold.new_tab, |d| {
+                d.child(
+                    div()
+                        .w(gpui::px(1.))
+                        .h(theme::s_16())
+                        .mx(theme::s_4())
+                        .flex_none()
+                        .bg(theme::line()),
+                )
+                .child(Self::win11_new_tab(cx))
+            })
             .child(
                 drag_area("title-drag", cx)
                     .debug_selector(|| "title-drag".to_owned())

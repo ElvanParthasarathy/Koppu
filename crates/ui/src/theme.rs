@@ -253,6 +253,10 @@ scaled!(h_ctl_md, 30.);
 scaled!(h_bar, 48.);
 // Context bar.
 scaled!(h_ctx, 44.);
+// Slimmer Windows 11 3-row header heights (`title-row`, `tab`, `nav`/`command` rows).
+scaled!(h_win11_title, 40.);
+scaled!(h_win11_tab, 34.);
+scaled!(h_win11_bar, 38.);
 // Column header row.
 scaled!(h_header, 30.);
 

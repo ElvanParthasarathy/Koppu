@@ -42,7 +42,7 @@ impl Workspace {
     /// own row under it (or the 3-row Windows 11 header in Koppu).
     pub(super) fn top_rows_height(cx: &App) -> gpui::Pixels {
         if crate::windows11_layout() && Self::tabs_in_title(cx) {
-            theme::h_bar() + theme::h_ctx() * 2.
+            theme::h_win11_title() + theme::h_win11_bar() * 2.
         } else if Self::strip_own_row(cx) {
             theme::h_bar() * 2.
         } else {

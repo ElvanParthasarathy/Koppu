@@ -684,7 +684,11 @@ impl Workspace {
             .flex()
             .when(win11_connected, gpui::Styled::items_end)
             .when(!win11_connected, gpui::Styled::items_center)
-            .gap(theme::s_4());
+            .gap(if win11_connected {
+                theme::s_2()
+            } else {
+                theme::s_4()
+            });
         let strip = if in_title {
             // Its tabs' own widths, or what the title row leaves them when that is less, giving
             // way down to nothing; the row's empty drag area is what is left over. The width is
@@ -720,7 +724,11 @@ impl Workspace {
                     .flex()
                     .when(win11_connected, |d| d.h_full().items_end())
                     .when(!win11_connected, gpui::Styled::items_center)
-                    .gap(theme::s_4())
+                    .gap(if win11_connected {
+                        theme::s_2()
+                    } else {
+                        theme::s_4()
+                    })
                     .min_w_0()
                     // In the title bar, with the strip's width set: what the strip has left.
                     .when(strip_w.is_some(), gpui::Styled::flex_1)
