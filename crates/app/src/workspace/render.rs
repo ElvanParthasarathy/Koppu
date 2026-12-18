@@ -401,6 +401,16 @@ impl Workspace {
             );
         }
         if let Some(page) = self.render_home_page(window, cx) {
+            if self.recents_open() {
+                return (
+                    Some(crate::explorer::KoppuPage::Page {
+                        label: rust_i18n::t!("home.recent").into_owned(),
+                        icon: crate::assets::Icon::Clock,
+                        search: self.koppu_home_header(cx).and_then(|(_, search)| search),
+                    }),
+                    page,
+                );
+            }
             return (
                 self.koppu_home_header(cx)
                     .map(|(focus, search)| crate::explorer::KoppuPage::Home { focus, search }),

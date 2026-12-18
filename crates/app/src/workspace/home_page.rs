@@ -21,6 +21,8 @@ pub(super) struct HomeView {
     view: Entity<HomePage>,
     /// Tab that owns the page.
     pub(super) owner: super::pages::Owner,
+    /// When true, this view shows the dedicated Recents page instead of Home.
+    pub(super) recent_only: bool,
     _events: Subscription,
 }
 
@@ -58,7 +60,7 @@ impl super::sidebar::Sidebar {
         if super::sidebar::section_hidden(SidebarSection::Home, cx) {
             return None;
         }
-        let open = self.props.home_open;
+        let open = self.props.home_open && !self.props.recents_open;
         // Lined up with the first row beside it, under the title row both share (#574): the tab
         // strip with tabs on top in their own row, the pane's row of buttons with tabs in the
         // sidebar or in the title bar. Centered on that row, so its text sits on the same line
@@ -143,6 +145,59 @@ impl super::sidebar::Sidebar {
             );
         Some(row)
     }
+
+    /// Sidebar Recents button, placed directly below Home in the Koppu layout.
+    pub(super) fn render_recents_button(&self) -> gpui::Stateful<gpui::Div> {
+        let open = self.props.recents_open;
+        div()
+            .id("open-recents")
+            .debug_selector(|| "open-recents".to_owned())
+            .a11y(gpui::Role::Link, t!("home.recent"))
+            .relative()
+            .flex_none()
+            .h(theme::h_row_side())
+            .ml(theme::s_12())
+            .mr(theme::s_12())
+            .mb(theme::s_4())
+            .pl(theme::s_12())
+            .flex()
+            .items_center()
+            .gap(theme::s_8())
+            .rounded(theme::r_nav())
+            .cursor_pointer()
+            .when(open, |d| d.bg(theme::selection()).text_color(theme::text()))
+            .when(!open, |d| {
+                d.text_color(theme::text_muted())
+                    .hover(|s| s.bg(theme::wash()).text_color(theme::text()))
+            })
+            .child(crate::assets::tinted(
+                Icon::Clock,
+                theme::icon(),
+                if open {
+                    theme::text()
+                } else {
+                    theme::text_muted()
+                },
+            ))
+            .child(t!("home.recent").into_owned())
+            .on_click(self.on_window(move |this, e: &ClickEvent, window, cx| {
+                if !this.ctrl_clicked_page(super::pages::PageKind::Recents, e.modifiers(), window, cx)
+                {
+                    this.open_recents(false, window, cx);
+                }
+            }))
+            .on_mouse_down(
+                gpui::MouseButton::Middle,
+                self.on_window(|this, e: &gpui::MouseDownEvent, window, cx| {
+                    this.open_page_in_background(
+                        super::pages::PageKind::Recents,
+                        e.modifiers.control,
+                        window,
+                        cx,
+                    );
+                }),
+            )
+    }
 }
 
 impl Workspace {
@@ -151,9 +206,14 @@ impl Workspace {
         self.pages.homes.iter().find(|p| self.shows(&p.owner))
     }
 
-    /// Whether the active tab is showing Home.
+    /// Whether the active tab is showing Home (including the dedicated Recents page).
     pub(super) fn home_open(&self) -> bool {
         self.home_here().is_some()
+    }
+
+    /// Whether the active tab is showing the dedicated Recents page.
+    pub(super) fn recents_open(&self) -> bool {
+        self.home_here().is_some_and(|p| p.recent_only)
     }
 
     /// Removes the Home page the active tab shows and returns it.
@@ -343,9 +403,39 @@ impl Workspace {
             self.clear_pages_here();
         }
         self.show_home(new_tab, window, cx);
+        self.set_home_recent_only(false, cx);
         let view = self.active_view().clone();
         if view.update(cx, |e, _| e.enter_page(arke_core::NavPage::Home, start)) {
             self.note_navigation(view.entity_id(), cx);
+        }
+    }
+
+    /// Opens the dedicated Recents page in the active tab (or in a new tab when requested).
+    pub(super) fn open_recents(
+        &mut self,
+        new_tab: bool,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        if new_tab {
+            self.open_page_tab(window, cx);
+        } else {
+            self.clear_pages_here();
+        }
+        self.show_home(new_tab, window, cx);
+        self.set_home_recent_only(true, cx);
+        let view = self.active_view().clone();
+        if view.update(cx, |e, _| e.enter_page(arke_core::NavPage::Recents, new_tab)) {
+            self.note_navigation(view.entity_id(), cx);
+        }
+    }
+
+    /// Switches the active tab's Home/Recents view between Home and Recents.
+    pub(super) fn set_home_recent_only(&mut self, on: bool, cx: &mut App) {
+        let active_id = self.active_view().entity_id();
+        if let Some(page) = self.pages.homes.iter_mut().find(|p| p.owner.view == active_id) {
+            page.recent_only = on;
+            page.view.update(cx, |v, _| v.set_recent_only(on));
         }
     }
 
@@ -384,6 +474,7 @@ impl Workspace {
         self.pages.homes.push(HomeView {
             view,
             owner,
+            recent_only: false,
             _events: events,
         });
         self.focus_active(window, cx);
@@ -571,8 +662,10 @@ impl Workspace {
     fn drop_home(&mut self, cx: &mut App) {
         self.pages.homes.clear();
         for pane in self.tabs.iter().flat_map(|t| &t.panes) {
-            pane.view
-                .update(cx, |e, _| e.forget_page(arke_core::NavPage::Home));
+            pane.view.update(cx, |e, _| {
+                e.forget_page(arke_core::NavPage::Home);
+                e.forget_page(arke_core::NavPage::Recents);
+            });
         }
     }
 
@@ -850,9 +943,15 @@ impl Workspace {
             return None;
         }
         let search = self.home_here()?.view.read(cx).search_box();
+        let recent_only = self.home_here()?.recent_only;
+        let (title, icon) = if recent_only {
+            (t!("home.recent").into_owned(), Icon::Clock)
+        } else {
+            (t!("home.title").into_owned(), Icon::KfHome)
+        };
         let middle = Self::page_title_middle(
-            t!("home.title").into_owned(),
-            Icon::KfHome,
+            title,
+            icon,
             search.map(IntoElement::into_any_element),
             ["home-drag", "home-drag-end"],
             &cx.entity().downgrade(),
@@ -947,19 +1046,12 @@ impl Workspace {
             .children(toasts)
     }
 
-    pub(super) fn render_koppu_details_panel(
+    fn render_koppu_details_panel_with_icon(
         &self,
-        place: crate::platform::sys::SystemPlaceIcon,
-        fallback: Icon,
+        icon: AnyElement,
         heading: String,
         cx: &mut Context<Self>,
     ) -> AnyElement {
-        let icon = self.sidebar.read(cx).sys_icon_lg(
-            place,
-            theme::scaled_px(72.),
-            fallback,
-            theme::text_muted(),
-        );
         let width = crate::prefs::preview_width()
             .unwrap_or_else(|| theme::scaled_px(280.))
             .clamp(theme::scaled_px(200.), theme::scaled_px(560.));
@@ -1056,15 +1148,45 @@ impl Workspace {
             .into_any_element()
     }
 
+    pub(super) fn render_koppu_details_panel(
+        &self,
+        place: crate::platform::sys::SystemPlaceIcon,
+        fallback: Icon,
+        heading: String,
+        cx: &mut Context<Self>,
+    ) -> AnyElement {
+        let icon = self.sidebar.read(cx).sys_icon_lg(
+            place,
+            theme::scaled_px(72.),
+            fallback,
+            theme::text_muted(),
+        );
+        self.render_koppu_details_panel_with_icon(icon, heading, cx)
+    }
+
     fn render_home_details(
         &self,
         view: &Entity<crate::home::HomePage>,
         cx: &mut Context<Self>,
     ) -> AnyElement {
-        let recent_count = view.read(cx).recent_paths().len();
+        if view.read(cx).is_recent_only() {
+            let recent_count = view.read(cx).recent_paths().len();
+            let heading = format!("{} ({})", t!("home.recent"), recent_count);
+            let icon = crate::assets::tinted(
+                Icon::Clock,
+                theme::scaled_px(72.),
+                theme::text_muted(),
+            );
+            return self.render_koppu_details_panel_with_icon(icon.into_any_element(), heading, cx);
+        }
         let places = Arc::clone(&self.active_view().read(cx).places);
         let fav_count = sidebar_favorites(&places, cx).len();
-        let heading = format!("{} ({})", t!("home.title"), fav_count + recent_count);
+        let heading = if crate::koppu_layout() {
+            format!("{} ({})", t!("home.title"), fav_count)
+        } else {
+            let recent_count = view.read(cx).recent_paths().len();
+            format!("{} ({})", t!("home.title"), fav_count + recent_count)
+        };
         self.render_koppu_details_panel(
             crate::platform::sys::SystemPlaceIcon::Home,
             Icon::KfHome,

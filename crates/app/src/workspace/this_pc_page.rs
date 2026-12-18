@@ -70,6 +70,10 @@ impl Workspace {
             icon_owner,
             selected: None,
         });
+        let view = self.active_view().clone();
+        if view.update(cx, |e, _| e.enter_page(arke_core::NavPage::ThisPc, new_tab)) {
+            self.note_navigation(view.entity_id(), cx);
+        }
         cx.notify();
     }
 

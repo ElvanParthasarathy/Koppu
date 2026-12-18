@@ -276,6 +276,17 @@ impl Workspace {
                 .when(!pinned, |d| d.child(pin()))
                 .children(Self::page_caption(window, cx))
         });
+        let details_pane = (crate::koppu_layout()
+            && SettingsStore::global(cx).read(cx).settings.preview_pane)
+            .then(|| {
+                let heading = t!("recycle.title").into_owned();
+                self.render_koppu_details_panel(
+                    crate::platform::sys::SystemPlaceIcon::RecycleBin,
+                    Icon::Trash,
+                    heading,
+                    cx,
+                )
+            });
         Some(
             div()
                 .id("recycle-page")
@@ -301,7 +312,14 @@ impl Workspace {
                         .shadow(theme::elev_2())
                         .overflow_hidden()
                         .children(search_row)
-                        .child(div().flex().flex_1().min_h_0().child(page.view.clone())),
+                        .child(
+                            div()
+                                .flex()
+                                .flex_1()
+                                .min_h_0()
+                                .child(div().flex_1().min_w_0().min_h_0().child(page.view.clone()))
+                                .children(details_pane),
+                        ),
                 )
                 .into_any_element(),
         )

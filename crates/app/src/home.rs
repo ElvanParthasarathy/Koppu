@@ -515,6 +515,8 @@ pub(crate) struct HomePage {
     drive_images: HashMap<PathBuf, Arc<gpui::RenderImage>>,
     /// Native Windows shell icons for Recent file rows on Home.
     recent_images: HashMap<PathBuf, Arc<gpui::RenderImage>>,
+    /// When true, renders only the Recent files section (used by the sidebar Recents page).
+    recent_only: bool,
     /// Recently opened shares (`\\server\share`)
     shares: Vec<PathBuf>,
     /// Names given to mapped drives and network places (settings).
@@ -699,6 +701,7 @@ impl HomePage {
             favorite_images: HashMap::new(),
             drive_images: HashMap::new(),
             recent_images: HashMap::new(),
+            recent_only: false,
             shares,
             names: crate::place_names::Names::new(),
             rename: None,
@@ -885,6 +888,16 @@ impl HomePage {
             .flatten()
             .map(|r| r.path.clone())
             .collect()
+    }
+
+    /// Switches this view between Home (Favorites + Drives) and the dedicated Recents page.
+    pub(crate) fn set_recent_only(&mut self, on: bool) {
+        self.recent_only = on;
+    }
+
+    /// Whether this view is showing the dedicated Recents page.
+    pub(crate) const fn is_recent_only(&self) -> bool {
+        self.recent_only
     }
 }
 
@@ -2077,13 +2090,15 @@ impl Render for HomePage {
         // The recent files, unless Windows' own list is off or Settings hides them (#710 #1021).
         // Each part can be taken off Home (#1551); favorites and network hidden in the sidebar
         // (#323) are hidden here too (#539, #584), collapsed is not.
-        let (favorites_shown, drives_shown, network_shown, recent_wanted) = {
+        let (favorites_shown, drives_shown, network_shown, recent_wanted) = if self.recent_only {
+            (false, false, false, true)
+        } else {
             let settings = &SettingsStore::global(cx).read(cx).settings;
             (
                 settings.home_shows(HomePart::Favorites),
                 settings.home_shows(HomePart::Drives),
                 settings.home_shows(HomePart::Network),
-                settings.home_shows(HomePart::Recent),
+                !crate::koppu_layout() && settings.home_shows(HomePart::Recent),
             )
         };
         let show_recent = self.show_recent && recent_wanted;

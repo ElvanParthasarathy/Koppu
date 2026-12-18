@@ -2147,12 +2147,80 @@ impl RecycleBin {
         )
     }
 
-    /// Command bar: status on the left, actions on the right.
+    fn render_koppu_commands(some: bool, any: bool, cx: &mut Context<Self>) -> gpui::Div {
+        div()
+            .flex_none()
+            .h(theme::h_ctx())
+            .px(theme::s_12())
+            .flex()
+            .items_center()
+            .gap(theme::s_6())
+            .child(
+                command(
+                    "recycle-empty",
+                    Icon::Trash,
+                    t!("recycle.empty_bin"),
+                    any,
+                    true,
+                )
+                .when(any, |d| {
+                    d.on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
+                        this.ask(Job::Purge, this.items.clone(), true, cx);
+                    }))
+                }),
+            )
+            .child(
+                command(
+                    "recycle-restore-all",
+                    Icon::Restore,
+                    t!("recycle.restore_all"),
+                    any,
+                    false,
+                )
+                .when(any, |d| {
+                    d.on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
+                        this.ask(Job::Restore, this.items.clone(), true, cx);
+                    }))
+                }),
+            )
+            .when(some, |d| {
+                d.child(
+                    command(
+                        "recycle-restore",
+                        Icon::Restore,
+                        t!("recycle.restore"),
+                        true,
+                        false,
+                    )
+                    .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
+                        this.restore_chosen(cx);
+                    })),
+                )
+                .child(
+                    command(
+                        "recycle-purge",
+                        Icon::Trash,
+                        t!("recycle.purge"),
+                        true,
+                        true,
+                    )
+                    .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
+                        this.ask_purge_chosen(cx);
+                    })),
+                )
+            })
+    }
+
+    /// Command bar: minimal strip in Koppu layout (Empty Recycle Bin + Restore all, plus selection
+    /// actions only when items are selected); status + actions in the classic layout.
     fn render_commands(&self, cx: &mut Context<Self>) -> impl IntoElement {
-        let status = self.status(cx);
         let idle = Self::busy(cx).is_none();
         let some = idle && !self.selected.is_empty();
         let any = self.whole_bin_offered(cx);
+        if crate::koppu_layout() {
+            return Self::render_koppu_commands(some, any, cx);
+        }
+        let status = self.status(cx);
         div()
             .flex_none()
             .h(theme::h_ctx())

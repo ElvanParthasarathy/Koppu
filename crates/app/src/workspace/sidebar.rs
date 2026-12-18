@@ -284,6 +284,8 @@ pub(crate) struct DraggedPin {
 pub(super) struct SidebarProps {
     /// Home is showing: a place being renamed is renamed there, not in the sidebar.
     pub(super) home_open: bool,
+    /// The dedicated Recents page is showing in the active tab.
+    pub(super) recents_open: bool,
     /// The Recycle Bin is showing in the active tab: its row is marked like the current folder.
     pub(super) recycle_open: bool,
     /// Settings is showing in the active tab: its button is marked, and clicking it closes it.
@@ -969,6 +971,12 @@ pub(super) fn location_name(loc: &arke_core::Location) -> String {
         arke_core::Location::Page(arke_core::NavPage::Home) => {
             rust_i18n::t!("home.title").into_owned()
         }
+        arke_core::Location::Page(arke_core::NavPage::Recents) => {
+            rust_i18n::t!("home.recent").into_owned()
+        }
+        arke_core::Location::Page(arke_core::NavPage::ThisPc) => {
+            rust_i18n::t!("sidebar.this_pc").into_owned()
+        }
         arke_core::Location::Page(arke_core::NavPage::RecycleBin) => {
             rust_i18n::t!("recycle.title").into_owned()
         }
@@ -1215,6 +1223,7 @@ impl Workspace {
         };
         SidebarProps {
             home_open: self.home_open(),
+            recents_open: self.recents_open(),
             recycle_open: self.recycle_open(),
             settings_open: self.settings_open(),
             whats_new_open: self.whats_new_open(),
@@ -1273,6 +1282,9 @@ impl Sidebar {
                     .then(|| self.render_home_button(false, cx))
                     .flatten(),
             )
+            .when(crate::koppu_layout(), |d| {
+                d.child(self.render_recents_button())
+            })
             .child(self.render_places_and_tabs(cx))
             .child(self.render_sidebar_footer(cx));
         self.expand_cue.slide(
