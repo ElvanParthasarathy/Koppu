@@ -461,6 +461,7 @@ impl Sidebar {
         &self,
         ix: usize,
         row: impl IntoElement + Styled + 'static,
+        stretch: bool,
     ) -> AnyElement {
         let tabs = &self.props.tabs;
         let id = tabs.rows[ix].id;
@@ -475,6 +476,7 @@ impl Sidebar {
         div()
             .id(("tab-slot", ix))
             .relative()
+            .when(stretch, |d| d.flex_1().w_full().min_w_0())
             .child(super::tabmove::slot_recorder(&tabs.layout, id))
             .on_drag_move(self.on_window(
                 move |this, e: &DragMoveEvent<DraggedTab>, _: &mut Window, cx| {

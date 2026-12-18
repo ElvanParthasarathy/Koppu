@@ -1774,7 +1774,11 @@ impl Shell for WinShell {
 
     fn type_icon(&self, ext: &str, px: u32) -> Option<arke_core::thumbs::Thumbnail> {
         debug_assert!(!arke_core::fs::is_ui_thread());
-        crate::platform::windows::dragimage::registered_type_icon(ext, px)
+        if crate::windows11_layout() {
+            crate::platform::windows::dragimage::type_icon_any(ext, px)
+        } else {
+            crate::platform::windows::dragimage::registered_type_icon(ext, px)
+        }
     }
 
     fn app_icon(&self, ext: &str, px: u32) -> Option<arke_core::thumbs::Thumbnail> {

@@ -792,6 +792,31 @@ impl MediaKey {
         }
     }
 
+    /// Key for Windows' native icon for a file known by path alone (Home Recent files, Shelf,
+    /// Rail, Tree): uses the file's own icon for per-file types (`.exe`, `.ico`, `.lnk`, `.url`)
+    /// and a shared extension icon otherwise.
+    pub(crate) fn path_icon(path: PathBuf, px: u32) -> Self {
+        let ext = path
+            .extension()
+            .and_then(|e| e.to_str())
+            .map_or_default(str::to_ascii_lowercase);
+        if ext.is_empty() {
+            return Self::of_type("", MediaKind::SystemIcon, px);
+        }
+        if matches!(ext.as_str(), "exe" | "ico" | "lnk" | "url" | "scr" | "msi")
+            || icon_is_per_file(&ext)
+        {
+            return Self {
+                path,
+                modified: None,
+                size: 0,
+                kind: MediaKind::SystemIcon,
+                px,
+            };
+        }
+        Self::of_type(&ext, MediaKind::SystemIcon, px)
+    }
+
     /// Key for the icon of the app that opens files of `entry`'s type, as Arke's own type icon
     /// wears it in a corner (#280), `px` physical pixels wide: one per extension and size, shared
     /// by every file of that type, and read from Windows' associations alone, so also on network

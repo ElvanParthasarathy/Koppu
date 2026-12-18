@@ -515,7 +515,7 @@ impl Sidebar {
             if active {
                 theme::h_win11_tab()
             } else {
-                theme::h_win11_tab() - theme::s_4()
+                theme::h_win11_tab() - theme::s_2()
             }
         } else if split {
             row_h + theme::s_8()
@@ -535,7 +535,13 @@ impl Sidebar {
             .h(tab_h)
             .when(tab.pinned, |d| d.text_size(theme::fs_13()))
             .flex()
-            .flex_none()
+            .map(|d| {
+                if win11_connected {
+                    d.w_full().min_w_0()
+                } else {
+                    d.flex_none()
+                }
+            })
             .items_center()
             .gap(theme::s_4())
             .pl(if split { theme::s_4() } else { theme::s_8() })
@@ -713,17 +719,18 @@ impl Sidebar {
             )
         };
         let last_pinned = tab.pinned && tabs.rows.get(ix + 1).is_none_or(|t| !t.pinned);
-        let shell = self.tab_drag_shell(ix, row);
+        let shell = self.tab_drag_shell(ix, row, win11_connected);
         if win11_connected {
             let top_gap = (theme::h_win11_title() - theme::h_win11_tab()).max(px(0.));
             let next_active = ix + 1 == tabs.active;
             let is_last = ix + 1 >= tabs.rows.len();
             let wrap = div()
                 .relative()
+                .w_full()
+                .min_w_0()
                 .h(theme::h_win11_title())
                 .flex()
-                .flex_col()
-                .flex_none();
+                .flex_col();
             if active {
                 let color = theme::win11_title_bg();
                 let radius = theme::r_8();
@@ -774,6 +781,8 @@ impl Sidebar {
                     .pt(top_gap)
                     .child(
                         div()
+                            .w_full()
+                            .min_w_0()
                             .h(theme::h_win11_tab())
                             .flex()
                             .items_center()

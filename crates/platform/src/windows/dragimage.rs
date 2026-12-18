@@ -184,12 +184,24 @@ fn type_icon(path: &Path, is_dir: bool) -> Option<Thumbnail> {
 /// asked first (Windows' own 16/32/48 px frame, no resampling), then the next larger ones to shrink
 /// from; 0 takes the largest.
 pub fn registered_type_icon(ext: &str, px: u32) -> Option<Thumbnail> {
+    shell_type_icon(ext, px, false)
+}
+
+/// Like [`registered_type_icon`], but also returns Windows' default blank-document icon for
+/// unregistered extensions (e.g. `.xz`) so native Windows 11 views never fall back to custom art.
+pub fn type_icon_any(ext: &str, px: u32) -> Option<Thumbnail> {
+    shell_type_icon(ext, px, true)
+}
+
+fn shell_type_icon(ext: &str, px: u32, allow_blank: bool) -> Option<Thumbnail> {
     let _com = Com::init().ok()?;
     let index = icon_index(std::ffi::OsStr::new(&format!("file.{ext}")), 0x80)?;
-    // A type nothing registered: Windows' blank document.
-    let blank = icon_index(std::ffi::OsStr::new("file.arke-unregistered-type"), 0x80)?;
-    if index == blank {
-        return None;
+    if !allow_blank {
+        // A type nothing registered: Windows' blank document.
+        let blank = icon_index(std::ffi::OsStr::new("file.arke-unregistered-type"), 0x80)?;
+        if index == blank {
+            return None;
+        }
     }
     let mut icon = pick_icon(
         list_sizes_for(px)

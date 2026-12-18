@@ -610,40 +610,96 @@ impl Workspace {
         };
         let places = Arc::clone(&self.active_view().read(cx).places);
         let favorites = sidebar_favorites(&places, cx);
-        let images = self.home_favorite_images(&favorites, window.scale_factor(), cx);
-        page.view
-            .update(cx, |home, cx| home.set_favorite_images(images, cx));
+        let recent = page.view.read(cx).recent_paths();
+        let images = self.home_all_images(&favorites, &places, &recent, window.scale_factor(), cx);
+        page.view.update(cx, |home, cx| {
+            home.set_favorite_images(images.favorites, cx);
+            home.set_shell_images(images.drives, images.recent, cx);
+        });
     }
 
-    fn home_favorite_images(
+    fn home_all_images(
         &self,
         favorites: &[Favorite],
+        places: &[crate::shell::Place],
+        recent: &[PathBuf],
         scale: f32,
         cx: &mut Context<Self>,
-    ) -> HashMap<PathBuf, Arc<gpui::RenderImage>> {
+    ) -> HomeImages {
         use crate::media::MediaKey;
-        if favorites.is_empty()
-            || super::sidebar::section_hidden(crate::settings::SidebarSection::Favorites, cx)
-        {
-            return HashMap::new();
-        }
         let media = self.active_view().read(cx).media.clone();
-        let px = crate::media::icon_source_px(f32::from(crate::home::card_icon()), scale);
-        let keys: Vec<(PathBuf, MediaKey)> = media.update(cx, |m, _| {
-            favorites
-                .iter()
-                // Drive roots have no desktop.ini of their own to show.
-                .filter(|(path, ..)| path.parent().is_some() && m.media_allowed(path))
-                .map(|(path, ..)| (path.clone(), MediaKey::favorite_icon(path.clone(), px)))
-                .collect()
+        let fav_px = crate::media::icon_source_px(f32::from(crate::home::card_icon()), scale);
+        let small_px = crate::media::icon_source_px(f32::from(theme::icon()), scale);
+        let show_favs = !favorites.is_empty()
+            && !super::sidebar::section_hidden(crate::settings::SidebarSection::Favorites, cx);
+        let win11 = crate::windows11_layout();
+        let keys = media.update(cx, |m, _| {
+            let fav_keys = if show_favs {
+                favorites
+                    .iter()
+                    // Drive roots have no desktop.ini of their own to show.
+                    .filter(|(path, ..)| path.parent().is_some() && m.media_allowed(path))
+                    .map(|(path, ..)| (path.clone(), MediaKey::favorite_icon(path.clone(), fav_px)))
+                    .collect()
+            } else {
+                Vec::new()
+            };
+            let drive_keys = if win11 {
+                places
+                    .iter()
+                    .filter(|p| {
+                        matches!(
+                            p.kind,
+                            crate::shell::PlaceKind::Drive { .. }
+                                | crate::shell::PlaceKind::Phone
+                                | crate::shell::PlaceKind::Wsl
+                        ) && m.media_allowed(&p.path)
+                    })
+                    .map(|p| {
+                        (
+                            p.path.clone(),
+                            MediaKey::favorite_icon(p.path.clone(), fav_px),
+                        )
+                    })
+                    .collect()
+            } else {
+                Vec::new()
+            };
+            let recent_keys = if win11 {
+                recent
+                    .iter()
+                    .map(|path| (path.clone(), MediaKey::path_icon(path.clone(), small_px)))
+                    .collect()
+            } else {
+                Vec::new()
+            };
+            HomeImageKeys {
+                favorites: fav_keys,
+                drives: drive_keys,
+                recent: recent_keys,
+            }
         });
         let workspace = cx.entity_id();
-        let wanted: Vec<MediaKey> = keys.iter().map(|(_, key)| key.clone()).collect();
+        let wanted: Vec<MediaKey> = keys
+            .favorites
+            .iter()
+            .chain(keys.drives.iter())
+            .chain(keys.recent.iter())
+            .map(|(_, key)| key.clone())
+            .collect();
         media.update(cx, |m, cx| m.want(workspace, wanted, cx));
         let store = media.read(cx);
-        keys.into_iter()
-            .filter_map(|(path, key)| Some((path, store.get(&key)?)))
-            .collect()
+        let collect = |items: Vec<(PathBuf, MediaKey)>| -> HashMap<PathBuf, Arc<gpui::RenderImage>> {
+            items
+                .into_iter()
+                .filter_map(|(path, key)| Some((path, store.get(&key)?)))
+                .collect()
+        };
+        HomeImages {
+            favorites: collect(keys.favorites),
+            drives: collect(keys.drives),
+            recent: collect(keys.recent),
+        }
     }
 
     /// "Remove from recent files" (#696): the row goes at once, the shortcut after it.
@@ -862,4 +918,16 @@ impl Workspace {
             .child(div().flex().flex_1().min_h_0().child(page.view.clone()))
             .children(toasts)
     }
+}
+
+struct HomeImageKeys {
+    favorites: Vec<(PathBuf, crate::media::MediaKey)>,
+    drives: Vec<(PathBuf, crate::media::MediaKey)>,
+    recent: Vec<(PathBuf, crate::media::MediaKey)>,
+}
+
+struct HomeImages {
+    favorites: HashMap<PathBuf, Arc<gpui::RenderImage>>,
+    drives: HashMap<PathBuf, Arc<gpui::RenderImage>>,
+    recent: HashMap<PathBuf, Arc<gpui::RenderImage>>,
 }

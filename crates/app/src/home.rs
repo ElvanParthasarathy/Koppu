@@ -481,6 +481,10 @@ pub(crate) struct HomePage {
     /// The custom icons of the favorites that have one (#274), as the sidebar's tiles show them;
     /// the other cards keep their glyph.
     favorite_images: HashMap<PathBuf, Arc<gpui::RenderImage>>,
+    /// Native Windows shell icons for drive/network cards on Home.
+    drive_images: HashMap<PathBuf, Arc<gpui::RenderImage>>,
+    /// Native Windows shell icons for Recent file rows on Home.
+    recent_images: HashMap<PathBuf, Arc<gpui::RenderImage>>,
     /// Recently opened shares (`\\server\share`)
     shares: Vec<PathBuf>,
     /// Names given to mapped drives and network places (settings).
@@ -663,6 +667,8 @@ impl HomePage {
             places,
             favorites,
             favorite_images: HashMap::new(),
+            drive_images: HashMap::new(),
+            recent_images: HashMap::new(),
             shares,
             names: crate::place_names::Names::new(),
             rename: None,
@@ -819,17 +825,49 @@ impl HomePage {
         images: HashMap<PathBuf, Arc<gpui::RenderImage>>,
         cx: &mut Context<Self>,
     ) {
-        let same = images.len() == self.favorite_images.len()
-            && images.iter().all(|(path, image)| {
-                self.favorite_images
-                    .get(path)
-                    .is_some_and(|old| Arc::ptr_eq(old, image))
-            });
-        if !same {
+        if !same_image_map(&self.favorite_images, &images) {
             self.favorite_images = images;
             cx.notify();
         }
     }
+
+    /// Native Windows shell icons for drive/network cards and Recent files on Home.
+    pub(crate) fn set_shell_images(
+        &mut self,
+        drives: HashMap<PathBuf, Arc<gpui::RenderImage>>,
+        recent: HashMap<PathBuf, Arc<gpui::RenderImage>>,
+        cx: &mut Context<Self>,
+    ) {
+        let changed = !same_image_map(&self.drive_images, &drives)
+            || !same_image_map(&self.recent_images, &recent);
+        if changed {
+            self.drive_images = drives;
+            self.recent_images = recent;
+            cx.notify();
+        }
+    }
+
+    /// Paths currently shown in Home's Recent files section.
+    pub(crate) fn recent_paths(&self) -> Vec<PathBuf> {
+        self.recent
+            .as_deref()
+            .into_iter()
+            .flatten()
+            .map(|r| r.path.clone())
+            .collect()
+    }
+}
+
+fn same_image_map(
+    a: &HashMap<PathBuf, Arc<gpui::RenderImage>>,
+    b: &HashMap<PathBuf, Arc<gpui::RenderImage>>,
+) -> bool {
+    a.len() == b.len()
+        && b.iter()
+            .all(|(path, image)| a.get(path).is_some_and(|old| Arc::ptr_eq(old, image)))
+}
+
+impl HomePage {
 
     /// The favorite card `path` while a card is dragged: whether its cell is left empty (it is
     /// the one dragged), and where it slides in from, if it slides (tests).
@@ -1030,7 +1068,14 @@ impl HomePage {
                     d.bg(theme::selection())
                 })
                 .hover(|s| s.bg(theme::wash()))
-                .child(path_icon(&file.path, theme::icon()))
+                .child(match self.recent_images.get(&file.path) {
+                    Some(image) => gpui::img(Arc::clone(image))
+                        .size(theme::icon())
+                        .flex_none()
+                        .object_fit(gpui::ObjectFit::Contain)
+                        .into_any_element(),
+                    None => path_icon(&file.path, theme::icon()),
+                })
                 .child(
                     div()
                         .flex_1()
@@ -1371,7 +1416,7 @@ impl HomePage {
     fn place_card(
         id: (&'static str, usize),
         selected: bool,
-        icon: Icon,
+        (icon, custom): (Icon, Option<Arc<gpui::RenderImage>>),
         label: CardName,
         detail: Option<String>,
         space: Option<(u64, u64)>,
@@ -1407,15 +1452,21 @@ impl HomePage {
                 1. - free as f32 / total as f32
             }
         });
-        // A locked BitLocker drive wears a lock (#623).
-        let visual = match (&menu_path, icon) {
-            (Some(root), Icon::Drive) => {
+        // Native Windows shell icon when available (e.g. drive with Windows badge on C:);
+        // otherwise fall back to the existing icon (with BitLocker lock overlay when locked).
+        let visual = match (custom, &menu_path, icon) {
+            (Some(image), ..) => gpui::img(image)
+                .size(card_icon())
+                .flex_none()
+                .object_fit(gpui::ObjectFit::Contain)
+                .into_any_element(),
+            (None, Some(root), Icon::Drive) => {
                 crate::assets::drive_icon(icon, card_icon(), theme::text_muted(), root)
             }
-            (Some(path), _) => {
+            (None, Some(path), _) => {
                 crate::assets::place_visual(path, icon, card_icon(), theme::text_muted())
             }
-            (None, _) => crate::assets::tinted(icon, card_icon(), theme::text_muted()),
+            (None, None, _) => crate::assets::tinted(icon, card_icon(), theme::text_muted()),
         };
         let card = div()
             .id(id)
@@ -1909,7 +1960,7 @@ impl Render for HomePage {
                 let card = Self::place_card(
                     id,
                     self.card_picked(id),
-                    icon,
+                    (icon, self.drive_images.get(&p.path).cloned()),
                     CardName::Text(p.label.clone()),
                     None,
                     space,
@@ -1936,7 +1987,7 @@ impl Render for HomePage {
             let card = Self::place_card(
                 id,
                 self.card_picked(id),
-                Icon::Trash,
+                (Icon::Trash, None),
                 CardName::Text(t!("recycle.title").into_owned()),
                 None,
                 None,
@@ -1989,7 +2040,7 @@ impl Render for HomePage {
                 let card = Self::place_card(
                     id,
                     self.card_picked(id),
-                    Icon::NetDrive,
+                    (Icon::NetDrive, self.drive_images.get(&path).cloned()),
                     self.card_name(&path, label),
                     detail,
                     None,
