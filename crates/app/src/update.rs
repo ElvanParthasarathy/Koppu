@@ -162,10 +162,19 @@ pub(crate) const ARCH_SUFFIX: &str = if cfg!(target_arch = "aarch64") {
     ""
 };
 
+/// Release asset prefix for the running brand (`koppu` for Koppu, `arke` in upstream tests).
+pub(crate) fn asset_prefix() -> &'static str {
+    if crate::app_name().eq_ignore_ascii_case("koppu") {
+        "koppu"
+    } else {
+        "arke"
+    }
+}
+
 /// Whether `name` is the release asset for `version` that ends in `suffix` (what follows
-/// `arke-<version>`: `.exe`, `-arm64-setup.exe`, `-linux-x86_64.tar.gz`, see [`asset_suffix`]).
+/// `koppu-<version>` / `arke-<version>`: `.exe`, `-arm64-setup.exe`, `-linux-x86_64.tar.gz`, see [`asset_suffix`]).
 fn is_exe_for(name: &str, version: &str, suffix: &str) -> bool {
-    name.eq_ignore_ascii_case(&format!("arke-{version}{suffix}"))
+    name.eq_ignore_ascii_case(&format!("{}-{version}{suffix}", asset_prefix()))
 }
 
 /// The end of a Linux release tarball's name; the program in it is [`TARBALL_PROGRAM`].
@@ -296,9 +305,9 @@ pub(crate) fn check(channel: Channel) -> Result<Option<Release>, UpdateError> {
     Ok(found.map(|release| with_signed_notes(release, repo)))
 }
 
-/// Release asset name of the notes Arke shows about `version` (`cargo xtask publish` signs it).
+/// Release asset name of the notes shown about `version`.
 fn notes_asset(version: &str) -> String {
-    format!("arke-{version}-notes.md")
+    format!("{}-{version}-notes.md", asset_prefix())
 }
 
 /// `release` with the notes from the signed notes file instead of the release's text, which
@@ -391,7 +400,7 @@ fn pick_from_feed_for(
             continue;
         }
         let number = tag.strip_prefix('v').unwrap_or(tag);
-        let exe_name = format!("arke-{number}{suffix}");
+        let exe_name = format!("{}-{number}{suffix}", asset_prefix());
         let exe_url = format!("https://github.com/{repo}/releases/download/{tag}/{exe_name}");
         let content = entry
             .split_once("<content type=\"html\">")
@@ -881,7 +890,8 @@ pub(crate) fn downloaded_version(name: &str, suffix: &str) -> Option<Version> {
 
 /// [`downloaded_version`] as written in the name (`0.4.0-rc.2`).
 pub(crate) fn downloaded_number<'a>(name: &'a str, suffix: &str) -> Option<&'a str> {
-    let version = name.strip_prefix("arke-")?.strip_suffix(suffix)?;
+    let prefix = format!("{}-", asset_prefix());
+    let version = name.strip_prefix(&prefix)?.strip_suffix(suffix)?;
     // `arke-0.4.0-setup.exe` is no single exe of a version `0.4.0-setup`.
     if version.ends_with(SETUP_SUFFIX) || version.ends_with("-arm64") {
         return None;
