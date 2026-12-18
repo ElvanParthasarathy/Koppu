@@ -4378,6 +4378,7 @@ name = "koppu"
 version = "0.14.0"
 dependencies = [
  "arke-app",
+ "embed-resource",
 ]
 
 [[package]]

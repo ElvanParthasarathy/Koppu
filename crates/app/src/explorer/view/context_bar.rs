@@ -838,7 +838,7 @@ impl Explorer {
     /// The selection's "⋯" or the view tools' was pressed: the menu it opens has what the row
     /// folded into it. The selection's menu gets "Sort by" while Sort is folded (#474); the
     /// folder's background menu has it anyway.
-    pub(super) fn open_more_menu(
+    pub(in crate::explorer) fn open_more_menu(
         &mut self,
         position: gpui::Point<Pixels>,
         window: &mut Window,

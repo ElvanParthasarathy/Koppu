@@ -801,6 +801,22 @@ impl Workspace {
         )
     }
 
+    /// Focus handle and search box for Home when the shared Windows 11 header draws Row 2.
+    pub(super) fn win11_home_header(
+        &self,
+        cx: &App,
+    ) -> Option<(gpui::FocusHandle, Option<AnyElement>)> {
+        use gpui::Focusable as _;
+        let page = self.home_here()?;
+        let focus = page.view.focus_handle(cx);
+        let search = page
+            .view
+            .read(cx)
+            .search_box()
+            .map(IntoElement::into_any_element);
+        Some((focus, search))
+    }
+
     /// Home's paper over the pane `view`: the pane's path row, the page, and the pane's notices.
     fn home_paper(
         page: &HomeView,
@@ -809,20 +825,23 @@ impl Workspace {
         cx: &mut Context<Self>,
     ) -> gpui::Div {
         use gpui::Focusable as _;
+        let win11 = crate::windows11_layout();
         // Tabs in the title bar: no title row of the page's own (the window's has the tabs); the
         // search box ends the path row, after the path box, as in File Explorer.
         let in_title = Self::tabs_in_title(cx);
-        let in_row = page
-            .view
-            .read(cx)
-            .search_box()
-            .filter(|_| in_title)
-            .map(IntoElement::into_any_element);
-        // The path bar, where a folder's is (#479): the pane under Home draws it, and gives the
-        // keyboard back to the page when done.
-        let focus = page.view.focus_handle(cx);
-        let path_row = view.update(cx, |e, cx| {
-            e.render_home_path_row(focus, in_row, window, cx)
+        let path_row = (!win11).then(|| {
+            let in_row = page
+                .view
+                .read(cx)
+                .search_box()
+                .filter(|_| in_title)
+                .map(IntoElement::into_any_element);
+            // The path bar, where a folder's is (#479): the pane under Home draws it, and gives the
+            // keyboard back to the page when done.
+            let focus = page.view.focus_handle(cx);
+            view.update(cx, |e, cx| {
+                e.render_home_path_row(focus, in_row, window, cx)
+            })
         });
         // The pane's notices, which Home covers: one about a drive ejected from its card, a
         // favorite taken off, or anything else done from here shows on Home too.
@@ -839,7 +858,7 @@ impl Workspace {
             .bg(theme::paper())
             .shadow(theme::elev_2())
             .overflow_hidden()
-            .child(path_row)
+            .children(path_row)
             .child(div().flex().flex_1().min_h_0().child(page.view.clone()))
             .children(toasts)
     }

@@ -1147,7 +1147,7 @@ impl Sidebar {
             .w_full()
             .flex()
             .flex_col()
-            .children(self.render_brand_row(cx))
+            .children((!crate::windows11_layout()).then(|| self.render_brand_row(cx)).flatten())
             // Above the places while it is the first section (R-10); among them otherwise.
             .children(
                 Self::home_sticky(cx)

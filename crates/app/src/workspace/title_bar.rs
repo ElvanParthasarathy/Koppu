@@ -39,9 +39,11 @@ impl Workspace {
     }
 
     /// How tall the rows above the panes (or the page) are: the title row, and the tab strip's
-    /// own row under it.
+    /// own row under it (or the 3-row Windows 11 header in Koppu).
     pub(super) fn top_rows_height(cx: &App) -> gpui::Pixels {
-        if Self::strip_own_row(cx) {
+        if crate::windows11_layout() && Self::tabs_in_title(cx) {
+            theme::h_bar() + theme::h_ctx() * 2.
+        } else if Self::strip_own_row(cx) {
             theme::h_bar() * 2.
         } else {
             theme::h_bar()
@@ -246,7 +248,7 @@ impl Workspace {
     /// Empty title bar above and below the controls (they're shorter than the row), as drag
     /// areas, stopping `right` short of the row's end where the window buttons sit. First in the
     /// row, so the controls are on top of them.
-    fn title_bands(right: gpui::Pixels, cx: &mut Context<Self>) -> [AnyElement; 2] {
+    pub(super) fn title_bands(right: gpui::Pixels, cx: &mut Context<Self>) -> [AnyElement; 2] {
         let band = (theme::h_bar() - theme::h_ctl()) / 2.;
         [
             drag_area("title-band-top", cx)
@@ -305,7 +307,7 @@ impl Workspace {
     }
 
     /// "+" right after the last tab: a new tab, as Ctrl+T.
-    fn title_new_tab(cx: &mut Context<Self>) -> AnyElement {
+    pub(super) fn title_new_tab(cx: &mut Context<Self>) -> AnyElement {
         crate::components::IconButton::new("strip-new-tab", Icon::Plus, t!("sidebar.new_tab"))
             .into_div()
             .when_some(crate::commands::key_now("go_to_folder", cx), |d, key| {

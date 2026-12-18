@@ -97,6 +97,8 @@ mod tree;
 pub(crate) use sizes::{FolderSize, outdate as outdate_sizes};
 mod view;
 mod viewopts;
+mod win11_bar;
+pub(crate) use win11_bar::Win11Page;
 
 pub(crate) use dnd::{
     Added, DragPreview, DraggedFiles, DraggingOutside, DropPlace, Edges, FileDrag, Look,
@@ -1697,7 +1699,8 @@ impl Explorer {
             self.preview_cue.fire();
         }
         self.display.preview_pane = settings.preview_pane;
-        self.display.search_in_path = top_bar::tabs_in_title_bar_of(&settings);
+        self.display.search_in_path =
+            top_bar::tabs_in_title_bar_of(&settings) && !crate::windows11_layout();
         let bar = crate::layout::Bar::of(&settings);
         if self.display.bar != bar {
             self.display.bar = bar;

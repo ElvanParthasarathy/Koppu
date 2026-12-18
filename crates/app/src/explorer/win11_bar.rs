@@ -1,0 +1,549 @@
+//! Windows 11-style full-width navigation/address bar (Row 2) and fixed command bar (Row 3).
+
+use std::path::PathBuf;
+
+use gpui::{
+    AnyElement, App, ClickEvent, Context, FocusHandle, MouseButton, MouseDownEvent, Pixels,
+    SharedString, Window, div, prelude::*, svg,
+};
+use rust_i18n::t;
+
+use super::ops::DeletePermanently;
+use super::toolbar::ToolbarStop as _;
+use super::view::buttons::{ghost_button, ghost_button_signal, vertical_divider};
+use super::{
+    AppEvent, CopyFiles, CutFiles, DeleteFiles, Explorer, ExplorerEvent, GoBack, GoForward, GoUp,
+    NewFolder, PasteFiles, Refresh, RenameFile,
+};
+use crate::a11y::A11yExt as _;
+use crate::assets::Icon;
+use crate::components::{Button, ButtonVariant, IconButton, IconButtonSize};
+use crate::settings::SettingsStore;
+use crate::theme;
+use crate::workspace::TooltipBelowExt as _;
+
+/// What the active tab is currently displaying under the shared Windows 11 header.
+pub(crate) enum Win11Page {
+    /// A folder view (`Explorer` panes).
+    Folder,
+    /// Home page covering the pane (`focus`: Home focus handle; `search`: Home search box).
+    Home {
+        focus: FocusHandle,
+        search: Option<AnyElement>,
+    },
+    /// Another workspace page (`Recycle Bin`, `Settings`, `What's new`, `Welcome`).
+    Page {
+        label: String,
+        icon: Icon,
+        search: Option<AnyElement>,
+    },
+}
+
+/// Fixed width for the dedicated right-hand Search box in Row 2.
+fn win11_search_width(window: &Window) -> Pixels {
+    let min = theme::scaled_px(180.);
+    let max = theme::scaled_px(280.);
+    (window.viewport_size().width * 0.22).clamp(min, max)
+}
+
+/// Icon-only button in the fixed Windows 11 command bar.
+fn win11_cmd_icon(
+    id: &'static str,
+    icon: Icon,
+    label: impl std::fmt::Display,
+    danger: bool,
+    enabled: bool,
+    command: Option<&'static str>,
+    on_click: impl Fn(&ClickEvent, &mut Window, &mut App) + 'static,
+    cx: &App,
+) -> AnyElement {
+    let label = label.to_string();
+    let tip: SharedString = match command {
+        Some(cmd) => crate::commands::with_key(&label, cmd, cx).into(),
+        None => label.into(),
+    };
+    IconButton::new(id, icon, tip.clone())
+        .size(IconButtonSize::Medium)
+        .quiet()
+        .danger(danger)
+        .disabled(!enabled)
+        .into_div()
+        .when(enabled, |d| d.toolbar_button(id, on_click))
+        .tooltip_below(tip)
+        .into_any_element()
+}
+
+/// Text + icon button in the fixed Windows 11 command bar (`+ New`, `Details`).
+fn win11_cmd_button(
+    id: &'static str,
+    icon: Icon,
+    label: impl Into<SharedString>,
+    tip: impl Into<SharedString>,
+    active: bool,
+    enabled: bool,
+    on_click: impl Fn(&ClickEvent, &mut Window, &mut App) + 'static,
+) -> AnyElement {
+    let label: SharedString = label.into();
+    let tip: SharedString = tip.into();
+    Button::new(id, label)
+        .icon(icon)
+        .variant(ButtonVariant::Quiet)
+        .disabled(!enabled)
+        .into_div()
+        .when(active && enabled, |d| {
+            d.bg(theme::wash_strong()).text_color(theme::text())
+        })
+        .when(enabled, |d| d.toolbar_button(id, on_click))
+        .tooltip_below(tip)
+        .into_any_element()
+}
+
+impl Explorer {
+    /// Rows 2 and 3 of the Windows 11 header:
+    /// - Row 2: Back / Forward / Up / Refresh | pure Breadcrumb Address Bar | Search Box
+    /// - Row 3: Fixed Command Bar (`+ New` | `Cut` `Copy` `Paste` `Rename` `Share` `Delete` |
+    ///   `Sort` `View` `•••` ... `Details`)
+    pub(crate) fn render_win11_header(
+        &mut self,
+        page: Win11Page,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> AnyElement {
+        let is_folder = matches!(page, Win11Page::Folder);
+        let nav_row = self.render_win11_nav_row(page, window, cx);
+        let cmd_row = self.render_win11_command_bar(is_folder, window, cx);
+        if self.toolbar.end() {
+            window.request_animation_frame();
+        }
+        div()
+            .id("win11-header")
+            .flex()
+            .flex_col()
+            .flex_none()
+            .w_full()
+            .border_b_1()
+            .border_color(theme::line())
+            .child(nav_row)
+            .child(cmd_row)
+            .into_any_element()
+    }
+
+    /// Back, Forward, Up, Refresh buttons for Row 2 in Windows 11 Explorer order.
+    fn render_win11_nav_buttons(&self, is_folder: bool, cx: &mut Context<Self>) -> AnyElement {
+        let (can_back, can_forward, raw_refresh) = self.nav_state();
+        let can_up = is_folder && self.can_go_up(cx);
+        let can_refresh = is_folder && raw_refresh;
+
+        let history = |back: bool| {
+            cx.listener(move |_, e: &MouseDownEvent, _, cx| {
+                cx.stop_propagation();
+                cx.emit(ExplorerEvent::HistoryMenu {
+                    back,
+                    position: e.position,
+                });
+            })
+        };
+
+        let back_btn = div()
+            .on_mouse_down(MouseButton::Right, history(true))
+            .child(ghost_button(
+                "win11-back",
+                Icon::ArrowLeft,
+                can_back,
+                crate::commands::with_key(t!("nav.back"), "go_back", cx),
+                cx.listener(|this, _: &ClickEvent, w, cx| this.go_back(&GoBack, w, cx)),
+            ));
+        let forward_btn = div()
+            .on_mouse_down(MouseButton::Right, history(false))
+            .child(ghost_button(
+                "win11-forward",
+                Icon::ArrowRight,
+                can_forward,
+                crate::commands::with_key(t!("nav.forward"), "go_forward", cx),
+                cx.listener(|this, _: &ClickEvent, w, cx| this.go_forward(&GoForward, w, cx)),
+            ));
+        let up_btn = ghost_button(
+            "win11-up",
+            Icon::ArrowUp,
+            can_up,
+            crate::commands::with_key(t!("nav.up"), "go_up", cx),
+            cx.listener(|this, _: &ClickEvent, w, cx| this.go_up(&GoUp, w, cx)),
+        );
+        let refresh_btn = ghost_button_signal(
+            "win11-refresh",
+            Icon::Refresh,
+            self.refresh_tinted() && can_refresh,
+            can_refresh,
+            crate::commands::with_key(t!("nav.refresh"), "refresh", cx),
+            cx.listener(|this, _: &ClickEvent, w, cx| this.refresh(&Refresh, w, cx)),
+        );
+
+        div()
+            .flex()
+            .flex_none()
+            .items_center()
+            .gap(theme::s_2())
+            .child(back_btn)
+            .child(forward_btn)
+            .child(up_btn)
+            .child(refresh_btn)
+            .into_any_element()
+    }
+
+    /// Row 2: Navigation buttons (`← → ↑ ↻`), Breadcrumb Address Bar, and dedicated Search Box.
+    fn render_win11_nav_row(
+        &mut self,
+        page: Win11Page,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> AnyElement {
+        let is_folder = matches!(page, Win11Page::Folder);
+        let nav_buttons = self.render_win11_nav_buttons(is_folder, cx);
+        let search_w = win11_search_width(window);
+        let (path_el, search_el, overlays) = match page {
+            Win11Page::Folder => {
+                self.path_bar.home = None;
+                let path = self.render_path_slot(false, false, window, cx);
+                let state = self.search_box_state(window, cx);
+                self.sync_search_placeholder(search_w, window, cx);
+                let filter = div()
+                    .id("win11-search")
+                    .key_context("Explorer")
+                    .map(|d| Self::root_actions(d, cx))
+                    .flex_none()
+                    .child(self.render_filter_box(state, search_w, false, window, cx))
+                    .into_any_element();
+                (path, Some(filter), None)
+            }
+            Win11Page::Home { focus, search } => {
+                self.path_bar.home = Some(focus);
+                let path = self.render_path_slot(false, false, window, cx);
+                let overlays = self.render_path_overlays(window, cx);
+                let search_el =
+                    search.map(|s| div().w(search_w).flex_none().child(s).into_any_element());
+                (path, search_el, overlays)
+            }
+            Win11Page::Page {
+                label,
+                icon,
+                search,
+            } => {
+                self.path_bar.home = None;
+                let pill = Self::render_static_path_pill(icon, label);
+                let search_el =
+                    search.map(|s| div().w(search_w).flex_none().child(s).into_any_element());
+                (pill, search_el, None)
+            }
+        };
+
+        div()
+            .id("win11-nav-row")
+            .debug_selector(|| "win11-nav-row".to_owned())
+            .a11y(gpui::Role::Toolbar, t!("a11y.toolbar"))
+            .flex()
+            .flex_none()
+            .items_center()
+            .gap(theme::s_4())
+            .h(theme::h_ctx())
+            .pl(theme::s_8())
+            .pr(theme::s_12())
+            .child(nav_buttons)
+            .child(
+                div()
+                    .relative()
+                    .flex()
+                    .flex_1()
+                    .min_w(theme::scaled_px(160.))
+                    .h_full()
+                    .items_center()
+                    .on_mouse_down(MouseButton::Right, |_, _, cx| cx.stop_propagation())
+                    .child(path_el),
+            )
+            .children(search_el)
+            .children(overlays)
+            .into_any_element()
+    }
+
+    /// Read-only address bar lookalike when viewing Workspace pages (`Recycle Bin`, `Settings`).
+    fn render_static_path_pill(icon: Icon, label: String) -> AnyElement {
+        let (fill, line) = crate::components::search_field(false, false);
+        div()
+            .flex_1()
+            .min_w_0()
+            .h(theme::h_ctl())
+            .px(theme::s_12())
+            .rounded(theme::r_8())
+            .bg(fill)
+            .border_1()
+            .border_color(line)
+            .flex()
+            .items_center()
+            .gap(theme::s_8())
+            .child(
+                svg()
+                    .path(icon.path())
+                    .size(theme::icon())
+                    .flex_none()
+                    .text_color(theme::text_muted()),
+            )
+            .child(
+                div()
+                    .min_w_0()
+                    .truncate()
+                    .text_size(theme::fs_14())
+                    .text_color(theme::text())
+                    .child(label),
+            )
+            .into_any_element()
+    }
+
+    /// Row 3: Fixed-position Windows 11 Explorer command bar.
+    /// Positions never shift or disappear on selection; unavailable commands stay dimmed.
+    #[expect(
+        clippy::too_many_lines,
+        reason = "fixed-order Windows 11 command bar keeps all buttons aligned in one strip"
+    )]
+    fn render_win11_command_bar(
+        &mut self,
+        is_folder: bool,
+        window: &Window,
+        cx: &mut Context<Self>,
+    ) -> AnyElement {
+        let held = self.toolbar.focus.is_focused(window);
+        self.toolbar
+            .begin(held, held && window.last_input_was_keyboard());
+        let this = cx.entity().downgrade();
+
+        let (folder_paste, folder_new) = self.folder_buttons();
+        let fixed = self
+            .current_path()
+            .is_some_and(|here| self.fixed_archive(here).is_some());
+        let allows = self
+            .current_path()
+            .and_then(|here| crate::remote_shell::device_allows(&self.services.remotes, here));
+
+        let has_sel = is_folder && !self.selection.is_empty();
+        let single_sel = is_folder && self.selection.len() == 1;
+        let can_modify_sel = !fixed;
+        let can_delete_sel = allows.is_none_or(|a| a.delete);
+        let can_rename_sel = allows.is_none_or(|a| a.rename);
+
+        let can_new = is_folder && folder_new;
+        let can_cut = has_sel && can_modify_sel && can_delete_sel;
+        let can_copy = has_sel;
+        let can_paste = is_folder && folder_paste;
+        let can_rename = single_sel && can_modify_sel && can_rename_sel;
+        let can_share = has_sel && !self.selected_targets().is_empty();
+        let can_delete = has_sel && can_modify_sel && can_delete_sel;
+        let preview_on = self.display.preview_pane;
+
+        let new_btn = win11_cmd_button(
+            "win11-new",
+            Icon::Plus,
+            t!("menu.new"),
+            crate::commands::with_key(t!("menu.new_folder"), "new_folder", cx),
+            false,
+            can_new,
+            cx.listener(|this, _: &ClickEvent, w, cx| this.new_folder(&NewFolder, w, cx)),
+        );
+        let cut_btn = win11_cmd_icon(
+            "win11-cut",
+            Icon::Cut,
+            t!("sel.cut"),
+            false,
+            can_cut,
+            Some("cut_files"),
+            cx.listener(|this, _: &ClickEvent, w, cx| this.cut_files(&CutFiles, w, cx)),
+            cx,
+        );
+        let copy_btn = win11_cmd_icon(
+            "win11-copy",
+            Icon::Copy,
+            t!("sel.copy"),
+            false,
+            can_copy,
+            Some("copy_files"),
+            cx.listener(|this, _: &ClickEvent, w, cx| this.copy_files(&CopyFiles, w, cx)),
+            cx,
+        );
+        let paste_btn = win11_cmd_icon(
+            "win11-paste",
+            Icon::Paste,
+            t!("ctx.paste"),
+            false,
+            can_paste,
+            Some("paste_files"),
+            cx.listener(|this, _: &ClickEvent, w, cx| this.paste_files(&PasteFiles, w, cx)),
+            cx,
+        );
+        let rename_btn = win11_cmd_icon(
+            "win11-rename",
+            Icon::Rename,
+            t!("sel.rename"),
+            false,
+            can_rename,
+            Some("rename_file"),
+            cx.listener(|this, _: &ClickEvent, w, cx| this.rename_file(&RenameFile, w, cx)),
+            cx,
+        );
+        let share_btn = win11_cmd_icon(
+            "win11-share",
+            Icon::External,
+            "Share",
+            false,
+            can_share,
+            None,
+            cx.listener(|this, _: &ClickEvent, _, cx| this.share_selected(cx)),
+            cx,
+        );
+        let delete_btn = win11_cmd_icon(
+            "win11-delete",
+            Icon::Trash,
+            t!("sel.delete"),
+            true,
+            can_delete,
+            Some("delete_files"),
+            cx.listener(Self::win11_delete_clicked),
+            cx,
+        );
+
+        let sort_btn = if is_folder {
+            self.render_sort_options(window, cx)
+        } else {
+            win11_cmd_icon(
+                "win11-sort-disabled",
+                Icon::Sort,
+                t!("view.sort"),
+                false,
+                false,
+                None,
+                |_, _, _| {},
+                cx,
+            )
+        };
+        let view_btn = if is_folder {
+            self.render_view_options(false, window, cx)
+        } else {
+            win11_cmd_icon(
+                "win11-view-disabled",
+                Icon::ViewList,
+                t!("view.options"),
+                false,
+                false,
+                None,
+                |_, _, _| {},
+                cx,
+            )
+        };
+        let more_btn = if is_folder {
+            IconButton::new("win11-more", Icon::More, t!("sel.more"))
+                .size(IconButtonSize::Medium)
+                .quiet()
+                .into_div()
+                .tooltip_below(t!("sel.more").to_string())
+                .on_mouse_down(
+                    MouseButton::Left,
+                    cx.listener(|this, event: &MouseDownEvent, window, cx| {
+                        cx.stop_propagation();
+                        this.open_more_menu(event.position, window, cx);
+                    }),
+                )
+                .into_any_element()
+        } else {
+            win11_cmd_icon(
+                "win11-more",
+                Icon::More,
+                t!("sel.more"),
+                false,
+                false,
+                None,
+                |_, _, _| {},
+                cx,
+            )
+        };
+
+        let preview_tip = match crate::commands::key_now("quick_look", cx) {
+            Some(shortcut) => t!("ctx.preview", shortcut = shortcut).into_owned(),
+            None => t!("settings.preview").into_owned(),
+        };
+        let details_btn = win11_cmd_button(
+            "win11-details",
+            Icon::Preview,
+            "Details",
+            preview_tip,
+            preview_on,
+            is_folder,
+            cx.listener(move |_, _: &ClickEvent, _, cx| {
+                SettingsStore::global(cx)
+                    .update(cx, |s, cx| s.update(|st| st.preview_pane = !preview_on, cx));
+            }),
+        );
+
+        div()
+            .id("win11-command-bar")
+            .debug_selector(|| "win11-command-bar".to_owned())
+            .a11y(gpui::Role::Toolbar, t!("a11y.toolbar"))
+            .when(held, |d| {
+                d.key_context("Toolbar")
+                    .track_focus(&self.toolbar.focus)
+                    .on_key_down(cx.listener(Self::toolbar_key))
+                    .on_click(move |event, window, cx| {
+                        Self::toolbar_press(&this, event, window, cx);
+                    })
+            })
+            .flex()
+            .flex_none()
+            .items_center()
+            .gap(theme::s_4())
+            .h(theme::h_ctx())
+            .pl(theme::s_8())
+            .pr(theme::s_12())
+            .child(new_btn)
+            .child(vertical_divider())
+            .child(cut_btn)
+            .child(copy_btn)
+            .child(paste_btn)
+            .child(rename_btn)
+            .child(share_btn)
+            .child(delete_btn)
+            .child(vertical_divider())
+            .child(sort_btn)
+            .child(view_btn)
+            .child(more_btn)
+            .child(div().flex_1())
+            .child(details_btn)
+            .into_any_element()
+    }
+
+    /// Delete command with Shift support matching `context_bar.rs`.
+    fn win11_delete_clicked(&mut self, e: &ClickEvent, w: &mut Window, cx: &mut Context<Self>) {
+        if e.modifiers().shift {
+            self.delete_permanently(&DeletePermanently, w, cx);
+        } else {
+            self.delete_files(&DeleteFiles, w, cx);
+        }
+    }
+
+    /// Opens the Windows Share sheet for the current selection.
+    fn share_selected(&mut self, cx: &mut Context<Self>) {
+        let files: Vec<PathBuf> = self
+            .selected_targets()
+            .into_iter()
+            .map(|(path, _)| path)
+            .collect();
+        if files.is_empty() {
+            return;
+        }
+        let title = match files.as_slice() {
+            [file] => file
+                .file_name()
+                .map_or_default(|name| name.to_string_lossy().into_owned()),
+            files => t!("info.items_other", count = files.len()).into_owned(),
+        };
+        if let Err(e) = self.services.shell.share(files, &title, self.owner) {
+            let text = t!("error.system_menu_failed", error = e).into_owned();
+            let _ = self.events_tx.send(AppEvent::Notice(Err(text)));
+        }
+        cx.notify();
+    }
+}

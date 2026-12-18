@@ -204,6 +204,19 @@ impl Workspace {
         SettingsStore::global(cx).update(cx, |s, cx| s.update(|st| st.recycle_pinned = pinned, cx));
     }
 
+    /// Search box for Recycle Bin when the shared Windows 11 header draws Row 2.
+    pub(super) fn win11_recycle_search(&self, cx: &App) -> Option<AnyElement> {
+        let page = self
+            .pages
+            .recycle
+            .as_ref()
+            .filter(|p| self.shows(&p.owner))?;
+        page.view
+            .read(cx)
+            .search_box()
+            .map(IntoElement::into_any_element)
+    }
+
     /// Recycle Bin page for the content area, or `None` when closed.
     pub(super) fn render_recycle_page(
         &self,
@@ -231,13 +244,16 @@ impl Workspace {
         // Tabs in the title bar: no title row of the page's own (the window's has the tabs); the
         // search box is the paper's first row, where a folder tab's path box is.
         let in_title = Self::tabs_in_title(cx);
-        let search_row = search.clone().filter(|_| in_title).map(|s| {
-            crate::explorer::page_search_row(
-                s.into_any_element(),
-                (!pinned).then(|| pin().into_any_element()),
-                cx,
-            )
-        });
+        let search_row = search
+            .clone()
+            .filter(|_| in_title && !crate::windows11_layout())
+            .map(|s| {
+                crate::explorer::page_search_row(
+                    s.into_any_element(),
+                    (!pinned).then(|| pin().into_any_element()),
+                    cx,
+                )
+            });
         let top_bar = (!in_title).then(|| {
             let middle = Self::page_title_middle(
                 t!("recycle.title").into_owned(),

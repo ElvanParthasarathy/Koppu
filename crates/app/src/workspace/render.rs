@@ -372,6 +372,68 @@ impl Render for Workspace {
 const STATUS_REACH: f32 = 24.;
 
 impl Workspace {
+    /// Resolves what the active tab shows (a workspace page or explorer panes) and the
+    /// matching Windows 11 header page descriptor.
+    fn resolve_body_content(
+        &self,
+        start_clock: crate::explorer::StartClock,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> (Option<crate::explorer::Win11Page>, AnyElement) {
+        if let Some(page) = self.render_settings_page(window, cx) {
+            return (
+                Some(crate::explorer::Win11Page::Page {
+                    label: rust_i18n::t!("settings.title").into_owned(),
+                    icon: crate::assets::Icon::Settings,
+                    search: None,
+                }),
+                self.over_covered_pane(page, cx),
+            );
+        }
+        if let Some(page) = self.render_recycle_page(window, cx) {
+            return (
+                Some(crate::explorer::Win11Page::Page {
+                    label: rust_i18n::t!("recycle.title").into_owned(),
+                    icon: crate::assets::Icon::Trash,
+                    search: self.win11_recycle_search(cx),
+                }),
+                self.over_covered_pane(page, cx),
+            );
+        }
+        if let Some(page) = self.render_home_page(window, cx) {
+            return (
+                self.win11_home_header(cx)
+                    .map(|(focus, search)| crate::explorer::Win11Page::Home { focus, search }),
+                page,
+            );
+        }
+        if let Some(page) = self.render_whats_new_page(window, cx) {
+            return (
+                Some(crate::explorer::Win11Page::Page {
+                    label: "What's new".to_owned(),
+                    icon: crate::assets::Icon::Bolt,
+                    search: None,
+                }),
+                self.over_covered_pane(page, cx),
+            );
+        }
+        if let Some(page) = self.render_welcome_page(window, cx) {
+            return (
+                Some(crate::explorer::Win11Page::Page {
+                    label: crate::app_name().to_owned(),
+                    icon: crate::assets::Icon::KfHome,
+                    search: None,
+                }),
+                self.over_covered_pane(page, cx),
+            );
+        }
+        self.hand_start_clock(start_clock, cx);
+        (
+            Some(crate::explorer::Win11Page::Folder),
+            self.render_panes(window, cx),
+        )
+    }
+
     /// The window under its overlays: the sidebar's column and what the active tab shows (a
     /// page, or the panes), with the tabs over it when they are in the title bar.
     fn render_body(
@@ -393,28 +455,11 @@ impl Workspace {
             .flex_col()
             .child(self.sidebar.clone());
         // Settings and Recycle Bin pages replace the panes; the sidebar stays.
-        let content = match self.render_settings_page(window, cx) {
-            Some(page) => self.over_covered_pane(page, cx),
-            None => match self.render_recycle_page(window, cx) {
-                Some(page) => self.over_covered_pane(page, cx),
-                None => match self.render_home_page(window, cx) {
-                    Some(page) => page,
-                    None => {
-                        if let Some(page) = self.render_whats_new_page(window, cx) {
-                            self.over_covered_pane(page, cx)
-                        } else if let Some(page) = self.render_welcome_page(window, cx) {
-                            self.over_covered_pane(page, cx)
-                        } else {
-                            self.hand_start_clock(start_clock, cx);
-                            self.render_panes(window, cx)
-                        }
-                    }
-                },
-            },
-        };
+        let (win11_page, content) = self.resolve_body_content(start_clock, window, cx);
+        let win11_tabs = crate::windows11_layout() && Self::tabs_in_title(cx);
         // Tabs in the title bar: the window's title row (tabs, window buttons) is over whatever
         // the tab shows, which then has no title row of its own (`title_bar.rs`).
-        let content = if Self::tabs_in_title(cx) {
+        let content = if !win11_tabs && Self::tabs_in_title(cx) {
             div()
                 .flex()
                 .flex_col()
@@ -455,15 +500,30 @@ impl Workspace {
         } else {
             left.into_any_element()
         };
-        div()
+        let below = div()
             .relative()
             .flex()
             .flex_1()
             .min_h_0()
             .child(left)
             .child(content)
-            .when(!gone, |d| d.children(self.render_sidebar_edge(cx)))
-            .into_any_element()
+            .when(!gone, |d| d.children(self.render_sidebar_edge(cx)));
+        if win11_tabs {
+            let win11_page = win11_page.unwrap_or(crate::explorer::Win11Page::Folder);
+            let win11_header = self
+                .active_view()
+                .clone()
+                .update(cx, |e, cx| e.render_win11_header(win11_page, window, cx));
+            return div()
+                .flex()
+                .flex_col()
+                .size_full()
+                .child(self.render_title_tabs_win11(window, cx))
+                .child(win11_header)
+                .child(below)
+                .into_any_element();
+        }
+        below.into_any_element()
     }
 
     /// The window's status bar for screen readers (#795): the active pane's status row, as one
@@ -601,7 +661,15 @@ impl Workspace {
         // Tabs cut off: scroll buttons at both ends of the tabs say so and step to them (#541).
         // In the title bar the "All tabs" list after them does instead (`title_bar.rs`).
         let edges = tabstrip::StripEdges::of(scroll);
-        let strip_w = in_title.then(|| self.title_strip_width()).flatten();
+        let strip_w = in_title
+            .then(|| {
+                if crate::windows11_layout() {
+                    self.title_strip_width_win11()
+                } else {
+                    self.title_strip_width()
+                }
+            })
+            .flatten();
         let strip = div()
             .id("tab-strip")
             .debug_selector(|| "tab-strip".to_owned())

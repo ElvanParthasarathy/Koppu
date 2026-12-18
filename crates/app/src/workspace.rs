@@ -65,6 +65,7 @@ mod tabs;
 mod tabstrip;
 mod title_bar;
 mod tooltips;
+mod win11_title;
 // The uninstaller is Windows-only (`crate::uninstall`).
 #[cfg(windows)]
 mod uninstall_page;
