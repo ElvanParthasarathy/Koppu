@@ -710,22 +710,30 @@ impl Explorer {
         cx: &mut Context<Self>,
     ) -> AnyElement {
         let open = self.sort_options.open;
-        // Up for ascending, as the header's arrow.
-        let turn = if self.sort.ascending {
-            -std::f32::consts::FRAC_PI_2
-        } else {
+        let koppu = crate::koppu_layout();
+        let turn = if koppu || !self.sort.ascending {
             std::f32::consts::FRAC_PI_2
+        } else {
+            -std::f32::consts::FRAC_PI_2
+        };
+        let fg = if open {
+            theme::text()
+        } else if koppu {
+            theme::text_muted()
+        } else {
+            theme::text_subtle()
         };
         let arrow = svg()
             .path(Icon::ChevronRight.path())
             .size(theme::icon_sm())
             .flex_none()
-            .text_color(if open {
-                theme::text()
-            } else {
-                theme::text_subtle()
-            })
+            .text_color(fg)
             .with_transformation(gpui::Transformation::rotate(gpui::radians(turn)));
+        let (gap, h, pad, radius) = if koppu {
+            (theme::s_6(), theme::h_ctl(), theme::s_12(), theme::r_4())
+        } else {
+            (theme::s_2(), theme::h_ctl_sm(), theme::s_6(), theme::r_8())
+        };
         let button = div()
             .id("sort-options")
             .debug_selector(|| "sort-options".to_owned())
@@ -737,24 +745,16 @@ impl Explorer {
             .flex_none()
             .items_center()
             .justify_center()
-            .gap(theme::s_2())
-            .h(theme::h_ctl_sm())
-            .px(theme::s_6())
-            .rounded(theme::r_8())
+            .gap(gap)
+            .h(h)
+            .px(pad)
+            .rounded(radius)
+            .when(koppu, |d| d.text_size(theme::fs_13()).text_color(theme::text()))
             .cursor_pointer()
             .when(open, |d| d.bg(theme::wash_strong()))
             .when(!open, |d| d.hover(|s| s.bg(theme::wash())))
-            .child(
-                svg()
-                    .path(Icon::Sort.path())
-                    .size(theme::icon())
-                    .flex_none()
-                    .text_color(if open {
-                        theme::text()
-                    } else {
-                        theme::text_subtle()
-                    }),
-            )
+            .child(svg().path(Icon::Sort.path()).size(theme::icon()).flex_none().text_color(fg))
+            .when(koppu, |d| d.child(t!("view.sort").into_owned()))
             .child(arrow)
             // Opens on press, like a menu; the scrim closes it again.
             .on_mouse_down(

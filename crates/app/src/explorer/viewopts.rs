@@ -149,17 +149,25 @@ impl Explorer {
         cx: &mut Context<Self>,
     ) -> AnyElement {
         let open = self.view_options.open;
+        let koppu = !in_switcher && crate::koppu_layout();
+        let fg = match (open, koppu) {
+            (true, _) => theme::text(),
+            (false, true) => theme::text_muted(),
+            (false, false) => theme::text_subtle(),
+        };
         let chevron = svg()
             .path(Icon::ChevronRight.path())
             .size(theme::icon_sm())
-            .text_color(if open {
-                theme::text()
-            } else {
-                theme::text_subtle()
-            })
+            .text_color(fg)
             .with_transformation(gpui::Transformation::rotate(gpui::radians(
                 std::f32::consts::FRAC_PI_2,
             )));
+        let (h, pad, radius) = if koppu {
+            (theme::h_ctl(), theme::s_12(), theme::r_4())
+        } else {
+            (theme::h_ctl_sm(), theme::s_6(), theme::r_8())
+        };
+        let icon = svg().path(view_icon(self.view_mode).path()).size(theme::icon()).text_color(fg);
         let button = div()
             .id("view-options")
             .debug_selector(|| "view-options".to_owned())
@@ -167,27 +175,15 @@ impl Explorer {
             .a11y_open_close(open, cx.entity().downgrade(), |this, window, cx| {
                 this.toggle_view_options_by_key(window, cx);
             })
-            .flex()
-            .flex_none()
-            .items_center()
-            .justify_center()
-            .gap(theme::s_2())
+            .flex().flex_none().items_center().justify_center()
+            .gap(if koppu { theme::s_6() } else { theme::s_2() })
             .cursor_pointer()
-            .when(in_switcher, |d| {
-                d.w(theme::s_20())
-                    .h(segment_h())
-                    .rounded(crate::components::segment_radius())
-            })
+            .when(in_switcher, |d| d.w(theme::s_20()).h(segment_h()).rounded(crate::components::segment_radius()))
             .when(!in_switcher, |d| {
-                d.h(theme::h_ctl_sm())
-                    .px(theme::s_6())
-                    .rounded(theme::r_8())
-                    .child(
-                        svg()
-                            .path(view_icon(self.view_mode).path())
-                            .size(theme::icon())
-                            .text_color(theme::text_subtle()),
-                    )
+                d.h(h).px(pad).rounded(radius)
+                    .when(koppu, |d| d.text_size(theme::fs_13()).text_color(theme::text()))
+                    .child(icon)
+                    .when(koppu, |d| d.child(t!("menu.view").into_owned()))
             })
             .when(open, |d| d.bg(theme::wash_strong()))
             .when(!open, |d| d.hover(|s| s.bg(theme::wash())))

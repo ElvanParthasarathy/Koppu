@@ -10,14 +10,13 @@ use rust_i18n::t;
 
 use super::ops::DeletePermanently;
 use super::toolbar::ToolbarStop as _;
-use super::view::buttons::{ghost_button, ghost_button_signal, vertical_divider};
+use super::view::buttons::{ghost_button, ghost_button_signal};
 use super::{
     AppEvent, CopyFiles, CutFiles, DeleteFiles, Explorer, ExplorerEvent, GoBack, GoForward, GoUp,
     NewFolder, PasteFiles, Refresh, RenameFile,
 };
 use crate::a11y::A11yExt as _;
 use crate::assets::Icon;
-use crate::components::{Button, ButtonSize, ButtonVariant, IconButton, IconButtonSize};
 use crate::settings::SettingsStore;
 use crate::theme;
 use crate::workspace::TooltipBelowExt as _;
@@ -46,7 +45,50 @@ fn koppu_search_width(window: &Window) -> Pixels {
     (window.viewport_size().width * 0.22).clamp(min, max)
 }
 
-/// Icon-only button in the fixed Windows 11 command bar.
+/// Downward chevron used inside command bar dropdown items (`New`, `Sort`, `View`).
+fn header_chevron_down(color: gpui::Rgba) -> AnyElement {
+    svg()
+        .path(Icon::ChevronRight.path())
+        .size(theme::icon_sm())
+        .flex_none()
+        .text_color(color)
+        .with_transformation(gpui::Transformation::rotate(gpui::radians(
+            std::f32::consts::FRAC_PI_2,
+        )))
+        .into_any_element()
+}
+
+/// Circle-plus badge for the `New` command bar item.
+fn header_plus_circle(color: gpui::Rgba) -> AnyElement {
+    div()
+        .size(theme::icon())
+        .flex_none()
+        .rounded(theme::R_FULL)
+        .border_1()
+        .border_color(color)
+        .flex()
+        .items_center()
+        .justify_center()
+        .child(
+            svg()
+                .path(Icon::Plus.path())
+                .size(theme::scaled_px(10.))
+                .text_color(color),
+        )
+        .into_any_element()
+}
+
+/// Vertical hairline separator between command bar groups.
+fn header_divider() -> gpui::Div {
+    div()
+        .w(gpui::px(1.))
+        .h(theme::s_20())
+        .mx(theme::s_8())
+        .flex_none()
+        .bg(theme::line())
+}
+
+/// Icon-only action inside the fixed command bar (`38×32 px`, `4 px` rounded-rect hover).
 fn header_cmd_icon(
     id: &'static str,
     icon: Icon,
@@ -62,38 +104,85 @@ fn header_cmd_icon(
         Some(cmd) => crate::commands::with_key(&label, cmd, cx).into(),
         None => label.into(),
     };
-    IconButton::new(id, icon, tip.clone())
-        .size(IconButtonSize::Large)
-        .quiet()
-        .danger(danger)
-        .disabled(!enabled)
-        .into_div()
+    let color = if enabled {
+        theme::text_muted()
+    } else {
+        theme::text_subtle()
+    };
+    div()
+        .id(id)
+        .w(theme::scaled_px(38.))
+        .h(theme::h_ctl())
+        .flex_none()
+        .flex()
+        .items_center()
+        .justify_center()
+        .rounded(theme::r_4())
+        .when(!enabled, |d| d.opacity(0.45))
+        .when(enabled, |d| {
+            d.cursor_pointer()
+                .hover(move |s| {
+                    s.bg(theme::wash()).text_color(if danger {
+                        theme::danger()
+                    } else {
+                        theme::text()
+                    })
+                })
+                .active(|s| s.bg(theme::wash_strong()))
+        })
+        .text_color(color)
+        .child(svg().path(icon.path()).size(theme::icon()).flex_none())
         .when(enabled, |d| d.toolbar_button(id, on_click))
         .tooltip_below(tip)
         .into_any_element()
 }
 
-/// Text + icon button in the fixed Windows 11 command bar (`+ New`, `Details`).
-fn header_cmd_button(
+/// Icon + text (and optional trailing chevron) command bar item (`32 px` high, `4 px` radius).
+fn header_cmd_item(
     id: &'static str,
-    icon: Icon,
+    lead: AnyElement,
     label: impl Into<SharedString>,
     tip: impl Into<SharedString>,
+    chevron: bool,
     active: bool,
     enabled: bool,
     on_click: impl Fn(&ClickEvent, &mut Window, &mut App) + 'static,
 ) -> AnyElement {
     let label: SharedString = label.into();
     let tip: SharedString = tip.into();
-    Button::new(id, label)
-        .size(ButtonSize::Regular)
-        .icon(icon)
-        .variant(ButtonVariant::Quiet)
-        .disabled(!enabled)
-        .into_div()
-        .rounded(theme::R_FULL)
+    let color = if enabled {
+        theme::text()
+    } else {
+        theme::text_subtle()
+    };
+    div()
+        .id(id)
+        .h(theme::h_ctl())
+        .px(theme::s_12())
+        .flex_none()
+        .flex()
+        .items_center()
+        .gap(theme::s_6())
+        .rounded(theme::r_4())
+        .text_size(theme::fs_13())
+        .text_color(color)
+        .when(!enabled, |d| d.opacity(0.45))
         .when(active && enabled, |d| {
             d.bg(theme::wash_strong()).text_color(theme::text())
+        })
+        .when(enabled, |d| {
+            d.cursor_pointer()
+                .when(!active, |d| d.hover(|s| s.bg(theme::wash())))
+                .active(|s| s.bg(theme::wash_strong()))
+        })
+        .child(lead)
+        .child(label)
+        .when(chevron, |d| {
+            d.child(header_chevron_down(if enabled {
+                theme::text_muted()
+            } else {
+                theme::text_subtle()
+            }))
         })
         .when(enabled, |d| d.toolbar_button(id, on_click))
         .tooltip_below(tip)
@@ -341,11 +430,17 @@ impl Explorer {
         let can_delete = has_sel && can_modify_sel && can_delete_sel;
         let preview_on = SettingsStore::global(cx).read(cx).settings.preview_pane;
 
-        let new_btn = header_cmd_button(
+        let new_lead = header_plus_circle(if can_new {
+            theme::text_muted()
+        } else {
+            theme::text_subtle()
+        });
+        let new_btn = header_cmd_item(
             "koppu-new",
-            Icon::Plus,
+            new_lead,
             t!("menu.new"),
             crate::commands::with_key(t!("menu.new_folder"), "new_folder", cx),
+            true,
             false,
             can_new,
             cx.listener(|this, _: &ClickEvent, w, cx| this.new_folder(&NewFolder, w, cx)),
@@ -414,36 +509,56 @@ impl Explorer {
         let sort_btn = if is_folder {
             self.render_sort_options(window, cx)
         } else {
-            header_cmd_icon(
+            header_cmd_item(
                 "koppu-sort-disabled",
-                Icon::Sort,
+                svg()
+                    .path(Icon::Sort.path())
+                    .size(theme::icon())
+                    .flex_none()
+                    .text_color(theme::text_subtle())
+                    .into_any_element(),
                 t!("view.sort"),
+                t!("view.sort"),
+                true,
                 false,
                 false,
-                None,
                 |_, _, _| {},
-                cx,
             )
         };
         let view_btn = if is_folder {
             self.render_view_options(false, window, cx)
         } else {
-            header_cmd_icon(
+            header_cmd_item(
                 "koppu-view-disabled",
-                Icon::ViewList,
+                svg()
+                    .path(Icon::ViewList.path())
+                    .size(theme::icon())
+                    .flex_none()
+                    .text_color(theme::text_subtle())
+                    .into_any_element(),
+                t!("menu.view"),
                 t!("view.options"),
+                true,
                 false,
                 false,
-                None,
                 |_, _, _| {},
-                cx,
             )
         };
         let more_btn = if is_folder {
-            IconButton::new("koppu-more", Icon::More, t!("sel.more"))
-                .size(IconButtonSize::Large)
-                .quiet()
-                .into_div()
+            div()
+                .id("koppu-more")
+                .w(theme::scaled_px(38.))
+                .h(theme::h_ctl())
+                .flex_none()
+                .flex()
+                .items_center()
+                .justify_center()
+                .rounded(theme::r_4())
+                .cursor_pointer()
+                .text_color(theme::text_muted())
+                .hover(|s| s.bg(theme::wash()).text_color(theme::text()))
+                .active(|s| s.bg(theme::wash_strong()))
+                .child(svg().path(Icon::More.path()).size(theme::icon()).flex_none())
                 .tooltip_below(t!("sel.more").to_string())
                 .on_mouse_down(
                     MouseButton::Left,
@@ -470,11 +585,21 @@ impl Explorer {
             Some(shortcut) => t!("ctx.preview", shortcut = shortcut).into_owned(),
             None => t!("settings.preview").into_owned(),
         };
-        let details_btn = header_cmd_button(
+        let details_btn = header_cmd_item(
             "koppu-details",
-            Icon::Preview,
+            svg()
+                .path(Icon::Preview.path())
+                .size(theme::icon())
+                .flex_none()
+                .text_color(if preview_on {
+                    theme::text()
+                } else {
+                    theme::text_muted()
+                })
+                .into_any_element(),
             "Details",
             preview_tip,
+            false,
             preview_on,
             true,
             cx.listener(move |_, _: &ClickEvent, _, cx| {
@@ -498,20 +623,22 @@ impl Explorer {
             .flex()
             .flex_none()
             .items_center()
-            .gap(theme::s_4())
-            .h(theme::h_header_bar())
+            .gap(theme::s_2())
+            .h(theme::scaled_px(48.))
             .bg(theme::header_cmd_bg())
-            .pl(theme::s_8())
+            .border_b_1()
+            .border_color(theme::line())
+            .pl(theme::s_12())
             .pr(theme::s_12())
             .child(new_btn)
-            .child(vertical_divider())
+            .child(header_divider())
             .child(cut_btn)
             .child(copy_btn)
             .child(paste_btn)
             .child(rename_btn)
             .child(share_btn)
             .child(delete_btn)
-            .child(vertical_divider())
+            .child(header_divider())
             .child(sort_btn)
             .child(view_btn)
             .child(more_btn)
