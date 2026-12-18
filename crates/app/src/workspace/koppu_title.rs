@@ -28,21 +28,14 @@ impl Workspace {
         if fold.new_tab {
             other += theme::h_ctl();
         }
-        let inactive_pad = theme::s_2() * 2. + gpui::px(1.);
         let tabs_w = self
             .tabs
             .iter()
-            .enumerate()
-            .map(|(ix, tab)| {
-                let w = if tab.pinned {
+            .map(|tab| {
+                if tab.pinned {
                     theme::scaled_px(tabstrip::PINNED_TAB_W)
                 } else {
                     self.unpinned_tab_width()
-                };
-                if ix == self.active {
-                    w
-                } else {
-                    w + inactive_pad
                 }
             })
             .fold(gpui::Pixels::ZERO, |sum, w| sum + w);
