@@ -259,18 +259,34 @@ fn quick_h() -> gpui::Pixels {
 }
 /// Drive and network card size.
 fn place_w() -> gpui::Pixels {
-    crate::theme::scaled_px(260.)
+    if crate::windows11_layout() {
+        crate::theme::scaled_px(268.)
+    } else {
+        crate::theme::scaled_px(260.)
+    }
 }
 fn place_h() -> gpui::Pixels {
-    crate::theme::scaled_px(72.)
+    if crate::windows11_layout() {
+        crate::theme::scaled_px(64.)
+    } else {
+        crate::theme::scaled_px(72.)
+    }
 }
 /// Large icons on the cards.
 pub(crate) fn card_icon() -> gpui::Pixels {
-    crate::theme::scaled_px(32.)
+    if crate::windows11_layout() {
+        crate::theme::scaled_px(40.)
+    } else {
+        crate::theme::scaled_px(32.)
+    }
 }
 /// Drive usage bar thickness.
 fn usage_h() -> gpui::Pixels {
-    crate::theme::scaled_px(6.)
+    if crate::windows11_layout() {
+        crate::theme::scaled_px(12.)
+    } else {
+        crate::theme::scaled_px(6.)
+    }
 }
 /// Recent file row height (name over folder).
 fn recent_row_h() -> gpui::Pixels {
@@ -306,16 +322,22 @@ fn card_bg(selected: bool) -> gpui::Rgba {
 
 /// A drive's usage bar, `used` being the fraction in use.
 fn usage_bar(used: f32) -> gpui::Div {
+    let radius = if crate::windows11_layout() {
+        px(2.)
+    } else {
+        theme::R_FULL
+    };
     div()
         .h(usage_h())
         .w_full()
-        .rounded(theme::R_FULL)
+        .rounded(radius)
         .bg(theme::wash_strong())
+        .overflow_hidden()
         .child(
             div()
                 .h_full()
                 .w(gpui::relative(used.clamp(0., 1.)))
-                .rounded(theme::R_FULL)
+                .rounded(radius)
                 .bg(theme::usage_fill(used)),
         )
 }
@@ -867,6 +889,129 @@ fn same_image_map(
             .all(|(path, image)| a.get(path).is_some_and(|old| Arc::ptr_eq(old, image)))
 }
 
+fn win11_quick_item(
+    card_id: String,
+    label: &str,
+    folder_hint: Option<String>,
+    selected: bool,
+    icon_el: AnyElement,
+) -> Stateful<Div> {
+    let tip = label.to_owned();
+    let dbg_label = label.to_owned();
+    let shown = label.to_owned();
+    div()
+        .id(SharedString::from(card_id))
+        .relative()
+        .a11y_lazy(gpui::Role::Button, {
+            let a11y_label = label.to_owned();
+            move || a11y_label
+        })
+        .w(theme::scaled_px(240.))
+        .h(theme::scaled_px(56.))
+        .px(theme::s_8())
+        .flex()
+        .items_center()
+        .gap(theme::s_12())
+        .rounded(theme::r_4())
+        .when(selected, |d| d.bg(theme::list_selection(true)))
+        .when(!selected, |d| d.hover(|s| s.bg(theme::wash())))
+        .cursor(card_cursor())
+        .child(icon_el)
+        .child(
+            div()
+                .flex_1()
+                .min_w_0()
+                .flex()
+                .flex_col()
+                .child(
+                    div()
+                        .truncate()
+                        .text_size(theme::fs_13())
+                        .text_color(theme::text())
+                        .debug_selector(move || format!("home-favorite {dbg_label}"))
+                        .child(shown),
+                )
+                .when_some(folder_hint, |d, sub| {
+                    d.child(
+                        div()
+                            .truncate()
+                            .text_size(theme::fs_12())
+                            .text_color(theme::text_subtle())
+                            .child(sub),
+                    )
+                }),
+        )
+        .tooltip(crate::workspace::tooltip(tip))
+}
+
+fn classic_quick_item(
+    card_id: String,
+    label: &str,
+    selected: bool,
+    icon_el: AnyElement,
+) -> Stateful<Div> {
+    let tip = label.to_owned();
+    let dbg_label = label.to_owned();
+    let shown = label.to_owned();
+    div()
+        .id(SharedString::from(card_id))
+        .relative()
+        .a11y_lazy(gpui::Role::Button, {
+            let a11y_label = label.to_owned();
+            move || a11y_label
+        })
+        .w(quick_w())
+        .h(quick_h())
+        .flex()
+        .flex_col()
+        .items_center()
+        .justify_center()
+        .gap(theme::s_8())
+        .rounded(theme::r_8())
+        .bg(card_bg(selected))
+        .border_1()
+        .border_color(theme::line())
+        .when(!selected, |d| d.hover(|s| s.bg(theme::wash())))
+        .child(icon_el)
+        .child(
+            div()
+                .max_w_full()
+                .px(theme::s_8())
+                .truncate()
+                .text_size(theme::fs_13())
+                .debug_selector(move || format!("home-favorite {dbg_label}"))
+                .child(shown),
+        )
+        .tooltip(crate::workspace::tooltip(tip))
+}
+
+fn style_place_tile(d: Stateful<Div>, selected: bool) -> Stateful<Div> {
+    let win11 = crate::windows11_layout();
+    d.w(place_w())
+        .h(place_h())
+        .px(if win11 { theme::s_8() } else { theme::s_16() })
+        .flex()
+        .items_center()
+        .gap(theme::s_12())
+        .map(|d| {
+            if win11 {
+                d.rounded(theme::r_4())
+                    .when(selected, |d| {
+                        d.bg(theme::list_selection(true))
+                            .border_1()
+                            .border_color(theme::line())
+                    })
+                    .when(!selected, |d| d.hover(|s| s.bg(theme::wash())))
+            } else {
+                d.rounded(theme::r_8())
+                    .bg(card_bg(selected))
+                    .border_1()
+                    .border_color(theme::line())
+                    .when(!selected, |d| d.hover(|s| s.bg(theme::wash())))
+            }
+        })
+}
+
 impl HomePage {
 
     /// The favorite card `path` while a card is dragged: whether its cell is left empty (it is
@@ -1058,14 +1203,24 @@ impl HomePage {
                 })
                 .group(group.clone())
                 .h(recent_row_h())
-                .px(theme::s_12())
+                .px(if crate::windows11_layout() {
+                    theme::s_8()
+                } else {
+                    theme::s_12()
+                })
                 .flex()
                 .items_center()
                 .gap(theme::s_12())
-                .when(ix > 0, |d| d.border_t_1().border_color(theme::line()))
+                .map(|d| {
+                    if crate::windows11_layout() {
+                        d.rounded(theme::r_4())
+                    } else {
+                        d.when(ix > 0, |d| d.border_t_1().border_color(theme::line()))
+                    }
+                })
                 .cursor(card_cursor())
                 .when(self.selected_recent.as_ref() == Some(&file.path), |d| {
-                    d.bg(theme::selection())
+                    d.bg(theme::list_selection(true))
                 })
                 .hover(|s| s.bg(theme::wash()))
                 .child(match self.recent_images.get(&file.path) {
@@ -1178,16 +1333,20 @@ impl HomePage {
             )
             .into_any_element()
         });
-        div()
-            .flex()
-            .flex_col()
-            .rounded(theme::r_8())
-            .bg(theme::card())
-            .border_1()
-            .border_color(theme::line())
-            .overflow_hidden()
-            .children(rows)
-            .into_any_element()
+        if crate::windows11_layout() {
+            div().flex().flex_col().children(rows).into_any_element()
+        } else {
+            div()
+                .flex()
+                .flex_col()
+                .rounded(theme::r_8())
+                .bg(theme::card())
+                .border_1()
+                .border_color(theme::line())
+                .overflow_hidden()
+                .children(rows)
+                .into_any_element()
+        }
     }
 
     /// Click opens (a double click, unless "Single click to open"; the first click of a double
@@ -1280,46 +1439,43 @@ impl HomePage {
         };
         let card_id = format!("home-quick-{}", path.display());
         let selected = self.selected_card.as_deref() == Some(card_id.as_str());
+        let win11 = crate::windows11_layout();
+        let folder_hint = if win11 {
+            path.parent()
+                .map(|p| short_folder(p, &self.named_places()))
+                .filter(|s| !s.is_empty())
+        } else {
+            None
+        };
+        let icon_el = match self.favorite_images.get(path) {
+            // The folder's own icon from its desktop.ini, in its own colors.
+            Some(image) => gpui::img(Arc::clone(image))
+                .size(if win11 {
+                    theme::scaled_px(36.)
+                } else {
+                    card_icon()
+                })
+                .flex_none()
+                .object_fit(gpui::ObjectFit::Contain)
+                .into_any_element(),
+            None => crate::assets::place_visual(
+                path,
+                icon,
+                if win11 {
+                    theme::scaled_px(36.)
+                } else {
+                    card_icon()
+                },
+                theme::text_muted(),
+            ),
+        };
         // Known by its folder, not its place: after a reorder the card under the pointer is
         // another one, and its hover and tooltip must not carry over.
-        let card = div()
-            .id(SharedString::from(card_id.clone()))
-            .relative()
-            .a11y_lazy(gpui::Role::Button, || label.to_owned())
-            .w(quick_w())
-            .h(quick_h())
-            .flex()
-            .flex_col()
-            .items_center()
-            .justify_center()
-            .gap(theme::s_8())
-            .rounded(theme::r_8())
-            .bg(card_bg(selected))
-            .border_1()
-            .border_color(theme::line())
-            .when(!selected, |d| d.hover(|s| s.bg(theme::wash())))
-            .child(match self.favorite_images.get(path) {
-                // The folder's own icon from its desktop.ini, in its own colors.
-                Some(image) => gpui::img(Arc::clone(image))
-                    .size(card_icon())
-                    .flex_none()
-                    .object_fit(gpui::ObjectFit::Contain)
-                    .into_any_element(),
-                None => crate::assets::place_visual(path, icon, card_icon(), theme::text_muted()),
-            })
-            .child(
-                div()
-                    .max_w_full()
-                    .px(theme::s_8())
-                    .truncate()
-                    .text_size(theme::fs_13())
-                    .debug_selector({
-                        let label = label.to_owned();
-                        move || format!("home-favorite {label}")
-                    })
-                    .child(label.to_owned()),
-            )
-            .tooltip(crate::workspace::tooltip(label.to_owned()));
+        let card = if win11 {
+            win11_quick_item(card_id.clone(), label, folder_hint, selected, icon_el)
+        } else {
+            classic_quick_item(card_id.clone(), label, selected, icon_el)
+        };
         // Files dropped on a card go into its folder, as on any folder (the drop policy).
         let card = match &self.drop_tab {
             Some(tab) => {
@@ -1468,23 +1624,15 @@ impl HomePage {
             }
             (None, None, _) => crate::assets::tinted(icon, card_icon(), theme::text_muted()),
         };
-        let card = div()
-            .id(id)
-            .a11y_lazy(gpui::Role::Button, || {
-                crate::a11y::item_label(&text, &[detail.as_deref().unwrap_or_default()])
-            })
-            .w(place_w())
-            .h(place_h())
-            .px(theme::s_16())
-            .flex()
-            .items_center()
-            .gap(theme::s_12())
-            .rounded(theme::r_8())
-            .bg(card_bg(selected))
-            .border_1()
-            .border_color(theme::line())
-            .cursor(card_cursor())
-            .when(!selected, |d| d.hover(|s| s.bg(theme::wash())))
+        let card = style_place_tile(
+            div()
+                .id(id)
+                .a11y_lazy(gpui::Role::Button, || {
+                    crate::a11y::item_label(&text, &[detail.as_deref().unwrap_or_default()])
+                }),
+            selected,
+        )
+        .cursor(card_cursor())
             .child(visual)
             .child(
                 div()
@@ -2107,16 +2255,22 @@ impl Render for HomePage {
             .child(
                 div()
                     .w_full()
-                    .px(theme::s_32())
-                    // The first section's own top space is enough below the path bar.
-                    .pt(theme::s_4())
-                    .pb(theme::s_32())
-                    .flex()
-                    .justify_center()
+                    .map(|d| {
+                        if crate::windows11_layout() {
+                            d.px(theme::s_24()).pt(theme::s_8()).pb(theme::s_24())
+                        } else {
+                            d.px(theme::s_32())
+                                // The first section's own top space is enough below the path bar.
+                                .pt(theme::s_4())
+                                .pb(theme::s_32())
+                                .flex()
+                                .justify_center()
+                        }
+                    })
                     .child(
                         div()
                             .w_full()
-                            .max_w(page_max_w())
+                            .when(!crate::windows11_layout(), |d| d.max_w(page_max_w()))
                             .flex()
                             .flex_col()
                             // No heading: the path bar above the page already says "Home" (#479).

@@ -3,7 +3,7 @@
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use gpui::{AnyElement, ClickEvent, Context, FocusHandle, Window, div, img, prelude::*, svg};
+use gpui::{AnyElement, ClickEvent, Context, FocusHandle, Window, div, img, prelude::*, px, svg};
 use rust_i18n::t;
 
 use super::Workspace;
@@ -220,20 +220,17 @@ impl Workspace {
             _ => None,
         };
 
-        let bg = if selected {
-            theme::list_selection(true)
-        } else {
-            theme::card()
-        };
         div()
             .id(("this-pc-drive", ix))
-            .w(theme::scaled_px(260.))
-            .h(theme::scaled_px(72.))
-            .px(theme::s_16())
-            .rounded(theme::r_8())
-            .bg(bg)
-            .border_1()
-            .border_color(theme::line())
+            .w(theme::scaled_px(268.))
+            .h(theme::scaled_px(64.))
+            .px(theme::s_8())
+            .rounded(theme::r_4())
+            .when(selected, |d| {
+                d.bg(theme::list_selection(true))
+                    .border_1()
+                    .border_color(theme::line())
+            })
             .flex()
             .items_center()
             .gap(theme::s_12())
@@ -294,15 +291,15 @@ fn drive_usage(used: f32, caption: String) -> AnyElement {
         .child(
             div()
                 .w_full()
-                .h(theme::scaled_px(6.))
-                .rounded(theme::R_FULL)
+                .h(theme::scaled_px(12.))
+                .rounded(px(2.))
                 .bg(theme::wash_strong())
                 .overflow_hidden()
                 .child(
                     div()
                         .h_full()
                         .w(gpui::relative(used))
-                        .rounded(theme::R_FULL)
+                        .rounded(px(2.))
                         .bg(theme::usage_fill(used)),
                 ),
         )
