@@ -659,6 +659,11 @@ impl Sidebar {
         });
         cx.spawn(async move |this, cx| {
             let (small, large) = loaded.await;
+            log::info!(
+                "system place icons loaded: {} small, {} large",
+                small.len(),
+                large.len()
+            );
             let _ = this.update(cx, |s, cx| {
                 s.sys_icons = small;
                 s.sys_icons_lg = large;

@@ -178,6 +178,7 @@ pub enum SystemPlaceIcon {
 
 /// Loads a native Windows system place icon (`px` pixels wide) from the OS DLLs. Background thread.
 pub fn system_place_icon(place: SystemPlaceIcon, px: u32) -> Option<Thumbnail> {
+    let _com = Com::init().ok();
     let windir = std::env::var_os("SystemRoot")
         .or_else(|| std::env::var_os("WINDIR"))
         .unwrap_or_else(|| r"C:\Windows".into());

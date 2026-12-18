@@ -339,7 +339,7 @@ impl Explorer {
         let can_rename = single_sel && can_modify_sel && can_rename_sel;
         let can_share = has_sel && !self.selected_targets().is_empty();
         let can_delete = has_sel && can_modify_sel && can_delete_sel;
-        let preview_on = self.display.preview_pane;
+        let preview_on = SettingsStore::global(cx).read(cx).settings.preview_pane;
 
         let new_btn = header_cmd_button(
             "koppu-new",
@@ -476,7 +476,7 @@ impl Explorer {
             "Details",
             preview_tip,
             preview_on,
-            is_folder,
+            true,
             cx.listener(move |_, _: &ClickEvent, _, cx| {
                 SettingsStore::global(cx)
                     .update(cx, |s, cx| s.update(|st| st.preview_pane = !preview_on, cx));
