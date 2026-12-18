@@ -1,0 +1,23 @@
+[package]
+name = "koppu"
+description = "Koppu: One UI-style customization layer over Arke"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "koppu"
+path = "src/lib.rs"
+doctest = false
+
+[[bin]]
+name = "koppu"
+path = "src/main.rs"
+
+[dependencies]
+arke-app.workspace = true
+
+[lints]
+workspace = true

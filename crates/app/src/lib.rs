@@ -207,6 +207,37 @@ use arke_core::takeover::Target;
 #[cfg(any(windows, target_os = "linux"))]
 pub(crate) const INDEXD_ARG: &str = "--indexd";
 
+/// Runtime brand overrides supplied by wrapper binaries such as `koppu`.
+#[derive(Clone, Copy, Debug)]
+pub struct BrandConfig {
+    /// Display name used in window titles, the Home tab, and About.
+    pub app_name: &'static str,
+    /// Repository URL opened by the About page source button.
+    pub source_url: &'static str,
+    /// Whether the default accent follows the OS (Windows) accent color.
+    pub default_accent_windows: bool,
+}
+
+static BRAND: std::sync::OnceLock<BrandConfig> = std::sync::OnceLock::new();
+
+pub(crate) fn app_name() -> &'static str {
+    BRAND.get().map_or("Arke", |b| b.app_name)
+}
+
+pub(crate) fn source_url() -> &'static str {
+    BRAND.get().map_or(build_info::SOURCE_URL, |b| b.source_url)
+}
+
+pub(crate) fn default_accent_windows() -> bool {
+    BRAND.get().is_some_and(|b| b.default_accent_windows)
+}
+
+/// Runs the explorer with custom brand metadata supplied by a wrapper crate.
+pub fn run_with(brand: BrandConfig) -> std::process::ExitCode {
+    let _ = BRAND.set(brand);
+    run()
+}
+
 /// Runs Arke with this process's command line: what `arke.exe` does (its `main` only calls
 /// this). Returns the process's exit code.
 pub fn run() -> std::process::ExitCode {

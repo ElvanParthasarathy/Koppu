@@ -172,7 +172,7 @@ fn about_header() -> AnyElement {
                     div()
                         .text_size(theme::fs_20())
                         .font_weight(theme::FW_STRONG)
-                        .child("Arke"),
+                        .child(crate::app_name()),
                 )
                 .child(
                     div()
@@ -207,7 +207,7 @@ fn about_star() -> AnyElement {
         .child(text_button(
             "about-star",
             t!("settings.star_on_github"),
-            |_, _, cx| super::super::update_page::open_url(crate::build_info::SOURCE_URL, cx),
+            |_, _, cx| super::super::update_page::open_url(crate::source_url(), cx),
         ))
         .into_any_element()
 }

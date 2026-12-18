@@ -283,7 +283,7 @@ pub(crate) enum ThemeMode {
     Dark,
 }
 
-/// Accent color for selection, focus and buttons. Stored as a string: `"arke"` (default orange),
+/// Accent color for selection, focus and buttons. Stored as a string: `"arke"` (orange),
 /// `"windows"` (system accent) or `"#rrggbb"`. Anything else falls back to the default.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(from = "String", into = "String")]
@@ -296,6 +296,15 @@ pub(crate) enum Accent {
 }
 
 impl Accent {
+    /// Default accent for the active brand (OS accent in Koppu, orange in upstream Arke).
+    pub(crate) fn brand_default() -> Self {
+        if crate::default_accent_windows() {
+            Self::Windows
+        } else {
+            Self::Arke
+        }
+    }
+
     /// Parses `#rrggbb`, `rrggbb` or `#rgb`, case-insensitive.
     pub(crate) fn parse_hex(text: &str) -> Option<u32> {
         let digits = text.trim().trim_start_matches('#');
@@ -321,8 +330,9 @@ impl Accent {
 impl From<String> for Accent {
     fn from(text: String) -> Self {
         match text.trim().to_ascii_lowercase().as_str() {
+            "arke" => Self::Arke,
             "windows" => Self::Windows,
-            other => Self::parse_hex(other).map_or(Self::Arke, Self::Color),
+            other => Self::parse_hex(other).map_or_else(Self::brand_default, Self::Color),
         }
     }
 }
@@ -1412,7 +1422,7 @@ impl Default for Settings {
             favorite_names: crate::place_names::Names::new(),
             favorite_files: Vec::new(),
             theme: ThemeMode::default(),
-            accent: Accent::default(),
+            accent: Accent::brand_default(),
             tint: Tint::default(),
             material: Material::default(),
             dark_shade: DarkShade::default(),
