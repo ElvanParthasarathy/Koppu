@@ -14,5 +14,6 @@ pub fn run() -> std::process::ExitCode {
         app_name: APP_NAME,
         source_url: SOURCE_URL,
         default_accent_windows: true,
+        windows11_layout: true,
     })
 }

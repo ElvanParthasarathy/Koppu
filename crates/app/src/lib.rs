@@ -216,6 +216,8 @@ pub struct BrandConfig {
     pub source_url: &'static str,
     /// Whether the default accent follows the OS (Windows) accent color.
     pub default_accent_windows: bool,
+    /// Whether defaults match a familiar Windows 11 File Explorer layout.
+    pub windows11_layout: bool,
 }
 
 static BRAND: std::sync::OnceLock<BrandConfig> = std::sync::OnceLock::new();
@@ -230,6 +232,10 @@ pub(crate) fn source_url() -> &'static str {
 
 pub(crate) fn default_accent_windows() -> bool {
     BRAND.get().is_some_and(|b| b.default_accent_windows)
+}
+
+pub(crate) fn windows11_layout() -> bool {
+    BRAND.get().is_some_and(|b| b.windows11_layout)
 }
 
 /// Runs the explorer with custom brand metadata supplied by a wrapper crate.

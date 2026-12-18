@@ -1390,8 +1390,16 @@ impl Default for Settings {
             quick_access_seen: None,
             recycle_pinned: true,
             recent: Vec::new(),
-            tab_layout: TabLayout::default(),
-            tab_strip_place: TabStripPlace::default(),
+            tab_layout: if crate::windows11_layout() {
+                TabLayout::Horizontal
+            } else {
+                TabLayout::default()
+            },
+            tab_strip_place: if crate::windows11_layout() {
+                TabStripPlace::TitleBar
+            } else {
+                TabStripPlace::default()
+            },
             one_tab_per_folder: true,
             double_click_closes_tab: false,
             new_tab: NewTabAction::default(),
@@ -1430,14 +1438,26 @@ impl Default for Settings {
             sidebar_peek: false,
             sidebar_follow: false,
             collapsed_sections: Vec::new(),
-            hidden_sections: Vec::new(),
+            hidden_sections: if crate::windows11_layout() {
+                vec![SidebarSection::Shelf]
+            } else {
+                Vec::new()
+            },
             hidden_places: Vec::new(),
             sidebar_order: Vec::new(),
             pane_bar_order: Vec::new(),
             pane_bar_hidden: Vec::new(),
-            nav_hidden: Vec::new(),
+            nav_hidden: if crate::windows11_layout() {
+                vec!["edit_layout".into(), "sidebar_toggle".into()]
+            } else {
+                Vec::new()
+            },
             nav_sidebar_top: Vec::new(),
-            nav_pane_bar: Vec::new(),
+            nav_pane_bar: if crate::windows11_layout() {
+                vec!["back".into(), "forward".into(), "refresh".into()]
+            } else {
+                Vec::new()
+            },
             layout_tip_seen: false,
             font: String::new(),
             background_image: None,
