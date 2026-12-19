@@ -10,9 +10,12 @@
 
 use std::collections::{HashMap, HashSet};
 use std::io::{Read, Write};
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::time::{Duration, Instant, SystemTime};
 
 use arke_core::wide;
+use parking_lot::Mutex;
 use windows::Win32::Devices::PortableDevices::{
     E_WPD_DEVICE_NOT_OPEN, IPortableDevice, IPortableDeviceContent, IPortableDeviceKeyCollection,
     IPortableDeviceManager, IPortableDeviceProperties, IPortableDeviceValues, PortableDeviceFTM,
@@ -71,9 +74,34 @@ const GONE: [HRESULT; 4] = [
 
 type Job = Box<dyn FnOnce(&mut State) + Send>;
 
+/// Shared never-cancelled flag for non-listing internal lookups (`stat`, write resolution).
+static NEVER_CANCEL: AtomicBool = AtomicBool::new(false);
+
+/// Decrements `pending_lists` when a listing job finishes on the WPD thread (even on error).
+struct ListGuard(Arc<AtomicUsize>);
+
+impl ListGuard {
+    fn enter(count: &Arc<AtomicUsize>) -> Self {
+        count.fetch_add(1, Ordering::AcqRel);
+        Self(Arc::clone(count))
+    }
+}
+
+impl Drop for ListGuard {
+    fn drop(&mut self) {
+        self.0.fetch_sub(1, Ordering::AcqRel);
+    }
+}
+
 /// The WPD backend; cheap to share, the work happens on its thread.
 pub struct Wpd {
     jobs: flume::Sender<Job>,
+    /// Active listing's cancel token: replaced whenever a new listing starts or cleared by
+    /// [`Self::cancel_listing`], so abandoned large listings stop instead of stalling Back.
+    active_list: Mutex<Option<Arc<AtomicBool>>>,
+    /// Number of listings queued or running; thumbnails yield while > 0 so they never starve
+    /// navigation or Back.
+    pending_lists: Arc<AtomicUsize>,
 }
 
 impl Wpd {
@@ -97,7 +125,29 @@ impl Wpd {
         if let Err(err) = spawned {
             log::warn!("portable devices: cannot start the thread: {err}");
         }
-        Self { jobs }
+        Self {
+            jobs,
+            active_list: Mutex::new(None),
+            pending_lists: Arc::new(AtomicUsize::new(0)),
+        }
+    }
+
+    /// Creates a fresh cancel token for a new listing and cancels any earlier active listing.
+    fn start_list_token(&self) -> Arc<AtomicBool> {
+        let token = Arc::new(AtomicBool::new(false));
+        let prev = self.active_list.lock().replace(Arc::clone(&token));
+        if let Some(prev) = prev {
+            prev.store(true, Ordering::Release);
+        }
+        token
+    }
+
+    /// Cancels any queued or in-progress folder listing immediately (non-blocking).
+    pub fn cancel_listing(&self) {
+        let prev = self.active_list.lock().take();
+        if let Some(prev) = prev {
+            prev.store(true, Ordering::Release);
+        }
     }
 
     /// Runs `job` on the WPD thread and waits for it, [`STEP_TIMEOUT`] at most.
@@ -116,6 +166,34 @@ impl Wpd {
         rx.recv_timeout(STEP_TIMEOUT)
             .unwrap_or(Err(RemoteError::DeviceSilent))
     }
+
+    /// Runs a cancellable job on the WPD thread: skips it immediately if `cancel` is already set
+    /// before execution, and marks `cancel` if the caller times out so the thread stops working.
+    fn run_cancellable<T: Send + 'static>(
+        &self,
+        cancel: &Arc<AtomicBool>,
+        job: impl FnOnce(&mut State, &AtomicBool) -> RemoteResult<T> + Send + 'static,
+    ) -> RemoteResult<T> {
+        let (tx, rx) = flume::bounded(1);
+        let job_cancel = Arc::clone(cancel);
+        let sent = self.jobs.send(Box::new(move |state| {
+            if job_cancel.load(Ordering::Acquire) {
+                let _ = tx.send(Err(RemoteError::Cancelled));
+                return;
+            }
+            let _ = tx.send(job(state, &job_cancel));
+        }));
+        if sent.is_err() {
+            return Err(RemoteError::DeviceGone);
+        }
+        if let Ok(result) = rx.recv_timeout(STEP_TIMEOUT) {
+            result
+        } else {
+            // Stop the worker thread too instead of letting it grind through 20k items alone.
+            cancel.store(true, Ordering::Release);
+            Err(RemoteError::DeviceSilent)
+        }
+    }
 }
 
 impl Default for Wpd {
@@ -129,13 +207,20 @@ impl Portable for Wpd {
         self.run(State::devices)
     }
 
+    fn cancel_listing(&self) {
+        Self::cancel_listing(self);
+    }
+
     fn list(&self, device: &str, path: &str) -> RemoteResult<Vec<Object>> {
         let (device, path) = (device.to_owned(), path.to_owned());
-        self.run(move |state| {
+        let cancel = self.start_list_token();
+        let guard = ListGuard::enter(&self.pending_lists);
+        self.run_cancellable(&cancel, move |state, cancel| {
+            let _guard = guard;
             state.on(&device, |open| {
-                let parent = open.resolve(&path)?;
+                let parent = open.resolve_cancellable(&path, cancel)?;
                 let at_root = segments(&path).is_empty();
-                let children = open.children(&parent, &path)?;
+                let children = open.children_cancellable(&parent, &path, cancel)?;
                 Ok(children
                     .into_iter()
                     // The device root also lists functional objects that hold no files.
@@ -171,8 +256,16 @@ impl Portable for Wpd {
     }
 
     fn thumbnail(&self, device: &str, path: &str) -> RemoteResult<Option<Vec<u8>>> {
+        // Never flood the single MTP pipe with thumbnails while a folder listing is active.
+        if self.pending_lists.load(Ordering::Acquire) > 0 {
+            return Ok(None);
+        }
+        let pending = Arc::clone(&self.pending_lists);
         let (device, path) = (device.to_owned(), path.to_owned());
         self.run(move |state| {
+            if pending.load(Ordering::Acquire) > 0 {
+                return Ok(None);
+            }
             state.on(&device, |open| {
                 let id = open.resolve(&path)?;
                 let mut picture = Vec::new();
@@ -521,17 +614,25 @@ impl Open {
 
     /// The object id at `path`, listing the folders above it that weren't listed yet.
     fn resolve(&mut self, path: &str) -> RemoteResult<String> {
+        self.resolve_cancellable(path, &NEVER_CANCEL)
+    }
+
+    /// Like [`Self::resolve`], stopping promptly when `cancel` is set.
+    fn resolve_cancellable(&mut self, path: &str, cancel: &AtomicBool) -> RemoteResult<String> {
         let names = segments(path);
         let mut at = "/".to_owned();
         let mut id = self.ids.get(&at).cloned().ok_or(RemoteError::NotFound)?;
         for name in names {
+            if cancel.load(Ordering::Relaxed) {
+                return Err(RemoteError::Cancelled);
+            }
             let next = if at == "/" {
                 format!("/{name}")
             } else {
                 format!("{at}/{name}")
             };
             if !self.ids.contains_key(&next) {
-                self.children(&id, &at)?;
+                self.children_cancellable(&id, &at, cancel)?;
             }
             id = self.ids.get(&next).cloned().ok_or(RemoteError::NotFound)?;
             at = next;
@@ -541,6 +642,17 @@ impl Open {
 
     /// The children of the object `parent` (at `path`), remembering their ids.
     fn children(&mut self, parent: &str, path: &str) -> RemoteResult<Vec<Child>> {
+        self.children_cancellable(parent, path, &NEVER_CANCEL)
+    }
+
+    /// Like [`Self::children`], checking `cancel` between enumeration batches, bulk chunks, and
+    /// individual property reads so leaving a huge folder frees the WPD thread right away.
+    fn children_cancellable(
+        &mut self,
+        parent: &str,
+        path: &str,
+        cancel: &AtomicBool,
+    ) -> RemoteResult<Vec<Child>> {
         let started = Instant::now();
         let parent_w = wide(parent);
         let mut ids = Vec::new();
@@ -548,6 +660,9 @@ impl Open {
         let objects = unsafe { self.content.EnumObjects(0, PCWSTR(parent_w.as_ptr()), None) }
             .map_err(wpd_error)?;
         loop {
+            if cancel.load(Ordering::Relaxed) {
+                return Err(RemoteError::Cancelled);
+            }
             let mut batch = [PWSTR::null(); BATCH];
             let mut fetched = 0u32;
             // SAFETY: a COM call on the WPD thread; batch has room for BATCH ids.
@@ -568,11 +683,15 @@ impl Open {
         }
         let enumerated = started.elapsed();
         let mut bulk = if self.bulk && ids.len() >= bulk::WORTH_IT {
-            bulk::children(&self.properties, &self.keys, &ids).unwrap_or_else(|| {
-                // Not asked again on this device.
-                self.bulk = false;
-                HashMap::new()
-            })
+            match bulk::children(&self.properties, &self.keys, &ids, cancel) {
+                bulk::Outcome::Done(found) => found,
+                bulk::Outcome::Unsupported => {
+                    // Not asked again on this device.
+                    self.bulk = false;
+                    HashMap::new()
+                }
+                bulk::Outcome::Cancelled => return Err(RemoteError::Cancelled),
+            }
         } else {
             HashMap::new()
         };
@@ -580,6 +699,9 @@ impl Open {
         let mut out = Vec::with_capacity(count);
         let mut seen = HashSet::new();
         for id in ids {
+            if cancel.load(Ordering::Relaxed) {
+                return Err(RemoteError::Cancelled);
+            }
             let child = match bulk.remove(&id) {
                 Some(child) => child,
                 None => match self.child(&id)? {
@@ -953,6 +1075,47 @@ mod tests {
         let devices = wpd.devices().unwrap();
         for d in &devices {
             assert!(!d.key.is_empty() && !d.name.is_empty());
+        }
+    }
+
+    #[test]
+    fn a_new_or_cancelled_listing_cancels_the_old_one_and_skips_queued_work() {
+        let wpd = Wpd::new();
+        let first = wpd.start_list_token();
+        assert!(!first.load(Ordering::Acquire));
+
+        let second = wpd.start_list_token();
+        assert!(first.load(Ordering::Acquire), "new listing cancels previous");
+        assert!(!second.load(Ordering::Acquire));
+
+        wpd.cancel_listing();
+        assert!(second.load(Ordering::Acquire), "explicit cancel flips token");
+
+        let ran = Arc::new(AtomicBool::new(false));
+        let ran_flag = Arc::clone(&ran);
+        let result = wpd.run_cancellable(&second, move |_, _| {
+            ran_flag.store(true, Ordering::Release);
+            Ok(())
+        });
+        assert!(matches!(result, Err(RemoteError::Cancelled)));
+        assert!(!ran.load(Ordering::Acquire), "cancelled queued job must not run");
+    }
+
+    #[test]
+    fn thumbnails_yield_while_a_listing_is_pending() {
+        let wpd = Wpd::new();
+        let guard = ListGuard::enter(&wpd.pending_lists);
+        assert!(matches!(wpd.thumbnail("missing", "/DCIM/a.jpg"), Ok(None)));
+        drop(guard);
+        assert_eq!(wpd.pending_lists.load(Ordering::Acquire), 0);
+    }
+
+    #[test]
+    fn bulk_chunks_stay_bounded() {
+        let _: usize = bulk::CHUNK;
+        const {
+            assert!(bulk::CHUNK >= bulk::WORTH_IT);
+            assert!(bulk::CHUNK <= 512);
         }
     }
 }

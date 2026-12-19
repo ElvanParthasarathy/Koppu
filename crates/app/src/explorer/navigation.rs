@@ -219,6 +219,16 @@ impl Explorer {
         select: Vec<Arc<str>>,
         cx: &mut Context<Self>,
     ) {
+        // Leaving or refreshing a phone (MTP) folder: cancel any queued/running WPD listing so
+        // Back and navigation never stall behind a huge phone folder (e.g. 20k photos).
+        if self.current_path().is_some_and(is_phone_path)
+            || self
+                .pending
+                .as_ref()
+                .is_some_and(|p| is_phone_path(&p.path))
+        {
+            self.services.remotes.cancel_portable_listing();
+        }
         // A network location was opened, so the NAS is awake and global search can refresh its
         // index.
         crate::global_search::GlobalSearch::wake(&path, cx);
@@ -979,6 +989,13 @@ fn tab_title_for(path: &Path) -> String {
         return share.to_string_lossy().into_owned();
     }
     path.display().to_string()
+}
+
+fn is_phone_path(path: &Path) -> bool {
+    matches!(
+        arke_core::site::site_of(path),
+        arke_core::site::Site::Server(url) if url.scheme.is_mtp()
+    )
 }
 
 #[cfg(test)]

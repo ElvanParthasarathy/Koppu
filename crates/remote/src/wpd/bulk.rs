@@ -18,7 +18,8 @@
 
 use std::collections::HashMap;
 use std::mem::ManuallyDrop;
-use std::time::Duration;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::time::{Duration, Instant};
 
 use arke_core::wide;
 use windows::Win32::Devices::PortableDevices::{
@@ -37,8 +38,23 @@ use super::{Child, child_from, text_value};
 
 /// Folders with fewer objects than this are asked one by one: as fast, and it works everywhere.
 pub(super) const WORTH_IT: usize = 16;
+/// Maximum object ids sent in one bulk property request so large folders (e.g. 20k photos) don't
+/// stall the device's MTP responder or disable bulk mode.
+pub(super) const CHUNK: usize = 256;
+/// Poll interval while waiting for bulk results so navigation away cancels promptly.
+const POLL: Duration = Duration::from_millis(200);
 /// How long the device may stay silent before it counts as not able to do this.
 pub(super) const SILENCE: Duration = Duration::from_secs(20);
+
+/// Result of a chunked bulk property fetch.
+pub(super) enum Outcome {
+    /// Properties returned (possibly partial if a later chunk stalled or timed out).
+    Done(HashMap<String, Child>),
+    /// The device doesn't support bulk property reads (don't ask again for this device).
+    Unsupported,
+    /// Cancelled before completion (keep bulk mode enabled for future folders).
+    Cancelled,
+}
 
 /// The object ids `ids` in a collection, as the bulk calls take them.
 fn id_list(ids: &[String]) -> Option<IPortableDeviceCollection> {
@@ -119,45 +135,99 @@ fn read(results: &IPortableDeviceValuesCollection) -> windows::core::Result<Vec<
     Ok(objects)
 }
 
-/// The objects `ids` (a folder's, as listed) by id, as many as the device sent; `None` when it
-/// can't do this.
+/// Fetches properties for `ids` in chunks of [`CHUNK`], polling `cancel` between chunks and
+/// every [`POLL`] while waiting so leaving a huge folder frees the WPD thread promptly.
 pub(super) fn children(
     properties: &IPortableDeviceProperties,
     keys: &IPortableDeviceKeyCollection,
     ids: &[String],
-) -> Option<HashMap<String, Child>> {
-    let bulk: IPortableDevicePropertiesBulk = properties.cast().ok()?;
-    let (tx, rx) = flume::unbounded();
-    let receiver: IPortableDevicePropertiesBulkCallback = Receiver { tx }.into();
-    let list = id_list(ids)?;
-    // SAFETY: a COM call on the WPD thread; the collections outlive the call.
-    let context = unsafe { bulk.QueueGetValuesByObjectList(&list, keys, &receiver) }
-        .inspect_err(|e| log::info!("portable device: no bulk properties: {e}"))
-        .ok()?;
-    // SAFETY: a COM call on the WPD thread; the context outlives it.
-    unsafe { bulk.Start(&raw const context) }
-        .inspect_err(|e| log::info!("portable device: bulk properties didn't start: {e}"))
-        .ok()?;
-    let mut found = HashMap::new();
-    loop {
-        match rx.recv_timeout(SILENCE) {
-            Ok(Sent::Objects(objects)) => {
-                found.extend(objects.into_iter().map(|o| (o.id.clone(), o)));
-            }
-            Ok(Sent::End(status)) => {
-                if status.is_err() {
-                    log::info!("portable device: bulk properties ended with {status:?}");
-                }
-                break;
-            }
-            Err(e) => {
-                log::warn!("portable device: bulk properties: {e}");
-                // Ignored: it is given up on either way.
+    cancel: &AtomicBool,
+) -> Outcome {
+    let Ok(bulk): Result<IPortableDevicePropertiesBulk, _> = properties.cast() else {
+        return Outcome::Unsupported;
+    };
+    let mut found = HashMap::with_capacity(ids.len());
+    for slice in ids.chunks(CHUNK) {
+        if cancel.load(Ordering::Relaxed) {
+            return Outcome::Cancelled;
+        }
+        let (tx, rx) = flume::unbounded();
+        let receiver: IPortableDevicePropertiesBulkCallback = Receiver { tx }.into();
+        let Some(list) = id_list(slice) else {
+            return if found.is_empty() {
+                Outcome::Unsupported
+            } else {
+                Outcome::Done(found)
+            };
+        };
+        // SAFETY: a COM call on the WPD thread; the collections outlive the call.
+        let Ok(context) = (unsafe { bulk.QueueGetValuesByObjectList(&list, keys, &receiver) })
+            .inspect_err(|e| log::info!("portable device: no bulk properties: {e}"))
+        else {
+            return if found.is_empty() {
+                Outcome::Unsupported
+            } else {
+                Outcome::Done(found)
+            };
+        };
+        // SAFETY: a COM call on the WPD thread; the context outlives it.
+        if (unsafe { bulk.Start(&raw const context) })
+            .inspect_err(|e| log::info!("portable device: bulk properties didn't start: {e}"))
+            .is_err()
+        {
+            return if found.is_empty() {
+                Outcome::Unsupported
+            } else {
+                Outcome::Done(found)
+            };
+        }
+        let mut last_activity = Instant::now();
+        loop {
+            if cancel.load(Ordering::Relaxed) {
                 // SAFETY: a COM call on the WPD thread; the context outlives it.
                 let _ = unsafe { bulk.Cancel(&raw const context) };
-                return None;
+                return Outcome::Cancelled;
+            }
+            match rx.recv_timeout(POLL) {
+                Ok(Sent::Objects(objects)) => {
+                    last_activity = Instant::now();
+                    found.extend(objects.into_iter().map(|o| (o.id.clone(), o)));
+                }
+                Ok(Sent::End(status)) => {
+                    if status.is_err() {
+                        log::info!("portable device: bulk properties ended with {status:?}");
+                    }
+                    break;
+                }
+                Err(flume::RecvTimeoutError::Timeout) => {
+                    if last_activity.elapsed() >= SILENCE {
+                        log::warn!(
+                            "portable device: bulk properties stalled after {} ms ({} fetched)",
+                            last_activity.elapsed().as_millis(),
+                            found.len()
+                        );
+                        // SAFETY: a COM call on the WPD thread; the context outlives it.
+                        let _ = unsafe { bulk.Cancel(&raw const context) };
+                        return if found.is_empty() {
+                            Outcome::Unsupported
+                        } else {
+                            Outcome::Done(found)
+                        };
+                    }
+                }
+                Err(flume::RecvTimeoutError::Disconnected) => {
+                    return if found.is_empty() {
+                        Outcome::Unsupported
+                    } else {
+                        Outcome::Done(found)
+                    };
+                }
             }
         }
     }
-    (!found.is_empty()).then_some(found)
+    if found.is_empty() {
+        Outcome::Unsupported
+    } else {
+        Outcome::Done(found)
+    }
 }

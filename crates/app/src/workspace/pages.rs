@@ -539,6 +539,7 @@ impl Workspace {
 
     /// One page per tab: closes whatever page this tab already has before opening another.
     pub(super) fn clear_pages_here(&mut self) {
+        self.services.remotes.cancel_portable_listing();
         let here = self.active_view().entity_id();
         self.pages.close_owned_by(here);
     }

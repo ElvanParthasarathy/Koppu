@@ -416,6 +416,11 @@ impl Remotes {
         self.portable.devices()
     }
 
+    /// Cancels any queued or in-progress portable device (MTP) folder listing.
+    pub fn cancel_portable_listing(&self) {
+        self.portable.cancel_listing();
+    }
+
     /// The small picture a phone has of one of its photos or videos (#1009), without downloading
     /// the file; `None` when it has none, and for servers.
     pub fn thumbnail(&self, url: &RemoteUrl) -> RemoteResult<Option<Vec<u8>>> {

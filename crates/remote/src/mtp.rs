@@ -193,6 +193,8 @@ pub trait Portable: Send + Sync {
     fn devices(&self) -> RemoteResult<Vec<Device>>;
     /// The contents of `path` (`/`-separated; `/` lists the device's storages).
     fn list(&self, device: &str, path: &str) -> RemoteResult<Vec<Object>>;
+    /// Cancels any queued or in-progress folder listing so navigation away doesn't wait for it.
+    fn cancel_listing(&self) {}
     /// One item.
     fn stat(&self, device: &str, path: &str) -> RemoteResult<Object>;
     /// The small picture the device has of a photo or video (a JPEG, as a rule); `None` when it
