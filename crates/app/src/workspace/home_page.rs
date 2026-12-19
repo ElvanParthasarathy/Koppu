@@ -346,11 +346,12 @@ impl Workspace {
         // there changed nothing, and this side is the one Home was asked for (#1031).
         let existing = self
             .home_here()
+            .filter(|p| !p.recent_only)
             .or_else(|| {
                 self.pages
                     .homes
                     .iter()
-                    .find(|p| self.tab_of(&p.owner) != Some(self.active))
+                    .find(|p| !p.recent_only && self.tab_of(&p.owner) != Some(self.active))
             })
             .map(|p| p.owner.clone());
         if self.go_to_page(existing.as_ref(), window, cx) {

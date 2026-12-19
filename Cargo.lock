@@ -336,7 +336,7 @@ dependencies = [
 
 [[package]]
 name = "arke-app"
-version = "0.14.0"
+version = "1.0.1"
 dependencies = [
  "accesskit",
  "arke-core",
@@ -426,7 +426,7 @@ dependencies = [
 
 [[package]]
 name = "arke-indexd"
-version = "0.14.0"
+version = "1.0.1"
 dependencies = [
  "arke-core",
  "env_logger",
@@ -4375,7 +4375,7 @@ checksum = "e2db585e1d738fc771bf08a151420d3ed193d9d895a36df7f6f8a9456b911ddc"
 
 [[package]]
 name = "koppu"
-version = "0.14.0"
+version = "1.0.1"
 dependencies = [
  "arke-app",
  "embed-resource",

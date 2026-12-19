@@ -515,7 +515,7 @@ impl Sidebar {
             if active {
                 theme::h_header_tab()
             } else {
-                theme::h_header_tab() - theme::s_2()
+                theme::h_header_tab() - px(1.)
             }
         } else if split {
             row_h + theme::s_8()
@@ -553,6 +553,8 @@ impl Sidebar {
             .map(|d| {
                 if connected_tab && active {
                     d
+                } else if connected_tab {
+                    theme::round_top(d, theme::r_8())
                 } else {
                     d.rounded(theme::r_8())
                 }
@@ -776,25 +778,21 @@ impl Sidebar {
                     .pt(top_gap)
                     .child(
                         div()
+                            .relative()
                             .w_full()
                             .min_w_0()
-                            .h(theme::h_header_tab())
+                            .flex_1()
                             .flex()
-                            .items_center()
-                            .pl(theme::s_2())
-                            .pr(if !is_last && !next_active {
-                                px(0.)
-                            } else {
-                                theme::s_2()
-                            })
+                            .items_end()
                             .child(shell)
                             .when(!is_last && !next_active, |d| {
                                 d.child(
                                     div()
+                                        .absolute()
+                                        .right_0()
+                                        .top((theme::h_header_tab() - px(1.) - theme::s_16()) * 0.5)
                                         .w(px(1.))
                                         .h(theme::s_16())
-                                        .ml(theme::s_2())
-                                        .flex_none()
                                         .bg(theme::line()),
                                 )
                             }),
