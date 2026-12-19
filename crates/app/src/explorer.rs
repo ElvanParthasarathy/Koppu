@@ -1276,6 +1276,9 @@ pub(crate) struct Explorer {
     pub(crate) metrics: Metrics,
     bench: Option<Bench>,
     loading_task: Option<Task<()>>,
+    /// Visual reveal curtain timer active in Koppu layout while a newly opened folder decodes its
+    /// visible icons and thumbnails so they land together in one calm frame.
+    curtain: Option<Task<()>>,
     /// Watcher changes too many for the UI thread in a large folder, merged in the background
     delta_merge: Option<DeltaMerge>,
     _event_loop: Task<()>,
@@ -1622,6 +1625,7 @@ impl Explorer {
             },
             bench,
             loading_task: None,
+            curtain: None,
             delta_merge: None,
             _event_loop: event_loop,
             _subscriptions: subscriptions,

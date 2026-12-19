@@ -276,7 +276,17 @@ impl Explorer {
                 if let Some(pending) = self.pending.take_if(|p| p.generation == generation) {
                     let folder_view = pending.folder_view;
                     let kind = pending.kind;
+                    let generation = pending.generation;
                     let stepped = self.commit_navigation(pending, &path, sorted_by);
+                    if crate::koppu_layout() && kind != NavKind::Refresh && self.curtain.is_none() {
+                        // A slow folder arrived after the initial curtain ended: give visible
+                        // thumbnails a short silent warm-up behind the curtain so they reveal together.
+                        self.start_reveal_curtain(
+                            generation,
+                            super::navigation::SLOW_REVEAL_CURTAIN,
+                            cx,
+                        );
+                    }
                     self.folder_view_on_commit(folder_view, cx);
                     cx.emit(ExplorerEvent::Navigated {
                         path: path.clone(),
@@ -544,6 +554,7 @@ impl Explorer {
         }
         self.show_loading = false;
         self.loading_task = None;
+        self.curtain = None;
         if self.model.is_none() {
             // Nothing to go back to: the list shows an error page and the path bar keeps
             // this location.
@@ -805,6 +816,7 @@ impl Explorer {
         }
         self.show_loading = false;
         self.loading_task = None;
+        self.curtain = None;
         // A refresh of a folder that has since become a file only shows the folder around it.
         let kind = if kind == NavKind::Refresh {
             NavKind::New
@@ -839,6 +851,7 @@ impl Explorer {
         }
         self.show_loading = false;
         self.loading_task = None;
+        self.curtain = None;
         if restore && let Some(back) = self.current_path().map(Path::to_path_buf) {
             self.navigate(back, NavKind::Refresh, cx);
         }

@@ -17,6 +17,11 @@ use crate::settings::SettingsStore;
 
 /// Delay before showing "loading" for a pending listing, so fast folders don't flash blank.
 const LOADING_DELAY: Duration = Duration::from_millis(150);
+/// Brief blank-curtain hold in Koppu layout (matching Windows Explorer's calm folder reveal) so
+/// fast and slow folders feel consistent and visible icons/thumbnails appear together in one frame.
+const REVEAL_CURTAIN: Duration = Duration::from_millis(220);
+/// Short thumbnail warm-up hold when a slow folder finishes listing after the initial curtain ended.
+pub(super) const SLOW_REVEAL_CURTAIN: Duration = Duration::from_millis(140);
 
 /// How long a pinned tab waits to learn whether a path typed in it is a file before opening it
 /// in a new tab anyway.
@@ -273,20 +278,56 @@ impl Explorer {
             fresh: false,
         });
         self.typeahead.reset();
-        self.loading_task = Some(cx.spawn(async move |this, cx| {
-            cx.background_executor().timer(LOADING_DELAY).await;
+        if crate::koppu_layout() && kind != NavKind::Refresh {
+            self.show_loading = true;
+            self.start_reveal_curtain(generation, REVEAL_CURTAIN, cx);
+            self.loading_task = None;
+        } else {
+            self.loading_task = Some(cx.spawn(async move |this, cx| {
+                cx.background_executor().timer(LOADING_DELAY).await;
+                let _ = this.update(cx, |this, cx| {
+                    if this
+                        .pending
+                        .as_ref()
+                        .is_some_and(|p| p.generation == generation && p.kind != NavKind::Refresh)
+                    {
+                        this.show_loading = true;
+                        cx.notify();
+                    }
+                });
+            }));
+        }
+        cx.notify();
+    }
+
+    /// Holds the calm blank curtain for `delay` so visible thumbnails and icons finish decoding
+    /// behind it and appear together in one frame.
+    pub(super) fn start_reveal_curtain(
+        &mut self,
+        generation: arke_core::Gen,
+        delay: Duration,
+        cx: &mut Context<Self>,
+    ) {
+        self.curtain = Some(cx.spawn(async move |this, cx| {
+            cx.background_executor().timer(delay).await;
             let _ = this.update(cx, |this, cx| {
-                if this
+                if this.pending.is_none()
+                    && this.model.as_ref().is_some_and(|m| m.generation == generation)
+                {
+                    this.curtain = None;
+                    this.show_loading = false;
+                    cx.notify();
+                } else if this
                     .pending
                     .as_ref()
-                    .is_some_and(|p| p.generation == generation && p.kind != NavKind::Refresh)
+                    .is_some_and(|p| p.generation == generation)
                 {
-                    this.show_loading = true;
-                    cx.notify();
+                    // Listing is still in flight (slow folder/phone): drop the timed curtain while
+                    // keeping `show_loading = true` until it arrives.
+                    this.curtain = None;
                 }
             });
         }));
-        cx.notify();
     }
 
     /// Opening a drive's root: asks, off the UI thread, whether it is an optical drive with a blank

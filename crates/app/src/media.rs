@@ -1759,8 +1759,22 @@ impl MediaStore {
         };
         thumb_cache().count_in_background();
         let task = cx.spawn(async move |this, cx| {
-            while let Ok(event) = rx.recv_async().await {
-                if this.update(cx, |this, cx| this.handle(event, cx)).is_err() {
+            const MEDIA_BATCH_WINDOW: Duration = Duration::from_millis(60);
+            const MEDIA_BATCH_MAX: usize = 128;
+            while let Ok(first) = rx.recv_async().await {
+                let mut batch = vec![first];
+                // In Koppu layout, coalesce arriving icons/thumbnails into a short batch window so
+                // visible rows update calmly together instead of popping in one by one.
+                if crate::koppu_layout() && !matches!(batch[0], MediaEvent::Later(..)) {
+                    cx.background_executor().timer(MEDIA_BATCH_WINDOW).await;
+                }
+                while batch.len() < MEDIA_BATCH_MAX {
+                    match rx.try_recv() {
+                        Ok(more) => batch.push(more),
+                        Err(_) => break,
+                    }
+                }
+                if this.update(cx, |this, cx| this.handle_batch(batch, cx)).is_err() {
                     break;
                 }
             }
@@ -1810,7 +1824,23 @@ impl MediaStore {
         }
     }
 
+    fn handle_batch(&mut self, events: Vec<MediaEvent>, cx: &mut Context<Self>) {
+        let mut dirty = false;
+        for event in events {
+            dirty |= self.handle_one(event, cx);
+        }
+        if dirty {
+            cx.notify();
+        }
+    }
+
     fn handle(&mut self, event: MediaEvent, cx: &mut Context<Self>) {
+        if self.handle_one(event, cx) {
+            cx.notify();
+        }
+    }
+
+    fn handle_one(&mut self, event: MediaEvent, cx: &mut Context<Self>) -> bool {
         match event {
             MediaEvent::Loaded(key, thumb) => {
                 // A read over the network ended: the lane may let the next one through.
@@ -1878,7 +1908,7 @@ impl MediaStore {
                     });
                 })
                 .detach();
-                return;
+                return false;
             }
             MediaEvent::LocalDisk(root, local) => {
                 self.local_pending.remove(&root);
@@ -1900,7 +1930,7 @@ impl MediaStore {
                 self.mount_points = Some(points);
             }
         }
-        cx.notify();
+        true
     }
 
     fn insert(&mut self, key: MediaKey, thumb: Option<Thumbnail>) {

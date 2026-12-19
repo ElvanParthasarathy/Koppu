@@ -1679,10 +1679,12 @@ impl Explorer {
     #[expect(clippy::too_many_lines, reason = "one match over every list state")]
     fn list_body(&mut self, focused: bool, window: &Window, cx: &mut Context<Self>) -> AnyElement {
         let message = |text: SharedString| {
+            let koppu = crate::koppu_layout();
             div()
                 .flex_1()
                 .flex()
-                .items_center()
+                .when(koppu, |d| d.pt(theme::s_24()).items_start().bg(theme::paper()))
+                .when(!koppu, gpui::Styled::items_center)
                 .justify_center()
                 .text_color(theme::text_subtle())
                 .child(text)
@@ -1720,6 +1722,7 @@ impl Explorer {
                 None => message(t!("list.searching").to_string().into()),
             }
         } else {
+            let body = {
             let view_len = self.view().map(|v| v.len());
             match &self.model {
                 _ if self.blank_disc.is_some() && view_len.unwrap_or(0) == 0 => {
@@ -1788,6 +1791,40 @@ impl Explorer {
                 None if self.error.is_some() => message(t!("list.cannot_show").to_string().into()),
                 None => message(t!("info.loading").to_string().into()),
             }
+        };
+        if crate::koppu_layout()
+            && self.curtain.is_some()
+            && self.pending.is_none()
+            && self.model.is_some()
+        {
+            // Keep the new list laid out underneath at zero opacity so its scrollbar sizes and
+            // every visible icon/thumbnail decodes in parallel behind the blank reveal curtain.
+            div()
+                .relative()
+                .flex_1()
+                .flex()
+                .flex_col()
+                .min_h_0()
+                .child(
+                    div()
+                        .flex_1()
+                        .flex()
+                        .flex_col()
+                        .min_h_0()
+                        .opacity(0.)
+                        .child(body),
+                )
+                .child(
+                    div()
+                        .absolute()
+                        .inset_0()
+                        .flex()
+                        .child(message(t!("info.loading").to_string().into())),
+                )
+                .into_any_element()
+        } else {
+            body
+        }
         }
     }
 
