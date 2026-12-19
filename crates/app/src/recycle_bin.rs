@@ -2138,20 +2138,21 @@ impl RecycleBin {
     /// Bottom right, like the file list's: the running permanent delete (progress, Cancel) and
     /// what failed (Close).
     fn render_toasts(&self, cx: &mut Context<Self>) -> Option<AnyElement> {
-        let mut toasts: Vec<AnyElement> = Vec::new();
+        let mut ops: Vec<AnyElement> = Vec::new();
+        let mut notices: Vec<AnyElement> = Vec::new();
         if let Some(progress) = &Self::progress(cx) {
             // Like the file list: a short delete is only in the operation center.
             crate::op_center::ToastDelays::track(cx, "purge", true);
             let view = cx.entity_id();
             if crate::op_center::ToastDelays::shown(cx, view, "purge") {
-                toasts.push(Explorer::op_toast(progress, PURGE_VERB, cx));
+                ops.push(Explorer::op_toast(progress, PURGE_VERB, cx));
             }
         } else {
             crate::op_center::ToastDelays::track(cx, "purge", false);
         }
-        toasts.extend(self.admin_card(cx));
+        ops.extend(self.admin_card(cx));
         if let Some(failure) = &self.failure {
-            toasts.push(
+            notices.push(
                 div()
                     .key_context(TOAST_CONTEXT)
                     .on_action(cx.listener(|this, _: &RecycleToastPress, window, cx| {
@@ -2172,19 +2173,23 @@ impl RecycleBin {
                     .into_any_element(),
             );
         }
-        if toasts.is_empty() {
+        if ops.is_empty() && notices.is_empty() {
             return None;
+        }
+        if !crate::koppu_layout() {
+            ops.extend(notices);
+            return Some(crate::explorer::bottom_toast_stack(ops));
         }
         Some(
             div()
                 .absolute()
-                .right(theme::s_16())
-                .bottom(theme::s_16())
-                .w(crate::explorer::toast_width())
-                .flex()
-                .flex_col()
-                .gap(theme::s_8())
-                .children(toasts)
+                .inset_0()
+                .when(!ops.is_empty(), |d| {
+                    d.child(crate::explorer::centered_op_stack(ops))
+                })
+                .when(!notices.is_empty(), |d| {
+                    d.child(crate::explorer::bottom_toast_stack(notices))
+                })
                 .into_any_element(),
         )
     }

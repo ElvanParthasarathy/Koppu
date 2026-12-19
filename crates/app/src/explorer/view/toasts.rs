@@ -31,6 +31,46 @@ pub(crate) fn toast_width() -> gpui::Pixels {
     crate::theme::scaled_px(360.)
 }
 
+/// Passive notifications and errors anchored to the bottom-right corner of the content pane.
+pub(crate) fn bottom_toast_stack(items: Vec<AnyElement>) -> AnyElement {
+    div()
+        .absolute()
+        .right(theme::s_16())
+        .bottom(theme::s_16())
+        .w(toast_width())
+        .flex()
+        .flex_col()
+        .gap(theme::s_8())
+        // The toasts take their presses: what is under them (the list, its sideways scroll bar)
+        // doesn't hear them. The buttons run first, as the stack's listener is the outermost.
+        .occlude()
+        .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+        .children(items)
+        .into_any_element()
+}
+
+/// Active file-operation cards (copy/move/delete/extract/admin) centered in the content pane.
+/// Only the card stack itself captures clicks so the rest of the folder remains interactive.
+pub(crate) fn centered_op_stack(items: Vec<AnyElement>) -> AnyElement {
+    div()
+        .absolute()
+        .inset_0()
+        .flex()
+        .items_center()
+        .justify_center()
+        .child(
+            div()
+                .w(toast_width())
+                .flex()
+                .flex_col()
+                .gap(theme::s_8())
+                .occlude()
+                .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+                .children(items),
+        )
+        .into_any_element()
+}
+
 gpui::actions!(
     explorer,
     [
@@ -341,7 +381,8 @@ impl Explorer {
         reason = "each toast and its actions, in order"
     )]
     fn render_toasts(&self, cx: &mut Context<Self>) -> Option<AnyElement> {
-        let mut toasts: Vec<AnyElement> = Vec::new();
+        let mut ops: Vec<AnyElement> = Vec::new();
+        let mut notices: Vec<AnyElement> = Vec::new();
         let view = cx.entity_id();
         // Progress toasts wait: short jobs are only in the operation center.
         if let Some(job) = self
@@ -356,7 +397,7 @@ impl Explorer {
             } else {
                 Progress::Indeterminate
             };
-            toasts.push(toast(
+            ops.push(toast(
                 "toast-extract",
                 Icon::FolderPlus,
                 if job.compress {
@@ -393,9 +434,9 @@ impl Explorer {
                 });
             if !own_card && ToastDelays::shown(cx, view, OPS_TOAST) {
                 if let Some((progress, verb)) = &self.running.progress {
-                    toasts.push(Self::own_op_toast(progress, verb, cx));
+                    ops.push(Self::own_op_toast(progress, verb, cx));
                 } else {
-                    toasts.push(toast(
+                    ops.push(toast(
                         "toast-ops",
                         Icon::Copy,
                         t!("toast.ops_running").into_owned(),
@@ -406,16 +447,16 @@ impl Explorer {
                 }
             }
         } else if let Some(notice) = &self.notice.text {
-            toasts.push(self.notice_toast(notice, cx));
+            notices.push(self.notice_toast(notice, cx));
         }
         for (id, ask, progress, verb) in admin {
             // Approved: it runs, with the progress of any operation.
             if ask.phase == AdminPhase::Approving
                 && progress.approved.load(std::sync::atomic::Ordering::Relaxed)
             {
-                toasts.push(Self::op_toast(&progress, verb, cx));
+                ops.push(Self::op_toast(&progress, verb, cx));
             } else {
-                toasts.push(admin_card(id, &ask, cx));
+                ops.push(admin_card(id, &ask, cx));
             }
         }
         if let Some(error) = &self.error {
@@ -457,7 +498,7 @@ impl Explorer {
                 (label, listener)
             });
             if let Some(list) = failures.filter(|list| list.open) {
-                toasts.push(failure_list_card(&list.lines));
+                notices.push(failure_list_card(&list.lines));
             }
             // Errors stay until dismissed (or the folder changes), so they can always be closed.
             let close: Listener = Box::new(cx.listener(|this, _: &ClickEvent, _, cx| {
@@ -469,7 +510,7 @@ impl Explorer {
                 handles: self.error_buttons(),
                 about: error.clone(),
             };
-            toasts.push(
+            notices.push(
                 // The keys of the toast's buttons (see `ErrorKeys`).
                 div()
                     .key_context(TOAST_CONTEXT)
@@ -499,24 +540,21 @@ impl Explorer {
                     .into_any_element(),
             );
         }
-        if toasts.is_empty() {
+        if ops.is_empty() && notices.is_empty() {
             return None;
         }
+        if !crate::koppu_layout() {
+            ops.extend(notices);
+            return Some(bottom_toast_stack(ops));
+        }
+        // In Koppu layout, active file operations (move/copy/delete/extract/admin) sit centered
+        // like File Explorer's transfer card while passive notices and errors stay below.
         Some(
             div()
                 .absolute()
-                .right(theme::s_16())
-                .bottom(theme::s_16())
-                .w(toast_width())
-                .flex()
-                .flex_col()
-                .gap(theme::s_8())
-                // The toasts take their presses: what is under them (the list, its sideways scroll
-                // bar) doesn't hear them. The buttons run first, as the stack's listener is the
-                // outermost.
-                .occlude()
-                .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
-                .children(toasts)
+                .inset_0()
+                .when(!ops.is_empty(), |d| d.child(centered_op_stack(ops)))
+                .when(!notices.is_empty(), |d| d.child(bottom_toast_stack(notices)))
                 .into_any_element(),
         )
     }

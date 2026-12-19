@@ -542,12 +542,16 @@ impl Sidebar {
                 .pr(theme::s_8())
                 .rounded(theme::r_nav())
                 .cursor_pointer()
-                // Current location: neutral wash, drawn by the row once its highlight has
-                // travelled here (#605).
+                // Current location: neutral wash. In Koppu layout it draws immediately to match
+                // Home/Recents/This PC/Settings without the glide blink.
                 .when(here, |d| {
-                    let glide = &self.places_glide;
-                    d.when(!glide.moving(), |d| d.bg(theme::selection()))
-                        .child(glide.mark(row_look()))
+                    if crate::koppu_layout() {
+                        d.bg(theme::selection())
+                    } else {
+                        let glide = &self.places_glide;
+                        d.when(!glide.moving(), |d| d.bg(theme::selection()))
+                            .child(glide.mark(row_look()))
+                    }
                 })
                 .when(!here, |d| d.hover(|s| s.bg(theme::wash())))
                 .when(!flat_fav, |d| {

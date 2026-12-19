@@ -531,7 +531,13 @@ impl Sidebar {
             .rows
             .frame(self.favorite_drag.pin_dragging);
         // The current folder's highlight travels to its row (or tile) when it changes (#605).
-        self.places_glide.target(current.as_ref());
+        // Koppu highlights every sidebar row directly on the first frame so selection never blinks.
+        let use_glide = !crate::koppu_layout();
+        if use_glide {
+            self.places_glide.target(current.as_ref());
+        } else {
+            self.places_glide.rest(current.as_ref());
+        }
         self.placed_below.set((
             runs.below.contains(&Item::Favorites),
             runs.below.contains(&Item::ThisPc),
@@ -569,7 +575,7 @@ impl Sidebar {
         // at most that height, as far as the tabs' three rows leave room.
         let split = (!horizontal).then(|| self.places_split(cx)).flatten();
         let places_area = scrolling_over(
-            Some(self.places_glide.layer(self.places_scroll.clone())),
+            use_glide.then(|| self.places_glide.layer(self.places_scroll.clone())),
             places_list,
             items,
             &self.places_scroll,

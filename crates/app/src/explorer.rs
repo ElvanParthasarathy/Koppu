@@ -167,7 +167,7 @@ pub(crate) use view::cells::{entry_icon, entry_visual, kind_icon, path_icon, typ
 #[cfg(test)]
 pub(crate) use view::decor::drawn;
 pub(crate) use view::list::grid_columns;
-pub(crate) use view::toasts::{error_toast_keyed, toast_width};
+pub(crate) use view::toasts::{bottom_toast_stack, centered_op_stack, error_toast_keyed};
 
 use crate::bench::Bench;
 use crate::media::MediaStore;

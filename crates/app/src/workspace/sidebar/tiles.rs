@@ -268,12 +268,17 @@ impl Sidebar {
             .cursor_pointer()
             .text_size(theme::fs_12())
             .when(here, |d| {
-                // Drawn by the tile once its highlight has travelled here (#605).
-                let glide = &self.places_glide;
-                d.relative()
-                    .when(!glide.moving(), |d| d.child(here_layer()))
-                    .child(glide.mark(here_look()))
-                    .text_color(theme::text())
+                // In Koppu layout draw immediately so tiles match the rest of the sidebar.
+                if crate::koppu_layout() {
+                    d.relative().child(here_layer()).text_color(theme::text())
+                } else {
+                    // Drawn by the tile once its highlight has travelled here (#605).
+                    let glide = &self.places_glide;
+                    d.relative()
+                        .when(!glide.moving(), |d| d.child(here_layer()))
+                        .child(glide.mark(here_look()))
+                        .text_color(theme::text())
+                }
             })
             // No background by default (six gray tiles look heavy), only on hover. The current location gets the paper surface.
             .when(!here, |d| {
