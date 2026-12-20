@@ -141,6 +141,12 @@ pub(super) fn close_room() -> Pixels {
 /// The strip's own state, apart from the sidebar's: tabs on top don't draw the sidebar's tab list.
 #[derive(Default)]
 pub(super) struct Strip {
+    /// Stable tab IDs keep the entrance on the new tab even if a title changes.
+    pub(super) new_tab: Option<u64>,
+    pub(super) changed_at: usize,
+    pub(super) edit: crate::motion::Cue,
+    pub(super) surface: std::cell::Cell<Option<(Option<u64>, Option<crate::assets::Icon>)>>,
+    pub(super) surface_entry: std::cell::Cell<crate::motion::Cue>,
     /// The strip, which scrolls sideways when the tabs don't fit.
     pub(super) scroll: ScrollHandle,
     /// The tab last scrolled into view there (the active one, once each time it changes), and

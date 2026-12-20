@@ -390,17 +390,23 @@ impl Explorer {
         let locale = rust_i18n::locale();
         let full = self.filter_placeholder(&locale, false, cx);
         let normal = gpui::FontWeight::NORMAL;
-        // Padding and border, the magnifier and the gaps around the text, and the scope chip.
+        // Padding and border, the magnifier and the gaps around the text, and (only when inside
+        // the path box) the scope chip.
+        let chip = if self.display.search_in_path {
+            theme::s_6() * 2.
+                + theme::icon_sm()
+                + theme::s_4()
+                + text_width(&self.scope_chip_label(), theme::fs_12(), normal, window)
+                + theme::s_8()
+        } else {
+            px(0.)
+        };
         let chrome = theme::s_12()
             + theme::s_4()
             + px(2.)
             + theme::icon()
             + theme::s_6() * 3.
-            + theme::s_6() * 2.
-            + theme::icon_sm()
-            + theme::s_4()
-            + text_width(&self.scope_chip_label(), theme::fs_12(), normal, window)
-            + theme::s_8();
+            + chip;
         let short =
             width > px(0.) && chrome + text_width(&full, theme::fs_14(), normal, window) > width;
         let key = (

@@ -27,7 +27,6 @@ use gpui::{
 use rust_i18n::t;
 
 use super::super::drop_policy::Role;
-use super::super::layout;
 use super::super::photos::Laid;
 use super::super::photos::dates::{Period, Timeline, short_month};
 use super::super::{DropPlace, Explorer, Look};
@@ -62,13 +61,9 @@ impl Explorer {
         let Some(list) = self.view() else {
             return div().flex_1().into_any_element();
         };
-        // The list's width as last laid out, as the icons grid takes it.
-        let laid_out = self.list_bounds.get().size.width;
-        let width = if laid_out > px(0.) {
-            laid_out
-        } else {
-            self.measured.pane_width - layout::paper_margin()
-        };
+        // Compute from this frame's pane width so toggling the Details/Preview pane reflows
+        // the photo wall on the exact same frame.
+        let width = self.current_list_width();
         let laid = self.photo_wall(&list, width);
         let first = laid.wall.first_at(self.photo_scroll_top()).unwrap_or(0);
         if let Some(dir) = self.current_path().map(Path::to_path_buf) {

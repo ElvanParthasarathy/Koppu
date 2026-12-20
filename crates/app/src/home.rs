@@ -520,6 +520,7 @@ pub(crate) struct HomePage {
     /// The recent file picked with one click (a double click opens it, or one click with
     /// "Single click to open").
     selected_recent: Option<PathBuf>,
+    preview_stat: Option<(PathBuf, Option<arke_core::Entry>, gpui::Task<()>)>,
     /// The recent file the last click launched: a later click of the same quick run on it must
     /// not launch it again (single-click mode, where every click opens).
     launched_recent: Option<PathBuf>,
@@ -700,6 +701,7 @@ impl HomePage {
             names: crate::place_names::Names::new(),
             rename: None,
             selected_recent: None,
+            preview_stat: None,
             launched_recent: None,
             selected_card: None,
             focus: cx.focus_handle(),
@@ -1049,6 +1051,27 @@ pub(crate) enum HomeSelection {
 }
 
 impl HomePage {
+    /// Recent items only carry the shortcut time. Read metadata off the UI thread
+    /// for the selected path, dropping the old task when selection changes.
+    pub(crate) fn recent_preview(&mut self, fs:Arc<dyn arke_core::Fs>, cx:&mut Context<Self>) -> Option<(PathBuf,arke_core::Entry)> {
+        let Some(path)=self.selected_recent.clone() else {self.preview_stat=None;return None;};
+        if let Some((current,entry,_))=&self.preview_stat && current==&path {
+            return entry.clone().map(|e|(path,e));
+        }
+        let target=path.clone();
+        let task=cx.spawn(async move |this,cx| {
+            let result=cx.background_executor().spawn(async move {fs.stat(&target).ok()}).await;
+            let _=this.update(cx,|page,cx|{
+                if let Some((_,entry,_))=&mut page.preview_stat {
+                    *entry=result;
+                    cx.notify();
+                }
+            });
+        });
+        self.preview_stat=Some((path,None,task));
+        None
+    }
+
     /// Returns the currently selected card or recent file for the right-hand Details panel.
     pub(crate) fn selected_details(
         &self,
@@ -1387,6 +1410,7 @@ impl HomePage {
                         this.launched_recent = Some(open.clone());
                         this.open_file(open.clone(), cx);
                     } else {
+                        this.preview_stat=None;
                         this.selected_recent = Some(open.clone());
                         this.selected_card = None;
                         cx.notify();
@@ -1723,7 +1747,21 @@ impl HomePage {
             }
             (None, None, _) => crate::assets::tinted(icon, card_icon(), theme::text_muted()),
         };
-        let card = style_place_tile(
+        let card = if crate::koppu_layout() && id.0 == "home-drive" {
+            use crate::workspace::this_pc_page::{storage_tile, storage_size};
+            let capacity = space.filter(|&(_, total)| total > 0).map(|(free,total)| {
+                ((1. - free as f32 / total as f32).clamp(0.,1.),
+                    t!("home.space", free=storage_size(free), total=storage_size(total)).into_owned())
+            });
+            let compact = SettingsStore::global(cx).read(cx).settings.density == crate::settings::Density::Compact;
+            storage_tile(
+                div().id(id).a11y_lazy(gpui::Role::Button, || crate::a11y::item_label(&text, &[detail.as_deref().unwrap_or_default()]))
+                    .when(selected, |d| d.bg(theme::list_selection(true)))
+                    .when(!selected, |d| d.hover(|s| s.bg(theme::wash()))),
+                visual, card_label(label), capacity, compact,
+            ).cursor(card_cursor())
+        } else {
+style_place_tile(
             div()
                 .id(id)
                 .a11y_lazy(gpui::Role::Button, || {
@@ -1749,7 +1787,8 @@ impl HomePage {
                             .text_color(theme::text_subtle())
                             .child(d)
                     })),
-            );
+            )
+        };
         Self::card_actions(card, card_key(id), event, new_tab, cx).when_some(
             menu_path,
             |el, path| {

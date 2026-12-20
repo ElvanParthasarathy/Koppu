@@ -341,6 +341,7 @@ impl Explorer {
         let mut menu = ContextMenu::new(position, entries, cx.focus_handle(), targets, Some(&**cx));
         // Shift held, as File Explorer: the Windows menu includes commands registered to show
         // only then (#272).
+        menu.from_toolbar = from_more;
         menu.extended = extended;
         // A server's "New" and a zip's have Arke's own rows only, and keep them.
         menu.new_list = new_list.filter(|_| !off_disk);
@@ -440,6 +441,7 @@ impl Explorer {
         let entries = super::new_types::new_rows(&new_list);
         let mut menu =
             ContextMenu::new(position, entries, cx.focus_handle(), Vec::new(), Some(&**cx));
+        menu.from_toolbar = true;
         menu.new_list = Some(new_list);
         self.show_menu(menu, window, cx);
     }

@@ -1433,7 +1433,12 @@ impl Workspace {
                 // Like the list's context menu: fades in, again for each new menu.
                 .with_animation(
                     gpui::ElementId::Name(format!("sidebar-menu-{:?}", menu.position).into()),
-                    crate::motion::menu_enter(),
+                    if crate::koppu_layout() {
+                        gpui::Animation::new(std::time::Duration::from_millis(140))
+                            .with_easing(crate::motion::ease_out_soft)
+                    } else {
+                        crate::motion::menu_enter()
+                    },
                     crate::motion::fade_in,
                 )
                 .into_any_element(),

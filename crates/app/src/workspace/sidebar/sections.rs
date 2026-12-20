@@ -86,9 +86,10 @@ impl Sidebar {
         let this_pc_active = koppu_this_pc && self.props.this_pc_open;
         let chevron_box = div()
             .id((id, 1_usize))
-            .h(theme::h_row_side())
-            .when(koppu_this_pc, |d| d.w(theme::s_20()).justify_center())
-            .when(!koppu_this_pc, |d| d.ml(-theme::s_4()))
+            .when(koppu_this_pc, |d| d.size(theme::s_20()).justify_center())
+            .when(!koppu_this_pc, |d| {
+                d.h(theme::h_row_side()).ml(-theme::s_4())
+            })
             .flex()
             .flex_none()
             .items_center()
@@ -96,7 +97,7 @@ impl Sidebar {
                 d.invisible().group_hover(id, gpui::Styled::visible)
             })
             .when(koppu_this_pc, |d| {
-                d.rounded(theme::r_4())
+                d.rounded(theme::R_FULL)
                     .hover(|s| s.bg(theme::wash_strong()))
                     .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
                     .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {

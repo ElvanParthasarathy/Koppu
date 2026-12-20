@@ -63,7 +63,7 @@ mod tabghost;
 mod tabmove;
 mod tabs;
 mod tabstrip;
-mod this_pc_page;
+pub(crate) mod this_pc_page;
 mod title_bar;
 mod tooltips;
 mod koppu_title;

@@ -482,6 +482,19 @@ impl Sidebar {
             .map(crate::motion::Cue::serial);
         // A favorite that is the current folder is the selected row, not its twin under This PC.
         let here = current == Some(path) && (favorite || !self.fav_here.get());
+        // In Koppu layout, when a parent drive/folder is collapsed while viewing one of its
+        // subfolders, keep the highlight on that collapsed ancestor so you always see where you are.
+        let ancestor_here = crate::koppu_layout()
+            && !here
+            && !expanded
+            && !favorite
+            && !self.fav_here.get()
+            && current.is_some_and(|cur| {
+                cur.starts_with(path)
+                    && cur != path
+                    && (depth > 0 || self.is_deepest_matching_root(path, cur, cx))
+            });
+        let selected = here || ancestor_here;
         if here {
             // Where the current folder's row is, for scrolling it into view (#241).
             self.here_row.set(Some(out.len()));
@@ -557,9 +570,9 @@ impl Sidebar {
                 .pr(theme::s_8())
                 .rounded(theme::r_nav())
                 .cursor_pointer()
-                // Current location: neutral wash. In Koppu layout it draws immediately to match
-                // Home/Recents/This PC/Settings without the glide blink.
-                .when(here, |d| {
+                // Current location (or its deepest collapsed ancestor in Koppu layout): neutral
+                // wash drawn immediately to match Home/Recents/This PC/Settings.
+                .when(selected, |d| {
                     if crate::koppu_layout() {
                         d.bg(theme::selection())
                     } else {
@@ -568,7 +581,7 @@ impl Sidebar {
                             .child(glide.mark(row_look()))
                     }
                 })
-                .when(!here, |d| d.hover(|s| s.bg(theme::wash())))
+                .when(!selected, |d| d.hover(|s| s.bg(theme::wash())))
                 .when(!flat_fav, |d| {
                     d.child(Self::tree_chevron(
                         Rc::clone(&shared),
@@ -888,7 +901,11 @@ impl Sidebar {
             .flex_none()
             .items_center()
             .justify_center()
-            .rounded(theme::r_4())
+            .rounded(if crate::koppu_layout() {
+                theme::R_FULL
+            } else {
+                theme::r_4()
+            })
             .when(!leaf, |d| {
                 d.hover(|s| s.bg(theme::wash_strong()))
                     .child(glyph)
@@ -902,6 +919,56 @@ impl Sidebar {
             })
     }
 
+    /// Whether `path` is the deepest visible top-level sidebar root containing `current`, so
+    /// nested roots (e.g. `C:\`, `C:\Users\Elvan`, `C:\Users\Elvan\OneDrive`) don't all highlight
+    /// at once when collapsed.
+    fn is_deepest_matching_root(&self, path: &Path, current: &Path, cx: &App) -> bool {
+        let Some(view) = self.props.view.as_ref() else {
+            return true;
+        };
+        let depth_of = |p: &Path| p.components().count();
+        let target_depth = depth_of(path);
+        let mapped = SettingsStore::try_global(cx)
+            .is_some_and(|s| s.read(cx).settings.is_hidden(SidebarSection::Network));
+        !view.read(cx).places.iter().any(|p| {
+            in_this_pc(p.kind, mapped)
+                && !place_hidden(&p.path, cx)
+                && current.starts_with(&p.path)
+                && depth_of(&p.path) > target_depth
+        })
+    }
+
+    /// Renders cloud roots (e.g. OneDrive) and the user profile folder (e.g. Elvan) in the top
+    /// sidebar group above Favorites for Windows 11 Explorer muscle memory.
+    pub(super) fn render_top_user_places(
+        &self,
+        places: &[Place],
+        current: Option<&Path>,
+        items: &mut Vec<AnyElement>,
+        cx: &mut Context<Self>,
+    ) {
+        let marked = current.map(marked_in_tree);
+        let current = marked.as_deref();
+        let mut visible: Vec<&Place> = places
+            .iter()
+            .filter(|p| is_top_user_place(p.kind) && !place_hidden(&p.path, cx))
+            .collect();
+        if visible.is_empty() {
+            return;
+        }
+        // Keep OneDrive directly under Home/Recent files, followed by the user profile folder.
+        visible.sort_by_key(|p| !matches!(p.kind, PlaceKind::Cloud));
+        let icons = self.folder_icons(
+            self.device_icon_owner.entity_id(),
+            visible.iter().map(|p| p.path.as_path()),
+            theme::icon(),
+            cx,
+        );
+        for (place, custom) in visible.into_iter().zip(icons) {
+            self.render_device(place, custom, current, items, cx);
+        }
+    }
+
     /// This PC: user folders and all drives, all expandable (network drives go under Network).
     /// Drawn straight into the places, so the current folder's row knows its index there.
     pub(super) fn render_this_pc(
@@ -912,12 +979,19 @@ impl Sidebar {
         items: &mut Vec<AnyElement>,
         cx: &mut Context<Self>,
     ) {
-        self.here_row.set(None);
+        if !crate::koppu_layout() {
+            self.here_row.set(None);
+        }
         let marked = current.map(marked_in_tree);
         let current = marked.as_deref();
+        let koppu = crate::koppu_layout();
         let visible: Vec<&Place> = places
             .iter()
-            .filter(|p| in_this_pc(p.kind, mapped) && !place_hidden(&p.path, cx))
+            .filter(|p| {
+                in_this_pc(p.kind, mapped)
+                    && !(koppu && is_top_user_place(p.kind))
+                    && !place_hidden(&p.path, cx)
+            })
             .collect();
         let icons: Vec<Option<Arc<gpui::RenderImage>>> = if crate::koppu_layout() {
             let paths = visible.iter().map(|p| p.path.as_path());
@@ -1178,6 +1252,13 @@ fn list_subfolders(
         Vec::new()
     };
     (dirs, leaves)
+}
+
+const fn is_top_user_place(kind: PlaceKind) -> bool {
+    matches!(
+        kind,
+        PlaceKind::Folder(KnownFolder::Profile) | PlaceKind::Cloud
+    )
 }
 
 /// The places listed under This PC. Network drives go under Network, unless Network is hidden

@@ -1017,6 +1017,10 @@ pub(crate) struct Settings {
     pub(crate) density: Density,
     /// Preview pane on the right.
     pub(crate) preview_pane: bool,
+    /// Use the information pane for storage locations when the side pane is enabled.
+    pub(crate) storage_details_pane: bool,
+    /// Show the navigation sidebar in Koppu.
+    pub(crate) storage_navigation: bool,
     /// External preview program: Space hands the item to this command line instead of opening
     /// Arke's Quick Look (`external.rs`). Empty: off. Before 0.10 `space_quicklook` (see
     /// `legacy_tools::migrate`).
@@ -1175,8 +1179,6 @@ pub(crate) struct Settings {
     pub(crate) single_window: bool,
     /// What back and forward move through.
     pub(crate) nav_scope: NavScope,
-    /// A two-finger swipe left or right on a precision touchpad goes back or forward (#70).
-    pub(crate) swipe_nav: bool,
     /// Same-drive Recycle Bin moves done directly instead of through the Windows
     /// engine (`platform/src/windows/fast_recycle.rs`).
     pub(crate) fast_recycle: bool,
@@ -1413,6 +1415,8 @@ impl Default for Settings {
             last_tab: LastTabAction::default(),
             density: Density::default(),
             preview_pane: false,
+            storage_details_pane: true,
+            storage_navigation: true,
             external_preview: String::new(),
             external_preview_switch: String::new(),
             search_default: crate::explorer::scope::Scope::default(),
@@ -1489,7 +1493,6 @@ impl Default for Settings {
             win_e_opens_arke: false,
             single_window: true,
             nav_scope: NavScope::AcrossTabs,
-            swipe_nav: true,
             fast_recycle: true,
             fast_copy: true,
             language: Language::default(),

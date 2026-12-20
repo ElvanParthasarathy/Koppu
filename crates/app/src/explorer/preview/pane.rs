@@ -1608,7 +1608,8 @@ impl PreviewPane {
         };
         // With the details folded away (#180) the frame takes all the height the column has, and
         // there is no boundary to drag.
-        let info_hidden = crate::prefs::preview_info_hidden();
+        let preview_only = crate::koppu_layout() && !crate::settings::SettingsStore::global(cx).read(cx).settings.storage_details_pane;
+        let info_hidden = preview_only || crate::prefs::preview_info_hidden();
         // The height the user dragged the boundary to replaces the automatic one.
         let dragged = if info_hidden {
             None
@@ -1752,8 +1753,8 @@ impl PreviewPane {
                     }),
             )
             .children((!info_hidden).then(|| self.preview_split_handle(cx)))
-            .child(div().flex_none().child(self.pane_title(preview, cx)))
-            .child(self.pane_info_block(preview, cx))
+            .when(!preview_only, |d| d.child(div().flex_none().child(self.pane_title(preview, cx)))
+                .child(self.pane_info_block(preview, cx)))
             .into_any_element()
     }
 

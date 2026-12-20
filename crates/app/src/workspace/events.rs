@@ -251,6 +251,7 @@ impl Workspace {
                 }
             }
             ExplorerEvent::OpenHome => self.open_home(false, window, cx),
+            ExplorerEvent::OpenThisPc => self.open_this_pc(false, window, cx),
             ExplorerEvent::UpToHome(drive) => self.open_home_from_drive(drive, window, cx),
             ExplorerEvent::PathFromHome(path) => self.path_from_home(source, path, window, cx),
             ExplorerEvent::Navigated {

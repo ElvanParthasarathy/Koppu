@@ -57,6 +57,7 @@ const DENSITIES: [Density; 3] = [Density::Compact, Density::Standard, Density::C
 /// and tests see it fading.
 pub(crate) struct ViewOptions {
     open: bool,
+    storage_show: bool,
     /// Just closed and fading out.
     pub(crate) closing: Option<crate::motion::Leaving<()>>,
     /// The icon size slider is being dragged.
@@ -67,6 +68,7 @@ impl ViewOptions {
     pub(super) fn new() -> Self {
         Self {
             open: false,
+            storage_show: false,
             closing: None,
             slider_drag: Rc::default(),
         }
@@ -98,7 +100,9 @@ impl Explorer {
         let mut choices: Vec<Choice> = LAYOUTS.into_iter().map(Choice::Layout).collect();
         match mode {
             // The photo wall's picture size is the icon size's slider (#289).
-            ViewMode::Icons | ViewMode::Photos => choices.push(Choice::IconSize),
+            ViewMode::Icons | ViewMode::Photos => {
+                if !crate::koppu_layout() { choices.push(Choice::IconSize); }
+            },
             ViewMode::Details | ViewMode::List if !self.pane.split => {
                 choices.extend(DENSITIES.map(Choice::Density));
             }
@@ -125,6 +129,7 @@ impl Explorer {
             // One flyout at a time.
             self.close_sort_options(cx);
             self.view_options.open = true;
+            self.view_options.storage_show = false;
             self.view_options.closing = None;
             cx.notify();
         }
@@ -135,7 +140,9 @@ impl Explorer {
         if !std::mem::take(&mut self.view_options.open) {
             return false;
         }
-        crate::motion::Leaving::start(self, (), |this| &mut this.view_options.closing, cx);
+        if !crate::koppu_layout() {
+            crate::motion::Leaving::start(self, (), |this| &mut this.view_options.closing, cx);
+        }
         cx.notify();
         true
     }
@@ -167,7 +174,20 @@ impl Explorer {
         } else {
             (theme::h_ctl_sm(), theme::s_6(), theme::r_8())
         };
-        let icon = svg().path(view_icon(self.view_mode).path()).size(theme::icon()).text_color(fg);
+        let view_symbol = if koppu
+            && self
+                .current_path()
+                .is_some_and(super::view::list::is_mtp_root)
+            && !self.search.mode
+        {
+            self.storage_view.menu_icon()
+        } else {
+            view_icon(self.view_mode)
+        };
+        let icon = svg()
+            .path(view_symbol.path())
+            .size(theme::icon())
+            .text_color(fg);
         let button = div()
             .id("view-options")
             .debug_selector(|| "view-options".to_owned())
@@ -225,11 +245,9 @@ impl Explorer {
                 ),
             )
             .with_priority(1);
-            let panel = crate::motion::appear(
+            let panel = Self::toolbar_reveal(
                 div().child(self.view_options_panel(window, cx)),
                 "view-options-appear",
-                0.,
-                -crate::motion::NUDGE,
             );
             root = root.child(scrim).child(Self::view_options_flyout(panel));
         } else if let Some(ghost) = &self.view_options.closing {
@@ -242,6 +260,106 @@ impl Explorer {
             root = root.child(Self::view_options_flyout(panel));
         }
         root.into_any_element()
+    }
+
+    /// Compact `View` button and flyout for non-folder Koppu pages (`Home`, `Recent files`,
+    /// `This PC`): offers the Details/Preview pane toggle and global `Show` options.
+    pub(super) fn render_page_view_options(
+        &self,
+        window: &Window,
+        cx: &mut Context<Self>,
+    ) -> AnyElement {
+        let open = self.view_options.open;
+        let fg = if open {
+            theme::text()
+        } else {
+            theme::text_muted()
+        };
+        let chevron = svg()
+            .path(Icon::ChevronRight.path())
+            .size(theme::icon_sm())
+            .text_color(fg)
+            .with_transformation(gpui::Transformation::rotate(gpui::radians(
+                std::f32::consts::FRAC_PI_2,
+            )));
+        let button = div()
+            .id("view-options")
+            .debug_selector(|| "view-options".to_owned())
+            .a11y_button(t!("view.options"))
+            .flex()
+            .flex_none()
+            .items_center()
+            .justify_center()
+            .gap(theme::s_6())
+            .cursor_pointer()
+            .h(theme::h_ctl())
+            .px(theme::s_12())
+            .rounded(theme::R_FULL)
+            .text_size(theme::fs_13())
+            .text_color(theme::text())
+            .when(open, |d| d.bg(theme::wash_strong()))
+            .when(!open, |d| d.hover(|s| s.bg(theme::wash())))
+            .child(
+                svg()
+                    .path(Icon::ViewList.path())
+                    .size(theme::icon())
+                    .text_color(fg),
+            )
+            .child(t!("menu.view").into_owned())
+            .child(chevron)
+            .on_mouse_down(
+                MouseButton::Left,
+                cx.listener(|this, _: &MouseDownEvent, _, cx| {
+                    cx.stop_propagation();
+                    this.toggle_view_options(cx);
+                }),
+            )
+            .when(!open, |d| d.tooltip_below(t!("view.options")));
+        let mut root = div().relative().flex_none().child(button);
+        if open {
+            let viewport = window.viewport_size();
+            let scrim = deferred(
+                anchored().position(point(px(0.), px(0.))).child(
+                    div()
+                        .id("view-options-scrim")
+                        .w(viewport.width)
+                        .h(viewport.height)
+                        .occlude()
+                        .on_mouse_down(
+                            MouseButton::Left,
+                            cx.listener(|this, _: &MouseDownEvent, _, cx| {
+                                cx.stop_propagation();
+                                this.close_view_options(cx);
+                            }),
+                        ),
+                ),
+            )
+            .with_priority(1);
+            let panel = Self::toolbar_reveal(
+                div().child(self.page_view_options_panel(cx)),
+                "view-options-appear",
+            );
+            root = root.child(scrim).child(Self::view_options_flyout(panel));
+        }
+        root.into_any_element()
+    }
+
+    fn page_view_options_panel(&self, cx: &mut Context<Self>) -> AnyElement {
+        crate::workspace::this_pc_page::view_menu(
+            Vec::new(),
+            self.view_options.storage_show,
+            cx,
+            |this, show| this.view_options.storage_show = show,
+        )
+    }
+
+    /// Command bar flyouts are immediately usable at their final position.
+    pub(super) fn toolbar_reveal(panel: gpui::Div, id: &'static str) -> AnyElement {
+        if crate::koppu_layout() {
+            panel.into_any_element()
+        } else {
+            crate::motion::appear(panel, id, 0., -crate::motion::NUDGE)
+        }
     }
 
     /// The flyout's place under its button, left-aligned in Koppu layout (directly below `Sort`/`View`)
@@ -273,11 +391,25 @@ impl Explorer {
             )
     }
 
-    fn view_options_panel(
-        &self,
-        window: &Window,
-        cx: &mut Context<Self>,
-    ) -> impl IntoElement + use<> {
+    fn view_options_panel(&self, window: &Window, cx: &mut Context<Self>) -> AnyElement {
+        if crate::koppu_layout()
+            && self
+                .current_path()
+                .is_some_and(super::view::list::is_mtp_root)
+            && !self.search.mode
+        {
+            let menu = crate::workspace::this_pc_page::storage_view_menu(
+                self.storage_view,
+                self.view_options.storage_show,
+                cx,
+                |this, mode| {
+                    this.storage_view = mode;
+                    this.view_options.open = false;
+                },
+                |this, open| this.view_options.storage_show = open,
+            );
+            return menu;
+        }
         let mode = self.view_mode;
         let settings = crate::settings::SettingsStore::global(cx)
             .read(cx)
@@ -286,6 +418,121 @@ impl Explorer {
         let choices = self.view_choices();
         let mark =
             |choice: Choice| self.flyout_mark(choices.iter().position(|c| *c == choice), window);
+        if crate::koppu_layout() {
+            use crate::workspace::this_pc_page::{StorageView, flyout_check_row, view_menu};
+            let mut rows = Vec::new();
+            let size = self.icons.size.fraction();
+            let current = if size >= IconSize::EXTRA_LARGE.fraction() {
+                IconSize::EXTRA_LARGE
+            } else if size >= IconSize::LARGE.fraction() {
+                IconSize::LARGE
+            } else if size >= IconSize::MEDIUM.fraction() {
+                IconSize::MEDIUM
+            } else {
+                IconSize::SMALL
+            };
+            for (id, label, view, size) in [
+                (
+                    "storage-xl",
+                    "Extra large icons",
+                    StorageView::ExtraLarge,
+                    IconSize::EXTRA_LARGE,
+                ),
+                (
+                    "storage-large",
+                    "Large icons",
+                    StorageView::Large,
+                    IconSize::LARGE,
+                ),
+                (
+                    "storage-medium",
+                    "Medium icons",
+                    StorageView::Medium,
+                    IconSize::MEDIUM,
+                ),
+                (
+                    "storage-small",
+                    "Small icons",
+                    StorageView::Small,
+                    IconSize::SMALL,
+                ),
+            ] {
+                rows.push(flyout_check_row(
+                    id,
+                    mode == ViewMode::Icons && current == size,
+                    Some(view.menu_icon()),
+                    label.into(),
+                    cx.listener(move |this, _: &ClickEvent, _, cx| {
+                        this.pick_icon_size(size, cx);
+                        this.close_view_options(cx);
+                    }),
+                ));
+            }
+            for (id, label, view, icon) in [
+                (
+                    "vo-list",
+                    t!("view.list"),
+                    ViewMode::List,
+                    Icon::StorageList,
+                ),
+                (
+                    "vo-details",
+                    t!("menu.view_details"),
+                    ViewMode::Details,
+                    Icon::StorageDetails,
+                ),
+                (
+                    "vo-columns",
+                    t!("settings.view_columns"),
+                    ViewMode::Columns,
+                    Icon::ViewColumns,
+                ),
+                (
+                    "vo-photos",
+                    t!("view.photos"),
+                    ViewMode::Photos,
+                    Icon::ViewPhotos,
+                ),
+            ] {
+                rows.push(flyout_check_row(
+                    id,
+                    mode == view,
+                    Some(icon),
+                    label.into_owned(),
+                    cx.listener(move |this, _: &ClickEvent, w, cx| {
+                        match view {
+                            ViewMode::Details => this.view_details(&ViewDetails, w, cx),
+                            ViewMode::List => this.view_list(&ViewList, w, cx),
+                            ViewMode::Columns => this.view_columns(&ViewColumns, w, cx),
+                            ViewMode::Photos => this.view_photos(&ViewPhotos, w, cx),
+                            ViewMode::Icons => this.show_icons(cx),
+                        }
+                        this.close_view_options(cx);
+                    }),
+                ));
+            }
+            for switch in [ViewSwitch::GroupRows, ViewSwitch::DetailsTree] {
+                let choice = Choice::Switch(switch);
+                if choices.contains(&choice) {
+                    rows.push(toggle_row(
+                        switch,
+                        switch.on(&settings, self.group_choice().on),
+                        cx.entity().downgrade(),
+                        mark(choice),
+                        cx,
+                    ));
+                }
+            }
+            let menu = view_menu(rows, self.view_options.storage_show, cx, |this, show| {
+                this.view_options.storage_show = show
+            });
+            return div()
+                .id("folder-view-menu")
+                .a11y(gpui::Role::Dialog, t!("view.options"))
+                .map(|d| self.flyout_keys(self.view_options.open, d, window, cx))
+                .child(menu)
+                .into_any_element();
+        }
         let layouts = crate::components::Segmented::new()
             .into_div()
             .child(layout_tile(
@@ -368,6 +615,7 @@ impl Explorer {
             .children(size_block)
             .child(div().my(theme::s_4()).h(px(1.)).bg(theme::line()))
             .children(toggles)
+            .into_any_element()
     }
 
     /// Icons: label with the current size, and the slider between a small and a large grid glyph.

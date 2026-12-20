@@ -346,6 +346,7 @@ impl Explorer {
         };
         // While a marquee drawn from this row's blank space is under way, the row drags nothing.
         Self::item_events_dragging(ix, place, self.row_drags(ix), cx)
+            .opacity(self.press_opacity(ix))
             .debug_selector(move || format!("row-{ix}"))
             .group(group)
             .relative()
@@ -1033,6 +1034,7 @@ impl Explorer {
                         let ime_anchor =
                             (focused && cursor == Some(ix)).then(|| self.ime_anchor_probe());
                         Self::item_shell(ix, is_selected, is_cursor, focused, drops, cx)
+                            .opacity(self.press_opacity(ix))
                             .a11y_item(ix, is_selected, cursor == Some(ix), || {
                                 self.item_a11y_label(entry)
                             })
@@ -1085,15 +1087,46 @@ impl Explorer {
             .collect()
     }
 
-    fn grid_list(&mut self, len: usize, focused: bool, cx: &mut Context<Self>) -> AnyElement {
-        // The list's width as it was laid out last (the preview pane and the paper's margin left
-        // out; the pane's width less the margin before the first layout).
-        let laid_out = self.list_bounds.get().size.width;
-        let width = if laid_out > px(0.) {
-            laid_out
-        } else {
-            self.measured.pane_width - layout::paper_margin()
+    /// Displays the storage objects at the top of a portable device.
+    fn mtp_storage_list(&mut self, root: &Path, focused: bool, cx: &mut Context<Self>) -> AnyElement {
+        use crate::workspace::this_pc_page::{StorageView, StorageKey, details_header, storage_item};
+        let Some(entries) = self.view() else {
+            return div().flex_1().into_any_element();
         };
+        let mode = self.storage_view;
+        let icon_size = mode.icon_size();
+        let compact = crate::settings::SettingsStore::global(cx).read(cx).settings.density
+            == crate::settings::Density::Compact;
+        let items: Vec<_> = entries.iter().enumerate().map(|(ix, entry)| {
+            let selected = self.selection.contains(&entry.name);
+            let cursor = self.cursor == Some(ix);
+            let drops = (self.drop_dir(ix), self.drop_program(ix, cx));
+            let shell = Self::item_shell(ix, selected, cursor && !selected, focused, drops, cx)
+                .a11y_item(ix, selected, cursor, || self.item_a11y_label(entry));
+            let shell = shell.relative().children(self.tile_check(ix, selected, cx));
+            let path = arke_core::site::canonical(root.join(&*entry.name));
+            let access = crate::remote_shell::phone_access(&path);
+            let visual = crate::assets::tinted(Icon::Drive, icon_size, theme::text_muted());
+            let key = StorageKey { name:entry.name.to_string(), kind:"Generic hierarchical",
+                total:access.as_ref().and_then(|a|a.total).unwrap_or_default(),
+                free:access.as_ref().and_then(|a|a.free).unwrap_or_default() };
+            (key, storage_item(shell, visual, entry.name.to_string(), None,
+                access.as_ref().and_then(|a| a.total), access.as_ref().and_then(|a| a.free),
+                mode, compact))
+        }).collect();
+
+        div().id("mtp-storages").flex_1().min_w_0().min_h_0().overflow_y_scroll()
+            .text_color(theme::text()).bg(theme::paper())
+            .when(mode != StorageView::Details, |d| d.pt(theme::s_8()))
+            .when(mode == StorageView::Details, |d| d.child(details_header(true)))
+            .child(self.storage_order.grid(mode, items))
+            .into_any_element()
+    }
+
+    fn grid_list(&mut self, len: usize, focused: bool, cx: &mut Context<Self>) -> AnyElement {
+        // Compute from this frame's pane width so toggling the Details/Preview pane reflows
+        // columns on the exact same frame instead of waiting for `list_bounds`.
+        let width = self.current_list_width();
         let tile = self.tile();
         let (cols, left, gap) = grid_columns(width, tile.w);
         self.measured.grid_cols = cols;
@@ -1727,13 +1760,16 @@ impl Explorer {
                 None => message(t!("list.searching").to_string().into()),
             }
         } else {
-            let body = {
             let view_len = self.view().map(|v| v.len());
             match &self.model {
                 _ if self.blank_disc.is_some() && view_len.unwrap_or(0) == 0 => {
                     Self::blank_disc_page(cx)
                 }
+                _ if self.show_loading && self.arrival.waiting.is_some() => self.waiting_folder(cx),
                 _ if self.show_loading => message(t!("info.loading").to_string().into()),
+                _ if self.arrival.waiting.is_some() => {
+                    div().flex_1().bg(theme::paper()).into_any_element()
+                }
                 Some(_) if view_len == Some(0) && self.content_searching() => {
                     message(t!("list.searching_contents").to_string().into())
                 }
@@ -1770,6 +1806,12 @@ impl Explorer {
                     Some(super::super::facts::empty_hint(cx)),
                 ),
                 Some(_) if view_len == Some(0) => message(t!("info.loading").to_string().into()),
+                Some(model)
+                    if crate::koppu_layout() && is_mtp_root(&model.path) =>
+                {
+                    let root = model.path.clone();
+                    self.mtp_storage_list(&root, focused, cx)
+                }
                 Some(_) if self.view_mode == ViewMode::Photos => {
                     let wall = self.photos_list(focused, cx);
                     self.with_similar_below(wall, focused, cx)
@@ -1796,41 +1838,44 @@ impl Explorer {
                 None if self.error.is_some() => message(t!("list.cannot_show").to_string().into()),
                 None => message(t!("info.loading").to_string().into()),
             }
-        };
-        if crate::koppu_layout()
-            && self.curtain.is_some()
-            && self.pending.is_none()
-            && self.model.is_some()
-        {
-            // Keep the new list laid out underneath at zero opacity so its scrollbar sizes and
-            // every visible icon/thumbnail decodes in parallel behind the blank reveal curtain.
-            div()
-                .relative()
-                .flex_1()
-                .flex()
-                .flex_col()
-                .min_h_0()
-                .child(
-                    div()
-                        .flex_1()
-                        .flex()
-                        .flex_col()
-                        .min_h_0()
-                        .opacity(0.)
-                        .child(body),
-                )
-                .child(
-                    div()
-                        .absolute()
-                        .inset_0()
-                        .flex()
-                        .child(message(t!("info.loading").to_string().into())),
-                )
-                .into_any_element()
+        }
+    }
+
+    fn waiting_folder(&self, cx: &mut Context<Self>) -> AnyElement {
+        let mut panel = div().flex_1().flex().flex_col().p(theme::s_24()).gap(theme::s_12());
+        if self.arrival.elapsed() < 2000 {
+            for width in [0.38, 0.29, 0.43, 0.32, 0.25] {
+                panel = panel.child(div().flex().items_center().gap(theme::s_12())
+                    .child(div().size(theme::s_16()).rounded(theme::r_4()).bg(theme::line()))
+                    .child(div().h(theme::s_8()).w(gpui::relative(width))
+                        .rounded(theme::r_4()).bg(theme::line())));
+            }
         } else {
-            body
+            panel = panel.items_center().text_color(theme::text_subtle())
+                .child(self.held_up_text().unwrap_or_else(|| t!("info.working").into_owned()));
+            if self.model.is_some() {
+                panel = panel.child(outline_button(
+                    "cancel-folder-open",
+                    None,
+                    t!("confirm.cancel"),
+                    cx.listener(|this, _: &ClickEvent, _, cx| {
+                        this.cancel_folder_open(cx);
+                        cx.stop_propagation();
+                    }),
+                    cx,
+                ));
+            }
         }
+        panel.into_any_element()
+    }
+
+    fn press_opacity(&self, ix: usize) -> f32 {
+        if self.arrival.pressed == Some(ix)
+            && let Some(t) = self.arrival.press.progress()
+        {
+            return 0.81 + 0.19 * crate::motion::ease_out_soft((t * 2.25).min(1.));
         }
+        1.
     }
 
     #[expect(
@@ -1845,6 +1890,17 @@ impl Explorer {
         let focused = self.list_focus.is_focused(window);
         self.measured.ui_scale = window.scale_factor();
         let body = self.list_body(focused, window, cx);
+        if self.arrival.press.progress().is_some_and(|t| t < 0.45) {
+            window.request_animation_frame();
+        }
+        // Folders, pages, and tabs share a subtle 90 ms fade-only blink (0 px movement) so
+        // transitions register calmly without shifting rows under the cursor.
+        let surface = self.arrival.cue.fade(
+            div(),
+            window,
+            crate::motion::BLINK,
+            crate::motion::ease_out_soft,
+        );
         let count = if self.search.mode {
             self.search.results.as_ref().map_or(0, |r| r.hits.len())
         } else {
@@ -1852,7 +1908,7 @@ impl Explorer {
         };
         // A refresh just landed: the list fades back in from blank (#612), styled in place.
         self.refresh_flash
-            .list(div(), window)
+            .list(surface, window)
             .id("file-list")
             .debug_selector(|| "file-list".to_owned())
             .a11y_list(|| self.list_a11y_label(), count)
@@ -1990,4 +2046,14 @@ pub(in crate::explorer) fn sideways_is_not_down(mut list: gpui::UniformList) -> 
 pub(super) fn flash_at(flash: Option<&(u64, Vec<bool>)>, k: usize) -> Option<u64> {
     let (serial, flags) = flash?;
     flags.get(k).copied().unwrap_or(false).then_some(*serial)
+}
+
+/// Whether `path` is the top level of an MTP device (`mtp://<device>/`), where Windows shows
+/// storage cards with usage bars instead of plain folder tiles.
+pub(in crate::explorer) fn is_mtp_root(path: &Path) -> bool {
+    matches!(
+        arke_core::site::site_of(path),
+        arke_core::site::Site::Server(url)
+            if url.scheme.is_mtp() && (url.path.is_empty() || url.path == "/")
+    )
 }

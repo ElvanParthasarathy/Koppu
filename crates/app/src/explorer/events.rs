@@ -282,17 +282,7 @@ impl Explorer {
                 if let Some(pending) = self.pending.take_if(|p| p.generation == generation) {
                     let folder_view = pending.folder_view;
                     let kind = pending.kind;
-                    let generation = pending.generation;
                     let stepped = self.commit_navigation(pending, &path, sorted_by);
-                    if crate::koppu_layout() && kind != NavKind::Refresh && self.curtain.is_none() {
-                        // A slow folder arrived after the initial curtain ended: give visible
-                        // thumbnails a short silent warm-up behind the curtain so they reveal together.
-                        self.start_reveal_curtain(
-                            generation,
-                            super::navigation::SLOW_REVEAL_CURTAIN,
-                            cx,
-                        );
-                    }
                     self.folder_view_on_commit(folder_view, cx);
                     cx.emit(ExplorerEvent::Navigated {
                         path: path.clone(),
@@ -560,7 +550,7 @@ impl Explorer {
         }
         self.show_loading = false;
         self.loading_task = None;
-        self.curtain = None;
+        self.arrival.waiting = None;
         if self.model.is_none() {
             // Nothing to go back to: the list shows an error page and the path bar keeps
             // this location.
@@ -822,7 +812,7 @@ impl Explorer {
         }
         self.show_loading = false;
         self.loading_task = None;
-        self.curtain = None;
+        self.arrival.waiting = None;
         // A refresh of a folder that has since become a file only shows the folder around it.
         let kind = if kind == NavKind::Refresh {
             NavKind::New
@@ -857,7 +847,7 @@ impl Explorer {
         }
         self.show_loading = false;
         self.loading_task = None;
-        self.curtain = None;
+        self.arrival.waiting = None;
         if restore && let Some(back) = self.current_path().map(Path::to_path_buf) {
             self.navigate(back, NavKind::Refresh, cx);
         }
@@ -895,6 +885,25 @@ impl Explorer {
         let previous = self.model.as_ref().map(|m| m.path.clone());
         // A page over the pane (Home) is what is left, not the folder under it.
         let from_page = self.page.is_some();
+        self.arrival.waiting = None;
+        self.arrival.pressed = None;
+        let mut restore = None;
+        if crate::koppu_layout() && pending.kind != NavKind::Refresh {
+            let history = matches!(pending.kind, NavKind::Back | NavKind::Forward | NavKind::Jump { .. });
+            let up = previous.as_deref().is_some_and(|prev| prev.parent() == Some(path));
+            self.arrival.cue.fire();
+            if let Some(prev) = previous.as_ref().filter(|_| !from_page) {
+                let offsets = &mut self.arrival.offsets;
+                offsets.retain(|(p, _, _)| p != prev);
+                offsets.push_front((prev.clone(), self.view_mode, self.scroll.0.borrow().base_handle.offset()));
+                offsets.truncate(48);
+            }
+            if (history || up) && pending.select.is_empty() {
+                restore = self.arrival.offsets.iter()
+                    .find(|(p, mode, _)| p == path && *mode == self.view_mode)
+                    .map(|(_, _, offset)| *offset);
+            }
+        }
         // Where the pane was: the page over it, else the folder.
         let from = self.here();
         let to = Location::Folder(path.to_path_buf());
@@ -923,9 +932,13 @@ impl Explorer {
             {
                 keep.push(came_from);
             }
-            self.scroll_to_top();
-            // The folder we came from goes to the middle, as in Explorer.
-            self.scroll_to_cursor = (!keep.is_empty()).then_some(ScrollStrategy::Center);
+            if let Some(offset) = restore {
+                self.scroll.0.borrow().base_handle.set_offset(offset);
+                self.scroll_to_cursor = None;
+            } else {
+                self.scroll_to_top();
+                self.scroll_to_cursor = (!keep.is_empty()).then_some(ScrollStrategy::Center);
+            }
             self.selection = Selection::default();
             self.arrival_focus = keep.first().cloned();
             if !keep.is_empty() {

@@ -24,6 +24,7 @@ pub(super) struct HomeView {
     /// When true, this view shows the dedicated Recents page instead of Home.
     pub(super) recent_only: bool,
     _events: Subscription,
+    _selection: Subscription,
 }
 
 /// Whether there is a Home (`Settings::home_on`).
@@ -472,7 +473,9 @@ impl Workspace {
         let owner = self.owner_here(new_tab, cx);
         // One page per tab: a page this tab already has is replaced.
         self.pages.homes.retain(|p| p.owner.view != owner.view);
+        let selection=cx.observe(&view,|_,_,cx|cx.notify());
         self.pages.homes.push(HomeView {
+            _selection:selection,
             view,
             owner,
             recent_only: false,
@@ -1022,7 +1025,14 @@ impl Workspace {
         let toasts = view.update(cx, |e, cx| e.render_toast_stack(cx));
         let details_pane = (crate::koppu_layout()
             && SettingsStore::global(cx).read(cx).settings.preview_pane)
-            .then(|| self.render_home_details(&page.view, cx));
+            .then(|| {
+                if SettingsStore::global(cx).read(cx).settings.storage_details_pane {
+                    self.render_home_details(&page.view,cx)
+                } else {
+                    let target=page.view.update(cx,|home,cx|home.recent_preview(self.services.fs.clone(),cx));
+                    view.update(cx,|explorer,cx|explorer.recent_preview(target,cx))
+                }
+            });
         div()
             .relative()
             .flex()
@@ -1031,7 +1041,7 @@ impl Workspace {
             .min_h_0()
             .mr(theme::paper_gap())
             .mb(theme::paper_gap())
-            .rounded(theme::r_paper())
+            .map(theme::round_sheet)
             .bg(theme::paper())
             .shadow(theme::elev_2())
             .overflow_hidden()
@@ -1054,8 +1064,9 @@ impl Workspace {
         body: AnyElement,
         cx: &mut Context<Self>,
     ) -> AnyElement {
+        let storage = self.this_pc_open();
         let width = crate::prefs::preview_width()
-            .unwrap_or_else(|| theme::scaled_px(280.))
+            .unwrap_or_else(|| theme::scaled_px(if storage { 384. } else { 280. }))
             .clamp(theme::scaled_px(200.), theme::scaled_px(560.));
         let hit = div()
             .flex_none()
@@ -1118,7 +1129,7 @@ impl Workspace {
                     .child(
                         div()
                             .w_full()
-                            .h(theme::scaled_px(176.))
+                            .h(theme::scaled_px(if storage { 220. } else { 176. }))
                             .flex_none()
                             .flex()
                             .items_center()
@@ -1246,7 +1257,7 @@ impl Workspace {
     ) -> AnyElement {
         let icon = self.sidebar.read(cx).sys_icon_lg(
             place,
-            theme::scaled_px(72.),
+            theme::scaled_px(if self.this_pc_open() { 96. } else { 72. }),
             fallback,
             theme::text_muted(),
         );

@@ -24,7 +24,7 @@ use windows::Win32::Devices::PortableDevices::{
     WPD_OBJECT_CAN_DELETE, WPD_OBJECT_CONTENT_TYPE, WPD_OBJECT_DATE_CREATED,
     WPD_OBJECT_DATE_MODIFIED, WPD_OBJECT_FORMAT, WPD_OBJECT_FORMAT_PROPERTIES_ONLY,
     WPD_OBJECT_FORMAT_UNSPECIFIED, WPD_OBJECT_NAME, WPD_OBJECT_ORIGINAL_FILE_NAME,
-    WPD_OBJECT_PARENT_ID, WPD_OBJECT_SIZE, WPD_STORAGE_ACCESS_CAPABILITY,
+    WPD_OBJECT_PARENT_ID, WPD_OBJECT_SIZE, WPD_STORAGE_ACCESS_CAPABILITY, WPD_STORAGE_CAPACITY,
     WPD_STORAGE_FREE_SPACE_IN_BYTES,
 };
 use windows::Win32::Foundation::PROPERTYKEY;
@@ -295,6 +295,7 @@ impl Open {
         let keys = keys(&[
             WPD_STORAGE_ACCESS_CAPABILITY,
             WPD_STORAGE_FREE_SPACE_IN_BYTES,
+            WPD_STORAGE_CAPACITY,
         ])?;
         // SAFETY: a COM call on the WPD thread; id is NUL-terminated and outlives it.
         let values =
@@ -304,7 +305,9 @@ impl Open {
         // SAFETY: as above.
         let free =
             unsafe { values.GetUnsignedLargeIntegerValue(&WPD_STORAGE_FREE_SPACE_IN_BYTES) }.ok();
-        let access = Access::of(StorageAccess::from_code(code), commands, free);
+        // SAFETY: as above.
+        let total = unsafe { values.GetUnsignedLargeIntegerValue(&WPD_STORAGE_CAPACITY) }.ok();
+        let access = Access::of(StorageAccess::from_code(code), commands, free, total);
         log::info!("portable device storage: access {code:?}, so {access:?}");
         Ok(access)
     }

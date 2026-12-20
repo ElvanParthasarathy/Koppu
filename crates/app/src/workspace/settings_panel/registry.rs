@@ -798,15 +798,6 @@ pub(super) static ROWS: &[Row] = &[
         &s.nav_scope
     ))),
     Row::new(
-        (P::Browsing, G::Clicking, 70),
-        "swipe-nav",
-        "settings.swipe_nav",
-        files::swipe_nav,
-    )
-    .sub()
-    .words(&["touchpad", "gesture"])
-    .holds(on_off!(swipe_nav)),
-    Row::new(
         (P::Browsing, G::Clicking, 80),
         "preview",
         "settings.preview",

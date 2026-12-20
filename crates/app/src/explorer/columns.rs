@@ -313,7 +313,7 @@ impl Explorer {
         }
         self.follow_path();
         let step = window.pixel_snap(self.parent_column_drawn());
-        let view_w = self.list_bounds.get().size.width;
+        let view_w = self.current_list_width();
         self.column_view.place(step, view_w);
         for level in self.column_view.shown.clone() {
             self.open_level(level);
@@ -882,11 +882,6 @@ impl Explorer {
         } else {
             px(0.)
         }
-    }
-
-    /// The strip's sideways scroll, while it is drawn.
-    pub(super) fn strip_scroll(&self) -> Option<&ScrollHandle> {
-        self.column_view.drawn.then_some(&self.column_view.strip)
     }
 
     /// Brings the current column, and its parent beside it, back into view: the keyboard moved in

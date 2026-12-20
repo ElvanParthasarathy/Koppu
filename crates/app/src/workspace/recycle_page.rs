@@ -302,7 +302,7 @@ impl Workspace {
                         .min_h_0()
                         .mr(theme::paper_gap())
                         .mb(theme::paper_gap())
-                        .rounded(theme::r_paper())
+                        .map(theme::round_sheet)
                         .bg(theme::paper())
                         .shadow(theme::elev_2())
                         .overflow_hidden()

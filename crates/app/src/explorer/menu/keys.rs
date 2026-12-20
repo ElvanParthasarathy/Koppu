@@ -302,7 +302,9 @@ impl Explorer {
             menu.hover_task = None;
             menu.watch.clear();
             self.give_back_keys(&menu, window, cx);
-            crate::motion::Leaving::start(self, menu, |this| &mut this.context_menu.closing, cx);
+            if !crate::koppu_layout() {
+                crate::motion::Leaving::start(self, menu, |this| &mut this.context_menu.closing, cx);
+            }
             cx.notify();
         }
     }

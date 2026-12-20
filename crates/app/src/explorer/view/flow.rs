@@ -111,13 +111,21 @@ impl Explorer {
         reveal: Option<(usize, gpui::ScrollStrategy)>,
         window: &Window,
     ) -> (Flow, Pixels) {
-        let view = self.list_flow.seen.get().unwrap_or_else(|| {
-            let laid = self.list_bounds.get().size;
-            let width = if laid.width > Pixels::ZERO {
-                laid.width
-            } else {
-                self.measured.pane_width - layout::paper_margin()
-            };
+        let expected_w = self.current_list_width();
+        let view = self
+            .list_flow
+            .seen
+            .get()
+            .filter(|s| expected_w <= Pixels::ZERO || (s.width - expected_w).abs() < gpui::px(1.))
+            .unwrap_or_else(|| {
+                let laid = self.list_bounds.get().size;
+                let width = if expected_w > Pixels::ZERO {
+                    expected_w
+                } else if laid.width > Pixels::ZERO {
+                    laid.width
+                } else {
+                    self.measured.pane_width - layout::paper_margin()
+                };
             // The list's bottom padding, or the window less the bars above and below the list.
             let height = if laid.height > Pixels::ZERO {
                 laid.height - theme::s_8()

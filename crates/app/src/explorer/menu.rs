@@ -890,6 +890,8 @@ pub(crate) struct ContextMenu {
     drop_rows: Vec<(usize, usize)>,
     /// Opened with Shift held: the Windows menu includes its Shift-only commands (#272).
     pub(super) extended: bool,
+    /// Toolbar menus open in place without the pointer menu fade.
+    from_toolbar: bool,
     /// A folder's menu on this PC: the file types its "New" lists, by place (`NewOfType`), kept
     /// as they were when it opened, or taken from a read that came while it was open.
     new_list: Option<new_types::NewList>,
@@ -1038,6 +1040,7 @@ impl ContextMenu {
             drop_rows: Vec::new(),
             whole_request: None,
             extended: false,
+            from_toolbar: false,
             new_list: None,
             packaged: Vec::new(),
             coming: Vec::new(),

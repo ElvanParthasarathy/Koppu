@@ -53,6 +53,8 @@ use gpui::{
 pub const FAST: Duration = Duration::from_millis(120);
 /// A context menu appearing.
 pub(crate) const MENU: Duration = Duration::from_millis(80);
+/// A calm fade-only blink for high-frequency navigation (folders, pages, tabs).
+pub const BLINK: Duration = Duration::from_millis(90);
 /// A surface entering or moving.
 pub(crate) const BASE: Duration = Duration::from_millis(180);
 /// A dismissed surface leaving.
@@ -147,6 +149,11 @@ pub fn menu_enter() -> Animation {
 /// A control changing state in place ([`FAST`], eased out).
 pub fn fast() -> Animation {
     Animation::new(FAST).with_easing(ease_out)
+}
+
+/// The content entrance used by Settings categories and workspace pages.
+pub fn content_enter<E: Styled>(el: E, eased: f32) -> E {
+    slide_in(el, eased, 0., NUDGE)
 }
 
 /// A dismissed surface leaving ([`EXIT`], linear progress: [`slide_out`] eases the motion in).
@@ -277,6 +284,28 @@ impl Cue {
     pub fn live_at(&self, now: Instant) -> bool {
         self.at
             .is_some_and(|at| now.saturating_duration_since(at) < BASE + Duration::from_millis(60))
+    }
+
+    /// `el` fading in over `duration` with zero movement (no layout shift under the cursor),
+    /// styled in place so nothing remounts when it ends.
+    pub fn fade<E: Styled>(
+        &self,
+        el: E,
+        window: &Window,
+        duration: Duration,
+        ease: fn(f32) -> f32,
+    ) -> E {
+        let Some(at) = self.at else {
+            return el;
+        };
+        let elapsed = Instant::now().saturating_duration_since(at);
+        if elapsed < duration {
+            window.request_animation_frame();
+            let t = elapsed.as_secs_f32() / duration.as_secs_f32();
+            fade_in(el, ease(t))
+        } else {
+            el
+        }
     }
 
     /// `el` entering over [`BASE`] (fading in from offset `dx`, `dy`, progress eased with `ease`),

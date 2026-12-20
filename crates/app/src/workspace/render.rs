@@ -246,8 +246,6 @@ impl Render for Workspace {
                     this.step_timeline(back, window, cx);
                 }
             }))
-            // A two-finger touchpad swipe anywhere in the window goes back or forward (#70).
-            .on_scroll(cx.listener(Self::on_swipe))
             // Mouse back/forward anywhere in the window (the sidebar, the tab list, Home and the
             // other pages) move the active tab; over a list the pane itself handles them (#8).
             .on_mouse_up(
@@ -380,24 +378,36 @@ impl Workspace {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> (Option<crate::explorer::KoppuPage>, AnyElement) {
+        let page_icon = |icon: crate::assets::Icon, cx: &Context<Self>| {
+            Some(
+                self.sidebar
+                    .read(cx)
+                    .sys_icon_for_page(icon, theme::icon(), theme::text_muted()),
+            )
+        };
         if let Some(page) = self.render_settings_page(window, cx) {
             return (
                 Some(crate::explorer::KoppuPage::Page {
                     label: rust_i18n::t!("settings.title").into_owned(),
                     icon: crate::assets::Icon::Settings,
+                    lead_icon: None,
                     search: self.koppu_settings_search(window, cx),
                     extra: Vec::new(),
+                    overrides: None,
                 }),
                 self.over_covered_pane(page, cx),
             );
         }
         if let Some(page) = self.render_recycle_page(window, cx) {
+            let icon = crate::assets::Icon::Trash;
             return (
                 Some(crate::explorer::KoppuPage::Page {
                     label: rust_i18n::t!("recycle.title").into_owned(),
-                    icon: crate::assets::Icon::Trash,
+                    icon,
+                    lead_icon: page_icon(icon, cx),
                     search: self.koppu_recycle_search(cx),
                     extra: self.koppu_recycle_actions(cx),
+                    overrides: None,
                 }),
                 self.over_covered_pane(page, cx),
             );
@@ -408,8 +418,10 @@ impl Workspace {
                     Some(crate::explorer::KoppuPage::Page {
                         label: rust_i18n::t!("home.recent").into_owned(),
                         icon: crate::assets::Icon::Clock,
+                        lead_icon: None,
                         search: self.koppu_home_header(cx).and_then(|(_, search)| search),
                         extra: Vec::new(),
+                        overrides: None,
                     }),
                     page,
                 );
@@ -425,30 +437,38 @@ impl Workspace {
                 Some(crate::explorer::KoppuPage::Page {
                     label: "What's new".to_owned(),
                     icon: crate::assets::Icon::Bolt,
+                    lead_icon: None,
                     search: None,
                     extra: Vec::new(),
+                    overrides: None,
                 }),
                 self.over_covered_pane(page, cx),
             );
         }
         if let Some(page) = self.render_this_pc_page(window, cx) {
+            let icon = crate::assets::Icon::Drive;
             return (
                 Some(crate::explorer::KoppuPage::Page {
                     label: rust_i18n::t!("sidebar.this_pc").into_owned(),
-                    icon: crate::assets::Icon::Drive,
-                    search: None,
+                    icon,
+                    lead_icon: page_icon(icon, cx),
+                    search: self.koppu_this_pc_search(window, cx),
                     extra: Vec::new(),
+                    overrides: self.koppu_this_pc_commands(window, cx),
                 }),
                 self.over_covered_pane(page, cx),
             );
         }
         if let Some(page) = self.render_welcome_page(window, cx) {
+            let icon = crate::assets::Icon::KfHome;
             return (
                 Some(crate::explorer::KoppuPage::Page {
                     label: crate::app_name().to_owned(),
-                    icon: crate::assets::Icon::KfHome,
+                    icon,
+                    lead_icon: page_icon(icon, cx),
                     search: None,
                     extra: Vec::new(),
+                    overrides: None,
                 }),
                 self.over_covered_pane(page, cx),
             );
@@ -458,6 +478,43 @@ impl Workspace {
             Some(crate::explorer::KoppuPage::Folder),
             self.render_panes(window, cx),
         )
+    }
+
+    /// Track the visible surface independently of its data and sidebar so tab and page switches
+    /// use the same calm fade and 4 px rise as Settings categories.
+    fn animate_body_surface(
+        &self,
+        koppu_page: Option<&crate::explorer::KoppuPage>,
+        content: AnyElement,
+        window: &Window,
+    ) -> AnyElement {
+        let page = match koppu_page {
+            Some(crate::explorer::KoppuPage::Page { icon, .. }) => Some(*icon),
+            Some(crate::explorer::KoppuPage::Home { .. }) => Some(crate::assets::Icon::KfHome),
+            _ => None,
+        };
+        let key = (self.tabs.get(self.active).map(|tab| tab.id), page);
+        if let Some(previous) = self.strip.surface.replace(Some(key))
+            && previous != key
+        {
+            let mut cue = self.strip.surface_entry.get();
+            if page.is_some() || previous.0 != key.0 {
+                cue.fire();
+            } else {
+                cue = crate::motion::Cue::default();
+            }
+            self.strip.surface_entry.set(cue);
+        }
+        self.strip
+            .surface_entry
+            .get()
+            .fade(
+                div().flex().flex_1().min_w_0().min_h_0().child(content),
+                window,
+                crate::motion::BLINK,
+                crate::motion::ease_out_soft,
+            )
+            .into_any_element()
     }
 
     /// The window under its overlays: the sidebar's column and what the active tab shows (a
@@ -532,14 +589,21 @@ impl Workspace {
         } else {
             left.into_any_element()
         };
+        let content = if koppu_tabs {
+            self.animate_body_surface(koppu_page.as_ref(), content, window)
+        } else {
+            content
+        };
+        let navigation = !koppu_tabs || self.edit.is_some()
+            || crate::settings::SettingsStore::global(cx).read(cx).settings.storage_navigation;
         let below = div()
             .relative()
             .flex()
             .flex_1()
             .min_h_0()
-            .when(!single_settings_sidebar, |d| d.child(left))
+            .when(navigation && !single_settings_sidebar, |d| d.child(left))
             .child(content)
-            .when(!gone, |d| d.children(self.render_sidebar_edge(cx)));
+            .when(navigation && !gone, |d| d.children(self.render_sidebar_edge(cx)));
         if koppu_tabs {
             let koppu_page = koppu_page.unwrap_or(crate::explorer::KoppuPage::Folder);
             let koppu_header = self
@@ -638,6 +702,14 @@ impl Workspace {
         // The active tab's highlight travels to the new one when it changes (#605).
         let active = self.tabs.get(self.active).map(|t| t.id);
         self.sidebar.read(cx).tabs_glide.target(active.as_ref());
+        // The strip has its final hit targets immediately, including the next close button.
+        let duration = if self.strip.new_tab.is_some() { 180. } else { 150. };
+        let edit = self.strip.edit.progress()
+            .filter(|_| in_title && crate::koppu_layout())
+            .map(|t| crate::motion::ease_out_soft((t * 180. / duration).min(1.)));
+        if edit.is_some() {
+            window.request_animation_frame();
+        }
         let tabs: Vec<AnyElement> = (0..self.tabs.len())
             .map(|ix| {
                 // Pinned tabs are as wide as their title needs and don't shrink, like a
@@ -649,6 +721,16 @@ impl Workspace {
                     None
                 };
                 div()
+                    .when_some(edit, |d, t| {
+                        if self.strip.new_tab == Some(self.tabs[ix].id) {
+                            d.opacity(0.3 + 0.7 * t).top(px(3. * (1. - t)))
+                        } else if ix >= self.strip.changed_at {
+                            let shift = if self.strip.new_tab.is_some() { -8. } else { 8. };
+                            d.left(px(shift * (1. - t)))
+                        } else {
+                            d
+                        }
+                    })
                     .when_some(pinned_w, |d, w| d.w(w).flex_none())
                     // Down to a width that keeps the titles apart (#533); past that the strip
                     // scrolls.

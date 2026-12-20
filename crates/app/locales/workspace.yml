@@ -775,6 +775,23 @@ home.drives:
   pl: Dyski
   uk: Диски
   ta: இயக்ககங்கள்
+this_pc.devices_and_drives:
+  en: Devices and drives
+  zh-TW: 裝置和磁碟機
+  zh-CN: 设备和驱动器
+  de: Geräte und Laufwerke
+  es: Dispositivos y unidades
+  pt-BR: Dispositivos e unidades
+  ja: デバイスとドライブ
+  ru: "Устройства и диски"
+  fr: "Périphériques et lecteurs"
+  ko: "장치 및 드라이브"
+  th: "อุปกรณ์และไดรฟ์"
+  vi: Thiết bị và ổ đĩa
+  it: Dispositivi e unità
+  pl: Urządzenia i dyski
+  uk: Пристрої та диски
+  ta: சாதனங்களும் இயக்ககங்களும்
 home.network:
   en: Network locations
   zh-TW: 網路位置
@@ -4150,3 +4167,7 @@ layout.shown_done:
   pl: "Pokazano: %{name}"
   uk: "Показано: %{name}"
   ta: "%{name} காட்டப்பட்டுள்ளது"
+
+this_pc.storage_preview:
+  en: Select a file inside a drive to preview it.
+  ta: முன்னோட்டம் காண இயக்ககத்திலுள்ள கோப்பைத் தேர்ந்தெடுக்கவும்.

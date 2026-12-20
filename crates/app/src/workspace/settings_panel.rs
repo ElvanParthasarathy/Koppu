@@ -1546,7 +1546,7 @@ impl SettingsPanel {
                     .with_animation(
                         ("settings-category-body", selected),
                         rows::anim(),
-                        |el, t| crate::motion::slide_in(el, t, 0., rows::ANIM_SLIDE),
+                        crate::motion::content_enter,
                     )
                     .into_any_element(),
             ];
@@ -1672,7 +1672,7 @@ impl Render for SettingsPanel {
             .min_h_0()
             .mr(theme::paper_gap())
             .mb(theme::paper_gap())
-            .rounded(theme::r_paper())
+            .map(theme::round_sheet)
             .bg(theme::paper())
             .shadow(theme::elev_2())
             .overflow_hidden()

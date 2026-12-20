@@ -252,7 +252,6 @@ fn every_page_is_searched(cx: &mut TestAppContext) {
                 "settings.status_chip",
                 "settings.double_click_up",
                 "settings.nav_scope",
-                "settings.swipe_nav",
                 "settings.preview",
                 "settings.default_view",
                 "settings.sort_by",

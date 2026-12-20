@@ -329,6 +329,10 @@ impl Explorer {
         if let Some(tree) = self.tree_view() {
             return Some(tree);
         }
+        // The same order must drive pointer hit testing, keyboard navigation and rendering.
+        if self.storage_order.active() && crate::koppu_layout() && !self.search.mode && super::view::list::is_mtp_root(&model.path) {
+            return Some(Arc::new(self.storage_order.order_phone(&model.path,&model.entries)));
+        }
         Some(Arc::clone(&model.entries))
     }
 

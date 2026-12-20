@@ -568,3 +568,52 @@ fn videos_and_songs_list_their_media_details(cx: &mut TestAppContext) {
         "{reads:?}"
     );
 }
+
+#[gpui::test]
+fn phone_image_preview_reads_selected_file(cx: &mut TestAppContext) {
+    use arke_remote::testing_mtp::{FakeDevices, Node};
+    arke_core::fs::mark_ui_thread();
+    cx.executor().allow_parking();
+    cx.update(|cx| {
+        crate::commands::init(&SettingsStore::global(cx), cx);
+        crate::explorer::bind_keys(cx);
+    });
+    let devices = FakeDevices::default();
+    devices.plug(
+        "phone",
+        "Phone",
+        Node::folder([(
+            "Internal",
+            Node::folder([("photo.png", Node::file(&png_bytes(321, 123)))]),
+        )]),
+    );
+    let cache = tempfile::tempdir().unwrap();
+    let remotes =
+        crate::remote_shell::test_remotes_with(Arc::new(devices), cache.path().to_owned());
+    let services = Services {
+        fs: Arc::new(arke_remote::RoutingFs::new(FakeFs::new(), remotes.clone())),
+        shell: Arc::new(crate::remote_shell::RemoteShell::new(
+            Arc::new(FakeShell::default()),
+            remotes.clone(),
+        )),
+        remotes,
+    };
+    let (view, cx) = cx.add_window_view(move |window, cx| {
+        Explorer::new(
+            services,
+            PathBuf::from("mtp://phone/Internal"),
+            None,
+            Instant::now(),
+            window,
+            cx,
+        )
+    });
+    wait_until(cx, &view, "phone directory", |v| {
+        v.view().is_some_and(|entries| entries.len() == 1)
+    });
+    open_pane(&view, cx, (1200., 900.));
+    cx.simulate_keystrokes("down");
+    wait_until_app(cx, &view, "phone image", |v, cx| {
+        image_size(v, cx) == Some((321, 123))
+    });
+}

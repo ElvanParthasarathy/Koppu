@@ -333,7 +333,7 @@ impl Render for Explorer {
                     .min_h_0()
                     .mr(self.paper_margin_right())
                     .mb(theme::paper_gap())
-                    .rounded(theme::r_paper())
+                    .map(theme::round_sheet)
                     .bg(theme::paper())
                     .shadow(theme::elev_2())
                     .children(backdrop_layer())
@@ -360,7 +360,9 @@ impl Render for Explorer {
                                     .when(
                                         self.failed.is_none()
                                             && (self.search.mode
-                                                || self.view_mode == ViewMode::Details)
+                                                || (self.view_mode == ViewMode::Details
+                                                    && !(crate::koppu_layout()
+                                                        && self.current_path().is_some_and(list::is_mtp_root))))
                                             && !(self.search.global
                                                 && self.search.results.is_none()),
                                         |d| d.child(self.render_header(cx)),
@@ -535,55 +537,106 @@ impl Explorer {
         input
     }
 
+    /// Current available width for the file list on this frame — uses `measured.pane_width`
+    /// directly so toggling the Details/Preview pane reflows columns on the exact same frame
+    /// instead of waiting one frame for `list_bounds`.
+    pub(super) fn current_list_width(&self) -> Pixels {
+        let expected = (self.measured.pane_width - layout::paper_margin()).max(px(0.));
+        if expected > px(0.) {
+            return expected;
+        }
+        self.list_bounds.get().size.width
+    }
+
     /// Preview pane slides in from the right when it is turned on (not when a tab showing it is
-    /// drawn again). Turning it off is instant: the list takes the room back at once, and animating
-    /// the width would relayout every row on every frame.
+    /// drawn again). In Koppu layout, opening and closing stay instant so the pane and list
+    /// reflow together on the same frame.
     fn render_preview_appearing(
         &mut self,
         window: &Window,
         cx: &mut Context<Self>,
     ) -> Option<AnyElement> {
-        let pane = self.render_preview_pane()?;
+        let pane = if crate::koppu_layout()
+            && self.current_path().is_some_and(list::is_mtp_root)
+            && !self.search.mode
+            && self.preview_shown()
+            && crate::settings::SettingsStore::global(cx).read(cx).settings.storage_details_pane
+        {
+            let selected = self.view().and_then(|entries| entries.iter()
+                .find(|entry| self.selection.contains(&entry.name)).cloned());
+            let detail = selected.as_ref().and_then(|entry| {
+                let root = self.current_path()?;
+                let path = arke_core::site::canonical(root.join(&*entry.name));
+                let access = crate::remote_shell::phone_access(&path)?;
+                let (total, free) = (access.total?, access.free?);
+                (total > 0).then(|| {
+                    let used = (1. - free as f32 / total as f32).clamp(0., 1.);
+                    let caption = rust_i18n::t!("home.space",
+                        free = arke_core::format::format_size(free),
+                        total = arke_core::format::format_size(total)).into_owned();
+                    crate::workspace::this_pc_page::drive_usage(used, caption)
+                })
+            });
+            let title = selected.as_ref().map_or_else(
+                || crate::workspace::this_pc_page::storage_heading(&self.folder_title().to_string(), self.view().map_or(0, |entries| entries.len())),
+                |entry| entry.name.to_string());
+            let icon = if selected.is_some() { crate::assets::Icon::Drive } else { crate::assets::Icon::Phone };
+            div().w(self.measured.fit.preview_w).flex_none().h_full().flex().flex_col()
+                .border_l_1().border_color(theme::line())
+                .child(div().w_full().h(theme::scaled_px(220.)).flex_none().flex().items_center().justify_center()
+                    .bg(theme::card())
+                    .child(crate::assets::tinted(icon, theme::scaled_px(96.), theme::text_muted())))
+                .child(div().p(theme::s_20()).flex().flex_col().gap(theme::s_12())
+                    .child(div().font_weight(theme::FW_STRONG).text_size(theme::fs_15()).child(title))
+                    .when(selected.is_none(), |d| d.child(div().border_1().border_color(theme::line())
+                        .rounded(theme::r_4()).p(theme::s_12()).child(t!("preview.nothing_selected").into_owned())))
+                    .children(detail)).into_any_element()
+        } else {
+            self.render_preview_pane()?
+        };
         let description = crate::a11y::active()
             .then(|| self.preview_a11y_description(cx))
             .flatten();
-        Some(
+        let el = div()
+            .id("preview-pane")
+            .debug_selector(|| "preview-pane".to_owned())
+            // A click here leaves the search box (and the path being edited), as one on the
+            // list does; the preview itself takes no focus.
+            .on_mouse_down(
+                MouseButton::Left,
+                cx.listener(|this, _: &MouseDownEvent, window, cx| {
+                    this.cancel_path_edit(window, cx);
+                }),
+            )
+            .a11y(gpui::Role::Region, t!("settings.preview"))
+            .when_some(
+                description,
+                gpui::StatefulInteractiveElement::aria_description,
+            )
+            .relative()
+            .flex()
+            .flex_none()
+            .h_full()
+            .child(pane)
+            .child(self.preview_resize_handle(false, cx))
+            // Drops land in this pane's folder here too, not only over the list: dragging
+            // to the other side of a split shouldn't depend on missing its preview pane.
+            .when_some(self.current_path().map(Path::to_path_buf), |d, here| {
+                accept_drops_into(d, here, cx)
+            });
+        Some(if crate::koppu_layout() {
+            el.into_any_element()
+        } else {
             self.preview_cue
                 .slide(
-                    div()
-                .id("preview-pane")
-                .debug_selector(|| "preview-pane".to_owned())
-                // A click here leaves the search box (and the path being edited), as one on the
-                // list does; the preview itself takes no focus.
-                .on_mouse_down(
-                    MouseButton::Left,
-                    cx.listener(|this, _: &MouseDownEvent, window, cx| {
-                        this.cancel_path_edit(window, cx);
-                    }),
-                )
-                .a11y(gpui::Role::Region, t!("settings.preview"))
-                .when_some(
-                    description,
-                    gpui::StatefulInteractiveElement::aria_description,
-                )
-                .relative()
-                .flex()
-                .flex_none()
-                .h_full()
-                .child(pane)
-                .child(self.preview_resize_handle(false, cx))
-                // Drops land in this pane's folder here too, not only over the list: dragging
-                // to the other side of a split shouldn't depend on missing its preview pane.
-                .when_some(self.current_path().map(Path::to_path_buf), |d, here| {
-                    accept_drops_into(d, here, cx)
-                }),
+                    el,
                     window,
                     crate::motion::ease_out,
                     crate::motion::SLIDE_LG,
                     0.,
                 )
-                .into_any_element(),
-        )
+                .into_any_element()
+        })
     }
 
     /// Split tab: the tab's one preview, drawn by the workspace at the tab's right end, showing

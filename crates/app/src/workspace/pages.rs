@@ -287,15 +287,8 @@ impl Workspace {
                 self.focus_active(window, cx);
             }
             arke_core::NavPage::ThisPc => {
-                let focus = cx.focus_handle();
-                let icon_owner = cx.new(|_| ());
-                window.focus(&focus, cx);
-                self.pages.this_pc = Some(super::this_pc_page::ThisPcPage {
-                    owner: self.owner_here(false, cx),
-                    focus,
-                    icon_owner,
-                    selected: None,
-                });
+                let owner = self.owner_here(false, cx);
+                self.pages.this_pc = Some(super::this_pc_page::ThisPcPage::new(owner, window, cx));
             }
             arke_core::NavPage::Settings => {
                 self.pages.settings = None;

@@ -327,11 +327,18 @@ impl Explorer {
         if let Some(menu) = self.context_menu.open.as_ref().filter(shows) {
             // Fades in; replays when switching submenus.
             let panel = Self::render_menu_panel(menu, level, &pinned, max_h, cx);
+            if crate::koppu_layout() && menu.from_toolbar {
+                return Some(panel.into_any_element());
+            }
             return Some(
                 panel
                     .with_animation(
                         ElementId::Name(format!("menu-{serial}-{id}").into()),
-                        crate::motion::menu_enter(),
+                        if crate::koppu_layout() {
+                            gpui::Animation::new(std::time::Duration::from_millis(140)).with_easing(crate::motion::ease_out_soft)
+                        } else {
+                            crate::motion::menu_enter()
+                        },
                         crate::motion::fade_in,
                     )
                     .into_any_element(),

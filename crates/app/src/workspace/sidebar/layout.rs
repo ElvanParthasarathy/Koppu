@@ -256,7 +256,7 @@ impl Sidebar {
         let favorites_hidden = settings.is_hidden(SidebarSection::Favorites);
         // Whether the favorites draw a list of folder rows (not just tiles, or a heading folded).
         let favorites_listed = !favorites_hidden
-            && !settings.is_collapsed(SidebarSection::Favorites)
+            && (crate::koppu_layout() || !settings.is_collapsed(SidebarSection::Favorites))
             && !settings.pinned.is_empty();
         // While the layout editor is open, a hidden section keeps its place, faded.
         let editing = crate::layout::marks::on();
@@ -271,6 +271,15 @@ impl Sidebar {
         // the Recycle Bin and the Shelf in a run that starts right under them. A run that starts
         // elsewhere (the Shelf moved to the top) stays top-level rows (#2040).
         let mut in_favorites_block = false;
+        if crate::koppu_layout() && !below_tabs && home_above {
+            let fav_match = !favorites_hidden
+                && current.is_some_and(|here| {
+                    settings.pinned.iter().any(|p| p.as_path() == here)
+                        || self.favorites(cx).iter().any(|(p, ..)| p.as_path() == here)
+                });
+            self.fav_here.set(fav_match);
+            self.render_top_user_places(places, current, &mut items, cx);
+        }
         for section in sections {
             starts.push((*section, items.len()));
             let drawn_before = items.len();
@@ -290,6 +299,9 @@ impl Sidebar {
                         items.push(row.into_any_element());
                     } else if editing {
                         items.push(hidden_section_row(Item::Home));
+                    }
+                    if crate::koppu_layout() && !below_tabs {
+                        self.render_top_user_places(places, current, &mut items, cx);
                     }
                 }
                 Item::Favorites => {

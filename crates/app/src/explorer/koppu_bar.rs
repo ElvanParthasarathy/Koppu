@@ -21,6 +21,14 @@ use crate::settings::SettingsStore;
 use crate::theme;
 use crate::workspace::TooltipBelowExt as _;
 
+/// Optional replacement command-bar buttons supplied by a workspace page (e.g. `This PC`).
+#[derive(Default)]
+pub(crate) struct KoppuCmdOverrides {
+    pub(crate) sort: Option<AnyElement>,
+    pub(crate) view: Option<AnyElement>,
+    pub(crate) more: Option<AnyElement>,
+}
+
 /// What the active tab is currently displaying under the shared Windows 11 header.
 pub(crate) enum KoppuPage {
     /// A folder view (`Explorer` panes).
@@ -30,13 +38,29 @@ pub(crate) enum KoppuPage {
         focus: FocusHandle,
         search: Option<AnyElement>,
     },
-    /// Another workspace page (`Recycle Bin`, `Settings`, `What's new`, `Welcome`, `Recents`).
+    /// Another workspace page (`Recycle Bin`, `Settings`, `What's new`, `Welcome`, `Recents`, `This PC`).
     Page {
         label: String,
         icon: Icon,
+        lead_icon: Option<AnyElement>,
         search: Option<AnyElement>,
         extra: Vec<AnyElement>,
+        overrides: Option<KoppuCmdOverrides>,
     },
+}
+
+impl KoppuPage {
+    const fn supports_view_menu(&self) -> bool {
+        matches!(
+            self,
+            Self::Folder
+                | Self::Home { .. }
+                | Self::Page {
+                    icon: Icon::Drive | Icon::Clock,
+                    ..
+                }
+        )
+    }
 }
 
 /// Fixed width for the dedicated right-hand Search box in Row 2.
@@ -47,7 +71,7 @@ fn koppu_search_width(window: &Window) -> Pixels {
 }
 
 /// Downward chevron used inside command bar dropdown items (`New`, `Sort`, `View`).
-fn header_chevron_down(color: gpui::Rgba) -> AnyElement {
+pub(crate) fn header_chevron_down(color: gpui::Rgba) -> AnyElement {
     svg()
         .path(Icon::ChevronRight.path())
         .size(theme::icon_sm())
@@ -208,13 +232,15 @@ impl Explorer {
         cx: &mut Context<Self>,
     ) -> AnyElement {
         let is_folder = matches!(page, KoppuPage::Folder);
+        let page_view = page.supports_view_menu();
         let hide_cmd = matches!(
             &page,
             KoppuPage::Page { icon: Icon::Settings, .. }
         );
-        let (nav_row, extra_cmds) = self.render_koppu_nav_row(page, window, cx);
-        let cmd_row =
-            (!hide_cmd).then(|| self.render_koppu_command_bar(is_folder, extra_cmds, window, cx));
+        let (nav_row, extra_cmds, overrides) = self.render_koppu_nav_row(page, window, cx);
+        let cmd_row = (!hide_cmd).then(|| {
+            self.render_koppu_command_bar(is_folder, page_view, extra_cmds, overrides, window, cx)
+        });
         if self.toolbar.end() {
             window.request_animation_frame();
         }
@@ -224,7 +250,19 @@ impl Explorer {
             .flex_col()
             .flex_none()
             .w_full()
-            .child(nav_row)
+            .child(div().relative().child(nav_row)
+                .when(is_folder && self.arrival.elapsed() >= 300, |d| {
+                    let mut line = div().absolute().bottom_0().h(gpui::px(2.)).bg(theme::signal());
+                    if crate::motion::enabled() {
+                        window.request_animation_frame();
+                        let t = (self.arrival.elapsed() % 1200) as f32 / 1200.;
+                        line = line.w(gpui::relative(0.28))
+                            .left(gpui::relative(0.36 * (1. - (t * std::f32::consts::TAU).cos())));
+                    } else {
+                        line = line.w_full();
+                    }
+                    d.child(line)
+                }))
             .children(cmd_row)
             .into_any_element()
     }
@@ -297,11 +335,11 @@ impl Explorer {
         page: KoppuPage,
         window: &mut Window,
         cx: &mut Context<Self>,
-    ) -> (AnyElement, Vec<AnyElement>) {
+    ) -> (AnyElement, Vec<AnyElement>, Option<KoppuCmdOverrides>) {
         let is_folder = matches!(page, KoppuPage::Folder);
         let nav_buttons = self.render_koppu_nav(is_folder, cx);
         let search_w = koppu_search_width(window);
-        let (path_el, search_el, overlays, extra_cmds) = match page {
+        let (path_el, search_el, overlays, extra_cmds, overrides) = match page {
             KoppuPage::Folder => {
                 self.path_bar.home = None;
                 let path = self.render_path_slot(false, false, window, cx);
@@ -314,7 +352,7 @@ impl Explorer {
                     .flex_none()
                     .child(self.render_filter_box(state, search_w, false, window, cx))
                     .into_any_element();
-                (path, Some(filter), None, Vec::new())
+                (path, Some(filter), None, Vec::new(), None)
             }
             KoppuPage::Home { focus, search } => {
                 self.path_bar.home = Some(focus);
@@ -322,19 +360,21 @@ impl Explorer {
                 let overlays = self.render_path_overlays(window, cx);
                 let search_el =
                     search.map(|s| div().w(search_w).flex_none().child(s).into_any_element());
-                (path, search_el, overlays, Vec::new())
+                (path, search_el, overlays, Vec::new(), None)
             }
             KoppuPage::Page {
                 label,
                 icon,
+                lead_icon,
                 search,
                 extra,
+                overrides,
             } => {
                 self.path_bar.home = None;
-                let pill = Self::render_static_path_pill(icon, label);
+                let pill = Self::render_static_path_pill(icon, lead_icon, label);
                 let search_el =
                     search.map(|s| div().w(search_w).flex_none().child(s).into_any_element());
-                (pill, search_el, None, extra)
+                (pill, search_el, None, extra, overrides)
             }
         };
 
@@ -364,12 +404,24 @@ impl Explorer {
             .children(search_el)
             .children(overlays)
             .into_any_element();
-        (row, extra_cmds)
+        (row, extra_cmds, overrides)
     }
 
-    /// Read-only address bar lookalike when viewing Workspace pages (`Recycle Bin`, `Settings`).
-    fn render_static_path_pill(icon: Icon, label: String) -> AnyElement {
+    /// Read-only address bar lookalike when viewing Workspace pages (`This PC`, `Recycle Bin`, `Settings`).
+    fn render_static_path_pill(
+        icon: Icon,
+        lead_icon: Option<AnyElement>,
+        label: String,
+    ) -> AnyElement {
         let (fill, line) = crate::components::search_field(false, false);
+        let lead = lead_icon.unwrap_or_else(|| {
+            svg()
+                .path(icon.path())
+                .size(theme::icon())
+                .flex_none()
+                .text_color(theme::text_muted())
+                .into_any_element()
+        });
         div()
             .flex_1()
             .min_w_0()
@@ -382,13 +434,7 @@ impl Explorer {
             .flex()
             .items_center()
             .gap(theme::s_8())
-            .child(
-                svg()
-                    .path(icon.path())
-                    .size(theme::icon())
-                    .flex_none()
-                    .text_color(theme::text_muted()),
-            )
+            .child(lead)
             .child(
                 div()
                     .min_w_0()
@@ -397,6 +443,15 @@ impl Explorer {
                     .text_color(theme::text())
                     .child(label),
             )
+            .when(icon == Icon::Drive, |d| {
+                d.child(
+                    svg()
+                        .path(Icon::ChevronRight.path())
+                        .size(theme::icon_sm())
+                        .flex_none()
+                        .text_color(theme::text_subtle()),
+                )
+            })
             .into_any_element()
     }
 
@@ -409,7 +464,9 @@ impl Explorer {
     fn render_koppu_command_bar(
         &mut self,
         is_folder: bool,
+        page_view: bool,
         extra_cmds: Vec<AnyElement>,
+        overrides: Option<KoppuCmdOverrides>,
         window: &Window,
         cx: &mut Context<Self>,
     ) -> AnyElement {
@@ -544,7 +601,13 @@ impl Explorer {
             cx,
         );
 
-        let sort_btn = if is_folder {
+        let (override_sort, override_view, override_more) = match overrides {
+            Some(o) => (o.sort, o.view, o.more),
+            None => (None, None, None),
+        };
+        let sort_btn = if let Some(btn) = override_sort {
+            btn
+        } else if is_folder {
             self.render_sort_options(window, cx)
         } else {
             header_cmd_item(
@@ -563,8 +626,12 @@ impl Explorer {
                 |_, _, _| {},
             )
         };
-        let view_btn = if is_folder {
+        let view_btn = if let Some(btn) = override_view {
+            btn
+        } else if is_folder {
             self.render_view_options(false, window, cx)
+        } else if page_view {
+            self.render_page_view_options(window, cx)
         } else {
             header_cmd_item(
                 "koppu-view-disabled",
@@ -582,7 +649,9 @@ impl Explorer {
                 |_, _, _| {},
             )
         };
-        let more_btn = if is_folder {
+        let more_btn = if let Some(btn) = override_more {
+            btn
+        } else if is_folder {
             div()
                 .id("koppu-more")
                 .w(theme::scaled_px(38.))
@@ -625,14 +694,12 @@ impl Explorer {
             )
         };
 
-        let preview_tip = match crate::commands::key_now("quick_look", cx) {
-            Some(shortcut) => t!("ctx.preview", shortcut = shortcut).into_owned(),
-            None => t!("settings.preview").into_owned(),
-        };
+        let details = SettingsStore::global(cx).read(cx).settings.storage_details_pane;
+        let pane_name = if details { "Details" } else { "Preview" };
         let details_btn = header_cmd_item(
             "koppu-details",
             svg()
-                .path(Icon::Preview.path())
+                .path(if details { Icon::StoragePane } else { Icon::Preview }.path())
                 .size(theme::icon())
                 .flex_none()
                 .text_color(if preview_on {
@@ -641,8 +708,8 @@ impl Explorer {
                     theme::text_muted()
                 })
                 .into_any_element(),
-            "Details",
-            preview_tip,
+            pane_name,
+            format!("{pane_name} pane"),
             false,
             false,
             true,
@@ -670,8 +737,6 @@ impl Explorer {
             .gap(theme::s_2())
             .h(theme::scaled_px(48.))
             .bg(theme::header_cmd_bg())
-            .border_b_1()
-            .border_color(theme::line())
             .pl(theme::s_12())
             .pr(theme::s_12())
             .child(new_btn)

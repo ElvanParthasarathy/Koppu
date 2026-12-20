@@ -239,6 +239,8 @@ struct Allows {
     rename: bool,
     moves: bool,
     free: Option<u64>,
+    #[serde(default)]
+    total: Option<u64>,
 }
 
 impl From<Access> for Allows {
@@ -249,6 +251,7 @@ impl From<Access> for Allows {
             rename: a.rename,
             moves: a.moves,
             free: a.free,
+            total: a.total,
         }
     }
 }
@@ -261,6 +264,7 @@ impl From<Allows> for Access {
             rename: a.rename,
             moves: a.moves,
             free: a.free,
+            total: a.total,
         }
     }
 }

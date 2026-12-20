@@ -278,6 +278,11 @@ impl Workspace {
         self.release_tab_widths();
         let at = at.clamp(self.pinned_count(), self.tabs.len());
         self.tabs.insert(at, Tab::new(pane));
+        if crate::koppu_layout() {
+            self.strip.new_tab = Some(self.tabs[at].id);
+            self.strip.changed_at = at;
+            self.strip.edit.fire();
+        }
         if activate {
             self.activate(at, window, cx);
         } else {
@@ -403,6 +408,11 @@ impl Workspace {
         self.remember_closed(ix, cx);
         // Dropping the tab stops its directory service, watchers and searches.
         self.tabs.remove(ix);
+        if crate::koppu_layout() {
+            self.strip.new_tab = None;
+            self.strip.changed_at = ix;
+            self.strip.edit.fire();
+        }
         if self.active > ix || self.active >= self.tabs.len() {
             self.active = self.active.saturating_sub(1);
         }

@@ -438,6 +438,7 @@ impl Explorer {
         if !self.close_sort_options(cx) {
             // One flyout at a time.
             self.close_view_options(cx);
+            self.storage_order.submenu = None;
             let options = &mut self.sort_options;
             options.open = true;
             options.closing = None;
@@ -453,7 +454,9 @@ impl Explorer {
         if !std::mem::take(&mut self.sort_options.open) {
             return false;
         }
-        crate::motion::Leaving::start(self, (), |this| &mut this.sort_options.closing, cx);
+        if !crate::koppu_layout() {
+            crate::motion::Leaving::start(self, (), |this| &mut this.sort_options.closing, cx);
+        }
         cx.notify();
         true
     }
@@ -793,11 +796,9 @@ impl Explorer {
                 ),
             )
             .with_priority(1);
-            let panel = crate::motion::appear(
+            let panel = Self::toolbar_reveal(
                 div().child(self.sort_options_panel(window, cx)),
                 "sort-options-appear",
-                0.,
-                -crate::motion::NUDGE,
             );
             root = root.child(scrim).child(Self::view_options_flyout(panel));
         } else if let Some(ghost) = &self.sort_options.closing {
@@ -819,6 +820,23 @@ impl Explorer {
         window: &Window,
         cx: &mut Context<Self>,
     ) -> impl IntoElement + use<> {
+        if crate::koppu_layout()
+            && !self.search.mode
+            && self
+                .current_path()
+                .is_some_and(super::view::list::is_mtp_root)
+        {
+            return crate::workspace::this_pc_page::storage_sort_menu(
+                self.storage_order,
+                cx,
+                |this, next, close, cx| {
+                    this.storage_order = next;
+                    if close {
+                        this.close_sort_options(cx);
+                    }
+                },
+            );
+        }
         let offered = self.sort_columns();
         let choices = sort_choices(&offered);
         let submenu = self.sort_options.submenu;
@@ -834,13 +852,36 @@ impl Explorer {
         let widths = widths(&offered, window);
         let names_room = widths.flyout - theme::s_8() * 2. - names_left() - theme::s_8();
         let mut rows: Vec<AnyElement> = Vec::with_capacity(offered.len() + 5);
-        rows.push(heading(t!("settings.sort_by")));
+        if !crate::koppu_layout() {
+            rows.push(heading(t!("settings.sort_by")));
+        }
         for column in offered.iter().copied() {
             let mark = mark(Choice::SortBy(column));
             let row = self.choice_row(ChoiceRow::column(column), mark, names_room, window, cx);
             rows.push(row.on_hover(Self::hovering(None, cx)).into_any_element());
         }
-        rows.push(self.direction_buttons(names_room, &mark, window, cx));
+        if crate::koppu_layout() {
+            rows.push(separator().into_any_element());
+            for (ascending, id, label) in [
+                (true, "sort-ascending", t!("settings.ascending")),
+                (false, "sort-descending", t!("settings.descending")),
+            ] {
+                let choice = Choice::SortOrder(ascending);
+                let row = ChoiceRow {
+                    id: id.into(),
+                    selector: id.into(),
+                    label,
+                    choice,
+                };
+                rows.push(
+                    self.choice_row(row, mark(choice), names_room, window, cx)
+                        .on_hover(Self::hovering(None, cx))
+                        .into_any_element(),
+                );
+            }
+        } else {
+            rows.push(self.direction_buttons(names_room, &mark, window, cx));
+        }
         rows.push(separator().into_any_element());
         // Where the row whose submenu is open is drawn, for the submenu to open beside it.
         let opener = Rc::new(Cell::new(Bounds::default()));
@@ -866,6 +907,7 @@ impl Explorer {
             .relative()
             .child(flyout)
             .children(submenu)
+            .into_any_element()
     }
 
     /// A choice in the flyout or a submenu: a check when it is the one in use, then its name,
@@ -1152,7 +1194,9 @@ impl Explorer {
                 this.sort_options.hover = None;
             }
         }));
-        let panel = if self.sort_options.open {
+        let panel = if self.sort_options.open && crate::koppu_layout() {
+            panel.into_any_element()
+        } else if self.sort_options.open {
             panel
                 .with_animation(
                     ("sort-submenu-in", open.of as usize),
@@ -1194,7 +1238,7 @@ fn beside(panel: AnyElement, (flyout, opener): DrawnAt, opens_left: Rc<Cell<bool
             let room = Bounds::new(gpui::Point::default(), viewport).inset(theme::s_8());
             // Its rows are as far below its top as the flyout's are below its own.
             let top = opener.get().top() - theme::s_8();
-            let (at, left) = crate::popup::place_in_window(flyout.get(), top, size, room);
+            let (at, left) = crate::popup::place_in_window(flyout.get().dilate(theme::s_8()), top, size, room);
             if opens_left.replace(left) != left {
                 // The chevron turns the next frame.
                 window.request_animation_frame();
@@ -1217,21 +1261,10 @@ fn surface(
     rows: Vec<AnyElement>,
     window: &Window,
 ) -> Stateful<Div> {
-    div()
-        .id(id)
+    crate::workspace::this_pc_page::flyout_shell(id, width)
         .debug_selector(move || id.to_owned())
-        .occlude()
         .relative()
-        .w(width)
         .max_h(window.viewport_size().height - theme::s_8() * 2.)
-        .p(theme::s_8())
-        .flex()
-        .flex_col()
-        .rounded(theme::r_12())
-        .bg(theme::overlay())
-        .shadow(theme::elev_3())
-        .text_size(theme::fs_14())
-        .text_color(theme::text())
         .child(
             div()
                 .id("rows")

@@ -550,6 +550,18 @@ impl Explorer {
         }
     }
 
+    pub(crate) fn recent_preview(&mut self, target:Option<(PathBuf,Entry)>,cx:&mut Context<Self>)->AnyElement {
+        let mut props=self.preview_props();
+        props.width=crate::prefs::preview_width().unwrap_or_else(||crate::theme::scaled_px(280.));
+        props.bordered=true;
+        props.position=(None,0);
+        self.preview.update(cx,|pane,cx|{
+            pane.set_props(props,cx);
+            if let Some((path,entry))=target {pane.show(path,entry,cx);} else {pane.clear(cx);}
+        });
+        self.preview.clone().into_any_element()
+    }
+
     /// Called on every render: when the preview is open and the cursor moved to another item,
     /// the preview reads it.
     pub(super) fn sync_preview(&mut self, cx: &mut Context<Self>) {

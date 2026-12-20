@@ -117,20 +117,35 @@ fn known_folder(id: &GUID) -> Option<PathBuf> {
     path
 }
 
+// Populated by the existing places worker, never query a volume in the render pass.
+static DRIVE_FORMATS: parking_lot::Mutex<[String; 26]> =
+    parking_lot::Mutex::new([const { String::new() }; 26]);
+
+pub(crate) fn drive_format(path: &Path) -> String {
+    let Some(letter) = path.as_os_str().as_encoded_bytes().first() else { return String::new() };
+    DRIVE_FORMATS.lock().get(usize::from(letter.to_ascii_uppercase().wrapping_sub(b'A')))
+        .cloned().unwrap_or_default()
+}
+
 fn volume_label(root: &[u16]) -> Option<String> {
+    let mut system = [0u16; 261];
     let mut name = [0u16; 261];
     // SAFETY: root is a NUL-terminated "X:\" wide string; name is sized correctly.
-    unsafe {
+    let result = unsafe {
         GetVolumeInformationW(
             PCWSTR(root.as_ptr()),
             Some(&mut name),
             None,
             None,
             None,
-            None,
+            Some(&mut system),
         )
-        .ok()?;
+    };
+    let len = system.iter().position(|&c| c == 0).unwrap_or(system.len());
+    if let Some(slot) = DRIVE_FORMATS.lock().get_mut(usize::from(root[0] - u16::from(b'A'))) {
+        *slot = if result.is_ok() { String::from_utf16_lossy(&system[..len]) } else { String::new() };
     }
+    result.ok()?;
     let len = name.iter().position(|&c| c == 0).unwrap_or(name.len());
     let label = String::from_utf16_lossy(&name[..len]);
     (!label.is_empty()).then_some(label)

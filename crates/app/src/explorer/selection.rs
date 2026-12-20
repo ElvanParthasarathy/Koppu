@@ -630,6 +630,9 @@ impl Explorer {
             self.toggle_quick_look(cx);
             return;
         }
+        if self.cancel_folder_open(cx) {
+            return;
+        }
         if !self.query.is_empty() || self.search.mode {
             self.reset_filter(cx);
             self.resolve_cursor();
@@ -936,6 +939,13 @@ impl Explorer {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
+        if crate::koppu_layout() {
+            if event.click_count == 1 {
+                self.arrival.click_folder = self.current_path().map(Path::to_path_buf);
+            }
+            self.arrival.pressed = Some(ix);
+            self.arrival.press.fire();
+        }
         let list_was_focused = self.list_focus.is_focused(window);
         let on_name = self.press.name.take() == Some(ix);
         let on_location = self.take_location_press(ix);
@@ -985,7 +995,9 @@ impl Explorer {
         // Double-click opens. In single-click mode, opening happens on release (`on_row_click`), so
         // don't open again here: the second click would land on whatever is under the cursor in
         // the new folder. Only the even clicks of a quick run are double-clicks.
-        if is_double_click(event.click_count)
+        let same_view = !crate::koppu_layout()
+            || self.arrival.same_click_folder(self.current_path());
+        if same_view && is_double_click(event.click_count)
             && !m.control
             && !m.shift
             && !crate::prefs::single_click()
@@ -1005,7 +1017,7 @@ impl Explorer {
         }
         // Ctrl+double-click on a folder: a new tab, in the background; with Shift too, in front, as
         // Ctrl+click on a link in a browser (#291). Ctrl+click alone selects, as in File Explorer.
-        if is_double_click(event.click_count) && m.control {
+        if same_view && is_double_click(event.click_count) && m.control {
             self.open_row_in_tab(ix, m.shift, cx);
         }
         if let Some(base) = marquee_base {
@@ -1202,6 +1214,12 @@ impl Explorer {
     ) -> bool {
         let m = event.modifiers();
         let previous = self.press.last_open.take();
+        if crate::koppu_layout() && event.click_count() > 1
+            && !self.arrival.same_click_folder(self.current_path())
+        {
+            self.press.on_release = None;
+            return true;
+        }
         if crate::prefs::single_click()
             && m.alt
             && !m.control

@@ -15,13 +15,28 @@ use super::{
 };
 use crate::settings::SettingsStore;
 
-/// Delay before showing "loading" for a pending listing, so fast folders don't flash blank.
-const LOADING_DELAY: Duration = Duration::from_millis(150);
-/// Brief blank-curtain hold in Koppu layout (matching Windows Explorer's calm folder reveal) so
-/// fast and slow folders feel consistent and visible icons/thumbnails appear together in one frame.
-const REVEAL_CURTAIN: Duration = Duration::from_millis(220);
-/// Short thumbnail warm-up hold when a slow folder finishes listing after the initial curtain ended.
-pub(super) const SLOW_REVEAL_CURTAIN: Duration = Duration::from_millis(140);
+/// Per-pane motion and a bounded history of list positions. Never retain directory entries.
+#[derive(Default)]
+pub(super) struct Arrival {
+    pub(super) waiting: Option<std::time::Instant>,
+    pub(super) cue: crate::motion::Cue,
+    pub(super) press: crate::motion::Cue,
+    pub(super) pressed: Option<usize>,
+    pub(super) click_folder: Option<PathBuf>,
+    pub(super) offsets: std::collections::VecDeque<(PathBuf, super::ViewMode, gpui::Point<gpui::Pixels>)>,
+}
+
+impl Arrival {
+    pub(super) fn same_click_folder(&self, current: Option<&Path>) -> bool {
+        self.click_folder.as_deref() == current
+    }
+
+
+
+    pub(super) fn elapsed(&self) -> u128 {
+        self.waiting.map_or(0, |start| start.elapsed().as_millis())
+    }
+}
 
 /// How long a pinned tab waits to learn whether a path typed in it is a file before opening it
 /// in a new tab anyway.
@@ -311,56 +326,51 @@ impl Explorer {
             fresh: false,
         });
         self.typeahead.reset();
-        if crate::koppu_layout() && kind != NavKind::Refresh {
-            self.show_loading = true;
-            self.start_reveal_curtain(generation, REVEAL_CURTAIN, cx);
-            self.loading_task = None;
-        } else {
+        self.show_loading = false;
+        self.arrival.waiting = None;
+        self.arrival.cue = crate::motion::Cue::default();
+        self.loading_task = None;
+        if kind != NavKind::Refresh {
+            let koppu = crate::koppu_layout();
+            if koppu {
+                self.arrival.waiting = Some(std::time::Instant::now());
+            }
             self.loading_task = Some(cx.spawn(async move |this, cx| {
-                cx.background_executor().timer(LOADING_DELAY).await;
-                let _ = this.update(cx, |this, cx| {
-                    if this
-                        .pending
-                        .as_ref()
-                        .is_some_and(|p| p.generation == generation && p.kind != NavKind::Refresh)
-                    {
-                        this.show_loading = true;
-                        cx.notify();
-                    }
-                });
+                let delays: &[u64] = if koppu { &[300, 500, 1200] } else { &[150] };
+                for &delay in delays {
+                    cx.background_executor().timer(Duration::from_millis(delay)).await;
+                    let _ = this.update(cx, |this, cx| {
+                        if this.pending.as_ref().is_some_and(|p| p.generation == generation) {
+                            this.show_loading = !koppu || this.arrival.elapsed() >= 800;
+                            cx.notify();
+                        }
+                    });
+                }
             }));
         }
         cx.notify();
     }
 
-    /// Holds the calm blank curtain for `delay` so visible thumbnails and icons finish decoding
-    /// behind it and appear together in one frame.
-    pub(super) fn start_reveal_curtain(
-        &mut self,
-        generation: arke_core::Gen,
-        delay: Duration,
-        cx: &mut Context<Self>,
-    ) {
-        self.curtain = Some(cx.spawn(async move |this, cx| {
-            cx.background_executor().timer(delay).await;
-            let _ = this.update(cx, |this, cx| {
-                if this.pending.is_none()
-                    && this.model.as_ref().is_some_and(|m| m.generation == generation)
-                {
-                    this.curtain = None;
-                    this.show_loading = false;
-                    cx.notify();
-                } else if this
-                    .pending
-                    .as_ref()
-                    .is_some_and(|p| p.generation == generation)
-                {
-                    // Listing is still in flight (slow folder/phone): drop the timed curtain while
-                    // keeping `show_loading = true` until it arrives.
-                    this.curtain = None;
-                }
-            });
-        }));
+    /// Stop the outstanding request and resume watching the folder still on screen.
+    pub(super) fn cancel_folder_open(&mut self, cx: &mut Context<Self>) -> bool {
+        if self.arrival.waiting.is_none() {
+            return false;
+        }
+        let Some(back) = self.current_path().map(Path::to_path_buf) else {
+            return false;
+        };
+        let Some(pending) = self.pending.take() else { return false };
+        self.loading_task = None;
+        self.arrival.waiting = None;
+        self.show_loading = false;
+        self.dir_service.cancel();
+        self.give_up_if_held_up();
+        if is_phone_path(&pending.path) {
+            self.services.remotes.cancel_portable_listing();
+        }
+        self.folder_view_on_fail(pending.folder_view, cx);
+        self.navigate(back, NavKind::Refresh, cx);
+        true
     }
 
     /// Opening a drive's root: asks, off the UI thread, whether it is an optical drive with a blank
@@ -746,6 +756,9 @@ impl Explorer {
                     && self.page.is_some()
                     && self.display_path().is_some_and(|p| same_folder(p, &path));
                 if under {
+                    if crate::koppu_layout() {
+                        self.arrival.cue.fire();
+                    }
                     let from = self.page.take().map(Location::Page);
                     self.history.commit(kind, from, &Location::Folder(path));
                     cx.emit(ExplorerEvent::PageHidden { kind });
@@ -822,6 +835,9 @@ impl Explorer {
         } else {
             NavKind::New
         };
+        if crate::koppu_layout() {
+            self.arrival.cue.fire();
+        }
         self.history
             .commit(kind, Some(Location::Page(page)), &folder);
         if kind == NavKind::Back {
@@ -1070,6 +1086,20 @@ fn is_phone_path(path: &Path) -> bool {
         arke_core::site::site_of(path),
         arke_core::site::Site::Server(url) if url.scheme.is_mtp()
     )
+}
+
+#[cfg(test)]
+mod arrival_tests {
+    use super::{Arrival, Path};
+
+    #[test]
+    fn one_click_sequence_cannot_activate_a_second_folder() {
+        let mut state = Arrival { click_folder: Some("parent".into()), ..Default::default() };
+        assert!(state.same_click_folder(Some(Path::new("parent"))));
+        assert!(!state.same_click_folder(Some(Path::new("parent/child"))));
+        state.click_folder = Some("parent/child".into());
+        assert!(state.same_click_folder(Some(Path::new("parent/child"))));
+    }
 }
 
 #[cfg(test)]

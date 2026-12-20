@@ -193,13 +193,6 @@ pub(super) fn nav_scope(p: &Page<'_>, _: &mut Context<SettingsPanel>) -> AnyElem
     )
 }
 
-on_off_line!(
-    swipe_nav,
-    t!("settings.swipe_nav"),
-    Some(t!("settings.swipe_nav_desc")),
-    "swipe-nav",
-    swipe_nav
-);
 on_off_row!(
     preview_pane,
     Icon::Preview,

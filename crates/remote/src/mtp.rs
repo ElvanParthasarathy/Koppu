@@ -128,6 +128,8 @@ pub struct Access {
     pub moves: bool,
     /// Free bytes in the storage, when the device says.
     pub free: Option<u64>,
+    /// Total capacity of the storage in bytes, when the device says.
+    pub total: Option<u64>,
 }
 
 impl Access {
@@ -138,10 +140,16 @@ impl Access {
         rename: true,
         moves: true,
         free: None,
+        total: None,
     };
 
     /// What the storage's access and the device's commands allow together.
-    pub const fn of(storage: StorageAccess, commands: Commands, free: Option<u64>) -> Self {
+    pub const fn of(
+        storage: StorageAccess,
+        commands: Commands,
+        free: Option<u64>,
+        total: Option<u64>,
+    ) -> Self {
         let writes = matches!(storage, StorageAccess::ReadWrite);
         let deletes = !matches!(storage, StorageAccess::ReadOnly);
         Self {
@@ -150,6 +158,7 @@ impl Access {
             rename: writes && commands.set_properties,
             moves: writes && commands.moves,
             free,
+            total,
         }
     }
 
@@ -560,15 +569,16 @@ mod tests {
             set_properties: true,
             moves: true,
         };
-        let phone = Access::of(StorageAccess::from_code(Some(0)), every, Some(5));
+        let phone = Access::of(StorageAccess::from_code(Some(0)), every, Some(5), Some(10));
         assert_eq!(
             phone,
             Access {
                 free: Some(5),
+                total: Some(10),
                 ..Access::ALL
             }
         );
-        let photos = Access::of(StorageAccess::from_code(Some(2)), every, None);
+        let photos = Access::of(StorageAccess::from_code(Some(2)), every, None, None);
         assert_eq!(
             photos,
             Access {
@@ -577,20 +587,20 @@ mod tests {
             }
         );
         assert!(photos.changes_anything());
-        let card = Access::of(StorageAccess::from_code(Some(1)), every, None);
+        let card = Access::of(StorageAccess::from_code(Some(1)), every, None, None);
         assert!(!card.changes_anything());
         let reader = Commands {
             moves: false,
             ..every
         };
-        let reader = Access::of(StorageAccess::from_code(None), reader, None);
+        let reader = Access::of(StorageAccess::from_code(None), reader, None, None);
         assert!(reader.create && reader.rename && reader.delete);
         assert!(!reader.moves);
         let no_folders = Commands {
             create_folders: false,
             ..every
         };
-        assert!(!Access::of(StorageAccess::ReadWrite, no_folders, None).create);
+        assert!(!Access::of(StorageAccess::ReadWrite, no_folders, None, None).create);
     }
 
     /// Giving up on a stalled device withdraws its requests only while all of them only look: a

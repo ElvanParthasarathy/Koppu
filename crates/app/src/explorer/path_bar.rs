@@ -1307,7 +1307,7 @@ impl Explorer {
         // On Home (#479) the bar reads "Home": no folder, so no levels, no trailing › and no
         // tag; the leading › still lists the drives and places to jump to.
         let on_home = self.path_bar.on_home();
-        let (crumbs, blank) = if on_home {
+        let (mut crumbs, blank) = if on_home {
             (vec![home_crumb()], path_blank_min())
         } else {
             self.crumb_elements(compact, window, cx)
@@ -1316,6 +1316,16 @@ impl Explorer {
             .display_path()
             .filter(|_| !on_home)
             .map(Path::to_path_buf);
+        if crate::koppu_layout()
+            && !compact
+            && !on_home
+            && current_dir.as_deref().is_some_and(is_phone_path)
+        {
+            let mut prefix = Vec::with_capacity(crumbs.len() + 1);
+            prefix.push(this_pc_crumb(cx));
+            prefix.append(&mut crumbs);
+            crumbs = prefix;
+        }
         let open_menu = self.path_bar.popup.as_ref().map(|p| p.menu);
         // Leading ›: Home, Documents, the drives and network shares (left out while the bar is
         // shrunk).
@@ -1702,7 +1712,7 @@ impl Explorer {
             .w(if wide { roots_popup_w() } else { popup_w() })
             .child(body);
         // A menu: a short fade where it is, as the context menus.
-        if !crate::motion::enabled() {
+        if crate::koppu_layout() || !crate::motion::enabled() {
             return Some(panel.into_any_element());
         }
         Some(
@@ -1921,6 +1931,49 @@ fn home_crumb() -> AnyElement {
                 .font_weight(theme::FW_STRONG)
                 .text_color(theme::text())
                 .child(t!("home.title").into_owned()),
+        )
+        .into_any_element()
+}
+
+/// Whether `path` points at an MTP device or a folder on one.
+fn is_phone_path(path: &Path) -> bool {
+    matches!(
+        arke_core::site::site_of(path),
+        arke_core::site::Site::Server(url) if url.scheme.is_mtp()
+    )
+}
+
+/// Leading `"This PC ›"` breadcrumb shown before MTP device paths in Koppu layout.
+fn this_pc_crumb(cx: &mut Context<Explorer>) -> AnyElement {
+    let label = t!("sidebar.this_pc").into_owned();
+    div()
+        .id("crumb-this-pc")
+        .flex()
+        .items_center()
+        .flex_none()
+        .child(
+            div()
+                .id("crumb-this-pc-btn")
+                .a11y_lazy(gpui::Role::Link, || label.clone())
+                .px(theme::s_6())
+                .py(theme::s_2())
+                .rounded(theme::r_4())
+                .cursor_pointer()
+                .whitespace_nowrap()
+                .text_color(theme::text_muted())
+                .hover(|s| s.bg(theme::wash_strong()).text_color(theme::text()))
+                .child(label)
+                .on_click(cx.listener(|_, _: &ClickEvent, _, cx| {
+                    cx.stop_propagation();
+                    cx.emit(super::ExplorerEvent::OpenThisPc);
+                })),
+        )
+        .child(
+            svg()
+                .path(Icon::ChevronRight.path())
+                .size(theme::icon_sm())
+                .flex_none()
+                .text_color(theme::text_subtle()),
         )
         .into_any_element()
 }

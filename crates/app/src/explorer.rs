@@ -99,7 +99,7 @@ pub(crate) use sizes::{FolderSize, outdate as outdate_sizes};
 mod view;
 mod viewopts;
 mod koppu_bar;
-pub(crate) use koppu_bar::{KoppuPage, header_cmd_item};
+pub(crate) use koppu_bar::{KoppuCmdOverrides, KoppuPage, header_chevron_down, header_cmd_item};
 
 pub(crate) use dnd::{
     Added, DragPreview, DraggedFiles, DraggingOutside, DropPlace, Edges, FileDrag, Look,
@@ -790,6 +790,8 @@ pub(crate) enum ExplorerEvent {
     PageBack(NavPage),
     /// Home picked from the path bar's drive menu: the workspace shows the Home page.
     OpenHome,
+    /// This PC clicked in an MTP device's breadcrumb trail: the workspace shows the This PC page.
+    OpenThisPc,
     /// Up from a drive's root (#878): the workspace shows Home in this tab with the keyboard on
     /// this drive's card.
     UpToHome(PathBuf),
@@ -1144,6 +1146,8 @@ pub(crate) struct Explorer {
     /// An input method composing in the list, for the type-ahead (`list_ime.rs` keeps it).
     list_ime: list_ime::ListIme,
     pub(crate) view_mode: ViewMode,
+    storage_view: crate::workspace::this_pc_page::StorageView,
+    storage_order: crate::workspace::this_pc_page::StorageOrder,
     /// The Icons view's icon size and its zoom (`icons.rs` keeps them); the photo wall's picture
     /// size too.
     pub(crate) icons: icons::IconZoom,
@@ -1286,9 +1290,7 @@ pub(crate) struct Explorer {
     pub(crate) metrics: Metrics,
     bench: Option<Bench>,
     loading_task: Option<Task<()>>,
-    /// Visual reveal curtain timer active in Koppu layout while a newly opened folder decodes its
-    /// visible icons and thumbnails so they land together in one calm frame.
-    curtain: Option<Task<()>>,
+    arrival: navigation::Arrival,
     /// Watcher changes too many for the UI thread in a large folder, merged in the background
     delta_merge: Option<DeltaMerge>,
     _event_loop: Task<()>,
@@ -1573,6 +1575,8 @@ impl Explorer {
             typeahead: TypeAhead::default(),
             list_ime: list_ime::ListIme::default(),
             // The grid scroll benchmark starts in large icons.
+            storage_view: Default::default(),
+            storage_order: Default::default(),
             view_mode: if grid_bench {
                 ViewMode::Icons
             } else {
@@ -1644,7 +1648,7 @@ impl Explorer {
             },
             bench,
             loading_task: None,
-            curtain: None,
+            arrival: navigation::Arrival::default(),
             delta_merge: None,
             _event_loop: event_loop,
             _subscriptions: subscriptions,

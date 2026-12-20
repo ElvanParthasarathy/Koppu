@@ -416,7 +416,8 @@ impl Explorer {
     fn zoom_by_notches(&mut self, notches: f32, cx: &mut Context<Self>) -> bool {
         // Quick Look covers the list and zooms its own preview. The column view doesn't zoom: the
         // wheel scrolls it.
-        if self.quick_look.open || self.search.mode || self.view_mode == ViewMode::Columns {
+        let storage = crate::koppu_layout() && self.current_path().is_some_and(super::view::list::is_mtp_root);
+        if self.quick_look.open || self.search.mode || (!storage && self.view_mode == ViewMode::Columns) {
             return false;
         }
         self.icons.wheel += notches;
@@ -427,6 +428,11 @@ impl Explorer {
         self.icons.wheel -= whole;
         // Clamped by `zoom` anyway; a wheel never sends anywhere near i32's range.
         let steps = whole.clamp(-16., 16.) as i32;
+        if storage {
+            self.storage_view = self.storage_view.zoom(steps);
+            cx.notify();
+            return true;
+        }
         match zoom(self.view_mode, self.icons.size, steps, true) {
             Some(ZoomTarget::Icons(size)) => self.pick_icon_size(size, cx),
             Some(ZoomTarget::Photos(size)) => self.pick_photo_size(size, cx),

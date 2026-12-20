@@ -214,7 +214,9 @@ impl Sidebar {
         let pinned = settings.pinned.clone();
         // Collapsed, Favorites keeps only its heading: the tiles go with the list (#648). While a
         // favorite is renamed it is drawn open, so the box shows (Rename from Home, #795).
-        let collapsed = settings.is_collapsed(SidebarSection::Favorites) && !renaming;
+        let collapsed = !crate::koppu_layout()
+            && settings.is_collapsed(SidebarSection::Favorites)
+            && !renaming;
         // Hidden (#323, #463): Favorites takes its tiles and its list with it; hiding Home only
         // removes the Home row. The Recycle Bin and the Shelf are sections of their own (#1026).
         let list_hidden = settings.is_hidden(SidebarSection::Favorites);
@@ -349,32 +351,34 @@ impl Sidebar {
             if rule {
                 out.push(section_rule(section_id(SidebarSection::Favorites).0));
             }
-            out.push(
-                self.section_header(SidebarSection::Favorites, collapsed, Vec::new(), cx)
-                    // A folder or tab goes first in the list; with the list collapsed, or no
-                    // folder pinned to show the spot above, the heading itself shows it (one
-                    // mark, where it lands).
-                    .when(
-                        (collapsed || pinned.is_empty())
-                            && self.pin_target.slot() == Some(PinSlot::List(0)),
-                        |d| d.child(pindrop::insertion_mark(false, false)),
-                    )
-                    .on_drag_move(self.on_window(|this, e: &DragMoveEvent<DraggedTab>, _, cx| {
-                        this.pin_hover_at(PinSlot::List(0), e, cx);
-                    }))
-                    .drop_target(Workspace::favorites_gap_place(
-                        PinSlot::List(0),
-                        "fav-heading", self.workspace.clone()))
-                    .on_drag_move(self.on_window(|this, e: &DragMoveEvent<DraggedPin>, _, cx| {
-                        this.pin_over_list(0, e, cx);
-                    }))
-                    .with_pin_drops(&self.workspace)
-                    // Dropping on the heading puts it first in the list.
-                    .on_drop(self.on_window(|this, dragged: &DraggedPin, window, cx| {
-                        this.drop_pin_in_list(dragged, 0, window, cx);
-                    }))
-                    .into_any_element(),
-            );
+            if !crate::koppu_layout() {
+                out.push(
+                    self.section_header(SidebarSection::Favorites, collapsed, Vec::new(), cx)
+                        // A folder or tab goes first in the list; with the list collapsed, or no
+                        // folder pinned to show the spot above, the heading itself shows it (one
+                        // mark, where it lands).
+                        .when(
+                            (collapsed || pinned.is_empty())
+                                && self.pin_target.slot() == Some(PinSlot::List(0)),
+                            |d| d.child(pindrop::insertion_mark(false, false)),
+                        )
+                        .on_drag_move(self.on_window(|this, e: &DragMoveEvent<DraggedTab>, _, cx| {
+                            this.pin_hover_at(PinSlot::List(0), e, cx);
+                        }))
+                        .drop_target(Workspace::favorites_gap_place(
+                            PinSlot::List(0),
+                            "fav-heading", self.workspace.clone()))
+                        .on_drag_move(self.on_window(|this, e: &DragMoveEvent<DraggedPin>, _, cx| {
+                            this.pin_over_list(0, e, cx);
+                        }))
+                        .with_pin_drops(&self.workspace)
+                        // Dropping on the heading puts it first in the list.
+                        .on_drop(self.on_window(|this, dragged: &DraggedPin, window, cx| {
+                            this.drop_pin_in_list(dragged, 0, window, cx);
+                        }))
+                        .into_any_element(),
+                );
+            }
         }
         // Collapsed to its heading: the tiles, the list and the Shelf under it go. The block
         // stays, under the heading, for a tile taken before it folded.
