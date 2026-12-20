@@ -524,8 +524,8 @@ pub const TILE_MEDIUM: Tile = Tile {
 };
 /// Large icons (the default).
 pub const TILE_LARGE: Tile = Tile {
-    w: px(116.),
-    h: px(140.),
+    w: px(104.),
+    h: px(132.),
     image: px(88.),
     icon: px(80.),
 };
@@ -803,9 +803,8 @@ pub(crate) const LIGHT: Palette = Palette {
     surface: hex(0xfbfbfb),
     overlay: hex(0xffffff),
     ink: hex(0x1b1b1b),
-    // A clean orange (Tailwind orange-700) rather than the old brick #b9491f, which read brown
-    // next to the gray frame.
-    signal: hex(0xc2410c),
+    // Windows 11 default accent blue.
+    signal: hex(0x0078d4),
     danger: hex(0xc4314b),
     danger_surface: hex(0xfde7e9),
     synced: hex(0x107c10),
@@ -828,24 +827,22 @@ pub(crate) const LIGHT: Palette = Palette {
     kind_c: 0.15,
 };
 
-/// Dark: a near-black ground with small steps up for paper and floating layers, and text well
-/// below white (like Linear), so the window stays calm and only what matters is bright. The text
-/// roles still meet their targets. Contrast on surface/ground: muted 7.2/7.6, subtle 4.6/4.8,
-/// signal 7.8/8.4.
+/// Dark: neutral Windows 11 File Explorer dark palette with crisp white text and Windows blue
+/// accent (#60cdff) when no custom/system override is active.
 pub(crate) const DARK: Palette = Palette {
-    ground: hex(0x101012),
-    surface: hex(0x18191b),
+    ground: hex(0x202020),
+    surface: hex(0x191919),
     // Floating layers sit clearly above the paper.
-    overlay: hex(0x222326),
-    ink: hex(0xcdd0d5),
-    // Tailwind orange-400: saturated orange, not salmon.
-    signal: hex(0xfb923c),
+    overlay: hex(0x2c2c2c),
+    ink: hex(0xf3f3f3),
+    // Windows 11 default dark accent blue.
+    signal: hex(0x60cdff),
     danger: hex(0xf07a8c),
     danger_surface: hex(0x331e20),
     synced: hex(0x6ccb5f),
     diff_unique: hex(0x60cdff),
     diff_changed: hex(0xf2c661),
-    on_signal: hex(0x1a0f0a),
+    on_signal: hex(0x001a28),
     veil: hex(0x000000),
     frame_tint: 0.,
     a_muted: 0.77,
@@ -897,13 +894,13 @@ struct DarkShade {
 }
 
 const BLACK_SHADE: DarkShade = DarkShade {
-    mica_paper: 0x001e_1f22,
-    // Half, so the near-black ground still reads through the material.
-    frame_over_mica: 0.5,
+    // Translucent neutral tint so the rounded sheet inherits the Mica hue while staying distinct.
+    mica_paper: 0x000c_0c0e,
+    frame_over_mica: 0.45,
     selection: 0.11,
 };
 const GRAY_SHADE: DarkShade = DarkShade {
-    mica_paper: 0x003a_3a3a,
+    mica_paper: 0x0019_1919,
     frame_over_mica: 0.35,
     selection: 0.13,
 };
@@ -1198,7 +1195,7 @@ const MICA_PAPER_LIGHT: u32 = 0x00ff_ffff;
 /// The light theme's paper with "White files area" chosen: opaque, over any material.
 const WHITE: u32 = 0x00ff_ffff;
 /// Opacity of the paper over Mica: light, dark.
-const PAPER_OVER_MICA: [f32; 2] = [0.7, 0.45];
+const PAPER_OVER_MICA: [f32; 2] = [0.7, 0.42];
 /// Opacity of the frame over Mica in the light theme (dark: [`DarkShade`]).
 const FRAME_OVER_MICA_LIGHT: f32 = 0.35;
 /// Opacity of a tinted frame over Mica, in either theme: lighter, the material washes out the
@@ -1599,7 +1596,7 @@ pub fn preview_sheet<E: gpui::Styled>(element: E) -> E {
 /// The fill of a card (a group of settings, a panel) on the paper.
 pub fn card() -> Rgba {
     if is_dark() {
-        alpha(hex(0xffffff), 0.045)
+        alpha(hex(0xffffff), 0.055)
     } else {
         alpha(hex(0xffffff), 0.8)
     }

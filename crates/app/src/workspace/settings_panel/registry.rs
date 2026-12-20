@@ -37,6 +37,8 @@ pub(super) enum PageId {
     ContextMenu,
     Shortcuts,
     Integration,
+    Updates,
+    Developer,
     About,
 }
 
@@ -56,7 +58,7 @@ pub(super) struct PageDef {
 
 /// The categories, in the order the list shows them; a line goes before the last one, which is
 /// about Arke rather than a setting.
-pub(super) const PAGES: [PageDef; 11] = [
+pub(super) const PAGES: [PageDef; 13] = [
     PageDef {
         id: PageId::General,
         title: "settings.page_general",
@@ -108,6 +110,16 @@ pub(super) const PAGES: [PageDef; 11] = [
         icon: Icon::WindowStart,
     },
     PageDef {
+        id: PageId::Updates,
+        title: "settings.page_updates",
+        icon: Icon::Update,
+    },
+    PageDef {
+        id: PageId::Developer,
+        title: "settings.page_developer",
+        icon: Icon::KfUser,
+    },
+    PageDef {
         id: PageId::About,
         title: "settings.about",
         icon: Icon::Info,
@@ -143,6 +155,8 @@ pub(super) enum GroupId {
     IntegrationNote,
     WindowsShell,
     Programs,
+    UpdatesRows,
+    DeveloperHead,
     AboutHead,
     AboutRows,
     AboutAdvanced,
@@ -321,6 +335,8 @@ pub(super) static GROUPS: &[GroupDef] = &[
         PageId::Integration,
         Some("settings.group_programs"),
     ),
+    GroupDef::boxed(GroupId::UpdatesRows, PageId::Updates, None),
+    GroupDef::bare(GroupId::DeveloperHead, PageId::Developer),
     GroupDef::bare(GroupId::AboutHead, PageId::About),
     GroupDef::boxed(GroupId::AboutRows, PageId::About, None),
     GroupDef::boxed(
@@ -608,7 +624,7 @@ pub(super) static ROWS: &[Row] = &[
         appearance::material,
     )
     .when(appearance::material_shown)
-    .words(&["mica", "acrylic", "material", "transparency"])
+    .words(&["mica", "material", "transparency"])
     .holds(plain!(material, |s| label_of(
         &appearance::material_options(),
         &s.material
@@ -1380,34 +1396,50 @@ pub(super) static ROWS: &[Row] = &[
         files::external_copy,
     )
     .holds(plain!(external_copy, |s| command_words(&s.external_copy))),
-    // About and updates.
+    // Updates (separate screen).
     Row::new(
-        (P::About, G::AboutHead, 10),
-        "about-header",
-        "settings.about",
-        about::header,
-    ),
-    Row::new(
-        (P::About, G::AboutRows, 10),
+        (P::Updates, G::UpdatesRows, 10),
         "update",
         "update.title",
         about::update,
     ),
     Row::new(
-        (P::About, G::AboutRows, 20),
+        (P::Updates, G::UpdatesRows, 20),
         "whats-new",
         "whats_new.link",
         about::whats_new,
     )
     .sub(),
     Row::new(
-        (P::About, G::AboutRows, 30),
+        (P::Updates, G::UpdatesRows, 30),
         "whats-new-auto",
         "whats_new.auto",
         about::whats_new_auto,
     )
     .sub()
     .holds(on_off!(whats_new_auto)),
+    Row::new(
+        (P::Updates, G::UpdatesRows, 40),
+        "update-route",
+        "update.route",
+        about::update_route,
+    )
+    // A package manager owns the update (and its route) when the exe lives in its folder.
+    .when(|_| crate::update::package_manager().is_none()),
+    // Developer (separate screen).
+    Row::new(
+        (P::Developer, G::DeveloperHead, 10),
+        "developer-profile",
+        "settings.page_developer",
+        about::developer,
+    ),
+    // About.
+    Row::new(
+        (P::About, G::AboutHead, 10),
+        "about-header",
+        "settings.about",
+        about::header,
+    ),
     Row::new(
         (P::About, G::AboutRows, 40),
         "setup-guide",
@@ -1420,14 +1452,6 @@ pub(super) static ROWS: &[Row] = &[
         "report.title",
         about::report,
     ),
-    Row::new(
-        (P::About, G::AboutAdvanced, 10),
-        "update-route",
-        "update.route",
-        about::update_route,
-    )
-    // A package manager owns the update (and its route) when the exe lives in its folder.
-    .when(|_| crate::update::package_manager().is_none()),
     Row::new(
         (P::About, G::AboutAdvanced, 20),
         "settings-file",

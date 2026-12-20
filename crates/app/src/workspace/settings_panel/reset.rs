@@ -167,16 +167,18 @@ pub(super) fn wrap(
         .relative()
         .group(group_name(key))
         .child(drawn)
-        .child(
-            div()
-                .debug_selector(move || format!("modified {key}"))
-                .absolute()
-                .top_0()
-                .bottom_0()
-                .left_0()
-                .w(theme::scaled_px(3.))
-                .bg(theme::signal()),
-        )
+        .when(!crate::koppu_layout(), |d| {
+            d.child(
+                div()
+                    .debug_selector(move || format!("modified {key}"))
+                    .absolute()
+                    .top_0()
+                    .bottom_0()
+                    .left_0()
+                    .w(theme::scaled_px(3.))
+                    .bg(theme::signal()),
+            )
+        })
         // Where the row is, for its menu to open under it from the keyboard.
         .child(
             canvas(

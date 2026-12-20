@@ -267,9 +267,16 @@ impl Button {
                 }
                 (ButtonVariant::Primary, true) => d.bg(theme::signal()),
                 (ButtonVariant::Danger, true) => d.bg(theme::danger()),
-                (ButtonVariant::Standard, true) => d.border_1().border_color(theme::line_strong()),
+                (ButtonVariant::Standard, true) => {
+                    if theme::field_pill() {
+                        d.bg(theme::wash())
+                    } else {
+                        d.border_1().border_color(theme::line_strong())
+                    }
+                }
                 (ButtonVariant::DangerOutline, true) => d.border_1().border_color(theme::danger()),
                 // An outline that can't be used keeps its shape, fainter.
+                (ButtonVariant::Standard, false) if theme::field_pill() => d.bg(theme::wash()),
                 (ButtonVariant::Standard | ButtonVariant::DangerOutline, false) => {
                     d.border_1().border_color(theme::line())
                 }
@@ -364,7 +371,7 @@ impl Look {
         let (radius, gap, icon_size) = if subtle {
             (theme::r_4(), theme::s_4(), theme::icon_sm())
         } else {
-            (theme::r_8(), theme::s_6(), theme::icon())
+            (theme::r_field(), theme::s_6(), theme::icon())
         };
         let (text, hover_text) = match style {
             _ if disabled && style.filled() => {
@@ -388,6 +395,9 @@ impl Look {
         let (hover, pressed) = match style {
             ButtonVariant::Primary => (theme::accent_hover(), theme::accent_pressed()),
             ButtonVariant::Danger => (theme::danger_hover(), theme::danger_pressed()),
+            ButtonVariant::Standard if theme::field_pill() => {
+                (theme::wash_strong(), theme::wash_strong())
+            }
             ButtonVariant::Standard | ButtonVariant::Quiet | ButtonVariant::QuietDanger => {
                 (theme::wash(), theme::wash_strong())
             }

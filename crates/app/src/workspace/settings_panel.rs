@@ -1413,7 +1413,7 @@ impl SettingsPanel {
             .iter()
             .enumerate()
             .flat_map(|(ix, def)| {
-                let line = (ix + 1 == PAGES.len()).then(nav_line);
+                let line = (def.id == registry::PageId::Updates).then(nav_line);
                 let category = nav_category(ix, def, ix == selected, look, cx);
                 line.into_iter().chain(std::iter::once(category))
             })
@@ -1672,9 +1672,12 @@ impl Render for SettingsPanel {
             .min_h_0()
             .mr(theme::paper_gap())
             .mb(theme::sheet_bottom_gap())
-            .map(theme::round_sheet)
-            .bg(theme::paper())
-            .shadow(theme::elev_2())
+            // In Koppu layout, Settings cards sit directly on the Mica frame without an outer card.
+            .when(!single_sidebar, |d| {
+                d.map(theme::round_sheet)
+                    .bg(theme::paper())
+                    .shadow(theme::elev_2())
+            })
             .overflow_hidden()
             .child(
                 div()

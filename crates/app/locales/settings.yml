@@ -4716,8 +4716,14 @@ settings.folder_sizes_desc:
   pl: Tylko dyski lokalne
   uk: Лише локальні диски
   ta: உள்ளூர் இயக்ககங்கள் மட்டும்
+settings.page_updates:
+  en: "Updates"
+  ta: "புதுப்பிப்புகள்"
+settings.page_developer:
+  en: "Developer"
+  ta: "உருவாக்குநர்"
 settings.about:
-  en: "About and updates"
+  en: "About"
   zh-TW: "關於與更新"
   zh-CN: "关于与更新"
   de: "Info und Updates"
@@ -4732,7 +4738,7 @@ settings.about:
   it: Informazioni e aggiornamenti
   pl: Informacje i aktualizacje
   uk: Про програму й оновлення
-  ta: பற்றியும் புதுப்பிப்புகளும்
+  ta: "பற்றி"
 settings.about_tagline:
   en: A modern, clean and practical file manager for Windows.
   zh-TW: 快速的 Windows 檔案總管
@@ -7614,22 +7620,22 @@ about.oss_title:
   uk: "Подяки за відкритий код"
   ta: "திறந்த மூல நன்றிகள்"
 about.oss_body:
-  en: "Koppu is built upon Arke, originally created by Koimsurai. Koppu is independently maintained and further developed by ElvanParthasarathy."
-  zh-TW: "Koppu 基於最初由 Koimsurai 建立的 Arke 建置。Koppu 由 ElvanParthasarathy 獨立維護與進一步開發。"
-  zh-CN: "Koppu 基于最初由 Koimsurai 创建的 Arke 构建。Koppu 由 ElvanParthasarathy 独立维护与进一步开发。"
-  de: "Koppu basiert auf Arke, ursprünglich erstellt von Koimsurai. Koppu wird unabhängig von ElvanParthasarathy gepflegt und weiterentwickelt."
-  es: "Koppu está basado en Arke, creado originalmente por Koimsurai. Koppu es mantenido y desarrollado de forma independiente por ElvanParthasarathy."
-  pt-BR: "O Koppu é baseado no Arke, criado originalmente por Koimsurai. O Koppu é mantido e desenvolvido de forma independente por ElvanParthasarathy."
-  ja: "Koppu は、もともと Koimsurai によって作成された Arke をベースにしています。Koppu は ElvanParthasarathy によって独立して保守・開発されています。"
-  ru: "Koppu создан на основе Arke, изначально разработанного Koimsurai. Koppu независимо поддерживается и развивается ElvanParthasarathy."
-  fr: "Koppu est basé sur Arke, créé à l'origine par Koimsurai. Koppu est maintenu et développé de manière indépendante par ElvanParthasarathy."
-  ko: "Koppu는 원래 Koimsurai가 만든 Arke를 기반으로 구축되었습니다. Koppu는 ElvanParthasarathy가 독립적으로 유지 관리하고 개발합니다."
-  th: "Koppu สร้างขึ้นต่อยอดจาก Arke ซึ่งเดิมสร้างโดย Koimsurai โดย Koppu ได้รับการดูแลและพัฒนาต่ออย่างอิสระโดย ElvanParthasarathy"
-  vi: "Koppu được xây dựng dựa trên Arke, ban đầu do Koimsurai tạo ra. Koppu được ElvanParthasarathy duy trì và phát triển độc lập."
-  it: "Koppu è basato su Arke, creato originariamente da Koimsurai. Koppu è mantenuto e sviluppato in modo indipendente da ElvanParthasarathy."
-  pl: "Koppu jest zbudowany na bazie Arke, pierwotnie stworzonego przez Koimsurai. Koppu jest niezależnie utrzymywany i rozwijany przez ElvanParthasarathy."
-  uk: "Koppu створено на основі Arke, початково розробленого Koimsurai. Koppu незалежно підтримується та розвивається ElvanParthasarathy."
-  ta: "கொப்பு என்பது Koimsurai முதலில் உருவாக்கிய Arke-இன் அடிப்படையில் கட்டமைக்கப்பட்டது. கொப்பு ElvanParthasarathy அவர்களால் தனியாகப் பராமரிக்கப்பட்டு மேலும் மேம்படுத்தப்படுகிறது."
+  en: "Koppu is built upon Arke, originally created by Koimsurai. Koppu is independently maintained and further developed by Jaiprakash Parthasarathy."
+  zh-TW: "Koppu 基於最初由 Koimsurai 建立的 Arke 建置。Koppu 由 Jaiprakash Parthasarathy 獨立維護與進一步開發。"
+  zh-CN: "Koppu 基于最初由 Koimsurai 创建的 Arke 构建。Koppu 由 Jaiprakash Parthasarathy 独立维护与进一步开发。"
+  de: "Koppu basiert auf Arke, ursprünglich erstellt von Koimsurai. Koppu wird unabhängig von Jaiprakash Parthasarathy gepflegt und weiterentwickelt."
+  es: "Koppu está basado en Arke, creado originalmente por Koimsurai. Koppu es mantenido y desarrollado de forma independiente por Jaiprakash Parthasarathy."
+  pt-BR: "O Koppu é baseado no Arke, criado originalmente por Koimsurai. O Koppu é mantido e desenvolvido de forma independente por Jaiprakash Parthasarathy."
+  ja: "Koppu は、もともと Koimsurai によって作成された Arke をベースにしています。Koppu は Jaiprakash Parthasarathy によって独立して保守・開発されています。"
+  ru: "Koppu создан на основе Arke, изначально разработанного Koimsurai. Koppu независимо поддерживается и развивается Jaiprakash Parthasarathy."
+  fr: "Koppu est basé sur Arke, créé à l'origine par Koimsurai. Koppu est maintenu et développé de manière indépendante par Jaiprakash Parthasarathy."
+  ko: "Koppu는 원래 Koimsurai가 만든 Arke를 기반으로 구축되었습니다. Koppu는 Jaiprakash Parthasarathy가 독립적으로 유지 관리하고 개발합니다."
+  th: "Koppu สร้างขึ้นต่อยอดจาก Arke ซึ่งเดิมสร้างโดย Koimsurai โดย Koppu ได้รับการดูแลและพัฒนาต่ออย่างอิสระโดย Jaiprakash Parthasarathy"
+  vi: "Koppu được xây dựng dựa trên Arke, ban đầu do Koimsurai tạo ra. Koppu được Jaiprakash Parthasarathy duy trì và phát triển độc lập."
+  it: "Koppu è basato su Arke, creato originariamente da Koimsurai. Koppu è mantenuto e sviluppato in modo indipendente da Jaiprakash Parthasarathy."
+  pl: "Koppu jest zbudowany na bazie Arke, pierwotnie stworzonego przez Koimsurai. Koppu jest niezależnie utrzymywany i rozwijany przez Jaiprakash Parthasarathy."
+  uk: "Koppu створено на основі Arke, початково розробленого Koimsurai. Koppu незалежно підтримується та розвивається Jaiprakash Parthasarathy."
+  ta: "கொப்பு என்பது Koimsurai முதலில் உருவாக்கிய Arke-இன் அடிப்படையில் கட்டமைக்கப்பட்டது. கொப்பு Jaiprakash Parthasarathy அவர்களால் தனியாகப் பராமரிக்கப்பட்டு மேலும் மேம்படுத்தப்படுகிறது."
 about.legal_title:
   en: "Legal notices & licences"
   zh-TW: "法律聲明與授權"
@@ -7682,22 +7688,22 @@ about.legal_orig_copyright:
   uk: "Початкове авторське право Arke: Copyright © 2026 Koimsurai."
   ta: "மூல Arke பதிப்புரிமை: Copyright © 2026 Koimsurai."
 about.legal_koppu_copyright:
-  en: "Koppu modifications: Copyright © 2026 ElvanParthasarathy."
-  zh-TW: "Koppu 修改內容：Copyright © 2026 ElvanParthasarathy。"
-  zh-CN: "Koppu 修改内容：Copyright © 2026 ElvanParthasarathy。"
-  de: "Koppu-Änderungen: Copyright © 2026 ElvanParthasarathy."
-  es: "Modificaciones de Koppu: Copyright © 2026 ElvanParthasarathy."
-  pt-BR: "Modificações do Koppu: Copyright © 2026 ElvanParthasarathy."
-  ja: "Koppu の変更箇所: Copyright © 2026 ElvanParthasarathy."
-  ru: "Изменения Koppu: Copyright © 2026 ElvanParthasarathy."
-  fr: "Modifications de Koppu : Copyright © 2026 ElvanParthasarathy."
-  ko: "Koppu 수정 사항: Copyright © 2026 ElvanParthasarathy."
-  th: "การแก้ไขของ Koppu: Copyright © 2026 ElvanParthasarathy"
-  vi: "Các sửa đổi của Koppu: Copyright © 2026 ElvanParthasarathy."
-  it: "Modifiche di Koppu: Copyright © 2026 ElvanParthasarathy."
-  pl: "Modyfikacje Koppu: Copyright © 2026 ElvanParthasarathy."
-  uk: "Зміни Koppu: Copyright © 2026 ElvanParthasarathy."
-  ta: "கொப்பு மாற்றங்கள்: Copyright © 2026 ElvanParthasarathy."
+  en: "Koppu modifications: Copyright © 2026 Jaiprakash Parthasarathy."
+  zh-TW: "Koppu 修改內容：Copyright © 2026 Jaiprakash Parthasarathy。"
+  zh-CN: "Koppu 修改内容：Copyright © 2026 Jaiprakash Parthasarathy。"
+  de: "Koppu-Änderungen: Copyright © 2026 Jaiprakash Parthasarathy."
+  es: "Modificaciones de Koppu: Copyright © 2026 Jaiprakash Parthasarathy."
+  pt-BR: "Modificações do Koppu: Copyright © 2026 Jaiprakash Parthasarathy."
+  ja: "Koppu の変更箇所: Copyright © 2026 Jaiprakash Parthasarathy."
+  ru: "Изменения Koppu: Copyright © 2026 Jaiprakash Parthasarathy."
+  fr: "Modifications de Koppu : Copyright © 2026 Jaiprakash Parthasarathy."
+  ko: "Koppu 수정 사항: Copyright © 2026 Jaiprakash Parthasarathy."
+  th: "การแก้ไขของ Koppu: Copyright © 2026 Jaiprakash Parthasarathy"
+  vi: "Các sửa đổi của Koppu: Copyright © 2026 Jaiprakash Parthasarathy."
+  it: "Modifiche di Koppu: Copyright © 2026 Jaiprakash Parthasarathy."
+  pl: "Modyfikacje Koppu: Copyright © 2026 Jaiprakash Parthasarathy."
+  uk: "Зміни Koppu: Copyright © 2026 Jaiprakash Parthasarathy."
+  ta: "கொப்பு மாற்றங்கள்: Copyright © 2026 Jaiprakash Parthasarathy."
 about.legal_license_name:
   en: "Licensed under GNU Affero General Public License version 3 (AGPL-3.0-only)."
   zh-TW: "採用 GNU Affero 通用公共授權條款第 3 版（AGPL-3.0-only）授權。"

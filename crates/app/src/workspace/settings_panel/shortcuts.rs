@@ -268,15 +268,19 @@ pub(super) fn section(
             command_row(row, *ix, command, (overrides, recording), focus, cx)
         })
         .collect();
+    let koppu = crate::koppu_layout();
     let list = div()
         .id("shortcuts-list")
         .a11y(Role::List, t!("settings.shortcuts").into_owned())
         .flex()
         .flex_col()
-        .rounded(theme::r_8())
+        .rounded(if koppu {
+            theme::r_paper()
+        } else {
+            theme::r_8()
+        })
         .bg(theme::card())
-        .border_1()
-        .border_color(theme::line())
+        .when(!koppu, |d| d.border_1().border_color(theme::line()))
         .overflow_hidden()
         .when(rows.is_empty(), |d| {
             d.child(

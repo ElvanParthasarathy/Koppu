@@ -166,9 +166,18 @@ pub(in crate::workspace) fn group_with(
     note: Option<Cow<'static, str>>,
     rows: Vec<AnyElement>,
 ) -> AnyElement {
+    let koppu = crate::koppu_layout();
     let rows = rows.into_iter().enumerate().map(|(ix, row)| {
         div()
-            .when(ix > 0, |d| d.border_t_1().border_color(theme::line()))
+            .flex()
+            .flex_col()
+            .when(ix > 0, |d| {
+                if koppu {
+                    d.child(div().mx(theme::s_16()).h(px(1.)).bg(theme::line()))
+                } else {
+                    d.border_t_1().border_color(theme::line())
+                }
+            })
             .child(row)
     });
     let title = title.map(|t| SharedString::from(t.into_owned()));
@@ -210,10 +219,13 @@ pub(in crate::workspace) fn group_with(
             div()
                 .flex()
                 .flex_col()
-                .rounded(theme::r_8())
+                .rounded(if koppu {
+                    theme::r_paper()
+                } else {
+                    theme::r_8()
+                })
                 .bg(theme::card())
-                .border_1()
-                .border_color(theme::line())
+                .when(!koppu, |d| d.border_1().border_color(theme::line()))
                 .overflow_hidden()
                 .children(rows),
         )
@@ -655,7 +667,11 @@ fn choice_core<T: Copy + PartialEq + 'static>(
                 .into_any_element()
         } else {
             // The switches after the alternatives are set apart by a line.
-            let line = div().my(theme::s_4()).h(px(1.)).bg(theme::line());
+            let line = div()
+                .my(theme::s_4())
+                .when(theme::field_pill(), |d| d.mx(theme::s_8()))
+                .h(px(1.))
+                .bg(theme::line());
             div()
                 .flex()
                 .flex_col()

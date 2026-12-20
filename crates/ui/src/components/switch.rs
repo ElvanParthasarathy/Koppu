@@ -18,9 +18,13 @@ thread_local! {
     static LAST_TOGGLE: RefCell<Option<(ElementId, usize)>> = const { RefCell::new(None) };
 }
 
-/// The track's inner width (40 less the border and padding) less the thumb: how far the thumb
-/// moves, at 100%.
-const TRAVEL: f32 = 18.;
+/// Inner travel space inside the 40 px track (40 - 2 border - 6 padding = 32 px).
+const INNER_W: f32 = 32.;
+/// Resting thumb diameter at 100% scale (expands on hover, stretches into a capsule on press).
+const THUMB_REST: f32 = 12.;
+const THUMB_HOVER: f32 = 14.;
+const THUMB_PRESS_W: f32 = 18.;
+const TRAVEL: f32 = INNER_W - THUMB_REST;
 
 /// A switch: an accent track with the thumb on the right while on. The one just clicked slides
 /// its thumb and fades its color. Pressed, an accent track deepens and an off thumb darkens; one
@@ -130,7 +134,10 @@ fn track(on: bool, enabled: bool) -> Div {
 
 /// The thumb, without its place and fill.
 fn thumb() -> Div {
-    div().size(theme::scaled_px(14.)).rounded(theme::R_FULL)
+    div()
+        .w(theme::scaled_px(THUMB_REST))
+        .h(theme::scaled_px(THUMB_REST))
+        .rounded(theme::R_FULL)
 }
 
 /// How far the thumb is from the left, `at` 0 (off) to 1 (on).
@@ -158,10 +165,29 @@ fn thumb_color(on: bool, enabled: bool) -> Rgba {
     }
 }
 
-/// `thumb` with an id, so it can darken while the switch (the `group`) is pressed.
-fn pressable(thumb: Div, group: Option<SharedString>) -> Stateful<Div> {
+/// `thumb` with hover expansion and Windows 11-style capsule stretch while pressed.
+fn pressable(thumb: Div, group: Option<SharedString>, on: bool) -> Stateful<Div> {
     thumb.id("thumb").when_some(group, |d, group| {
-        d.group_active(group, |s| s.bg(theme::text()))
+        d.group_hover(group.clone(), move |s| {
+            let mut s = s
+                .w(theme::scaled_px(THUMB_HOVER))
+                .h(theme::scaled_px(THUMB_HOVER));
+            if on {
+                s = s.ml(theme::scaled_px(INNER_W - THUMB_HOVER));
+            }
+            s
+        })
+        .group_active(group, move |s| {
+            let mut s = s
+                .w(theme::scaled_px(THUMB_PRESS_W))
+                .h(theme::scaled_px(THUMB_HOVER));
+            s = if on {
+                s.ml(theme::scaled_px(INNER_W - THUMB_PRESS_W))
+            } else {
+                s.bg(theme::text())
+            };
+            s
+        })
     })
 }
 
@@ -191,20 +217,27 @@ impl RenderOnce for Switch {
         });
         // Animation progress 0 to 1: on moves right (0 to 1), off moves left (1 to 0).
         let place = move |t: f32| if on { t } else { 1. - t };
-        // Pressed, an off switch darkens its thumb (an on one deepens its track, below).
-        let press = (enabled && !on).then(|| SharedString::from(format!("switch-{id}")));
+        // Hover/press group for both states so every enabled switch gets Windows 11 feedback.
+        let group = enabled.then(|| SharedString::from(format!("switch-{id}")));
         let thumb: AnyElement = match playing {
-            Some(serial) => pressable(thumb(), press.clone())
+            Some(serial) => pressable(thumb(), group.clone(), on)
                 .with_animation(("switch-thumb", serial), motion::fast(), move |el, t| {
-                    let at = place(t);
-                    el.ml(travel(at)).bg(theme::blend(
-                        thumb_color(false, enabled),
-                        thumb_color(true, enabled),
-                        at,
-                    ))
+                    let eased = motion::ease_out_soft(t);
+                    let stretch = (t * std::f32::consts::PI).sin() * (THUMB_PRESS_W - THUMB_REST);
+                    let w = THUMB_REST + stretch;
+                    let at = place(eased);
+                    let ml = (INNER_W - w) * at;
+                    el.w(theme::scaled_px(w))
+                        .h(theme::scaled_px(THUMB_REST))
+                        .ml(theme::scaled_px(ml))
+                        .bg(theme::blend(
+                            thumb_color(false, enabled),
+                            thumb_color(true, enabled),
+                            at,
+                        ))
                 })
                 .into_any_element(),
-            None => pressable(thumb(), press.clone())
+            None => pressable(thumb(), group.clone(), on)
                 .ml(travel(if on { 1. } else { 0. }))
                 .bg(thumb_color(on, enabled))
                 .into_any_element(),
@@ -232,7 +265,7 @@ impl RenderOnce for Switch {
             .child(thumb)
             .when(enabled, |d| {
                 d.cursor_pointer()
-                    .when_some(press, InteractiveElement::group)
+                    .when_some(group, InteractiveElement::group)
                     // Only pressed: under the pointer the track keeps its color, so the fade of
                     // the switch just clicked (the pointer is still on it) shows.
                     .when(on, |d| d.active(|s| s.bg(theme::accent_pressed())))

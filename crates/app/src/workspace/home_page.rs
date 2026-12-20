@@ -1129,6 +1129,8 @@ impl Workspace {
                     .w(width)
                     .flex_none()
                     .h_full()
+                    .rounded_tr(theme::r_paper())
+                    .rounded_br(theme::r_paper())
                     .border_l_1()
                     .border_color(theme::line())
                     .flex()
@@ -1138,6 +1140,7 @@ impl Workspace {
                             .w_full()
                             .h(theme::scaled_px(if storage { 220. } else { 176. }))
                             .flex_none()
+                            .rounded_tr(theme::r_paper())
                             .flex()
                             .items_center()
                             .justify_center()
@@ -1166,12 +1169,16 @@ impl Workspace {
     }
 
     pub(super) fn details_message_box(text: String) -> AnyElement {
+        let koppu = crate::koppu_layout();
         div()
             .p(theme::s_12())
-            .rounded(theme::r_8())
+            .rounded(if koppu {
+                theme::r_paper()
+            } else {
+                theme::r_8()
+            })
             .bg(theme::card())
-            .border_1()
-            .border_color(theme::line())
+            .when(!koppu, |d| d.border_1().border_color(theme::line()))
             .flex()
             .items_start()
             .gap(theme::s_8())

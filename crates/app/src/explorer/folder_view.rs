@@ -93,6 +93,8 @@ pub(super) struct State {
     applied: bool,
     /// The current sort is the Downloads default (newest first): nothing remembered or picked
     downloads: bool,
+    /// The folder shown is the Downloads known folder (even when it has a remembered view)
+    downloads_folder: bool,
     /// The folder shows in icons because it is mostly pictures and videos (#916)
     media: bool,
     /// The listing of the folder being opened is still to say whether it is mostly pictures and
@@ -121,6 +123,7 @@ impl State {
             enabled,
             applied: false,
             downloads: false,
+            downloads_folder: false,
             media: false,
             media_check: false,
             resets: store.resets(),
@@ -145,9 +148,19 @@ impl State {
     }
 
     /// How the folder shown is grouped: as it picked, or as the default in Settings (`default`)
-    /// says.
+    /// says. In Koppu's layout, Downloads defaults to Date modified like Windows 11 Explorer.
     pub(super) fn grouping(&self, default: Grouping) -> Grouping {
-        self.picked.group.unwrap_or(default)
+        self.picked.group.unwrap_or_else(|| {
+            if crate::koppu_layout() && self.downloads_folder {
+                Grouping {
+                    on: true,
+                    by: Some(SortColumn::Modified),
+                    folders_own: false,
+                }
+            } else {
+                default
+            }
+        })
     }
 
     /// Where folders go follows the setting: the folder shown never picked its own.
@@ -299,9 +312,11 @@ impl Explorer {
                 (sort, view, self.folder_view.defaults.2)
             }
         };
+        let downloads_folder = self.is_downloads(target);
         let state = &mut self.folder_view;
         state.applied = resolved.is_some() && !downloads;
         state.downloads = downloads;
+        state.downloads_folder = downloads_folder;
         state.media = false;
         state.media_check = !own_view && view == ViewMode::Details;
         state.picked = picked;
@@ -555,7 +570,9 @@ impl Explorer {
                     (self.folder_view.defaults.0, self.folder_view.defaults.1),
                     |p| self.unremembered_view(p),
                 );
-                self.folder_view.downloads = here.as_deref().is_some_and(|p| self.is_downloads(p));
+                let is_dl = here.as_deref().is_some_and(|p| self.is_downloads(p));
+                self.folder_view.downloads = is_dl;
+                self.folder_view.downloads_folder = is_dl;
                 self.show_view(sort, view, self.folder_view.defaults.2, cx);
             }
         }
@@ -599,17 +616,25 @@ impl Explorer {
 
     /// The tab shows Downloads with nothing remembered for it and no sort picked: newest first.
     fn apply_downloads_default(&mut self, cx: &mut Context<Self>) {
+        let Some(path) = self.display_path().map(Path::to_path_buf) else {
+            return;
+        };
+        if !self.is_downloads(&path) {
+            return;
+        }
+        let was_dl = std::mem::replace(&mut self.folder_view.downloads_folder, true);
         if !self.folder_view.enabled
             || self.folder_view.applied
             || self.folder_view.downloads
             || self.search.mode
             || self.view_mode == ViewMode::Columns
         {
+            if !was_dl && self.folder_view.picked.group.is_none() && crate::koppu_layout() {
+                self.ensure_sorted(cx);
+                cx.notify();
+            }
             return;
         }
-        let Some(path) = self.display_path().map(Path::to_path_buf) else {
-            return;
-        };
         // A sort other than the default was picked here already
         let default = self
             .folder_view
@@ -618,7 +643,11 @@ impl Explorer {
             .map_or(self.folder_view.defaults.0, |order| {
                 order.apply(self.folder_view.defaults.0)
             });
-        if self.sort != default || !self.is_downloads(&path) {
+        if self.sort != default {
+            if !was_dl && self.folder_view.picked.group.is_none() && crate::koppu_layout() {
+                self.ensure_sorted(cx);
+                cx.notify();
+            }
             return;
         }
         self.folder_view.downloads = true;

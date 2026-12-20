@@ -79,6 +79,7 @@ impl Dropdown {
             refine,
         } = self;
         let selector = id.to_string();
+        let pill = theme::field_pill();
         let mut el = div()
             .id(id)
             .debug_selector(move || selector)
@@ -88,10 +89,15 @@ impl Dropdown {
             })
             .aria_size_of_set(count)
             .occlude()
-            .py(theme::menu_inset())
+            .map(|d| {
+                if pill {
+                    d.p(theme::s_6()).rounded(theme::r_menu())
+                } else {
+                    d.py(theme::menu_inset()).rounded(theme::r_12())
+                }
+            })
             .flex()
             .flex_col()
-            .rounded(theme::r_12())
             .bg(theme::overlay())
             .shadow(theme::elev_menu())
             .ui_font()
@@ -154,6 +160,7 @@ pub fn dropdown_button(
     open: bool,
 ) -> Stateful<Div> {
     let value = value.into();
+    let pill = theme::field_pill();
     div()
         .id(id)
         .debug_selector(move || id.to_owned())
@@ -161,15 +168,14 @@ pub fn dropdown_button(
         .key_stop()
         .h(theme::h_ctl())
         .min_w(min_w())
-        .pl(theme::s_12())
-        .pr(theme::s_8())
+        .pl(if pill { theme::s_16() } else { theme::s_12() })
+        .pr(if pill { theme::s_12() } else { theme::s_8() })
         .flex()
         .items_center()
         .justify_between()
         .gap(theme::s_12())
-        .rounded(theme::r_8())
-        .border_1()
-        .border_color(theme::line_strong())
+        .rounded(theme::r_field())
+        .when(!pill, |d| d.border_1().border_color(theme::line_strong()))
         .cursor_pointer()
         .when(open, |d| d.bg(theme::wash_strong()))
         .when(!open, |d| {
@@ -339,6 +345,7 @@ impl RenderOnce for DropdownOption {
         } = self;
         let on_click = on_click.filter(|_| !disabled);
         let selector = selector.unwrap_or_else(|| id.to_string());
+        let pill = theme::field_pill();
         let mut el = div()
             .id(id)
             .debug_selector(move || selector)
@@ -352,13 +359,13 @@ impl RenderOnce for DropdownOption {
             // A fixed height, so a long list scrolls by whole rows.
             .flex_none()
             .h(theme::h_ctl_md())
-            .mx(theme::menu_inset())
-            .pl(theme::s_8())
+            .when(!pill, |d| d.mx(theme::menu_inset()))
+            .pl(if pill { theme::s_12() } else { theme::s_8() })
             .pr(theme::s_16())
             .flex()
             .items_center()
             .gap(theme::s_8())
-            .rounded(theme::r_8())
+            .rounded(theme::r_nav())
             .whitespace_nowrap()
             .when(selected, |d| d.font_weight(theme::FW_STRONG))
             .when(highlighted, |d| d.bg(theme::wash_strong()))

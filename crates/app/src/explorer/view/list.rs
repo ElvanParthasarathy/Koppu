@@ -52,13 +52,21 @@ use crate::theme;
 /// `uniform_list` only draws rows inside its padded area, so padding would leave a blank band at
 /// the bottom of the list at every scroll position, not just after the last row.
 pub(super) fn list_tail() -> gpui::Pixels {
-    crate::theme::scaled_px(96.)
+    if crate::koppu_layout() {
+        crate::theme::scaled_px(16.)
+    } else {
+        crate::theme::scaled_px(96.)
+    }
 }
 
 /// Number of blank trailing items of height `item` that make up [`list_tail()`]. The row callbacks
 /// draw nothing for indexes past the real items, so these are just empty space.
 fn tail_items(item: Pixels) -> usize {
     if item <= px(0.) {
+        return 0;
+    }
+    // Avoid adding an entire empty tile row in Koppu's icon grid views.
+    if crate::koppu_layout() && item >= crate::theme::scaled_px(64.) {
         return 0;
     }
     // A handful at most (3 rows, or one tile row), so the cast can't truncate.
@@ -1116,7 +1124,7 @@ impl Explorer {
         }).collect();
 
         div().id("mtp-storages").flex_1().min_w_0().min_h_0().overflow_y_scroll()
-            .text_color(theme::text()).bg(theme::paper())
+            .text_color(theme::text())
             .when(mode != StorageView::Details, |d| d.pt(theme::s_8()))
             .when(mode == StorageView::Details, |d| d.child(details_header(true)))
             .child(self.storage_order.grid(mode, items))
@@ -1721,7 +1729,7 @@ impl Explorer {
             div()
                 .flex_1()
                 .flex()
-                .when(koppu, |d| d.pt(theme::s_24()).items_start().bg(theme::paper()))
+                .when(koppu, |d| d.pt(theme::s_24()).items_start())
                 .when(!koppu, gpui::Styled::items_center)
                 .justify_center()
                 .text_color(theme::text_subtle())
@@ -1767,9 +1775,7 @@ impl Explorer {
                 }
                 _ if self.show_loading && self.arrival.waiting.is_some() => self.waiting_folder(cx),
                 _ if self.show_loading => message(t!("info.loading").to_string().into()),
-                _ if self.arrival.waiting.is_some() => {
-                    div().flex_1().bg(theme::paper()).into_any_element()
-                }
+                _ if self.arrival.waiting.is_some() => div().flex_1().into_any_element(),
                 Some(_) if view_len == Some(0) && self.content_searching() => {
                     message(t!("list.searching_contents").to_string().into())
                 }

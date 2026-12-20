@@ -87,13 +87,16 @@ pub(super) fn dark_style(p: &Page<'_>, _: &mut Context<SettingsPanel>) -> AnyEle
 }
 
 /// The materials of the sidebar and the top bar (Windows 11 only).
-pub(super) fn material_options() -> [(Material, Cow<'static, str>); 4] {
-    [
+pub(super) fn material_options() -> Vec<(Material, Cow<'static, str>)> {
+    let mut opts = vec![
         (Material::Mica, t!("material.mica")),
         (Material::MicaAlt, t!("material.mica_alt")),
-        (Material::Acrylic, t!("material.acrylic")),
-        (Material::Solid, t!("material.solid")),
-    ]
+    ];
+    if !crate::koppu_layout() {
+        opts.push((Material::Acrylic, t!("material.acrylic")));
+    }
+    opts.push((Material::Solid, t!("material.solid")));
+    opts
 }
 
 /// Whether the material is shown: on Windows 11 only. Without it the tint is the card's own row.

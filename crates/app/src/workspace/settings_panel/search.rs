@@ -382,6 +382,7 @@ fn results_list(
         })
         .collect();
     let empty = rows.is_empty();
+    let koppu = crate::koppu_layout();
     div()
         .id("settings-search-results")
         .debug_selector(|| "settings-search-results".to_owned())
@@ -391,10 +392,13 @@ fn results_list(
         .a11y_announce(|| announce)
         .flex()
         .flex_col()
-        .rounded(theme::r_8())
+        .rounded(if koppu {
+            theme::r_paper()
+        } else {
+            theme::r_8()
+        })
         .bg(theme::card())
-        .border_1()
-        .border_color(theme::line())
+        .when(!koppu, |d| d.border_1().border_color(theme::line()))
         .overflow_hidden()
         .when(empty, |d| {
             d.child(

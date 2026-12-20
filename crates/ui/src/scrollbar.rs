@@ -209,6 +209,37 @@ pub fn nested(inner: Stateful<Div>, handle: &ScrollHandle, drag: ScrollbarDrag) 
         .child(scrollbar(handle.clone(), drag))
 }
 
+/// Inset from the outer edge of the track in pill mode so the thumb doesn't crowd rounded sheets.
+fn edge_inset() -> Pixels {
+    if theme::field_pill() {
+        theme::scaled_px(4.)
+    } else {
+        px(2.)
+    }
+}
+
+/// How far from each end of `track` the drawn bar stops in pill mode so it clears the sheet's
+/// rounded corners, capped so short scroll areas still leave room for the thumb.
+fn corner_inset(track_len: Pixels) -> Pixels {
+    if !theme::field_pill() {
+        return px(0.);
+    }
+    theme::r_paper().min((track_len * 0.2).max(px(0.)))
+}
+
+/// `track` trimmed at both ends along `axis` by [`corner_inset`].
+fn inset_track(track: Bounds<Pixels>, axis: Axis) -> Bounds<Pixels> {
+    let inset = corner_inset(track.size.along(axis));
+    if inset <= px(0.) {
+        return track;
+    }
+    let len = (track.size.along(axis) - inset * 2.).max(px(0.));
+    Bounds::new(
+        track.origin.apply_along(axis, |v| v + inset),
+        track.size.apply_along(axis, |_| len),
+    )
+}
+
 /// The thumb as drawn `width` thick, its hit area across the track, and the rail behind it, for a
 /// thumb at `start` and `length` long along `axis`.
 fn parts(
@@ -217,9 +248,10 @@ fn parts(
     (start, length): (Pixels, Pixels),
     width: Pixels,
 ) -> (Bounds<Pixels>, Bounds<Pixels>, Bounds<Pixels>) {
+    let edge = edge_inset();
     match axis {
         Axis::Vertical => {
-            let right = track.origin.x + track.size.width - px(2.);
+            let right = track.origin.x + track.size.width - edge;
             (
                 Bounds::new(point(right - width, start), gpui::size(width, length)),
                 Bounds::new(
@@ -236,7 +268,7 @@ fn parts(
             )
         }
         Axis::Horizontal => {
-            let bottom = track.origin.y + track.size.height - px(2.);
+            let bottom = track.origin.y + track.size.height - edge;
             (
                 Bounds::new(point(start, bottom - width), gpui::size(length, width)),
                 Bounds::new(
@@ -282,7 +314,8 @@ fn bar(handle: ScrollHandle, drag: ScrollbarDrag, axis: Axis) -> gpui::Canvas<Bo
     canvas(
         |bounds, _, _| bounds,
         move |_, track: Bounds<Pixels>, window, _| {
-            let Some((start, length, max)) = thumb(track, &handle, axis) else {
+            let visual = inset_track(track, axis);
+            let Some((start, length, max)) = thumb(visual, &handle, axis) else {
                 drag.drag.set(None);
                 return;
             };
@@ -303,14 +336,17 @@ fn bar(handle: ScrollHandle, drag: ScrollbarDrag, axis: Axis) -> gpui::Canvas<Bo
             // Thumb hugs the outer edge (right, or bottom when sideways) and grows from a thin
             // line; the hit area is always the full track.
             let width = px(THUMB_THIN + (THUMB_WIDE - THUMB_THIN) * grow);
-            let (thumb_bounds, hit_bounds, rail) = parts(axis, track, (start, length), width);
+            let (thumb_bounds, hit_bounds, rail) = parts(axis, visual, (start, length), width);
             let hit_bounds = widened(hit_bounds, reach);
-            if grow > 0. {
+            // Keep the resting bar as a clean floating pill without a rail stripe against rounded
+            // sheet edges; show the subtle rail only while hovering or dragging.
+            if active && grow > 0. {
                 let rail_color: Hsla = theme::blend(theme::clear(), theme::wash(), grow).into();
                 let thickness = rail.size.along(axis.invert());
                 window.paint_quad(gpui::fill(rail, rail_color).corner_radii(thickness / 2.));
             }
-            let color: Hsla = theme::blend(theme::line_strong(), theme::text_subtle(), grow).into();
+            let tone = if active { grow } else { grow * 0.45 };
+            let color: Hsla = theme::blend(theme::line_strong(), theme::text_subtle(), tone).into();
             window.paint_quad(gpui::fill(thumb_bounds, color).corner_radii(width / 2.));
 
             // Press on the thumb starts a drag; on the track pages toward the cursor.
@@ -343,7 +379,7 @@ fn bar(handle: ScrollHandle, drag: ScrollbarDrag, axis: Axis) -> gpui::Canvas<Bo
                 match d.drag.get() {
                     Some(grab) if e.pressed_button == Some(MouseButton::Left) => {
                         scroll_to(
-                            track,
+                            visual,
                             &h,
                             axis,
                             (length, max),

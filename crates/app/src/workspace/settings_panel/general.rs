@@ -13,13 +13,17 @@ use crate::assets::Icon;
 use crate::settings::Language;
 use crate::theme;
 
-/// The languages, the system's first, then those of `arke_lang` in its order. Language names are
-/// written in their own language (`Lang::native`), so every locale shows the same ones.
+/// The languages, the system's first, then Tamil first in Koppu layout followed by the rest of
+/// `arke_lang` in its order. Language names are written in their own language (`Lang::native`).
 pub(super) fn language_options() -> Vec<(Language, Cow<'static, str>)> {
+    let mut langs: Vec<_> = arke_lang::LANGS.iter().collect();
+    if crate::koppu_layout() {
+        langs.sort_by_key(|lang| u8::from(lang.code != "ta"));
+    }
     std::iter::once((Language::System, t!("settings.language_system")))
         .chain(
-            arke_lang::LANGS
-                .iter()
+            langs
+                .into_iter()
                 .map(|lang| (Language::Is(lang), Cow::Borrowed(lang.native))),
         )
         .collect()

@@ -10,6 +10,7 @@ use rust_i18n::t;
 use super::rows::{card, icon_col, set, sub_row_with, switch, text_button};
 use super::{Page, SettingsEvent, SettingsPanel};
 use crate::assets::Icon;
+use crate::keynav::KeyStop as _;
 use crate::text_input::{InputEvent, TextInput};
 use crate::theme;
 
@@ -22,6 +23,85 @@ const TAGLINE: &str = if cfg!(windows) {
 
 pub(super) fn header(_: &Page<'_>, _: &mut Context<SettingsPanel>) -> AnyElement {
     about_header()
+}
+
+/// Separate Developer profile screen (matching Nammil's DeveloperTab).
+pub(super) fn developer(_: &Page<'_>, _: &mut Context<SettingsPanel>) -> AnyElement {
+    div()
+        .flex()
+        .flex_col()
+        .gap(theme::s_16())
+        .pb(theme::s_8())
+        .child(
+            div()
+                .rounded(theme::r_paper())
+                .bg(theme::card())
+                .py(theme::s_24())
+                .px(theme::s_20())
+                .flex()
+                .flex_col()
+                .items_center()
+                .gap(theme::s_12())
+                .child(
+                    div()
+                        .size(theme::scaled_px(88.))
+                        .rounded(theme::R_FULL)
+                        .bg(theme::wash_strong())
+                        .flex()
+                        .items_center()
+                        .justify_center()
+                        .text_size(theme::fs_24())
+                        .font_weight(theme::FW_STRONG)
+                        .text_color(theme::text())
+                        .child("JP"),
+                )
+                .child(
+                    div()
+                        .text_size(theme::fs_20())
+                        .font_weight(theme::FW_STRONG)
+                        .text_color(theme::text())
+                        .child("Jaiprakash Parthasarathy"),
+                )
+                .child(pill_link_button(
+                    "about-portfolio",
+                    "Visit Portfolio",
+                    "https://jaiprakashpartha.vercel.app/",
+                )),
+        )
+        .child(super::rows::group(
+            Some(Cow::Borrowed("Connect with me")),
+            vec![
+                about_link_row(
+                    "about-email",
+                    Icon::Feedback,
+                    "Email",
+                    "elvanpartha@gmail.com",
+                    Some("mailto:elvanpartha@gmail.com"),
+                ),
+                about_link_row(
+                    "about-linkedin",
+                    Icon::KfUser,
+                    "LinkedIn",
+                    "linkedin.com/in/jaiprakashpartha",
+                    Some("https://www.linkedin.com/in/jaiprakashpartha"),
+                ),
+                about_link_row(
+                    "about-github",
+                    Icon::Terminal,
+                    "GitHub",
+                    "github.com/elvanparthasarathy",
+                    Some("https://github.com/elvanparthasarathy"),
+                ),
+                about_link_row(
+                    "about-location",
+                    Icon::Globe,
+                    "Location",
+                    "Arani, Tamil Nadu",
+                    None,
+                ),
+            ],
+        ))
+        .into_any_element()
 }
 
 pub(super) fn settings_file(_: &Page<'_>, cx: &mut Context<SettingsPanel>) -> AnyElement {
@@ -149,28 +229,279 @@ pub(super) fn uninstall(_: &Page<'_>, cx: &mut Context<SettingsPanel>) -> AnyEle
     }
 }
 
-/// About header: redesigned Koppu identity hero, Open-source acknowledgements, and Legal notices
-/// & licences.
+/// About header styled after Nammil's About & Developer screens: centered app identity hero,
+/// Developer profile + Connect card, Open Source & Legal links, and footer.
 fn about_header() -> AnyElement {
+    let koppu = crate::koppu_layout();
+    if !koppu {
+        return div()
+            .flex()
+            .flex_col()
+            .gap(theme::s_16())
+            .pb(theme::s_8())
+            .child(about_hero_section())
+            .child(about_oss_section())
+            .child(about_legal_section())
+            .into_any_element();
+    }
+    let version = crate::build_info::describe();
     div()
         .flex()
         .flex_col()
         .gap(theme::s_16())
         .pb(theme::s_8())
-        .child(about_hero_section())
-        .child(about_oss_section())
-        .child(about_legal_section())
+        // 1. Centered App Hero (matching Nammil AboutAppTab)
+        .child(
+            div()
+                .pt(theme::s_12())
+                .pb(theme::s_8())
+                .flex()
+                .flex_col()
+                .items_center()
+                .child(
+                    div()
+                        .size(theme::scaled_px(96.))
+                        .rounded(theme::scaled_px(26.))
+                        .bg(theme::wash())
+                        .flex()
+                        .items_center()
+                        .justify_center()
+                        .mb(theme::s_12())
+                        .child(crate::brand::about_mark()),
+                )
+                .child(
+                    div()
+                        .text_size(theme::fs_24())
+                        .font_weight(theme::FW_STRONG)
+                        .text_color(theme::text())
+                        .child(crate::app_name()),
+                )
+                .child(
+                    div()
+                        .mt(theme::s_4())
+                        .text_size(theme::fs_14())
+                        .text_color(theme::text_muted())
+                        .child(t!(TAGLINE).into_owned()),
+                )
+                .child(
+                    div()
+                        .mt(theme::s_4())
+                        .text_size(theme::fs_12())
+                        .text_color(theme::text_subtle())
+                        .child(format!("v{version}")),
+                ),
+        )
+        // 2. Open Source & Legal (Developer lives on its own screen)
+        .child(super::rows::group(
+            Some(Cow::Borrowed("Open source & legal")),
+            vec![
+                about_action_row(
+                    "about-license-row",
+                    Icon::Lock,
+                    "License",
+                    "AGPL-3.0-only (full text)",
+                    || open_doc("LICENSE.txt", crate::build_info::LICENSE_TEXT),
+                ),
+                about_link_row(
+                    "about-repo",
+                    Icon::External,
+                    "Source code",
+                    "github.com/ElvanParthasarathy/Koppu",
+                    Some(crate::source_url()),
+                ),
+                about_link_row(
+                    "about-issues",
+                    Icon::Info,
+                    "Report an issue",
+                    "github.com/ElvanParthasarathy/Koppu/issues",
+                    Some(crate::build_info::ISSUES_URL),
+                ),
+                about_link_row(
+                    "about-releases",
+                    Icon::History,
+                    "Releases",
+                    "github.com/ElvanParthasarathy/Koppu/releases",
+                    Some("https://github.com/ElvanParthasarathy/Koppu/releases"),
+                ),
+                about_action_row(
+                    "about-notice-row",
+                    Icon::FileExt,
+                    "Third-party & Arke notices",
+                    "Built on upstream Arke — view notices & licences",
+                    open_licenses,
+                ),
+            ],
+        ))
+        // 5. Centered Footer
+        .child(
+            div()
+                .pt(theme::s_8())
+                .flex()
+                .flex_col()
+                .items_center()
+                .gap(theme::s_4())
+                .child(
+                    div()
+                        .text_size(theme::fs_12())
+                        .text_color(theme::text_muted())
+                        .child(format!("{} v{version}", crate::app_name())),
+                )
+                .child(
+                    div()
+                        .text_size(theme::fs_12())
+                        .text_color(theme::text_subtle())
+                        .child("© 2026 Jaiprakash Parthasarathy • Open Source under AGPL-3.0-only"),
+                ),
+        )
+        .into_any_element()
+}
+
+/// Monochrome pill CTA button with trailing arrow (matching Nammil AboutTab).
+fn pill_link_button(id: &'static str, label: &'static str, url: &'static str) -> AnyElement {
+    div()
+        .id(id)
+        .key_stop()
+        .cursor_pointer()
+        .rounded(theme::R_FULL)
+        .bg(theme::wash_strong())
+        .hover(|s| s.bg(theme::selection()))
+        .px(theme::s_20())
+        .py(theme::s_8())
+        .flex()
+        .items_center()
+        .gap(theme::s_6())
+        .text_size(theme::fs_13())
+        .font_weight(theme::FW_STRONG)
+        .text_color(theme::text())
+        .child(label)
+        .child(
+            gpui::svg()
+                .path(Icon::ArrowRight.path())
+                .size(theme::icon_sm())
+                .text_color(theme::text()),
+        )
+        .on_click(move |_, _, cx| super::super::update_page::open_url(url, cx))
+        .into_any_element()
+}
+
+/// Clickable (or static) About row styled like Nammil's SettingsRow.
+fn about_link_row(
+    id: &'static str,
+    icon: Icon,
+    title: &'static str,
+    desc: &'static str,
+    url: Option<&'static str>,
+) -> AnyElement {
+    let clickable = url.is_some();
+    div()
+        .id(id)
+        .min_h(super::rows::card_min_h())
+        .px(theme::s_16())
+        .py(theme::s_12())
+        .flex()
+        .items_center()
+        .gap(theme::s_16())
+        .when(clickable, |d| {
+            d.cursor_pointer().hover(|s| s.bg(theme::wash()))
+        })
+        .child(super::rows::row_icon(icon, theme::text_muted()))
+        .child(
+            div()
+                .flex_1()
+                .min_w_0()
+                .flex()
+                .flex_col()
+                .gap(theme::s_2())
+                .child(
+                    div()
+                        .text_size(theme::fs_14())
+                        .text_color(theme::text())
+                        .child(title),
+                )
+                .child(
+                    div()
+                        .text_size(theme::fs_12())
+                        .text_color(theme::text_muted())
+                        .child(desc),
+                ),
+        )
+        .when(clickable, |d| {
+            d.child(
+                gpui::svg()
+                    .path(Icon::ChevronRight.path())
+                    .flex_none()
+                    .size(theme::icon_sm())
+                    .text_color(theme::text_subtle()),
+            )
+        })
+        .when_some(url, |d, u| {
+            d.on_click(move |_, _, cx| super::super::update_page::open_url(u, cx))
+        })
+        .into_any_element()
+}
+
+/// Clickable About row that runs a local action (e.g. opening embedded LICENSE/NOTICE docs).
+fn about_action_row(
+    id: &'static str,
+    icon: Icon,
+    title: &'static str,
+    desc: &'static str,
+    action: fn(),
+) -> AnyElement {
+    div()
+        .id(id)
+        .min_h(super::rows::card_min_h())
+        .px(theme::s_16())
+        .py(theme::s_12())
+        .flex()
+        .items_center()
+        .gap(theme::s_16())
+        .cursor_pointer()
+        .hover(|s| s.bg(theme::wash()))
+        .child(super::rows::row_icon(icon, theme::text_muted()))
+        .child(
+            div()
+                .flex_1()
+                .min_w_0()
+                .flex()
+                .flex_col()
+                .gap(theme::s_2())
+                .child(
+                    div()
+                        .text_size(theme::fs_14())
+                        .text_color(theme::text())
+                        .child(title),
+                )
+                .child(
+                    div()
+                        .text_size(theme::fs_12())
+                        .text_color(theme::text_muted())
+                        .child(desc),
+                ),
+        )
+        .child(
+            gpui::svg()
+                .path(Icon::ChevronRight.path())
+                .flex_none()
+                .size(theme::icon_sm())
+                .text_color(theme::text_subtle()),
+        )
+        .on_click(move |_, _, _| action())
         .into_any_element()
 }
 
 /// Primary Koppu hero section: icon, name, concise description, version, GitHub & issue links.
 fn about_hero_section() -> AnyElement {
+    let koppu = crate::koppu_layout();
     div()
         .p(theme::s_20())
-        .rounded(theme::r_8())
+        .rounded(if koppu {
+            theme::r_paper()
+        } else {
+            theme::r_8()
+        })
         .bg(theme::card())
-        .border_1()
-        .border_color(theme::line())
+        .when(!koppu, |d| d.border_1().border_color(theme::line()))
         .flex()
         .items_center()
         .gap(theme::s_20())
@@ -237,12 +568,16 @@ fn about_hero_section() -> AnyElement {
 
 /// Separate Open-source acknowledgements section crediting upstream Arke concisely.
 fn about_oss_section() -> AnyElement {
+    let koppu = crate::koppu_layout();
     div()
         .p(theme::s_16())
-        .rounded(theme::r_8())
+        .rounded(if koppu {
+            theme::r_paper()
+        } else {
+            theme::r_8()
+        })
         .bg(theme::card())
-        .border_1()
-        .border_color(theme::line())
+        .when(!koppu, |d| d.border_1().border_color(theme::line()))
         .flex()
         .flex_col()
         .gap(theme::s_6())
@@ -264,13 +599,17 @@ fn about_oss_section() -> AnyElement {
 
 /// Separate Legal notices & licences section with copyrights, AGPL-3.0-only, and direct file access.
 fn about_legal_section() -> AnyElement {
+    let koppu = crate::koppu_layout();
     div()
         .debug_selector(|| "about-legal".to_owned())
         .p(theme::s_16())
-        .rounded(theme::r_8())
+        .rounded(if koppu {
+            theme::r_paper()
+        } else {
+            theme::r_8()
+        })
         .bg(theme::card())
-        .border_1()
-        .border_color(theme::line())
+        .when(!koppu, |d| d.border_1().border_color(theme::line()))
         .flex()
         .flex_col()
         .gap(theme::s_6())
