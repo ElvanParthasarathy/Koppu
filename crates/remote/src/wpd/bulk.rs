@@ -142,6 +142,7 @@ pub(super) fn children(
     keys: &IPortableDeviceKeyCollection,
     ids: &[String],
     cancel: &AtomicBool,
+    pulse: &super::Pulse,
 ) -> Outcome {
     let Ok(bulk): Result<IPortableDevicePropertiesBulk, _> = properties.cast() else {
         return Outcome::Unsupported;
@@ -190,6 +191,7 @@ pub(super) fn children(
             }
             match rx.recv_timeout(POLL) {
                 Ok(Sent::Objects(objects)) => {
+                    pulse.beat();
                     last_activity = Instant::now();
                     found.extend(objects.into_iter().map(|o| (o.id.clone(), o)));
                 }

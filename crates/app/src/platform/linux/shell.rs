@@ -258,7 +258,7 @@ fn records_as_recent(path: &Path, temp: &Path) -> bool {
     let launcher = path
         .extension()
         .is_some_and(|e| e.eq_ignore_ascii_case("desktop"));
-    let in_arke_temp = [crate::paths::APP_DIR, "Arke drops"]
+    let in_arke_temp = [crate::paths::app_dir(), &format!("{} drops", crate::app_name())]
         .iter()
         .any(|name| path.starts_with(temp.join(name)));
     !launcher && !in_arke_temp && !path.is_dir()
@@ -552,7 +552,10 @@ impl Shell for SystemShell {
                 .and_then(|i| entries[i].clone())
         };
         let mut failed = Vec::new();
-        for group in open_groups(paths, |p| entry_at(p).map(|e| e.id)) {
+        // One call per program and folder, as before. (On Windows one program gets the files of
+        // several folders in one call, #1979.)
+        let key = |p: &Path| entry_at(p).map(|e| (p.parent().map(Path::to_path_buf), e.id));
+        for group in open_groups(paths, key) {
             let result = group
                 .first()
                 .and_then(|first| entry_at(first))

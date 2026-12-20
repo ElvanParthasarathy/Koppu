@@ -159,15 +159,23 @@ const SETUP_UNINSTALL_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Un
 pub(crate) fn other_copies(exe: &Path) -> Vec<PathBuf> {
     use windows::Win32::System::Registry::{HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE};
     let env = |name: &str| std::env::var_os(name).map(PathBuf::from);
+    let key = if crate::koppu_layout() {
+        r"Software\Microsoft\Windows\CurrentVersion\Uninstall\{F3497547-B25C-4209-9429-73872CF4ED82}_is1"
+    } else {
+        SETUP_UNINSTALL_KEY
+    };
+    let binary = if crate::koppu_layout() {
+        "koppu.exe"
+    } else {
+        "arke.exe"
+    };
     let mut candidates: Vec<PathBuf> = [HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE]
         .into_iter()
-        .filter_map(|root| {
-            crate::platform::windows::read_reg_string(root, SETUP_UNINSTALL_KEY, "InstallLocation")
-        })
-        .map(|dir| PathBuf::from(dir).join("arke.exe"))
+        .filter_map(|root| crate::platform::windows::read_reg_string(root, key, "InstallLocation"))
+        .map(|dir| PathBuf::from(dir).join(binary))
         .collect();
     if let Some(local) = env("LOCALAPPDATA") {
-        candidates.push(local.join(r"Programs\Arke\arke.exe"));
+        candidates.push(local.join("Programs").join(crate::app_name()).join(binary));
         // winget's portable install: Packages\Koimsurai.Arke_<source>\arke.exe
         if let Ok(dirs) = std::fs::read_dir(local.join(r"Microsoft\WinGet\Packages")) {
             candidates.extend(
@@ -175,9 +183,13 @@ pub(crate) fn other_copies(exe: &Path) -> Vec<PathBuf> {
                     .filter(|d| {
                         d.file_name()
                             .to_string_lossy()
-                            .starts_with("Koimsurai.Arke_")
+                            .starts_with(if crate::koppu_layout() {
+                                "Elvan.Koppu_"
+                            } else {
+                                "Koimsurai.Arke_"
+                            })
                     })
-                    .map(|d| d.path().join("arke.exe")),
+                    .map(|d| d.path().join(binary)),
             );
         }
     }
@@ -187,12 +199,12 @@ pub(crate) fn other_copies(exe: &Path) -> Vec<PathBuf> {
         env("USERPROFILE").map(|p| p.join("scoop")),
         env("ProgramData").map(|p| p.join("scoop")),
     ];
-    candidates.extend(
-        scoop_roots
-            .into_iter()
-            .flatten()
-            .map(|root| root.join(r"apps\arke\current\arke.exe")),
-    );
+    candidates.extend(scoop_roots.into_iter().flatten().map(|root| {
+        root.join("apps")
+            .join(crate::app_name().to_ascii_lowercase())
+            .join("current")
+            .join(binary)
+    }));
     candidates.extend(running_copies());
     distinct_others(exe, candidates)
 }
@@ -240,7 +252,9 @@ fn running_copies() -> Vec<PathBuf> {
             let stem = path
                 .file_stem()
                 .map_or_default(|n| n.to_string_lossy().to_lowercase());
-            is_exe && stem.starts_with("arke") && stem != "arke-indexd"
+            is_exe
+                && stem.starts_with(&crate::app_name().to_ascii_lowercase())
+                && stem != "arke-indexd"
         })
         .collect()
 }
@@ -286,7 +300,7 @@ pub(crate) fn plan(m: &Machine, keep_settings: bool) -> Vec<Step> {
     if let Some(other) = m.others.first() {
         return plan_with_other_copy(m, other);
     }
-    let arke = |base: &PathBuf| base.join("Arke");
+    let arke = |base: &PathBuf| base.join(crate::app_name());
     let mut steps = vec![Step::QuitArke];
     if m.service {
         steps.push(Step::RemoveService);
@@ -343,7 +357,7 @@ fn plan_with_other_copy(m: &Machine, other: &Path) -> Vec<Step> {
             settings: m
                 .appdata
                 .as_ref()
-                .map(|a| a.join("Arke").join("settings.json")),
+                .map(|a| a.join(crate::app_name()).join("settings.json")),
         });
     }
     if let Some(appdata) = &m.appdata {
@@ -384,7 +398,7 @@ pub(crate) fn check_folder(folder: &Path) -> Result<(), Refused> {
     let named_arke = folder
         .file_name()
         .and_then(|n| n.to_str())
-        .is_some_and(|n| n.eq_ignore_ascii_case("Arke"));
+        .is_some_and(|n| n.eq_ignore_ascii_case(crate::app_name()));
     let base = folder.parent().ok_or_else(refuse)?;
     let base_is_root = base.parent().is_none();
     let base_holds_profiles = base
@@ -695,7 +709,7 @@ fn message_box(text: &str, ask: bool, warning: bool) -> bool {
     };
     use windows::core::PCWSTR;
     let text = arke_core::wide(text);
-    let title = arke_core::wide("Arke");
+    let title = arke_core::wide(crate::app_name());
     let mut style = MB_SETFOREGROUND;
     style |= if ask { MB_YESNO | MB_DEFBUTTON2 } else { MB_OK };
     style |= if ask || warning {

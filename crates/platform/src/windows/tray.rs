@@ -191,7 +191,7 @@ fn make_window() -> Option<HWND> {
         CreateWindowExW(
             WINDOW_EX_STYLE(0),
             w!("ArkeTray"),
-            w!("Arke"),
+            &windows::core::HSTRING::from(crate::windows::app_id::display_name()),
             WINDOW_STYLE(0),
             0,
             0,
@@ -293,9 +293,7 @@ fn add_icon(hwnd: HWND) -> bool {
             })
             .unwrap_or_default(),
     };
-    for (slot, unit) in data.szTip.iter_mut().zip("Arke".encode_utf16()) {
-        *slot = unit;
-    }
+    fill(&mut data.szTip, super::app_id::display_name());
     // SAFETY: data's fields are valid for the call.
     let added = unsafe { Shell_NotifyIconW(NIM_ADD, &raw const data) }.as_bool();
     // The shell has copied the icon (or failed); ours is no longer needed.

@@ -357,6 +357,7 @@ impl TabRow {
     /// icon its file has in the list, or a drive or a server, with the sidebar's.
     pub(super) fn folder_icon(&self, pane: usize) -> AnyElement {
         match self.archives.get(pane).copied().flatten() {
+            Some(_) if crate::koppu_layout() => kind_icon(FileKind::Archive, theme::icon()),
             Some(look) => crate::file_icons::icon(look, theme::icon()),
             None => folder_or_root(self.root(pane)),
         }
@@ -639,6 +640,7 @@ impl Sidebar {
     fn load_system_place_icons(cx: &mut Context<Self>) {
         use crate::platform::sys::{SystemPlaceIcon, system_place_icon};
         let loaded = cx.background_executor().spawn(async move {
+            crate::assets::load_stock_icons();
             let mut small = std::collections::HashMap::new();
             let mut large = std::collections::HashMap::new();
             for place in [

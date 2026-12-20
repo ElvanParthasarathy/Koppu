@@ -3,7 +3,7 @@
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use gpui::{AnyElement, ClickEvent, Context, FocusHandle, Window, div, img, prelude::*, svg};
+use gpui::{AnyElement, ClickEvent, Context, FocusHandle, Window, div, img, prelude::*};
 use rust_i18n::t;
 
 use super::Workspace;
@@ -261,12 +261,7 @@ impl Workspace {
                 .flex_none()
                 .object_fit(gpui::ObjectFit::Contain)
                 .into_any_element(),
-            None => svg()
-                .path(fallback_icon.path())
-                .size(icon_size)
-                .flex_none()
-                .text_color(theme::text_muted())
-                .into_any_element(),
+            None => crate::assets::tinted(fallback_icon, icon_size, theme::text_muted()),
         };
         let space = drive_space(place);
 

@@ -773,7 +773,7 @@ impl MediaKey {
     /// thumbnails and file icons aren't loaded (network shares).
     pub(crate) fn type_icon(entry: &Entry) -> Option<Self> {
         let wants = if crate::koppu_layout() {
-            !entry.extension().is_empty()
+            !entry.is_dir_like() && !entry.extension().is_empty()
         } else {
             wants_type_icon(entry)
         };

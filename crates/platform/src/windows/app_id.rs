@@ -58,7 +58,7 @@ fn installed_id() -> &'static str {
         .map_or(INSTALLED, |(id, _)| id.as_str())
 }
 
-fn display_name() -> &'static str {
+pub(super) fn display_name() -> &'static str {
     IDENTITY_OVERRIDE
         .get()
         .map_or(DISPLAY_NAME, |(_, name)| name.as_str())

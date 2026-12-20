@@ -275,7 +275,7 @@ impl Explorer {
                 ItemIcon::Pictures(pictures)
             }
             (Some(own), _) => ItemIcon::Own(own),
-            (None, Some(kind)) if known_glyph(kind).is_some() => ItemIcon::Known(kind),
+            (None, Some(kind)) if !crate::koppu_layout() && known_glyph(kind).is_some() => ItemIcon::Known(kind),
             (None, _) => marks
                 .targets
                 .get(k)

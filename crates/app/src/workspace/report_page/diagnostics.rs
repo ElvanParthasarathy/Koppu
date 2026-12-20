@@ -236,7 +236,7 @@ const MODULES_SHOWN: usize = 40;
 
 /// The line about the libraries other companies made that Arke has loaded.
 pub(super) fn modules_line(modules: &[LoadedModule]) -> String {
-    const LABEL: &str = "- Libraries from other companies in Arke:";
+    const LABEL: &str = "- Libraries from other companies in Koppu:";
     if modules.is_empty() {
         return format!("{LABEL} none\n");
     }
@@ -751,12 +751,12 @@ mod tests {
         ];
         assert_eq!(
             modules_line(&modules),
-            "- Libraries from other companies in Arke: graphics.dll (Example Graphics Ltd), \
+            "- Libraries from other companies in Koppu: graphics.dll (Example Graphics Ltd), \
              hook.dll (publisher unknown)\n"
         );
         assert_eq!(
             modules_line(&[]),
-            "- Libraries from other companies in Arke: none\n"
+            "- Libraries from other companies in Koppu: none\n"
         );
     }
 

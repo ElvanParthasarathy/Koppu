@@ -7,9 +7,43 @@ use arke_core::archive_path::ArchivePath;
 use arke_core::file_look::Look;
 use arke_core::filetype::{FileKind, kind_for_extension};
 pub(crate) use arke_ui::assets::{Assets, Icon, RING_TRACK, ring_arc};
-use gpui::{AnyElement, Hsla, IntoElement, ParentElement, Pixels, Styled, div, svg};
+use gpui::{AnyElement, Hsla, IntoElement, ParentElement, Pixels, Styled, StyledImage, div, svg};
 
+use crate::platform::sys::SystemPlaceIcon;
 use crate::theme;
+use std::sync::{Arc, OnceLock};
+
+type StockImages = std::collections::HashMap<SystemPlaceIcon, Arc<gpui::RenderImage>>;
+static STOCK: OnceLock<StockImages> = OnceLock::new();
+
+/// Called by the sidebar worker. Never query Windows or a connected phone during paint.
+pub(crate) fn load_stock_icons() {
+    STOCK.get_or_init(|| {
+        use SystemPlaceIcon::{Archive, Disk, Document, Folder, NetworkDrive, Phone};
+        [Folder, Document, Phone, Disk, NetworkDrive, Archive]
+            .into_iter()
+            .filter_map(|place| {
+                let image = crate::platform::sys::system_place_icon(place, 96)
+                    .and_then(crate::media::to_render_image)?;
+                Some((place, image))
+            })
+            .collect()
+    });
+}
+
+pub(crate) fn stock_icon(place: SystemPlaceIcon, size: Pixels) -> Option<AnyElement> {
+    if !crate::koppu_layout() {
+        return None;
+    }
+    let image = STOCK.get()?.get(&place)?;
+    Some(
+        gpui::img(Arc::clone(image))
+            .size(size)
+            .flex_none()
+            .object_fit(gpui::ObjectFit::Contain)
+            .into_any_element(),
+    )
+}
 
 /// The padlock File Explorer puts on a BitLocker drive that is locked (#623): a small lock on a
 /// rounded patch of the surface colour, over the drive icon's bottom-right corner. `icon` is the
@@ -78,6 +112,7 @@ pub(crate) fn place_visual(
     color: impl Into<Hsla>,
 ) -> AnyElement {
     match archive_look(path) {
+        Some(_) if crate::koppu_layout() => crate::explorer::kind_icon(FileKind::Archive, size),
         Some(look) => crate::file_icons::icon(look, size),
         None => tinted(icon, size, color),
     }
@@ -98,6 +133,15 @@ pub(crate) fn folder_glyph(path: &Path) -> Icon {
 /// plain line in `color`. For the sidebar, Home and Ctrl+T; menus and settings keep one-color line
 /// icons.
 pub(crate) fn tinted(icon: Icon, size: Pixels, color: impl Into<Hsla>) -> AnyElement {
+    let stock = match icon {
+        Icon::Phone => Some(SystemPlaceIcon::Phone),
+        Icon::Drive => Some(SystemPlaceIcon::Disk),
+        Icon::NetDrive => Some(SystemPlaceIcon::NetworkDrive),
+        _ => None,
+    };
+    if let Some(image) = stock.and_then(|place| stock_icon(place, size)) {
+        return image;
+    }
     if icon == Icon::Folder {
         return crate::explorer::kind_icon(FileKind::Folder, size);
     }

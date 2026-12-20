@@ -74,7 +74,7 @@ pub(crate) fn in_temp_folder<'a>(paths: impl IntoIterator<Item = &'a PathBuf>) -
 
 /// `%TEMP%\Arke drops`.
 fn drops_root(temp: &Path) -> PathBuf {
-    temp.join("Arke drops")
+    temp.join(format!("{} drops", crate::app_name()))
 }
 
 /// Whether `path` is in a folder of [`new_drop_folder`]'s: what Arke wrote there itself, or holds

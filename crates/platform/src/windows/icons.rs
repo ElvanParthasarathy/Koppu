@@ -164,6 +164,18 @@ pub fn resource_icon(path: &Path, index: i32, px: u32) -> Option<Thumbnail> {
 /// Standard Windows shell place icon loaded live from `shell32.dll` / `imageres.dll`.
 #[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 pub enum SystemPlaceIcon {
+    /// Windows compressed folder.
+    Archive,
+    /// Windows Shell stock folder.
+    Folder,
+    /// Unassociated document.
+    Document,
+    /// Portable phone.
+    Phone,
+    /// Local disk.
+    Disk,
+    /// Mapped drive.
+    NetworkDrive,
     /// Home folder icon.
     Home,
     /// This PC icon.
@@ -183,14 +195,42 @@ pub fn system_place_icon(place: SystemPlaceIcon, px: u32) -> Option<Thumbnail> {
         .or_else(|| std::env::var_os("WINDIR"))
         .unwrap_or_else(|| r"C:\Windows".into());
     let sys32 = Path::new(&windir).join("System32");
-    let (dll, id) = match place {
-        SystemPlaceIcon::Home => ("shell32.dll", -51380),
-        SystemPlaceIcon::ThisPc => ("imageres.dll", -109),
-        SystemPlaceIcon::Network => ("imageres.dll", -25),
-        SystemPlaceIcon::RecycleBin => ("imageres.dll", -55),
-        SystemPlaceIcon::Settings => ("imageres.dll", -27),
+    use windows::Win32::UI::Shell::{
+        SHGSI_ICONLOCATION, SHGetStockIconInfo, SHSTOCKICONINFO, SIID_DEVICECELLPHONE,
+        SIID_DOCNOASSOC, SIID_DRIVEFIXED, SIID_DRIVENET, SIID_FOLDER, SIID_ZIPFILE,
     };
-    resource_icon(&sys32.join(dll), id, px)
+    let stock = match place {
+        SystemPlaceIcon::Archive => SIID_ZIPFILE,
+        SystemPlaceIcon::Folder => SIID_FOLDER,
+        SystemPlaceIcon::Document => SIID_DOCNOASSOC,
+        SystemPlaceIcon::Phone => SIID_DEVICECELLPHONE,
+        SystemPlaceIcon::Disk => SIID_DRIVEFIXED,
+        SystemPlaceIcon::NetworkDrive => SIID_DRIVENET,
+        _ => {
+            let (dll, id) = match place {
+                SystemPlaceIcon::Home => ("shell32.dll", -51380),
+                SystemPlaceIcon::ThisPc => ("imageres.dll", -109),
+                SystemPlaceIcon::Network => ("imageres.dll", -25),
+                SystemPlaceIcon::RecycleBin => ("imageres.dll", -55),
+                SystemPlaceIcon::Settings => ("imageres.dll", -27),
+                _ => return None,
+            };
+            return resource_icon(&sys32.join(dll), id, px);
+        }
+    };
+    let mut info = SHSTOCKICONINFO {
+        cbSize: std::mem::size_of::<SHSTOCKICONINFO>() as u32,
+        ..Default::default()
+    };
+    // SAFETY: info is initialized with its size. ICONLOCATION allocates no icon handle.
+    unsafe { SHGetStockIconInfo(stock, SHGSI_ICONLOCATION, &raw mut info) }.ok()?;
+    let path = info.szPath;
+    let end = path.iter().position(|&c| c == 0)?;
+    resource_icon(
+        Path::new(&String::from_utf16_lossy(&path[..end])),
+        info.iIcon,
+        px,
+    )
 }
 
 /// Largest picture file a packaged app's icon is read from: its logos are a few kilobytes.
@@ -519,6 +559,19 @@ fn icon_bgra_to_rgba(mut buf: Vec<u8>, mask: Option<&[u8]>) -> Vec<u8> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn stock_icons_work_without_a_connected_phone_or_file() {
+        use SystemPlaceIcon::{Archive, Disk, Document, Folder, NetworkDrive, Phone};
+        for place in [Folder, Phone, Document, Disk, NetworkDrive, Archive] {
+            for size in [32, 96] {
+                assert!(
+                    system_place_icon(place, size).is_some(),
+                    "missing {place:?} at {size}"
+                );
+            }
+        }
+    }
 
     #[test]
     fn drive_type_classification() {
