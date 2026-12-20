@@ -1631,7 +1631,7 @@ impl Workspace {
                         .flex_1()
                         .min_h_0()
                         .mr(theme::paper_gap())
-                        .mb(theme::paper_gap())
+                        .mb(theme::sheet_bottom_gap())
                         .map(theme::round_sheet)
                         .bg(theme::paper())
                         .shadow(theme::elev_2())

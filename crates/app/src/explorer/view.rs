@@ -332,7 +332,7 @@ impl Render for Explorer {
                     .flex_1()
                     .min_h_0()
                     .mr(self.paper_margin_right())
-                    .mb(theme::paper_gap())
+                    .mb(theme::sheet_bottom_gap())
                     .map(theme::round_sheet)
                     .bg(theme::paper())
                     .shadow(theme::elev_2())
@@ -376,7 +376,7 @@ impl Render for Explorer {
                             .children(self.render_preview_appearing(window, cx)),
                     )
                     .children((self.pane.split && self.pane.active).then(active_outline))
-                    .children(searching.then(search_outline))
+                    .children((searching && !crate::koppu_layout()).then(search_outline))
                     .children(self.render_toast_stack(cx)),
             )
             .children(self.render_floating(window, cx))

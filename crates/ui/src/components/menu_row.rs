@@ -211,13 +211,21 @@ impl MenuRow {
                 StatefulInteractiveElement::aria_keyshortcuts,
             )
             .h(theme::h_ctl_md())
-            .mx(theme::menu_inset())
-            .px(theme::s_8())
+            .mx(if theme::field_pill() {
+                theme::s_6()
+            } else {
+                theme::menu_inset()
+            })
+            .px(if theme::field_pill() {
+                theme::s_12()
+            } else {
+                theme::s_8()
+            })
             .flex()
             .flex_none()
             .items_center()
             .gap(theme::s_8())
-            .rounded(theme::r_8())
+            .rounded(theme::r_nav())
             // A disabled row is grey even when it would delete: it can't.
             .when(disabled, |d| d.text_color(theme::text_disabled()))
             .when(danger && enabled, |d| d.text_color(theme::danger()))

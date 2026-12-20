@@ -605,7 +605,7 @@ impl Explorer {
             .flex()
             .flex_col()
             .gap(theme::s_4())
-            .rounded(theme::r_12())
+            .rounded(theme::r_menu())
             .bg(theme::overlay())
             .shadow(theme::elev_3())
             .text_size(theme::fs_14())
@@ -894,9 +894,9 @@ fn toggle_row(
         .items_center()
         .gap(theme::s_8())
         .min_h(theme::h_ctl())
-        .px(theme::s_8())
+        .px(theme::s_12())
         .py(theme::s_4())
-        .rounded(theme::r_4())
+        .rounded(theme::r_nav())
         .when(ring, |d| d.shadow(crate::theme::focus_ring()))
         .when(a11y, |d| {
             d.child(crate::a11y::described_scope(

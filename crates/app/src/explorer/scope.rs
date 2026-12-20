@@ -993,20 +993,18 @@ impl Explorer {
         match (self.scope(), name) {
             // Ctrl+F, or what the user gave "Find in this folder" instead.
             (Scope::Here, None) => {
-                return crate::commands::with_key_in(
-                    t!("filter.placeholder", locale = locale),
-                    "focus_filter",
-                    locale,
-                    cx,
-                );
+                let text = t!("filter.placeholder", locale = locale);
+                if crate::koppu_layout() {
+                    return text.into_owned();
+                }
+                return crate::commands::with_key_in(text, "focus_filter", locale, cx);
             }
             (Scope::Here, Some(folder)) => {
-                return crate::commands::with_key_in(
-                    t!("filter.placeholder_in", folder = folder, locale = locale),
-                    "focus_filter",
-                    locale,
-                    cx,
-                );
+                let text = t!("filter.placeholder_in", folder = folder, locale = locale);
+                if crate::koppu_layout() {
+                    return text.into_owned();
+                }
+                return crate::commands::with_key_in(text, "focus_filter", locale, cx);
             }
             (Scope::Subfolders, None) => t!("filter.search_placeholder", locale = locale),
             (Scope::Subfolders, Some(name)) => {
@@ -1266,7 +1264,7 @@ impl Explorer {
             // Sections apart, their parts close: everything on one left edge.
             .gap(theme::s_16())
             // No border: GPUI draws it over the children, through an open filter menu.
-            .rounded(theme::r_12())
+            .rounded(theme::r_menu())
             .bg(theme::overlay())
             .shadow(theme::elev_3())
             .ui_font()
@@ -1290,11 +1288,13 @@ impl Explorer {
                             .a11y(gpui::Role::RadioGroup, t!("scope.section"))
                             .children(segments),
                     )
-                    .child(Self::scope_keys_row(keys))
+                    .when(!crate::koppu_layout(), |d| {
+                        d.child(Self::scope_keys_row(keys))
+                    })
                     .child(status),
             )
             .child(self.render_filter_section(cursor, cx))
-            .child(footer)
+            .when(!crate::koppu_layout(), |d| d.child(footer))
             // Last, so it covers what is below its button.
             .children(self.render_filter_menu(keyboard, cx));
         let panel = Self::bind_panel_actions(panel, cx);

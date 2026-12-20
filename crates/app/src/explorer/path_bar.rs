@@ -1299,7 +1299,8 @@ impl Explorer {
                         this.stop_edit_path(window, cx);
                     }
                 }))
-                .px(theme::s_8())
+                .when(theme::field_pill(), |d| d.pl(theme::s_16()))
+                .when(!theme::field_pill(), |d| d.px(theme::s_8()))
                 .child(div().flex_1().min_w_0().child(self.path_bar.input.clone()))
                 .child(Self::recent_button(false, cx))
                 .into_any_element();
@@ -1348,7 +1349,9 @@ impl Explorer {
         // The bar fills its slot. Pointed at, its hairline shows, as a text box's at rest; the
         // crumbs light up inside it.
         bar.cursor_text()
-            .hover(|s| s.border_color(theme::line()))
+            .when(!theme::field_pill(), |d| {
+                d.hover(|s| s.border_color(theme::line()))
+            })
             .on_click(cx.listener(|this, _: &ClickEvent, window, cx| {
                 this.start_edit_path(window, cx);
             }))
@@ -1407,6 +1410,7 @@ impl Explorer {
             .expanded(open)
             .turn(std::f32::consts::FRAC_PI_2)
             .into_div()
+            .when(theme::field_pill(), |d| d.rounded(theme::R_FULL))
             .debug_selector(|| "path-recent".to_owned())
             .aria_keyshortcuts("Alt+Down")
             .a11y_on_expand(crumb_recent(cx.entity().downgrade()))
@@ -2166,8 +2170,8 @@ fn menu_panel(id: &'static str) -> gpui::Stateful<gpui::Div> {
         .occlude()
         .flex()
         .flex_col()
-        .py(theme::s_4())
-        .rounded(theme::r_12())
+        .py(theme::s_6())
+        .rounded(theme::r_menu())
         .bg(theme::overlay())
         .shadow(theme::elev_menu())
         .ui_font()

@@ -212,6 +212,13 @@ impl Workspace {
         self.home_here().is_some()
     }
 
+    /// Reloads the active tab's Home / Recent files view, when shown.
+    pub(super) fn reload_home_here(&self, cx: &mut Context<Self>) {
+        if let Some(page) = self.home_here() {
+            page.view.update(cx, |h, cx| h.reload(cx));
+        }
+    }
+
     /// Whether the active tab is showing the dedicated Recents page.
     pub(super) fn recents_open(&self) -> bool {
         self.home_here().is_some_and(|p| p.recent_only)
@@ -1040,7 +1047,7 @@ impl Workspace {
             .flex_1()
             .min_h_0()
             .mr(theme::paper_gap())
-            .mb(theme::paper_gap())
+            .mb(theme::sheet_bottom_gap())
             .map(theme::round_sheet)
             .bg(theme::paper())
             .shadow(theme::elev_2())

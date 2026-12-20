@@ -221,6 +221,10 @@ impl Explorer {
             }
             C::OpenTerminal => self.open_terminal(&targets),
             C::Compress => self.start_compress(&targets, cx),
+            C::ConvertImage(fmt) => {
+                let paths = targets.into_iter().map(|(p, _)| p).collect();
+                self.start_convert(paths, fmt, cx);
+            }
             C::MoveToNewFolder => self.move_into_new_folder(cx),
             C::CopyToPeer | C::MoveToPeer => self.transfer_to_peer(command == C::MoveToPeer, cx),
             C::OpenInNewWindow => {

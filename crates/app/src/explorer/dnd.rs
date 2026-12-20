@@ -31,6 +31,7 @@
 //! starts. If it isn't ready when the cursor leaves the window, the drag proceeds without it.
 
 use crate::assets::Icon;
+use gpui::{StyledImage, prelude::FluentBuilder};
 use std::any::{Any, TypeId};
 use std::path::{Component, Path, PathBuf, Prefix};
 use std::rc::Rc;
@@ -444,6 +445,8 @@ pub(crate) struct DragPreview {
     kind: FileKind,
     /// The first item's extension, in lowercase, for its icon.
     ext: String,
+    /// Cached thumbnail of the first dragged item, shown inside the window in Koppu layout.
+    thumb: Option<Arc<gpui::RenderImage>>,
     /// Offset of the press from the row's top-left. GPUI draws the drag view at cursor minus this
     /// offset, so without compensating, grabbing a wide row in the middle puts the card far away.
     grab: gpui::Point<gpui::Pixels>,
@@ -464,10 +467,16 @@ impl DragPreview {
         } else {
             end_list_drag(cx);
         }
-        let preview = Self {
+        let mut preview = Self {
             grab,
             ..Self::new(dragged, cx)
         };
+        if dragged.shelf.is_none()
+            && dragged.level.is_none()
+            && let Some(source) = dragged.source.upgrade()
+        {
+            preview.thumb = source.update(cx, |e, cx| e.drag_thumb(dragged.ix, cx));
+        }
         let paths = dragged.paths(cx);
         // An Esc from before this drag doesn't count (`render_drag_out`).
         if let Some(source) = dragged.source.upgrade() {
@@ -530,10 +539,16 @@ impl DragPreview {
             ix: drag.ix,
             items: Arc::clone(&items),
         });
-        let preview = Self {
+        let mut preview = Self {
             grab,
             ..Self::new(dragged, cx)
         };
+        if dragged.shelf.is_none()
+            && dragged.level.is_none()
+            && let Some(source) = dragged.source.upgrade()
+        {
+            preview.thumb = source.update(cx, |e, cx| e.drag_thumb(dragged.ix, cx));
+        }
         let id = DRAG_ID.fetch_add(1, Ordering::Relaxed) + 1;
         cx.set_global(PendingDragOut {
             paths: Vec::new(),
@@ -715,6 +730,7 @@ impl DragPreview {
             count: paths.len(),
             kind,
             ext,
+            thumb: None,
             grab: gpui::Point::default(),
         }
     }
@@ -939,6 +955,65 @@ impl Render for DragPreview {
             return div();
         }
         let (action, keys) = Self::action_lines(window, cx);
+        if crate::koppu_layout()
+            && let Some(thumb) = self.thumb.clone()
+        {
+            let size = theme::scaled_px(88.);
+            let ghost = div()
+                .relative()
+                .size(size)
+                .rounded(theme::r_12())
+                .bg(theme::overlay())
+                .opacity(0.9)
+                .shadow(theme::elev_float())
+                .overflow_hidden()
+                .flex()
+                .items_center()
+                .justify_center()
+                .child(
+                    gpui::img(thumb)
+                        .size(size)
+                        .object_fit(gpui::ObjectFit::Contain),
+                )
+                .when(self.count > 1, |d| {
+                    d.child(
+                        div()
+                            .absolute()
+                            .top(theme::s_4())
+                            .right(theme::s_4())
+                            .px(theme::s_6())
+                            .rounded(theme::R_FULL)
+                            .bg(theme::signal())
+                            .text_size(theme::fs_12())
+                            .text_color(theme::on_signal())
+                            .child(self.count.to_string()),
+                    )
+                });
+            let pill = div()
+                .debug_selector(|| "drag-card".to_owned())
+                .flex()
+                .flex_col()
+                .gap(theme::s_2())
+                .px(theme::s_12())
+                .py(theme::s_4())
+                .rounded(theme::R_FULL)
+                .bg(theme::overlay())
+                .shadow(theme::elev_float())
+                .ui_font()
+                .text_size(theme::fs_12())
+                .text_color(theme::text())
+                .child(action)
+                .children(keys);
+            return div()
+                .pl(self.grab.x + theme::s_12())
+                .pt(self.grab.y + theme::s_12())
+                .flex()
+                .flex_col()
+                .items_start()
+                .gap(theme::s_6())
+                .child(ghost)
+                .child(pill);
+        }
         // Place the card just below-right of the cursor like Explorer, regardless of where the row
         // was grabbed.
         let card = div()
@@ -2748,6 +2823,24 @@ impl Explorer {
             .iter()
             .all(|e| e.is_dir_like())
             .then(|| dragged.iter().map(|e| model.path.join(&*e.name)).collect())
+    }
+
+    /// Cached `RenderImage` thumbnail for the dragged item, used by the in-window drag ghost.
+    fn drag_thumb(&mut self, ix: usize, cx: &mut Context<Self>) -> Option<Arc<gpui::RenderImage>> {
+        let (path, _) = self.path_at(ix)?;
+        let entry = (!self.search.mode)
+            .then(|| self.view().and_then(|v| v.get(ix).cloned()))
+            .flatten()?;
+        let dir = path.parent()?.to_path_buf();
+        if !self.media_ok(&dir, cx) {
+            return None;
+        }
+        let key = self
+            .media
+            .update(cx, |media, cx| {
+                media.shown_key(path, &entry, Some(THUMBNAIL_SIZE), cx)
+            })?;
+        self.media.read(cx).get_or_nearby(&key)
     }
 
     /// What to build the drag image from for item `ix`, the one under the cursor.

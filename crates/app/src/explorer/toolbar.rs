@@ -62,6 +62,10 @@ pub(super) struct ToolbarKeys {
     buttons: Vec<(&'static str, Press)>,
     /// Where the button the keyboard is on was drawn last frame: its menu opens under it.
     drawn: Rc<Cell<Option<Bounds<Pixels>>>>,
+    /// Where the Koppu command bar's `+ New` button was drawn last frame.
+    pub(super) new_bounds: Rc<Cell<Option<Bounds<Pixels>>>>,
+    /// Where the Koppu command bar's `•••` button was drawn last frame.
+    pub(super) more_bounds: Rc<Cell<Option<Bounds<Pixels>>>>,
     /// What screen readers were last told about the row's arrangement (a button moved or
     /// hidden).
     pub(super) said: Option<String>,
@@ -74,6 +78,8 @@ impl ToolbarKeys {
             at: None,
             buttons: Vec::new(),
             drawn: Rc::new(Cell::new(None)),
+            new_bounds: Rc::new(Cell::new(None)),
+            more_bounds: Rc::new(Cell::new(None)),
             said: None,
         }
     }

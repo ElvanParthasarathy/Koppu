@@ -669,7 +669,11 @@ impl Sidebar {
             } else {
                 theme::s_8()
             })
-            .pb(theme::s_8())
+            .pb(if crate::koppu_layout() {
+                theme::s_12()
+            } else {
+                theme::s_8()
+            })
             .gap(theme::s_2())
             // A right click that no row, tab or heading takes (the space below the tabs, between
             // rows): brings hidden sections back and resets them (#323, R-12), and opens the

@@ -48,10 +48,10 @@ use crate::theme;
 use crate::workspace::TooltipBelowExt as _;
 
 /// The flyout's narrowest and widest, at 100%: in between, as wide as its longest row needs.
-const FLYOUT_W: (f32, f32) = (260., 360.);
+const FLYOUT_W: (f32, f32) = (224., 320.);
 
 /// The same for a submenu.
-const SUBMENU_W: (f32, f32) = (190., 320.);
+const SUBMENU_W: (f32, f32) = (168., 280.);
 
 /// The widest the labels of "Group by" and "Folders" get, at 100%: past it they are cut.
 const LABEL_MAX_W: f32 = 170.;
@@ -196,6 +196,8 @@ pub(crate) fn group_picks(columns: &[SortColumn]) -> Vec<GroupPick> {
 /// The flyout's rows that open a submenu.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) enum SortSubmenu {
+    /// Additional sort columns (`Size`, `Date created`, ...).
+    More,
     /// "Group by".
     Group,
     /// Where folders go.
@@ -206,6 +208,7 @@ impl SortSubmenu {
     /// The row's label, which also names the submenu.
     fn label(self) -> Cow<'static, str> {
         match self {
+            Self::More => t!("sel.more"),
             Self::Group => t!("menu.group_by"),
             Self::Folders => t!("settings.folders"),
         }
@@ -214,6 +217,7 @@ impl SortSubmenu {
     /// Short stable name, for test selectors.
     const fn key(self) -> &'static str {
         match self {
+            Self::More => "more",
             Self::Group => "group",
             Self::Folders => "folders",
         }
@@ -235,9 +239,22 @@ pub(super) fn sort_choices(columns: &[SortColumn]) -> Vec<Choice> {
         .collect()
 }
 
+/// The primary sort columns shown directly in the Koppu `Sort` menu, matching Windows 11.
+const PRIMARY_SORT_COLUMNS: [SortColumn; 3] = [
+    SortColumn::Name,
+    SortColumn::Modified,
+    SortColumn::Type,
+];
+
 /// A submenu's choices in order, for a folder that offers `columns`.
 fn submenu_choices(of: SortSubmenu, columns: &[SortColumn]) -> Vec<Choice> {
     match of {
+        SortSubmenu::More => columns
+            .iter()
+            .copied()
+            .filter(|c| !PRIMARY_SORT_COLUMNS.contains(c))
+            .map(Choice::SortBy)
+            .collect(),
         SortSubmenu::Group => group_picks(columns)
             .into_iter()
             .map(GroupPick::choice)
@@ -329,6 +346,20 @@ fn around_values() -> Pixels {
 /// The widths for a folder that offers `columns`, from its texts in the language shown: the
 /// labels the longer one's, the values the longest any of them can show.
 fn widths(columns: &[SortColumn], window: &Window) -> Widths {
+    if crate::koppu_layout() {
+        let wide = |text: &str| {
+            super::details::text_width(window, text, theme::fs_14(), FontWeight::NORMAL)
+        };
+        let label = wide(&SortSubmenu::Group.label())
+            .max(wide(&SortSubmenu::More.label()))
+            .ceil()
+            + px(1.);
+        return Widths {
+            flyout: theme::scaled_px(196.),
+            label: label.min(theme::scaled_px(LABEL_MAX_W)),
+            value: theme::scaled_px(72.),
+        };
+    }
     let wide =
         |text: &str| super::details::text_width(window, text, theme::fs_14(), FontWeight::NORMAL);
     let label = wide(&SortSubmenu::Group.label()).max(wide(&SortSubmenu::Folders.label()));
@@ -610,7 +641,17 @@ impl Explorer {
     /// What submenu `of`'s row shows as its current choice.
     fn sort_submenu_value(&self, of: SortSubmenu) -> Cow<'static, str> {
         match of {
+            SortSubmenu::More => {
+                if !PRIMARY_SORT_COLUMNS.contains(&self.sort.column) {
+                    column_label(self.sort.column)
+                } else {
+                    Cow::Borrowed("")
+                }
+            }
             SortSubmenu::Group => {
+                if crate::koppu_layout() {
+                    return Cow::Borrowed("");
+                }
                 let grouping = self.group_choice();
                 let pick = match (grouping.on, grouping.by) {
                     (false, _) => GroupPick::Off,
@@ -851,16 +892,38 @@ impl Explorer {
         };
         let widths = widths(&offered, window);
         let names_room = widths.flyout - theme::s_8() * 2. - names_left() - theme::s_8();
+        let koppu = crate::koppu_layout();
+        // Where the row whose submenu is open is drawn, for the submenu to open beside it.
+        let opener = Rc::new(Cell::new(Bounds::default()));
         let mut rows: Vec<AnyElement> = Vec::with_capacity(offered.len() + 5);
-        if !crate::koppu_layout() {
+        if !koppu {
             rows.push(heading(t!("settings.sort_by")));
         }
-        for column in offered.iter().copied() {
+        let direct_cols: Vec<SortColumn> = if koppu {
+            PRIMARY_SORT_COLUMNS
+                .into_iter()
+                .filter(|c| offered.contains(c))
+                .collect()
+        } else {
+            offered.clone()
+        };
+        for column in direct_cols {
             let mark = mark(Choice::SortBy(column));
             let row = self.choice_row(ChoiceRow::column(column), mark, names_room, window, cx);
             rows.push(row.on_hover(Self::hovering(None, cx)).into_any_element());
         }
-        if crate::koppu_layout() {
+        if koppu {
+            let has_more = offered.iter().any(|c| !PRIMARY_SORT_COLUMNS.contains(c));
+            if has_more {
+                rows.push(self.opener_row(
+                    SortSubmenu::More,
+                    &widths,
+                    mark(Choice::Submenu(SortSubmenu::More)),
+                    &opener,
+                    window,
+                    cx,
+                ));
+            }
             rows.push(separator().into_any_element());
             for (ascending, id, label) in [
                 (true, "sort-ascending", t!("settings.ascending")),
@@ -879,15 +942,22 @@ impl Explorer {
                         .into_any_element(),
                 );
             }
+            rows.push(separator().into_any_element());
+            rows.push(self.opener_row(
+                SortSubmenu::Group,
+                &widths,
+                mark(Choice::Submenu(SortSubmenu::Group)),
+                &opener,
+                window,
+                cx,
+            ));
         } else {
             rows.push(self.direction_buttons(names_room, &mark, window, cx));
-        }
-        rows.push(separator().into_any_element());
-        // Where the row whose submenu is open is drawn, for the submenu to open beside it.
-        let opener = Rc::new(Cell::new(Bounds::default()));
-        for of in [SortSubmenu::Group, SortSubmenu::Folders] {
-            let mark = mark(Choice::Submenu(of));
-            rows.push(self.opener_row(of, &widths, mark, &opener, window, cx));
+            rows.push(separator().into_any_element());
+            for of in [SortSubmenu::Group, SortSubmenu::Folders] {
+                let mark = mark(Choice::Submenu(of));
+                rows.push(self.opener_row(of, &widths, mark, &opener, window, cx));
+            }
         }
         let drawn_at = Rc::new(Cell::new(Bounds::default()));
         let flyout = surface(
@@ -964,8 +1034,8 @@ impl Explorer {
             .gap(theme::s_8())
             // A menu row's height and corners: the flyout's choices are rows of a short list.
             .h(theme::h_ctl_md())
-            .px(theme::s_8())
-            .rounded(theme::r_8())
+            .px(theme::s_12())
+            .rounded(theme::r_nav())
             .when(!usable, |d| d.text_color(theme::text_disabled()))
             .child(
                 div().debug_selector(move || check_id).flex_none().child(
@@ -1089,8 +1159,8 @@ impl Explorer {
             .items_center()
             .h(theme::h_ctl_md())
             .pl(names_left())
-            .pr(theme::s_8())
-            .rounded(theme::r_8())
+            .pr(theme::s_12())
+            .rounded(theme::r_nav())
             .cursor_pointer()
             // Lit while its submenu is open, as a menu's row is.
             .when(open, |d| d.bg(theme::wash_strong()))
@@ -1140,11 +1210,32 @@ impl Explorer {
         window: &Window,
         cx: &mut Context<Self>,
     ) -> AnyElement {
+        let koppu = crate::koppu_layout();
         let rows_of: Vec<ChoiceRow> = match open.of {
-            SortSubmenu::Group => group_picks(offered)
-                .into_iter()
-                .map(ChoiceRow::group)
+            SortSubmenu::More => offered
+                .iter()
+                .copied()
+                .filter(|c| !PRIMARY_SORT_COLUMNS.contains(c))
+                .map(ChoiceRow::column)
                 .collect(),
+            SortSubmenu::Group => {
+                let mut picks: Vec<ChoiceRow> = group_picks(offered)
+                    .into_iter()
+                    .map(ChoiceRow::group)
+                    .collect();
+                if koppu {
+                    // Match Windows 11 Explorer: keep `(None)` at the bottom of `Group by ›`.
+                    picks.retain(|r| {
+                        !matches!(r.choice, Choice::FoldersOwnGroup | Choice::GroupBy(None))
+                    });
+                    if let Some(pos) = picks.iter().position(|r| r.choice == Choice::GroupOff) {
+                        let mut none_row = picks.remove(pos);
+                        none_row.label = "(None)".into();
+                        picks.push(none_row);
+                    }
+                }
+                picks
+            }
             SortSubmenu::Folders => FOLDER_ORDERS.into_iter().map(ChoiceRow::folders).collect(),
         };
         // As wide as its longest name needs in bold, as a checked one is drawn.
@@ -1162,7 +1253,7 @@ impl Explorer {
         for (ix, row) in rows_of.into_iter().enumerate() {
             let choice = row.choice;
             // Folders as a group of their own, a switch beside the choices.
-            if choice == Choice::FoldersOwnGroup {
+            if !koppu && choice == Choice::FoldersOwnGroup {
                 rows.push(separator().into_any_element());
             }
             let mark = if open.keys {
@@ -1175,7 +1266,7 @@ impl Explorer {
                     .into_any_element(),
             );
             // Not grouped and by the sort's column, then the columns.
-            if choice == Choice::GroupBy(None) {
+            if !koppu && choice == Choice::GroupBy(None) {
                 rows.push(separator().into_any_element());
             }
         }
@@ -1238,7 +1329,7 @@ fn beside(panel: AnyElement, (flyout, opener): DrawnAt, opens_left: Rc<Cell<bool
             let room = Bounds::new(gpui::Point::default(), viewport).inset(theme::s_8());
             // Its rows are as far below its top as the flyout's are below its own.
             let top = opener.get().top() - theme::s_8();
-            let (at, left) = crate::popup::place_in_window(flyout.get().dilate(theme::s_8()), top, size, room);
+            let (at, left) = crate::popup::place_in_window(flyout.get().dilate(px(2.)), top, size, room);
             if opens_left.replace(left) != left {
                 // The chevron turns the next frame.
                 window.request_animation_frame();
@@ -1271,7 +1362,7 @@ fn surface(
                 .min_h_0()
                 .flex()
                 .flex_col()
-                .gap(theme::s_2())
+                .gap(px(1.))
                 .overflow_y_scroll()
                 .track_scroll(scroll)
                 .children(rows),

@@ -252,6 +252,15 @@ impl Workspace {
             }
             ExplorerEvent::OpenHome => self.open_home(false, window, cx),
             ExplorerEvent::OpenThisPc => self.open_this_pc(false, window, cx),
+            ExplorerEvent::RefreshPage => {
+                self.active_view().read(cx).reload_places();
+                self.reload_home_here(cx);
+                self.refresh_recycle_here(cx);
+                let mut cue = self.strip.surface_entry.get();
+                cue.fire();
+                self.strip.surface_entry.set(cue);
+                cx.notify();
+            }
             ExplorerEvent::UpToHome(drive) => self.open_home_from_drive(drive, window, cx),
             ExplorerEvent::PathFromHome(path) => self.path_from_home(source, path, window, cx),
             ExplorerEvent::Navigated {

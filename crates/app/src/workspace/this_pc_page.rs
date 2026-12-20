@@ -320,9 +320,9 @@ pub(crate) fn storage_sort_menu<V: 'static>(
             .flex()
             .items_center()
             .h(theme::s_32())
-            .pl(theme::s_32())
-            .pr(theme::s_8())
-            .rounded(theme::r_4())
+            .pl(theme::s_32() + theme::s_4())
+            .pr(theme::s_12())
+            .rounded(theme::r_nav())
             .when(open, |d| d.bg(theme::wash()))
             .hover(|s| s.bg(theme::wash()))
             .child(
@@ -374,7 +374,7 @@ pub(crate) fn storage_sort_menu<V: 'static>(
                 sub = sub.child(choice(id, label, checked, next));
             }
             row = row.child(
-                div().absolute().left_full().ml(theme::s_16()).top_0().child(
+                div().absolute().left_full().ml(theme::s_4()).top_0().child(
                     deferred(
                         anchored()
                             .anchor(gpui::Anchor::TopLeft)
@@ -908,7 +908,7 @@ impl Workspace {
                 .min_w_0()
                 .min_h_0()
                 .mr(theme::paper_gap())
-                .mb(theme::paper_gap())
+                .mb(theme::sheet_bottom_gap())
                 .map(theme::round_sheet)
                 .bg(theme::paper())
                 .shadow(theme::elev_2())
@@ -1610,11 +1610,11 @@ pub(crate) fn flyout_shell(id: &'static str, width: Pixels) -> gpui::Stateful<gp
         .id(id)
         .occlude()
         .w(width)
-        .p(theme::s_8())
+        .p(theme::s_6())
         .flex()
         .flex_col()
-        .gap(theme::s_2())
-        .rounded(theme::r_12())
+        .gap(px(1.))
+        .rounded(theme::r_menu())
         .bg(theme::overlay())
         .shadow(theme::elev_3())
         .text_size(theme::fs_14())
@@ -1622,7 +1622,11 @@ pub(crate) fn flyout_shell(id: &'static str, width: Pixels) -> gpui::Stateful<gp
 }
 
 fn flyout_sep() -> gpui::Div {
-    div().my(theme::s_4()).h(px(1.)).bg(theme::line())
+    div()
+        .mx(theme::s_8())
+        .my(theme::s_4())
+        .h(px(1.))
+        .bg(theme::line())
 }
 
 pub(crate) fn flyout_check_row(
@@ -1645,14 +1649,14 @@ pub(crate) fn flyout_check_row(
         .id(id)
         .flex()
         .items_center()
-        .gap(if storage { theme::s_12() } else { theme::s_8() })
+        .gap(theme::s_8())
         .h(if storage {
             theme::s_32()
         } else {
             theme::h_ctl()
         })
-        .px(theme::s_8())
-        .rounded(theme::r_4())
+        .px(theme::s_12())
+        .rounded(theme::r_nav())
         .cursor_pointer()
         .hover(|s| s.bg(theme::wash()))
         .child(
@@ -1738,7 +1742,7 @@ pub(crate) fn view_menu<V: 'static>(
     let set_show = std::rc::Rc::new(set_show);
     let hide = set_show.clone();
     let mut panel =
-        shell("view-options-panel", 260.).debug_selector(|| "view-options-panel".to_owned());
+        shell("view-options-panel", 224.).debug_selector(|| "view-options-panel".to_owned());
     let mut choices = div()
         .id("storage-choices")
         .flex()
@@ -1787,9 +1791,9 @@ pub(crate) fn view_menu<V: 'static>(
         .flex()
         .items_center()
         .h(theme::s_32())
-        .pl(theme::scaled_px(64.))
+        .pl(theme::scaled_px(52.))
         .pr(theme::s_12())
-        .rounded(theme::r_4())
+        .rounded(theme::r_nav())
         .when(show, |d| d.bg(theme::wash()))
         .hover(|s| s.bg(theme::wash()))
         .child(div().flex_1().child("Show"))
@@ -1810,7 +1814,7 @@ pub(crate) fn view_menu<V: 'static>(
             cx.notify();
         }));
     if show {
-        let mut submenu = shell("storage-show-menu", 240.);
+        let mut submenu = shell("storage-show-menu", 204.);
         type Toggle = (
             &'static str,
             &'static str,
@@ -1876,7 +1880,7 @@ pub(crate) fn view_menu<V: 'static>(
             }
         }
         row = row.child(
-            div().absolute().left_full().ml(theme::s_16()).top_0().child(
+            div().absolute().left_full().ml(theme::s_4()).top_0().child(
                 deferred(
                     anchored()
                         .anchor(gpui::Anchor::TopLeft)

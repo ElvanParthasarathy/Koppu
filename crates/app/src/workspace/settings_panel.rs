@@ -498,7 +498,7 @@ impl super::sidebar::Sidebar {
                 theme::s_8()
             })
             // Its bottom lines up with the paper's.
-            .mb(theme::paper_gap())
+            .mb(theme::sheet_bottom_gap())
             .pl(theme::s_12())
             .flex()
             .items_center()
@@ -1671,7 +1671,7 @@ impl Render for SettingsPanel {
             .flex_1()
             .min_h_0()
             .mr(theme::paper_gap())
-            .mb(theme::paper_gap())
+            .mb(theme::sheet_bottom_gap())
             .map(theme::round_sheet)
             .bg(theme::paper())
             .shadow(theme::elev_2())

@@ -200,6 +200,8 @@ pub(crate) enum MenuCommand {
     OpenTerminal,
     /// Compress the selection into one zip.
     Compress,
+    /// Convert the selected image(s) to another format.
+    ConvertImage(super::convert::ConvertFormat),
     /// Move the selection into a new folder.
     MoveToNewFolder,
     /// Split view: copy the selection to the other pane's folder (Alt+C).
@@ -370,7 +372,7 @@ pub(crate) const fn glyph_for(command: MenuCommand) -> Option<Icon> {
         C::Properties => Icon::Info,
         C::OpenWith(_) | C::OpenWithType(_) | C::ChooseApp => Icon::OpenWith,
         C::ImportSettings => Icon::Settings,
-        C::SetBackground => Icon::Image,
+        C::SetBackground | C::ConvertImage(_) => Icon::Image,
         C::KeepOnDevice => Icon::Drive,
         C::OpenAsFolder | C::OpenFileLocation | C::OpenHitLocation | C::GoToLinkTarget => {
             Icon::Folder

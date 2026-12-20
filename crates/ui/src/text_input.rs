@@ -2126,14 +2126,16 @@ impl Element for TextElement {
             follow_caret(input.scroll_x, cursor_pos, line.width(), bounds.size.width)
         };
         let left = bounds.left() - scroll_x;
+        let caret_h = (font_size * 1.2).min(bounds.size.height);
+        let caret_top = bounds.top() + ((bounds.size.height - caret_h) / 2.).max(px(0.));
         let (selection, more_selection, cursor) = if selected_range.is_empty() {
             (
                 None,
                 Vec::new(),
                 Some(fill(
                     Bounds::new(
-                        point(left + cursor_pos, bounds.top()),
-                        size(caret_width(), bounds.bottom() - bounds.top()),
+                        point(left + cursor_pos, caret_top),
+                        size(caret_width(), caret_h),
                     ),
                     theme::signal(),
                 )),
@@ -2142,8 +2144,8 @@ impl Element for TextElement {
             let quad = |span: Range<Pixels>| {
                 fill(
                     Bounds::from_corners(
-                        point(left + span.start, bounds.top()),
-                        point(left + span.end, bounds.bottom()),
+                        point(left + span.start, caret_top),
+                        point(left + span.end, caret_top + caret_h),
                     ),
                     theme::text_selection(),
                 )

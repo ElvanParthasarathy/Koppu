@@ -207,6 +207,13 @@ impl Workspace {
         SettingsStore::global(cx).update(cx, |s, cx| s.update(|st| st.recycle_pinned = pinned, cx));
     }
 
+    /// Refreshes the active tab's Recycle Bin view, when shown.
+    pub(super) fn refresh_recycle_here(&self, cx: &mut Context<Self>) {
+        if let Some(page) = self.pages.recycle.as_ref().filter(|p| self.shows(&p.owner)) {
+            page.view.update(cx, |r, cx| r.refresh(cx));
+        }
+    }
+
     /// Search box for Recycle Bin when the shared Windows 11 header draws Row 2.
     pub(super) fn koppu_recycle_search(&self, cx: &App) -> Option<AnyElement> {
         let page = self
@@ -301,7 +308,7 @@ impl Workspace {
                         .flex_1()
                         .min_h_0()
                         .mr(theme::paper_gap())
-                        .mb(theme::paper_gap())
+                        .mb(theme::sheet_bottom_gap())
                         .map(theme::round_sheet)
                         .bg(theme::paper())
                         .shadow(theme::elev_2())

@@ -271,7 +271,7 @@ impl Explorer {
     fn render_koppu_nav(&self, is_folder: bool, cx: &mut Context<Self>) -> AnyElement {
         let (can_back, can_forward, raw_refresh) = self.nav_state();
         let can_up = is_folder && self.can_go_up(cx);
-        let can_refresh = is_folder && raw_refresh;
+        let can_refresh = !is_folder || raw_refresh;
 
         let history = |back: bool| {
             cx.listener(move |_, e: &MouseDownEvent, _, cx| {
@@ -314,7 +314,13 @@ impl Explorer {
             self.refresh_tinted() && can_refresh,
             can_refresh,
             crate::commands::with_key(t!("nav.refresh"), "refresh", cx),
-            cx.listener(|this, _: &ClickEvent, w, cx| this.refresh(&Refresh, w, cx)),
+            cx.listener(move |this, _: &ClickEvent, w, cx| {
+                if is_folder {
+                    this.refresh(&Refresh, w, cx);
+                } else {
+                    cx.emit(ExplorerEvent::RefreshPage);
+                }
+            }),
         );
 
         div()
@@ -503,8 +509,10 @@ impl Explorer {
         } else {
             theme::text_subtle()
         });
+        let new_bounds = std::rc::Rc::clone(&self.toolbar.new_bounds);
         let new_btn = div()
             .id("koppu-new")
+            .relative()
             .h(theme::h_ctl())
             .px(theme::s_12())
             .flex_none()
@@ -520,14 +528,23 @@ impl Explorer {
             })
             .when(!can_new, |d| d.opacity(0.45))
             .when(can_new, |d| {
+                let nb = std::rc::Rc::clone(&new_bounds);
                 d.cursor_pointer()
                     .hover(|s| s.bg(theme::wash()))
                     .active(|s| s.bg(theme::wash_strong()))
+                    .child(
+                        gpui::canvas(move |b, _, _| new_bounds.set(Some(b)), |_, (), _, _| {})
+                            .absolute()
+                            .inset_0(),
+                    )
                     .on_mouse_down(
                         MouseButton::Left,
-                        cx.listener(|this, event: &MouseDownEvent, window, cx| {
+                        cx.listener(move |this, event: &MouseDownEvent, window, cx| {
                             cx.stop_propagation();
-                            this.open_new_menu(event.position, window, cx);
+                            let pos = nb
+                                .get()
+                                .map_or(event.position, |b| gpui::point(b.left(), b.bottom() + theme::s_4()));
+                            this.open_new_menu(pos, window, cx);
                         }),
                     )
             })
@@ -652,8 +669,11 @@ impl Explorer {
         let more_btn = if let Some(btn) = override_more {
             btn
         } else if is_folder {
+            let more_bounds = std::rc::Rc::clone(&self.toolbar.more_bounds);
+            let mb = std::rc::Rc::clone(&more_bounds);
             div()
                 .id("koppu-more")
+                .relative()
                 .w(theme::scaled_px(38.))
                 .h(theme::h_ctl())
                 .flex_none()
@@ -666,6 +686,11 @@ impl Explorer {
                 .hover(|s| s.bg(theme::wash()).text_color(theme::text()))
                 .active(|s| s.bg(theme::wash_strong()))
                 .child(
+                    gpui::canvas(move |b, _, _| more_bounds.set(Some(b)), |_, (), _, _| {})
+                        .absolute()
+                        .inset_0(),
+                )
+                .child(
                     svg()
                         .path(Icon::More.path())
                         .size(theme::icon())
@@ -675,9 +700,12 @@ impl Explorer {
                 .tooltip_below(t!("sel.more").to_string())
                 .on_mouse_down(
                     MouseButton::Left,
-                    cx.listener(|this, event: &MouseDownEvent, window, cx| {
+                    cx.listener(move |this, event: &MouseDownEvent, window, cx| {
                         cx.stop_propagation();
-                        this.open_more_menu(event.position, window, cx);
+                        let pos = mb
+                            .get()
+                            .map_or(event.position, |b| gpui::point(b.left(), b.bottom() + theme::s_4()));
+                        this.open_more_menu(pos, window, cx);
                     }),
                 )
                 .into_any_element()

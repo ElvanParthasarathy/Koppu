@@ -437,8 +437,8 @@ impl Explorer {
             .max_h(max_h)
             .flex()
             .flex_col()
-            .py(theme::s_4())
-            .rounded(theme::r_12())
+            .py(theme::s_6())
+            .rounded(theme::r_menu())
             .bg(theme::overlay())
             .shadow(theme::elev_menu())
             .ui_font()
@@ -510,7 +510,7 @@ impl Explorer {
                     .flex_col()
                     .items_center()
                     .gap(theme::s_4())
-                    .rounded(theme::r_8())
+                    .rounded(theme::r_nav())
                     .text_size(theme::fs_12())
                     .when(enabled, |d| {
                         d.cursor_pointer()
@@ -803,12 +803,12 @@ impl Explorer {
             .group(group)
             .relative()
             .h(theme::h_ctl_sm() + theme::s_4())
-            .mx(theme::s_4())
-            .px(theme::s_8())
+            .mx(theme::s_6())
+            .px(theme::s_12())
             .flex()
             .items_center()
             .gap(theme::s_8())
-            .rounded(theme::r_8())
+            .rounded(theme::r_nav())
             .when(submenu, |d| {
                 d.child(
                     canvas(

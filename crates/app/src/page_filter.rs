@@ -309,10 +309,14 @@ impl Render for SearchBox {
         let elsewhere = labels
             .as_ref()
             .is_some_and(|l| matches!(l.target, FilterTarget::Search(_)));
-        let chip = labels
-            .as_ref()
-            .filter(|_| elsewhere || (focused && text))
-            .map(Self::scope_chip);
+        let chip = if crate::theme::field_pill() {
+            None
+        } else {
+            labels
+                .as_ref()
+                .filter(|_| elsewhere || (focused && text))
+                .map(Self::scope_chip)
+        };
         crate::components::search_frame(focused, text)
             .id("page-search")
             .debug_selector(|| "page-search".to_owned())

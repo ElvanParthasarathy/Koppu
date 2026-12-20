@@ -98,6 +98,7 @@ mod tree;
 pub(crate) use sizes::{FolderSize, outdate as outdate_sizes};
 mod view;
 mod viewopts;
+mod convert;
 mod koppu_bar;
 pub(crate) use koppu_bar::{KoppuCmdOverrides, KoppuPage, header_chevron_down, header_cmd_item};
 
@@ -792,6 +793,9 @@ pub(crate) enum ExplorerEvent {
     OpenHome,
     /// This PC clicked in an MTP device's breadcrumb trail: the workspace shows the This PC page.
     OpenThisPc,
+    /// Refresh clicked while a workspace page (`Home`, `Recent files`, `This PC`, `Recycle Bin`)
+    /// is shown.
+    RefreshPage,
     /// Up from a drive's root (#878): the workspace shows Home in this tab with the keyboard on
     /// this drive's card.
     UpToHome(PathBuf),

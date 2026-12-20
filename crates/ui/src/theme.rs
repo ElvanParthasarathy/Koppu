@@ -352,9 +352,19 @@ fn by_room(compact: f32, standard: f32, comfortable: f32) -> Pixels {
 /// when maximized or snapped, as in Edge.
 pub fn paper_gap() -> Pixels {
     if FLAT_PAPER.load(Ordering::Relaxed) {
-        px(0.)
+        s_8()
     } else {
         by_room(2., 4., 8.)
+    }
+}
+
+/// Bottom inset under content sheets so the curved bottom-left corner lifts cleanly off the
+/// window edge while the right edge stays flush.
+pub fn sheet_bottom_gap() -> Pixels {
+    if FLAT_PAPER.load(Ordering::Relaxed) {
+        s_8()
+    } else {
+        paper_gap()
     }
 }
 
@@ -595,17 +605,20 @@ pub fn r_nav() -> Pixels {
     if field_pill() { R_FULL } else { r_8() }
 }
 
+/// Corner radius for menus and flyouts (`18 px` when pill mode is active so pill rows sit
+/// concentrically inside the shell, `r_12` otherwise).
+pub fn r_menu() -> Pixels {
+    if field_pill() {
+        scaled_px(18.)
+    } else {
+        r_12()
+    }
+}
+
 /// Rounds only the top-left corner of the main content sheet in Koppu's edge-to-edge layout
 /// so the right and bottom edges sit flush against the window edge.
 pub fn round_sheet<E: gpui::Styled>(el: E) -> E {
-    if FLAT_PAPER.load(Ordering::Relaxed) {
-        el.rounded_tl(r_paper())
-            .rounded_tr(px(0.))
-            .rounded_bl(r_paper())
-            .rounded_br(px(0.))
-    } else {
-        el.rounded(r_paper())
-    }
+    el.rounded(r_paper())
 }
 
 /// Rounds only the top two corners of a connected tab, keeping the bottom flush.

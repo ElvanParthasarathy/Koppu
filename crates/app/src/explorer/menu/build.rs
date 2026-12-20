@@ -881,6 +881,39 @@ impl Explorer {
                 None,
                 C::Compress,
             ));
+            if targets
+                .iter()
+                .all(|(p, is_dir)| !*is_dir && crate::explorer::convert::can_convert_image(p))
+            {
+                let first_ext = targets
+                    .first()
+                    .and_then(|(p, _)| p.extension())
+                    .and_then(|e| e.to_str())
+                    .unwrap_or_default();
+                let fmts = if targets.len() == 1 {
+                    crate::explorer::convert::convert_targets(first_ext)
+                } else {
+                    crate::explorer::convert::ConvertFormat::ALL.to_vec()
+                };
+                if !fmts.is_empty() {
+                    let children = fmts
+                        .into_iter()
+                        .map(|fmt| item(fmt.label(), None, C::ConvertImage(fmt)))
+                        .collect();
+                    entries.push(MenuEntry::Submenu {
+                        label: "Convert to".into(),
+                        access: None,
+                        enabled: true,
+                        icon: None,
+                        glyph: Some(Icon::Image),
+                        children,
+                        shell: false,
+                        lazy: None,
+                        key: Some("convert"),
+                        pin: None,
+                    });
+                }
+            }
             entries.push(item(
                 lab("move_new", t!("menu.move_to_new_folder")),
                 None,
@@ -1396,6 +1429,7 @@ const fn local_only(command: &MenuCommand) -> bool {
         command,
         C::OpenTerminal
             | C::Compress
+            | C::ConvertImage(_)
             | C::ExtractToFolder
             | C::ExtractHere
             | C::SetBackground

@@ -10,8 +10,6 @@ use crate::theme;
 
 fn groove<S: Styled>(d: S) -> S {
     d.bg(theme::header_title_bg())
-        .border_b_1()
-        .border_color(theme::line())
 }
 
 impl Workspace {
