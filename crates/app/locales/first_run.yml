@@ -992,7 +992,7 @@ whats_new.no_notes:
   uk: Для цієї версії немає приміток
   ta: இந்தப் பதிப்பிற்கான குறிப்புகள் இல்லை
 whats_new.reopen:
-  en: "You can open this page again from Settings › About and updates"
+  en: "You can open this page again from Settings › Updates"
   zh-TW: "之後可以從「設定 › 關於與更新」再打開這頁"
   zh-CN: "之后可以从“设置 › 关于与更新”再打开这页"
   de: "Sie können diese Seite erneut unter Einstellungen › Info und Updates öffnen"
@@ -2171,7 +2171,7 @@ welcome.will_pins_other:
   uk: "Додати папки до вибраного: %{count}"
   ta: "உங்களுக்கு பிடித்தவைகளில் %{count} கோப்புறைகளைச் சேர்க்கவும்"
 welcome.tip:
-  en: "You can open the welcome page again in Settings › About and updates."
+  en: "You can open the welcome page again in Settings › About."
   zh-TW: "之後可以在 設定 › 關於與更新 重新開啟歡迎頁。"
   zh-CN: "之后可以在 设置 › 关于与更新 重新打开欢迎页。"
   de: "Sie können die Willkommensseite unter Einstellungen › Info und Updates erneut öffnen."
